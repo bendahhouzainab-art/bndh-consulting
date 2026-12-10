@@ -1,6 +1,6 @@
 # BNDH Consulting
 
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/jaredcosulich/bndh-consulting?quickstart=1)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/bendahhouzainab-art/bndh-consulting?quickstart=1)
 
 A sports-consulting site for international athletes, parents, guardians and coaches: it explains college scholarships in the USA and professional tennis academies, and lets visitors book a consultation (including virtual) with a sports-abroad expert.
 
@@ -59,7 +59,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 This project was built with [CodeYam](https://codeyam.com). To launch the editor:
 
 ```bash
-codeyam editor
+codeyam-editor start
 ```
 
 The editor provides a live preview alongside a Claude Code terminal for iterating on the app.
@@ -86,14 +86,14 @@ npm run db:reset   # Reset database: drop, recreate, and re-seed
 | `npm run db:seed`  | Seed the database                            |
 | `npm run db:reset` | Reset and re-seed the database               |
 
-<!-- codeyam:run-and-edit:start d=e57883f0c068 -->
+<!-- codeyam:run-and-edit:start d=ede50cd2cc5c -->
 ## Develop this project with codeyam-editor
 
 This project is built with [codeyam-editor](https://codeyam.com) — code and runnable data scenarios are authored side by side against a live preview.
 
 ```bash
 # Clone the repo
-git clone https://github.com/jaredcosulich/bndh-consulting && cd bndh-consulting
+git clone https://github.com/bendahhouzainab-art/bndh-consulting && cd bndh-consulting
 
 # Install codeyam-editor
 npm install -g @codeyam-editor/codeyam-editor@latest
