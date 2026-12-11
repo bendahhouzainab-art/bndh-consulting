@@ -1,5 +1,5 @@
 // codeyam-generated — DO NOT EDIT.
-// codeyam-editor: 0.1.7  build: 265bd72da3f9589144bc951d802239dad68fc784  source-sha256: a56bdc227b2714458e1a7694386afcb3bbd2671f141117674ed2be8fd13dadaf
+// codeyam-editor: 0.1.27  protocol: 1  build: 79c7679df20c0e2640e1aa65b70d3e00844ab2d1  source-sha256: 8eddffeb9f77cbbdb00e0254f9086b40d78f58c1b36acd60a1b67d04d4aed50a
 // npm/scenario-check-run.js — the decision half of one scenario capture: the
 // context options it opens with, the page collectors that turn console and
 // network events into issues, the navigation-status verdict, the settle
@@ -9,7 +9,14 @@
 // Split out of scenario-check.js, which re-exports the helpers its tests name.
 "use strict";
 
-const { createIssue, pushIssue } = require("./scenario-issues");
+const {
+  createIssue,
+  pushIssue,
+  DEV_SERVER_DOWN_HEADER,
+  isDevServerPlaceholderResponse,
+  navigationStatusIssue,
+  scenarioErrorMarkerIssue,
+} = require("./scenario-issues");
 const { isDeclaredErrorMock, unmockedRouteFrom } = require("./scenario-mocks");
 const {
   waitForStablePage,
@@ -22,26 +29,13 @@ const {
   samePixels,
   waitForPixelStable,
 } = require("./scenario-playwright");
-const {
-  findScenarioError,
-  SCENARIO_ERROR_MARKER,
-  hasRenderableContent,
-  describeBlankReason,
-} = require("./scenario-metrics");
+const { hasRenderableContent, describeBlankReason } = require("./scenario-metrics");
 const {
   handleConsoleMessage,
   handlePageError,
   handleRequestFailed,
 } = require("./scenario-handlers");
-
-// The sentinel the reverse proxy stamps on its dev-server-down placeholder —
-// the other half of this contract is
-// `crates/proxy-http/src/reverse_proxy.rs::DEV_SERVER_DOWN_HEADER`, and the two
-// spellings are deliberately greppable from each other. Keyed on the header
-// rather than the placeholder's copy for two reasons: the response is a 200, so
-// no status check can see it, and the copy is per-framework prose that drifts
-// the moment `render_placeholder` is reworded.
-const DEV_SERVER_DOWN_HEADER = "x-codeyam-dev-server-down";
+const { fingerprintHtml, getDOMFingerprint } = require("./scenario-dom-fingerprint");
 
 // Cold-start retry pause. waitForStablePage settles as soon as the page is
 // HTML-stable, which for a lazy/Suspense app is the empty `<div id="root">`
@@ -118,47 +112,6 @@ function interactionEffectSignal(beforeFingerprint, afterFingerprint, pixelsChan
   return null;
 }
 
-// Hash serialized markup into a compact `<length>-<hash>` fingerprint, so two
-// snapshots compare by value. Pure; `getDOMFingerprint` decides what markup
-// goes in.
-function fingerprintHtml(html) {
-  const text = String(html || "");
-  let hash = 0;
-  for (let i = 0; i < text.length; i++) {
-    hash = (hash << 5) - hash + text.charCodeAt(i);
-    hash |= 0;
-  }
-  return `${text.length}-${hash}`;
-}
-
-async function getDOMFingerprint(frame) {
-  try {
-    // On a clone, so the live page is untouched: drop each inline `cursor`
-    // and re-serialize every inline style in its canonical form.
-    //
-    // The cursor is pointer feedback, not app state — egui/eframe rewrites its
-    // canvas's cursor every time the pointer crosses a widget, so counting it
-    // made a click on empty canvas read as "changed", hiding exactly the dead
-    // step the verdict exists to name. It is removed through the style object,
-    // never a text regex, which would also eat visible text like "cursor: 4,2".
-    // Canonical form matters because the first script write to `el.style`
-    // re-serializes the WHOLE attribute (`display:block` → `display: block;`),
-    // which alone would move the fingerprint.
-    const html = await frame.evaluate(() => {
-      if (!document.body) return null;
-      const clone = document.body.cloneNode(true);
-      for (const el of clone.querySelectorAll("[style]")) {
-        el.style.removeProperty("cursor");
-        el.setAttribute("style", el.style.cssText);
-      }
-      return clone.innerHTML;
-    });
-    return html === null ? "" : fingerprintHtml(html);
-  } catch (err) {
-    return "";
-  }
-}
-
 // Measure the frame's visible (painted, non-opacity:0) text and fold it into
 // the content state in place, so the blank gate can distinguish "text rendered
 // but invisible" from a populated frame. Best-effort: a frame/target that
@@ -207,22 +160,6 @@ function isCrossOriginRequest(url, appOrigin) {
 function isCaptureFatalRequestFailure(url, appOrigin) {
   if (!appOrigin) return true;
   return !isCrossOriginRequest(url, appOrigin);
-}
-
-// True when this response is the reverse proxy's dev-server-down placeholder
-// rather than the app. The proxy stamps `DEV_SERVER_DOWN_HEADER` on exactly
-// that response and four Rust consumers already key on it; this is the fifth,
-// and the first on the capture side. Header names are compared
-// case-insensitively — Playwright lowercases them, but the contract is the
-// header, not Playwright's normalization of it. A null response is not a
-// placeholder (the null-response case has its own branch). Pure, so the
-// decision is unit-testable without a live browser or a downed dev server.
-function isDevServerPlaceholderResponse(response) {
-  if (!response || typeof response.headers !== "function") return false;
-  const headers = response.headers() || {};
-  return Object.keys(headers).some(
-    (name) => name.toLowerCase() === DEV_SERVER_DOWN_HEADER,
-  );
 }
 
 // The `browser.newContext` options one capture opens with: the scenario's
@@ -344,61 +281,6 @@ function attachCaptureCollectors(
   });
 }
 
-// The verdict on the initial load's response: `issue` is the navigation issue
-// it earns (or null), and `devServerPlaceholder` says the document was the
-// proxy's dev-server-down placeholder, which must never be screenshotted.
-// Pure over a Playwright-shaped response.
-function navigationStatusIssue(response, config, url) {
-  // The proxy's dev-server-down placeholder is a 200 carrying codeyam's own
-  // sentinel header, so it is checked BEFORE the status branches below —
-  // status alone cannot tell it from the app. Left unchecked, the capture
-  // photographs codeyam's "Ready to scaffold" card, reports success, and
-  // leaves that frame on disk to be shown later as the app's real state.
-  if (isDevServerPlaceholderResponse(response)) {
-    return {
-      devServerPlaceholder: true,
-      issue: createIssue(
-        "navigation",
-        "Captured the editor's dev-server placeholder, not the app. The proxy " +
-          `answered with \`${DEV_SERVER_DOWN_HEADER}\`, which means the proxy ` +
-          "could not reach the app for this request. That happens two ways: the " +
-          "app's dev server is not running, or it is running and the proxy could " +
-          "not reach it this time. The screenshot would be of codeyam's own " +
-          "placeholder card. Re-run the capture first — it is the cheaper check, " +
-          "and a transient miss clears. If the same capture fails this way again, " +
-          "confirm the app's dev server is up and accepting connections.",
-        { url, devServerDown: true },
-      ),
-    };
-  }
-  if (response && response.status() >= 400) {
-    return {
-      devServerPlaceholder: false,
-      issue: createIssue("navigation", `Navigation returned HTTP ${response.status()}`, {
-        url: response.url(),
-        status: response.status(),
-      }),
-    };
-  }
-  if (!response && config.navigation === "topLevel") {
-    // A real top-level document load always yields a response. A null one
-    // means the status could never be checked — and an unverified status is
-    // not a passing status: a 500 whose error body renders text would
-    // otherwise satisfy `hasContent` and pass as `ok`. Fail loudly instead.
-    // The iframe path stays tolerant: there the app response is matched by
-    // exact URL and is legitimately allowed to miss.
-    return {
-      devServerPlaceholder: false,
-      issue: createIssue(
-        "navigation",
-        "Navigation response unavailable — could not verify the HTTP status of the top-level document",
-        { url },
-      ),
-    };
-  }
-  return { devServerPlaceholder: false, issue: null };
-}
-
 // The three settle budgets a capture reads from its config. Pure.
 function resolveSettleBudgets(config) {
   // Content-stability window. Defaults to 10s; the editor's own WS-driven
@@ -480,37 +362,6 @@ async function collectRenderedContent(page, frame, { issues, url, allowMinimalRe
     );
   }
   return { contentState, hasContent };
-}
-
-// Check for codeyam's scenario-renderer error fallback. We anchor on the
-// DOM marker the ScenarioRenderer stamps on its error / seed-error frames
-// rather than scanning the whole page body for ERROR_PATTERNS — a
-// legitimately-mocked scenario whose content quotes one of those harness
-// phrases must not be flagged. Apps with no codeyam ScenarioRenderer never
-// emit the marker, so their pages are treated as healthy regardless of body
-// text. The scan is scoped to the marked element's own text. Returns the
-// `error-state` issue, or null.
-async function scenarioErrorMarkerIssue(page, frame, url) {
-  const errorMarker = await frame.evaluate((attr) => {
-    const el = document.querySelector(`[${attr}]`);
-    if (!el) return null;
-    return {
-      reason: el.getAttribute(attr) || "",
-      text: el.innerText || el.textContent || "",
-    };
-  }, SCENARIO_ERROR_MARKER);
-  const scenarioError = findScenarioError(errorMarker);
-  if (!scenarioError) return null;
-  const { matchedPattern, contextSnippet } = scenarioError;
-  return createIssue(
-    "error-state",
-    `Page contains error content (matched "${matchedPattern}"): ${contextSnippet ?? ""}`,
-    {
-      url: page.url() || url,
-      matchedPattern,
-      contextSnippet,
-    },
-  );
 }
 
 // Drive a scenario's single `interaction` against the settled frame and
@@ -653,7 +504,73 @@ function decorateCaptureResult(
   return result;
 }
 
+// Init script: total the time every WebAssembly compile / instantiate the page
+// starts takes to settle, on `globalThis.__codeyamWasmTiming`. Each wrapper
+// returns the original call's own promise, so the app sees exactly what it
+// would have. `instantiateStreaming` overlaps the module's download, so its
+// time includes that part of the fetch. Serialized into the page by
+// Playwright, so it must not close over anything.
+function wasmCompileTimingInit() {
+  try {
+    const wasm = globalThis.WebAssembly;
+    if (!wasm || globalThis.__codeyamWasmTiming) return;
+    const record = { compileMs: 0, calls: 0 };
+    Object.defineProperty(globalThis, "__codeyamWasmTiming", { value: record });
+    for (const name of ["compile", "compileStreaming", "instantiate", "instantiateStreaming"]) {
+      const original = wasm[name];
+      if (typeof original !== "function") continue;
+      wasm[name] = function (...args) {
+        const startedAt = performance.now();
+        const result = original.apply(this, args);
+        Promise.resolve(result).then(
+          () => {
+            record.compileMs += performance.now() - startedAt;
+            record.calls += 1;
+          },
+          () => {},
+        );
+        return result;
+      };
+    }
+  } catch (_) {
+    // Timing is diagnostic; never break the page over it.
+  }
+}
+
+// The wasm phases of one capture, read from `frame` once the app is ready:
+// `wasmFetchMs` (summed resource-timing duration of every `.wasm` fetch),
+// `wasmTransferBytes` (bytes that crossed the network — 0 for a cache hit) and
+// `wasmCompileMs` (from `wasmCompileTimingInit`). A page that loaded no wasm
+// reports none of them, so a non-wasm capture's timings are unchanged.
+async function readWasmLoadTimings(frame) {
+  try {
+    return await frame.evaluate(collectWasmLoadTimings);
+  } catch (_) {
+    return {};
+  }
+}
+
+// The in-page body of `readWasmLoadTimings`: reads the page's own
+// `performance` resource entries and `__codeyamWasmTiming`. Serialized into
+// the page by Playwright, so it must not close over anything.
+function collectWasmLoadTimings() {
+  const out = {};
+  const entries = performance
+    .getEntriesByType("resource")
+    .filter((e) => /\.wasm(?:[?#]|$)/.test(e.name));
+  if (entries.length > 0) {
+    out.wasmFetchMs = Math.round(entries.reduce((sum, e) => sum + e.duration, 0));
+    out.wasmTransferBytes = entries.reduce((sum, e) => sum + (e.transferSize || 0), 0);
+  }
+  const timing = globalThis.__codeyamWasmTiming;
+  if (timing && timing.calls > 0) out.wasmCompileMs = Math.round(timing.compileMs);
+  return out;
+}
+
 module.exports = {
+  wasmCompileTimingInit,
+  readWasmLoadTimings,
+  collectWasmLoadTimings,
   DEV_SERVER_DOWN_HEADER,
   classifyInteractionEffect,
   resolvePixelClip,
@@ -673,3 +590,8 @@ module.exports = {
   driveSingleInteraction,
   decorateCaptureResult,
 };
+
+// Pixel-path script: its code and this number both feed the capture pipeline
+// id. Bump the number for a change that alters pixels without changing code.
+const CAPTURE_VISUAL_CONTRACT = 1;
+module.exports.CAPTURE_VISUAL_CONTRACT = CAPTURE_VISUAL_CONTRACT;

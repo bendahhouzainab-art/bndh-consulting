@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "prisma.config.ts::__file_root__": {
+      "filePath": "prisma.config.ts",
+      "importedBy": [],
+      "imports": [
+        "app/lib/loadEnv.ts::__file_root__"
+      ],
+      "name": "__file_root__"
+    },
+    "vitest.config.ts::__file_root__": {
+      "filePath": "vitest.config.ts",
+      "importedBy": [],
+      "imports": [
+        "app/lib/loadEnv.ts::__file_root__"
+      ],
+      "name": "__file_root__"
+    }
+  },
+  "files": {
+    "eslint.config.mjs": {
+      "importedBy": [],
+      "imports": []
+    },
+    "next.config.ts": {
+      "importedBy": [],
+      "imports": []
+    },
+    "postcss.config.mjs": {
+      "importedBy": [],
+      "imports": []
+    },
+    "prisma.config.ts": {
+      "importedBy": [],
+      "imports": [
+        "app/lib/loadEnv.ts"
+      ]
+    },
+    "vitest.config.ts": {
+      "importedBy": [],
+      "imports": [
+        "app/lib/loadEnv.ts"
+      ]
+    }
+  }
+}

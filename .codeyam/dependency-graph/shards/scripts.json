@@ -1,0 +1,45 @@
+{
+  "entities": {
+    "scripts/build-app.mjs::dirs": {
+      "filePath": "scripts/build-app.mjs",
+      "importedBy": [],
+      "imports": [
+        "scripts/build-app.mjs::isolationDirs"
+      ],
+      "name": "dirs"
+    },
+    "scripts/build-app.mjs::isolationDirs": {
+      "filePath": "scripts/build-app.mjs",
+      "importedBy": [
+        "scripts/build-app.mjs::dirs"
+      ],
+      "imports": [
+        "scripts/build-app.mjs::projectRoot"
+      ],
+      "name": "isolationDirs"
+    },
+    "scripts/build-app.mjs::projectRoot": {
+      "filePath": "scripts/build-app.mjs",
+      "importedBy": [
+        "scripts/build-app.mjs::isolationDirs",
+        "scripts/build-app.mjs::runBuild"
+      ],
+      "imports": [],
+      "name": "projectRoot"
+    },
+    "scripts/build-app.mjs::runBuild": {
+      "filePath": "scripts/build-app.mjs",
+      "importedBy": [],
+      "imports": [
+        "scripts/build-app.mjs::projectRoot"
+      ],
+      "name": "runBuild"
+    }
+  },
+  "files": {
+    "scripts/build-app.mjs": {
+      "importedBy": [],
+      "imports": []
+    }
+  }
+}

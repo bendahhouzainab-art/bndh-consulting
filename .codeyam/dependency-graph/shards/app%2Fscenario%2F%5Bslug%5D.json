@@ -1,0 +1,9 @@
+{
+  "entities": {},
+  "files": {
+    "app/scenario/[slug]/page.tsx": {
+      "importedBy": [],
+      "imports": []
+    }
+  }
+}

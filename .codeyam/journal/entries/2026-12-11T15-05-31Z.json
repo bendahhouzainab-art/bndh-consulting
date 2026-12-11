@@ -1,0 +1,425 @@
+{
+  "timestamp": "2026-12-11T15:05:31Z",
+  "title": "Responsive Layout for Phones, Tablets, Laptops and Desktops",
+  "feature": "Responsive Layout for Phones, Tablets, Laptops and Desktops",
+  "type": "feature",
+  "userRequest": "## Summary\n\nMake the BNDH Consulting landing page fit every device: phones (~360–430px), tablets (~768–1024px, portrait and landscape), laptops (~1280px) and large desktops (1440px and up). Today `app/home.css` has a single breakpoint at 900px. That leaves tablets and small laptops (901–1200px) squeezed: the 400px booking column crowds the hero, the 72px headline and three path cards don't fit, and 64px side padding eats the space. Phones lose the main navigation entirely (`.story nav { display: none }`), and some rows (footer, CTA button with `white-space: nowrap`) can overflow on 320–375px screens. On very wide screens, the full-bleed hero has no width limit. This plan adds a tiered set of breakpoints, fluid type and spacing, and a phone menu button, so every section reads well at every size. The look of design 6 stays the same.\n\n## Key Decisions\n\n- **Live website only.** The user chose to change the real page (`app/`), not the six mockup files in `.codeyam/design/project_mockups/`.\n- **Phones get a menu button.** The user chose a ☰ button that opens the four nav links in a drop-down panel, instead of scroll-only. It is a small client component, so the rest of the page stays server-rendered.\n- **Mobile-first tiers, CSS only otherwise.** Replace the single `max-width: 900px` block with clear tiers: phone (<600px), tablet (600–1023px), laptop (1024–1279px), desktop (≥1280px). Use `clamp()` for headline/section sizes and wrap padding, so in-between widths (e.g. 820px, 1100px) scale smoothly instead of jumping.\n- **Booking panel stacks below the hero until 1024px.** A 400px fixed column only works from laptop width up. Below that, the split becomes one column, and on tablets the booking panel sits centered with a sensible max width (~560px) rather than stretching edge to edge. At laptop width the booking column narrows (e.g. 340–360px) and the story padding shrinks.\n- **Grids step down gradually.** Path cards: 3 → 1 column on phones, 3 on tablet landscape/laptop, with a 2-column or stacked fallback in tablet portrait. Sports: 4 → 3 → 2. Audience and steps: 3 → 2/1 on tablet → 1 on phone. Mentoring: 2 columns from 1024px, stacked below.\n- **Large screens get a max content width.** Cap the hero's inner content (e.g. ~1440px centered, or limit the story column) so 1920px+ monitors don't show stretched lines. The below-the-fold `.wrap` already caps at 1160px.\n- **Touch-friendly.** Tap targets ≥44px on phones (nav links, menu button, footer links). Allow `.btn` to wrap on phones so long labels never cause horizontal scroll.\n- **No `viewport` meta change needed.** Next.js App Router already emits `width=device-width, initial-scale=1` by default. Confirm it in the rendered HTML at execution; only add an explicit `viewport` export in `app/layout.tsx` if it's missing.\n\n## Implementation\n\n### 1. Responsive tiers and fluid sizing\n\n**File**: `app/home.css`\n\n- Replace the lone `@media (max-width: 900px)` block with tiered media queries (phone / tablet / laptop / desktop as above).\n- Fluid tokens: `.story h1` font-size via `clamp()` (≈36px phone → 72px desktop), `.section-title` (≈26px → 36px), `.story` and `.wrap` padding (16px phone, 24–32px tablet, 40–64px desktop).\n- `.split`: single column below 1024px; `1fr 340px`–`360px` at laptop; `1fr 400px` at ≥1280px. Drop or reduce `min-height: 760px` when stacked so phones aren't forced into a tall empty hero.\n- `.booking` when stacked: center `.panel` with `max-width: ~560px; margin: 0 auto`.\n- `.bigmark`: hide on phone, scale down (e.g. 120–140px) on tablet/laptop so it doesn't collide with the headline.\n- Grid step-downs for `.choose`, `.sports`, `.audience`, `.steps`, `.mentoring` as described in Key Decisions. Fix `.steps div` right padding when stacked.\n- `.cta`: stack on phone/tablet portrait. `.btn` gets `white-space: normal` on phones.\n- `footer .wrap`: `flex-wrap: wrap` so the brand and Privacy/Contact links wrap on narrow phones.\n- Large desktop: cap hero inner content width so text and cards stay centered on 1920px+ screens.\n- Add `overflow-wrap: anywhere` / `min-width: 0` on grid children where long words could push width, so nothing scrolls sideways at 320px.\n\n### 2. Phone menu button\n\n**New file**: `app/components/home/MobileMenu.tsx`\n\nA `'use client'` component that takes `links: NavLink[]`. It renders a ☰ button (`aria-expanded`, `aria-controls`, accessible label \"Open menu\"/\"Close menu\") and a drop-down panel listing the links in design 6 style (midnight `--mid-2` panel, `--on-mid` text, ball-yellow focus ring). It closes when a link is tapped, on Escape, and when tapping outside. It is shown only below the tablet-landscape breakpoint. The desktop `nav` stays visible above it.\n\n**File**: `app/components/home/SiteHeader.tsx`\n\nRender `<MobileMenu links={links} />` next to the existing `<nav aria-label=\"Main\">`. Keep `SiteHeader` itself a server component. Add matching styles (`.menu-btn`, `.menu-panel`) to `app/home.css`. Add new hamburger and close glyphs to `app/components/home/icons.tsx` for the button. Decide at execution whether the inline nav hides below 1024px or below 768px, depending on whether four links fit beside the brand at tablet portrait width.\n\n### 3. Scenario coverage at all four screen sizes\n\n**File**: `.codeyam/scenarios/home-landing-page.json`\n\n`dimensions` currently lists only `Desktop` and `Mobile`. Add `Tablet` (768×1024) and `Laptop` (1280×800); all four are already defined in `.codeyam/editor.json` `screenSizes`. Add scenarios for the open phone menu, and check component scenarios (`herosplit-default`, `herostory-default`, `bookingpanel-default`) at Mobile/Tablet too.\n\n### 4. Tests\n\n**New file**: `app/components/home/MobileMenu.test.tsx`\n\nBehaviour tests for the menu: starts closed (`aria-expanded=\"false\"`), opens on click, lists every `NAV_LINKS` entry, closes after a link is chosen and on Escape. Layout fit at each width is verified visually through the scenario captures in step 3, not unit tests.\n\n## Reused existing code\n\n- `NAV_LINKS` and the `NavLink` type from `app/components/home/content.ts`, so the menu and desktop nav share one list\n- `SiteHeader` from `app/components/home/SiteHeader.tsx` (glossary entry: `SiteHeader`)\n- `HeroSplit`, `HeroStory`, `BookingPanel` (glossary entries of the same names). Layout changes are CSS-only; their markup stays.\n- `Icon` from `app/components/home/Icon.tsx` (glossary entry: `Icon`), so the menu button uses the same line-icon style\n- Design 6 tokens on `.bndh` in `app/home.css` (`--mid`, `--mid-2`, `--ball`, `--on-mid`, `--r-pill`, `--r-panel`)\n- Screen sizes `Desktop`/`Laptop`/`Tablet`/`Mobile` already configured in `.codeyam/editor.json`\n\n## Scenarios to Demonstrate\n\n- Home page at Mobile (390×844): stacked hero, booking panel below, menu button closed\n- Home page at Mobile with the menu open, showing all four links\n- Home page at Tablet portrait (768×1024): stacked split with centered booking panel, 2-column sports/audience\n- Home page at Laptop (1280×800): split hero with narrower booking column, 3 path cards fit\n- Home page at Desktop (1440×900): unchanged design 6 look\n- Edge: very narrow phone (320px wide), no horizontal scroll, footer and CTA wrap cleanly\n- Edge: wide monitor (1920px+), hero content stays centered and readable",
+  "description": "The live site now adapts across phones, tablets, laptops and desktops; on narrow widths the header nav collapses into a ☰ MobileMenu that closes on Escape or an outside press (useDismiss). Nav links are shared through a new NavLinkList, and menu logic is isolated in menuState. The switch is a container query on .story (≤680px), so the menu also shows on 1024–1279px laptops (disclosed). Menu behaviour is tested through logic/hook tests rather than simulated clicks, because the repo has no DOM test environment. Follow-ups: 320px/1920px captures and a test for focus returning after Escape. Scope verdict: this cycle owns none of the 6 project deliverables, so none were delivered or deferred.",
+  "modifiedFiles": [
+    {
+      "path": ".codeyam/capture.js",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/dependency-graph.json",
+      "status": "deleted"
+    },
+    {
+      "path": ".codeyam/glossary.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/per-test-evidence.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/plans/responsive-layout-for-phones-tablets-laptops-and-desktops.md\t.codeyam/plans/completed/responsive-layout-for-phones-tablets-laptops-and-desktops.md",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenario-check-attribution.js",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenario-check-run.js",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenario-handlers.js",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenario-interactivity.js",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenario-issues.js",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenario-launch.js",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenario-metrics.js",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenario-mocks.js",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenario-playwright.js",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenario-targeting.js",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/bookingpanel-default.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/herosplit-default.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/herostory-default.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/home-landing-page.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/siteheader-default.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/state/finalize-debt.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/state/scenario-taxonomy.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-cache.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-registry.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/wasm-name-section.js",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/wasm-source-attribution.js",
+      "status": "modified"
+    },
+    {
+      "path": ".gitignore",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/home/SiteHeader.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/home/icons.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "app/home.css",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/isolation-props/MobileMenu.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/MobileMenu.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/NavLinkList.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/NavLinkList.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/preview-liveness.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-browser-state.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-canvas-backing.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-capture-clock.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-capture-timing.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-check-attribution-retry.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-check-hub-functions.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-content-probe.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-dom-fingerprint.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-interaction-sequence.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-launch-diagnostics.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-navigation.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-page-state.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-request-inventory.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-text-target.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-visual-state.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/coverage-plan/mobilemenu.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/home-phone-menu-open.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/mobilemenu-closed.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/mobilemenu-open.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/navlinklist-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/source-map-decode.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/speed-history.jsonl",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/state/red-proofs/responsive-layout-for-phones-tablets-laptops-and-desktops.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/v8-coverage-attribution.js",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/MobileMenu.test.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/MobileMenu.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/NavLinkList.test.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/NavLinkList.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/menuState.test.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/menuState.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/useDismiss.test.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/useDismiss.ts",
+      "status": "added"
+    }
+  ],
+  "generated": {
+    "screenshots": 80,
+    "testCache": 8,
+    "dependencyGraph": 14
+  },
+  "scenarioScreenshots": [
+    {
+      "name": "Home - Landing Page",
+      "screenshotPath": "home-landing-page--desktop.png"
+    },
+    {
+      "name": "Home - Phone Menu Open",
+      "screenshotPath": "home-phone-menu-open--mobile.png"
+    },
+    {
+      "name": "AudienceCard - Parents",
+      "screenshotPath": "audiencecard-parents--desktop.png"
+    },
+    {
+      "name": "AudienceSection - Default",
+      "screenshotPath": "audiencesection-default--desktop.png"
+    },
+    {
+      "name": "BookingPanel - Default",
+      "screenshotPath": "bookingpanel-default--desktop.png"
+    },
+    {
+      "name": "BookingPanel - Filled Form",
+      "screenshotPath": "bookingpanel-filled-form--desktop.png"
+    },
+    {
+      "name": "CtaBand - Default",
+      "screenshotPath": "ctaband-default--desktop.png"
+    },
+    {
+      "name": "HeroSplit - Default",
+      "screenshotPath": "herosplit-default--desktop.png"
+    },
+    {
+      "name": "HeroStory - Default",
+      "screenshotPath": "herostory-default--desktop.png"
+    },
+    {
+      "name": "HowItWorksSection - Default",
+      "screenshotPath": "howitworkssection-default--desktop.png"
+    },
+    {
+      "name": "Icon - Check",
+      "screenshotPath": "icon-check--desktop.png"
+    },
+    {
+      "name": "Icon - Tennis",
+      "screenshotPath": "icon-tennis--desktop.png"
+    },
+    {
+      "name": "LandingPage - Default",
+      "screenshotPath": "landingpage-default--desktop.png"
+    },
+    {
+      "name": "LogoMark - Header",
+      "screenshotPath": "logomark-header--desktop.png"
+    },
+    {
+      "name": "LogoMark - Large",
+      "screenshotPath": "logomark-large--desktop.png"
+    },
+    {
+      "name": "MentorOption - Athlete mentor",
+      "screenshotPath": "mentoroption-athlete-mentor--desktop.png"
+    },
+    {
+      "name": "MentoringSection - Default",
+      "screenshotPath": "mentoringsection-default--desktop.png"
+    },
+    {
+      "name": "MobileMenu - Closed",
+      "screenshotPath": "mobilemenu-closed--mobile.png"
+    },
+    {
+      "name": "MobileMenu - Open",
+      "screenshotPath": "mobilemenu-open--mobile.png"
+    },
+    {
+      "name": "NavLinkList - Default",
+      "screenshotPath": "navlinklist-default--desktop.png"
+    },
+    {
+      "name": "PathCard - College",
+      "screenshotPath": "pathcard-college--desktop.png"
+    },
+    {
+      "name": "PathCard - Mentoring",
+      "screenshotPath": "pathcard-mentoring--desktop.png"
+    },
+    {
+      "name": "PathChooser - Default",
+      "screenshotPath": "pathchooser-default--desktop.png"
+    },
+    {
+      "name": "PathChooser - Single path",
+      "screenshotPath": "pathchooser-single-path--desktop.png"
+    },
+    {
+      "name": "SectionHeading - Title only",
+      "screenshotPath": "sectionheading-title-only--desktop.png"
+    },
+    {
+      "name": "SectionHeading - With lede",
+      "screenshotPath": "sectionheading-with-lede--desktop.png"
+    },
+    {
+      "name": "SiteFooter - Default",
+      "screenshotPath": "sitefooter-default--desktop.png"
+    },
+    {
+      "name": "SiteHeader - Default",
+      "screenshotPath": "siteheader-default--desktop.png"
+    },
+    {
+      "name": "SportTile - Highlighted",
+      "screenshotPath": "sporttile-highlighted--desktop.png"
+    },
+    {
+      "name": "SportTile - Standard",
+      "screenshotPath": "sporttile-standard--desktop.png"
+    },
+    {
+      "name": "SportsSection - Default",
+      "screenshotPath": "sportssection-default--desktop.png"
+    },
+    {
+      "name": "StepCard - First step",
+      "screenshotPath": "stepcard-first-step--desktop.png"
+    }
+  ],
+  "testResults": {
+    "total": 42,
+    "passed": 1,
+    "failed": 0,
+    "runners": [
+      {
+        "name": "tests",
+        "total": 42,
+        "passed": 1
+      }
+    ]
+  }
+}

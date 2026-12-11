@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "app/globals.css::__file_root__": {
+      "filePath": "app/globals.css",
+      "importedBy": [
+        "app/layout.tsx::__file_root__"
+      ],
+      "imports": [],
+      "name": "__file_root__"
+    },
+    "app/home.css::__file_root__": {
+      "filePath": "app/home.css",
+      "importedBy": [
+        "app/components/home/LandingPage.tsx::__file_root__"
+      ],
+      "imports": [],
+      "name": "__file_root__"
+    },
+    "app/layout.test.ts::__file_root__": {
+      "filePath": "app/layout.test.ts",
+      "importedBy": [],
+      "imports": [
+        "app/layout.tsx::__file_root__"
+      ],
+      "name": "__file_root__"
+    },
+    "app/layout.tsx::__file_root__": {
+      "filePath": "app/layout.tsx",
+      "importedBy": [
+        "app/layout.test.ts::__file_root__"
+      ],
+      "imports": [
+        "app/globals.css::__file_root__"
+      ],
+      "name": "__file_root__"
+    },
+    "app/page.tsx::Home": {
+      "filePath": "app/page.tsx",
+      "importedBy": [],
+      "imports": [
+        "app/components/home/LandingPage.tsx::LandingPage"
+      ],
+      "name": "Home"
+    }
+  },
+  "files": {
+    "app/globals.css": {
+      "importedBy": [
+        "app/layout.tsx"
+      ],
+      "imports": []
+    },
+    "app/home.css": {
+      "importedBy": [
+        "app/components/home/LandingPage.tsx"
+      ],
+      "imports": []
+    },
+    "app/layout.test.ts": {
+      "importedBy": [],
+      "imports": [
+        "app/layout.tsx"
+      ]
+    },
+    "app/layout.tsx": {
+      "importedBy": [
+        "app/layout.test.ts"
+      ],
+      "imports": [
+        "app/globals.css"
+      ]
+    },
+    "app/page.tsx": {
+      "importedBy": [],
+      "imports": [
+        "app/components/home/LandingPage.tsx"
+      ]
+    }
+  }
+}

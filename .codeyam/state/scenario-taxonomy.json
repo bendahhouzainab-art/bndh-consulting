@@ -29,8 +29,7 @@
         "reason": "Page performs no requests or validation, so there is no failure state to show."
       },
       "key-interaction": {
-        "status": "n-a",
-        "reason": "The only actions are in-page anchor links that scroll; the real booking flow is deliberately deferred to a later plan."
+        "status": "added"
       }
     }
   }

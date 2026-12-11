@@ -1,0 +1,38 @@
+{
+  "provenAt": "2026-12-11T15:02:45Z",
+  "slug": "responsive-layout-for-phones-tablets-laptops-and-desktops",
+  "paths": [],
+  "runScope": [
+    "app/components/home/useDismiss.ts"
+  ],
+  "neuters": [
+    {
+      "file": "app/components/home/useDismiss.ts",
+      "find": "if (reason) onDismiss(reason);",
+      "replace": "void reason;"
+    }
+  ],
+  "withFixSource": "re-run",
+  "tests": {
+    "useDismiss › dismisses with escape on the Escape key while open": {
+      "withoutFix": "fail",
+      "withFix": "pass",
+      "established": {
+        "kind": "measured"
+      }
+    },
+    "useDismiss › removes its listeners on cleanup": {
+      "withoutFix": "pass",
+      "withFix": "pass",
+      "established": {
+        "kind": "measured"
+      }
+    }
+  },
+  "proof": {
+    "verdict": "proven",
+    "flipped": [
+      "useDismiss › dismisses with escape on the Escape key while open"
+    ]
+  }
+}

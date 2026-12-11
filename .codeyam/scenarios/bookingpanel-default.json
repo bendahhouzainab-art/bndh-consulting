@@ -3,7 +3,9 @@
   "id": "6e07dc1e-e666-4bdf-a317-a25443fe37fe",
   "url": "/isolated-components/BookingPanel?s=Default",
   "dimensions": [
-    "Desktop"
+    "Desktop",
+    "Tablet",
+    "Mobile"
   ],
   "mocks": {},
   "clock": {

@@ -1,0 +1,18 @@
+{
+  "name": "MobileMenu - Open",
+  "id": "71974be2-4c7f-43d4-a754-4b5dd38d86dc",
+  "url": "/isolated-components/MobileMenu?s=Open",
+  "dimensions": [
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-11T14:32:31Z"
+  },
+  "componentName": "MobileMenu",
+  "scenarioType": "component",
+  "interactions": [
+    { "action": "click", "selector": ".menu-btn" }
+  ],
+  "description": "Phone menu after tapping the menu button: drop-down panel listing College sports, Academies, Athlete mentoring and How it works, with a close button."
+}

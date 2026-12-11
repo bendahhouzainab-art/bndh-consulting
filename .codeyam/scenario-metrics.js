@@ -1,5 +1,5 @@
 // codeyam-generated — DO NOT EDIT.
-// codeyam-editor: 0.1.7  build: c870f4bd4df2e585028cfa8c3f9d48d54156ac4d  source-sha256: e1b0f970e834371fe7faec93943aaa33d2e9217311ebb759fe60910fff046bd0
+// codeyam-editor: 0.1.27  protocol: 1  build: 79c7679df20c0e2640e1aa65b70d3e00844ab2d1  source-sha256: a3b0df1ecd455766b4fa8ae31caa9a83b07bf5281a2331a1fcedc09045141576
 const LOADING_MARKERS = [
   "Loading scenario...",
   "Loading tests...",
@@ -223,6 +223,24 @@ function isCanvasDominated(state) {
   return textLength === 0;
 }
 
+// The share of the viewport one canvas must cover before a text miss is read
+// as "this UI is painted". Half the viewport: an app shell whose whole working
+// area is a canvas (egui, Flutter web, a game) clears it even with a DOM title
+// bar or a version badge beside it; a chart embedded in a DOM page does not.
+const CANVAS_COVERAGE_MIN = 0.5;
+
+// Whether the page's largest visible canvas covers at least
+// CANVAS_COVERAGE_MIN of the viewport. Pure: `geometry` is
+// `{ largestCanvasArea, viewportArea }` in CSS px², measured by the caller. An
+// unmeasurable viewport (zero or missing area) is never a canvas page, so a
+// probe that could not read the page keeps the ordinary DOM message.
+function canvasCoversViewport(geometry) {
+  if (!geometry) return false;
+  const { largestCanvasArea, viewportArea } = geometry;
+  if (!(viewportArea > 0) || !(largestCanvasArea > 0)) return false;
+  return largestCanvasArea / viewportArea >= CANVAS_COVERAGE_MIN;
+}
+
 // Mirrors `frame_has_visual_content` in
 // crates/control-api/src/screenshot/frame_settle.rs, which the simulator capture
 // paths use: downsample the frame's luma to CONTENT_SAMPLE_EDGE² cells and call
@@ -437,6 +455,8 @@ module.exports = {
   hasLoadingMarkers,
   hasRenderableContent,
   isCanvasDominated,
+  canvasCoversViewport,
+  CANVAS_COVERAGE_MIN,
   isDecodedFrame,
   frameHasVisualContent,
   frameContentStats,
@@ -453,3 +473,8 @@ module.exports = {
   SCENARIO_ERROR_MARKER,
   ERROR_CONTEXT_RADIUS,
 };
+
+// Pixel-path script: its code and this number both feed the capture pipeline
+// id. Bump the number for a change that alters pixels without changing code.
+const CAPTURE_VISUAL_CONTRACT = 1;
+module.exports.CAPTURE_VISUAL_CONTRACT = CAPTURE_VISUAL_CONTRACT;

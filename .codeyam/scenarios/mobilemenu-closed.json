@@ -1,0 +1,15 @@
+{
+  "name": "MobileMenu - Closed",
+  "id": "b901ff28-3e56-4dc2-a09c-66932654ab5f",
+  "url": "/isolated-components/MobileMenu?s=Closed",
+  "dimensions": [
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-11T14:32:31Z"
+  },
+  "componentName": "MobileMenu",
+  "scenarioType": "component",
+  "description": "Phone header with the menu button closed; the four links are hidden."
+}

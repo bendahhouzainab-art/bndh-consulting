@@ -1,5 +1,5 @@
 // codeyam-generated — DO NOT EDIT.
-// codeyam-editor: 0.1.7  build: b0873eeb456580e3b290593af663f0e7dba6573e  source-sha256: 8ea8bb4c6058e15e73171807e0ab911594af67483b7b72ff8f46633140692567
+// codeyam-editor: 0.1.27  protocol: 1  build: 79c7679df20c0e2640e1aa65b70d3e00844ab2d1  source-sha256: f61cdd598667f08cd38efd6073a1f98ca8537e73944d40ddb43e507ed5f51548
 // The rendered-sources record inside the capture. Two sources feed it: the
 // app's own `capture.renderedSourcesSignal`, and rendered-source attribution —
 // watching which of the app's own functions run while the scenario loads. Both
@@ -16,13 +16,21 @@ const { parseWasmFunctionNames } = require("./wasm-name-section");
 const {
   workspaceCrates,
   filesForFunctionName,
+  hubItemsForFunctionName,
   functionRangeAt,
   retirableBreakpoints,
 } = require("./wasm-source-attribution");
+const { noteHubWatched, recordHubHit, hubFunctionRecord } = require("./scenario-check-hub-functions");
+const { watchV8Coverage, armV8Coverage } = require("./v8-coverage-attribution");
+const { registerArmedAttempt } = require("./scenario-check-attribution-retry");
 
 // Every strategy this capture knows how to run. An unknown value is reported,
-// never guessed at.
-const ATTRIBUTION_STRATEGIES = ["wasm-function-entry"];
+// never guessed at. `wasm-function-entry` watches a Rust app compiled to wasm;
+// `v8-coverage` reads V8 precise coverage for a browser-rendered JS/TS app.
+const ATTRIBUTION_STRATEGIES = ["wasm-function-entry", "v8-coverage"];
+
+// How many `Debugger.setBreakpoint` round-trips the watcher keeps in flight.
+const SET_BREAKPOINT_BATCH = 2000;
 
 // The declared strategy from `.codeyam/stack.json`, or null. Never throws; an
 // unreadable stack.json declares no strategy.
@@ -95,9 +103,14 @@ async function installWasmCompilePause(page) {
 }
 
 // One range per function in `bytecode` that maps to a workspace file:
-// `{ start, end, files, name, breakpointId: null }`, in body order. A function
-// with no name, or whose name maps to no workspace file, is not watched.
-function functionRangesFor(bytecode, { crates, projectDir, exists = fs.existsSync }) {
+// `{ start, end, files, name, hubItems, breakpointId: null }`, in body order.
+// `hubItems` maps each hub file the function lives in to its item path there
+// (see `hubItemsForFunctionName`). A function with no name, or whose name maps
+// to no workspace file, is not watched.
+function functionRangesFor(
+  bytecode,
+  { crates, projectDir, hubFiles = new Set(), exists = fs.existsSync },
+) {
   const { importedFunctions, names, bodies } = parseWasmFunctionNames(bytecode);
   const ranges = [];
   for (let i = 0; i < bodies.length; i++) {
@@ -106,7 +119,8 @@ function functionRangesFor(bytecode, { crates, projectDir, exists = fs.existsSyn
     const files = filesForFunctionName(name, crates, projectDir, exists);
     if (files.size === 0) continue;
     const [start, end] = bodies[i];
-    ranges.push({ start, end, files, name, breakpointId: null });
+    const hubItems = hubItemsForFunctionName(name, crates, projectDir, hubFiles, exists);
+    ranges.push({ start, end, files, name, hubItems, breakpointId: null });
   }
   return ranges;
 }
@@ -114,8 +128,8 @@ function functionRangesFor(bytecode, { crates, projectDir, exists = fs.existsSyn
 // The breakpoint ids to remove after a hit: the ones that fired plus every
 // range `retirableBreakpoints` says is done, deduplicated. Clears each retired
 // range's `breakpointId`, so a range is never retired twice.
-function takeRetiredBreakpointIds(ranges, hitBreakpoints, sources, granularity) {
-  const done = retirableBreakpoints(ranges, sources, granularity);
+function takeRetiredBreakpointIds(ranges, hitBreakpoints, sources, granularity, hubFiles) {
+  const done = retirableBreakpoints(ranges, sources, granularity, hubFiles);
   const ids = new Set([...hitBreakpoints, ...done.map((r) => r.breakpointId)]);
   done.forEach((r) => {
     r.breakpointId = null;
@@ -134,10 +148,22 @@ function takeRetiredBreakpointIds(ranges, hitBreakpoints, sources, granularity) 
 // `granularity: "function"` keeps every breakpoint until its own function runs
 // and adds the names that ran to the record as `functions` — a measurement
 // mode, at one pause per distinct function.
+//
+// `hubFiles` (with `hubSet`, the editor's hash of that list) watches just
+// those files per function and every other file by file. The record then
+// carries `functions` / `functionUniverse` keyed by hub file and
+// `functionAttribution: "complete"`.
 async function watchWasmFunctionEntries(
   context,
   page,
-  { crates, projectDir, granularity = "file", exists = fs.existsSync },
+  {
+    crates,
+    projectDir,
+    granularity = "file",
+    hubFiles = new Set(),
+    hubSet = null,
+    exists = fs.existsSync,
+  },
 ) {
   await installWasmCompilePause(page);
   const cdp = await context.newCDPSession(page);
@@ -147,8 +173,15 @@ async function watchWasmFunctionEntries(
   const universe = new Set();
   const sources = new Set();
   const functions = new Set();
+  const hubWatched = new Map(); // hub file → Set of item paths watched
+  const hubRan = new Map(); // hub file → Set of item paths that ran
+  const hubUnmapped = new Set();
   let breakpoints = 0;
+  let removed = 0;
   let hits = 0;
+  let pauses = 0;
+  let lastPauseAt = null;
+  let lastResumeAt = null;
   let setupMs = 0;
   let pending = Promise.resolve();
   let finished = false;
@@ -161,28 +194,35 @@ async function watchWasmFunctionEntries(
       const ranges = functionRangesFor(Buffer.from(bytecode, "base64"), {
         crates,
         projectDir,
+        hubFiles,
         exists,
       });
       ranges.forEach((r) => r.files.forEach((f) => universe.add(f)));
-      await Promise.all(
-        ranges.map((range) =>
-          cdp
-            .send("Debugger.setBreakpoint", {
-              location: { scriptId: e.scriptId, lineNumber: 0, columnNumber: range.start },
-            })
-            .then(({ breakpointId }) => {
-              range.breakpointId = breakpointId;
-              breakpoints++;
-            })
-            .catch(() => {}),
-        ),
-      );
+      noteHubWatched(ranges, hubWatched);
+      // Bounded batches: 100k sends in flight at once starve the armed deadline's timer.
+      for (let i = 0; i < ranges.length && !finished; i += SET_BREAKPOINT_BATCH) {
+        await Promise.all(
+          ranges.slice(i, i + SET_BREAKPOINT_BATCH).map((range) =>
+            cdp
+              .send("Debugger.setBreakpoint", {
+                location: { scriptId: e.scriptId, lineNumber: 0, columnNumber: range.start },
+              })
+              .then(({ breakpointId }) => {
+                range.breakpointId = breakpointId;
+                breakpoints++;
+              })
+              .catch(() => {}),
+          ),
+        );
+      }
       modules.set(e.scriptId, ranges);
       setupMs += Date.now() - setupStartedAt;
     });
   });
 
   cdp.on("Debugger.paused", async (e) => {
+    pauses++;
+    lastPauseAt = Date.now();
     await pending;
     const frame = e.callFrames[0];
     const ranges = frame && modules.get(frame.location.scriptId);
@@ -192,35 +232,73 @@ async function watchWasmFunctionEntries(
       if (hit) {
         hit.files.forEach((f) => sources.add(f));
         functions.add(hit.name.replace(/\[[0-9a-f]+\]/g, ""));
+        recordHubHit(hit, hubRan, hubUnmapped);
       }
-      const ids = takeRetiredBreakpointIds(ranges, e.hitBreakpoints, sources, granularity);
+      const ids = takeRetiredBreakpointIds(
+        ranges,
+        e.hitBreakpoints,
+        sources,
+        granularity,
+        hubFiles,
+      );
       await Promise.all(
         ids.map((id) =>
-          cdp.send("Debugger.removeBreakpoint", { breakpointId: id }).catch(() => {}),
+          cdp
+            .send("Debugger.removeBreakpoint", { breakpointId: id })
+            .then(() => removed++)
+            .catch(() => {}),
         ),
       );
     }
     await cdp.send("Debugger.resume").catch(() => {});
+    lastResumeAt = Date.now();
   });
 
-  async function finish() {
+  // Stop watching. Disabling the domain drops every remaining breakpoint and
+  // resumes a paused page, so whatever runs next runs unwatched.
+  async function stop() {
     finished = true;
-    // Disabling the domain drops every remaining breakpoint and resumes a
-    // paused page, so whatever the capture does next runs unwatched.
     await cdp.send("Debugger.disable").catch(() => {});
     if (typeof cdp.detach === "function") await cdp.detach().catch(() => {});
+  }
+
+  // What the watcher is doing right now, for a stall report: a page held
+  // paused (`heldPaused`, the last pause never resumed) is a watcher fault; a
+  // page running with live breakpoints is V8's slow debug tier.
+  function snapshot() {
+    const now = Date.now();
+    return {
+      pauses,
+      hits,
+      breakpointsLive: breakpoints - removed,
+      heldPaused: lastPauseAt !== null && (lastResumeAt === null || lastResumeAt < lastPauseAt),
+      lastPauseAgeMs: lastPauseAt === null ? null : now - lastPauseAt,
+      setupMs,
+    };
+  }
+
+  async function finish() {
+    await stop();
     return {
       record: {
         sources: [...sources].sort(),
         attribution: "complete",
         universe: [...universe].sort(),
         ...(granularity === "function" ? { functions: [...functions].sort() } : {}),
+        ...(hubFiles.size > 0 && granularity !== "function"
+          ? hubFunctionRecord({
+              watched: hubWatched,
+              ran: hubRan,
+              unmapped: hubUnmapped,
+              hubSet,
+            })
+          : {}),
       },
-      stats: { breakpoints, hits, setupMs },
+      stats: { breakpoints, hits, setupMs, hubFiles: hubWatched.size },
     };
   }
 
-  return { finish };
+  return { finish, stop, snapshot };
 }
 
 // Arm the declared strategy on a fresh capture page, before navigation.
@@ -228,17 +306,53 @@ async function watchWasmFunctionEntries(
 // — or null when nothing is armed. A strategy that cannot start (no cargo, an
 // unreadable workspace) returns null and pushes a warning: attribution is never
 // allowed to fail the capture.
+//
+// An `armedDeadline` (scenario-check-attribution-retry.js) gets this capture's
+// `abort()` — stop watching, then close the page, which rejects every call the
+// capture still has in flight on it — and `snapshot()` for its stall report.
 async function armRenderedSourcesAttribution(
   context,
   page,
   strategy,
-  { projectDir = process.cwd(), warnings = [], loadCrates = workspaceCrates } = {},
+  {
+    projectDir = process.cwd(),
+    warnings = [],
+    loadCrates = workspaceCrates,
+    hubs = { files: new Set(), hubSet: null },
+    watchCoverage = watchV8Coverage,
+    armedDeadline = null,
+  } = {},
 ) {
+  const armed = await armStrategy(context, page, strategy, {
+    projectDir,
+    warnings,
+    loadCrates,
+    hubs,
+    watchCoverage,
+  });
+  registerArmedAttempt(armedDeadline, armed, page);
+  return armed;
+}
+
+async function armStrategy(
+  context,
+  page,
+  strategy,
+  { projectDir, warnings, loadCrates, hubs, watchCoverage },
+) {
+  if (strategy === "v8-coverage") {
+    return armV8Coverage(context, page, { projectDir, warnings, watchCoverage });
+  }
   if (strategy !== "wasm-function-entry") return null;
   let watch;
   try {
     const crates = cachedWorkspaceCrates(projectDir, loadCrates);
-    watch = await watchWasmFunctionEntries(context, page, { crates, projectDir });
+    watch = await watchWasmFunctionEntries(context, page, {
+      crates,
+      projectDir,
+      hubFiles: hubs.files,
+      hubSet: hubs.hubSet,
+    });
   } catch (e) {
     warnings.push(
       `rendered-sources: wasm-function-entry attribution could not start (${(e && e.message) || e}); no attribution record was written, so staleness keeps this scenario's full static render set.`,
@@ -247,6 +361,9 @@ async function armRenderedSourcesAttribution(
   }
   return {
     strategy,
+    hubFiles: hubs.files.size,
+    stop: watch.stop,
+    snapshot: watch.snapshot,
     async finish() {
       const { record, stats } = await watch.finish();
       return { ...attributedRecordVerdict(record), stats };
@@ -362,24 +479,6 @@ function renderedSourcesFromOutcome(outcome, signal) {
   return sources.length > 0 ? { sources, warning: null } : { warning: null };
 }
 
-// A capture that armed attribution and then missed its ready signal is retried
-// once unarmed: the attribution pauses can be what stalled the app's startup,
-// and a slow attribution must never cost a screenshot. The retry writes no
-// attribution record, and says so on its result.
-async function retryUnarmedOnReadyTimeout(first, config, attempt) {
-  const armed = first && first.renderedSourcesAttribution;
-  const timedOut =
-    first && Array.isArray(first.issues) && first.issues.some((i) => i.kind === "ready-signal");
-  if (!armed || !timedOut) return first;
-  const second = await attempt({ ...config, renderedSourcesAttribution: null });
-  second.warnings = [
-    ...(second.warnings || []),
-    `rendered-sources: the capture missed its ready signal with ${armed.strategy} attribution armed, so it was retried without attribution and no attribution record was written; staleness keeps this scenario's full static render set.`,
-  ];
-  second.renderedSourcesAttribution = { ...armed, retriedUnarmed: true };
-  return second;
-}
-
 module.exports = {
   ATTRIBUTION_STRATEGIES,
   resolveRenderedSourcesAttribution,
@@ -395,5 +494,9 @@ module.exports = {
   armRenderedSourcesAttribution,
   attributedRecordVerdict,
   mergeRenderedSourcesRecord,
-  retryUnarmedOnReadyTimeout,
 };
+
+// Diagnostic script: it writes no pixels, so only this number (not its code)
+// feeds the capture pipeline id. Bump it if a change ever alters a frame.
+const CAPTURE_VISUAL_CONTRACT = 1;
+module.exports.CAPTURE_VISUAL_CONTRACT = CAPTURE_VISUAL_CONTRACT;

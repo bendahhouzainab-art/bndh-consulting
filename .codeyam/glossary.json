@@ -151,6 +151,31 @@
     ]
   },
   {
+    "description": "Client phone/tablet menu: a menu button that opens the in-page links in a drop-down panel; closes on link tap, Escape (focus returns to the button) or an outside tap. Shown via the story container query when the inline nav does not fit.",
+    "filePath": "app/components/home/MobileMenu.tsx",
+    "name": "MobileMenu",
+    "scenarios": [
+      "mobilemenu-closed",
+      "mobilemenu-open"
+    ],
+    "tags": [
+      "landing-page"
+    ],
+    "testFile": "app/components/home/MobileMenu.test.tsx"
+  },
+  {
+    "description": "The in-page nav links as plain anchors with an optional onNavigate callback; shared by the header inline nav and the phone menu panel, each supplying its own nav wrapper.",
+    "filePath": "app/components/home/NavLinkList.tsx",
+    "name": "NavLinkList",
+    "scenarios": [
+      "navlinklist-default"
+    ],
+    "tags": [
+      "landing-page"
+    ],
+    "testFile": "app/components/home/NavLinkList.test.tsx"
+  },
+  {
     "description": "Linked card for one path: icon, title and short description.",
     "filePath": "app/components/home/PathCard.tsx",
     "name": "PathCard",
@@ -282,6 +307,15 @@
     "testFile": "app/components/home/booking.test.ts"
   },
   {
+    "description": "Decides whether a document event dismisses the open phone menu: Escape keydown gives escape, a pointerdown outside the menu gives outside, anything else null.",
+    "filePath": "app/components/home/menuState.ts",
+    "name": "dismissReason",
+    "tags": [
+      "landing-page"
+    ],
+    "testFile": "app/components/home/menuState.test.ts"
+  },
+  {
     "description": "Type guard: true when a string names an icon defined in the landing page ICONS artwork map, rejecting unknown and inherited object keys.",
     "filePath": "app/components/home/icons.tsx",
     "name": "isIconName",
@@ -298,5 +332,37 @@
       "justification": "Stack scaffold placeholder with no logic until data models are added.",
       "kind": "scaffold"
     }
+  },
+  {
+    "description": "Accessible label for the phone menu button, naming the action a tap takes: Open menu or Close menu.",
+    "filePath": "app/components/home/menuState.ts",
+    "name": "menuButtonLabel",
+    "tags": [
+      "landing-page"
+    ],
+    "testFile": "app/components/home/menuState.test.ts"
+  },
+  {
+    "description": "Phone menu state transition: toggle flips open/closed; link, escape and outside events always close it.",
+    "filePath": "app/components/home/menuState.ts",
+    "name": "nextMenuOpen",
+    "tags": [
+      "landing-page"
+    ],
+    "testFile": "app/components/home/menuState.test.ts"
+  },
+  {
+    "description": "React hook: while open, listens for document keydown and pointerdown and calls onDismiss with the reason dismissReason returns; removes listeners when closed or unmounted.",
+    "filePath": "app/components/home/useDismiss.ts",
+    "name": "useDismiss",
+    "tags": [
+      "landing-page"
+    ],
+    "testFile": "app/components/home/useDismiss.test.ts",
+    "tests": [
+      "useDismiss › dismisses with escape on the Escape key while open",
+      "useDismiss › dismisses with outside on a pointer press outside the menu",
+      "useDismiss › removes its listeners on cleanup"
+    ]
   }
 ]

@@ -1,5 +1,5 @@
 // codeyam-generated — DO NOT EDIT.
-// codeyam-editor: 0.1.7  build: 4bd8aeb78c9edddeff1676d1eb5d6ab5d414a1ee  source-sha256: 40e39b7207a6b9e38a20ea3e7dd8fc56a0dc95abc1fbdf8ae25a575942761e2b
+// codeyam-editor: 0.1.27  protocol: 1  build: 79c7679df20c0e2640e1aa65b70d3e00844ab2d1  source-sha256: 74b4275997d5874c8f2b05387715eb32c23a199137d0854ddcd67f3fb6aa4d10
 const { createIssue } = require("./scenario-issues");
 
 // Known substrings that mean the app refused to initialize because it was loaded
@@ -56,7 +56,7 @@ const TERMINAL_SOCKET_PATH_SUFFIX = "/ws/terminal";
 // no reconnect spam to silence and stubbing only hides the very state we are
 // trying to capture. The flag is computed by the capture orchestrator from the
 // scenario's `mocks.transcripts` / `mocks.streams` — see
-// `scenarioScriptsLiveSocket` in scenario-check.js.
+// `scenarioScriptsLiveSocket` in scenario-browser-state.js.
 //
 // The interception is SCOPED BY URL and never blanket-replaces the global
 // constructor. A dead global `WebSocket` also kills the framework's HMR socket,
@@ -193,6 +193,22 @@ function handleConsoleMessage(message) {
     return null;
   }
 
+  // Ignore the browser's cross-origin autofocus block. The editor embeds the
+  // app in a cross-origin preview frame, and Chromium refuses `autofocus`
+  // inside a cross-origin subframe, logging "Blocked autofocusing on a <button>
+  // element in a cross-origin subframe." at error level. The same page loaded
+  // top-level never logs it, so it is harness noise, not an app error. Match
+  // narrowly on BOTH phrases so an app-authored error that merely mentions
+  // autofocus still surfaces. (The proxy's error_capture.js shim needs no
+  // mirror: it wraps `console.error`, and this browser-generated message never
+  // passes through that call.)
+  if (
+    text.includes("Blocked autofocusing on a") &&
+    text.includes("cross-origin subframe")
+  ) {
+    return null;
+  }
+
   // Attach the offending resource URL the console message already exposes, so
   // the capture-failure message can name the unmocked route (e.g.
   // `GET /api/questions/<id>/research`) instead of an opaque "Failed to load
@@ -240,3 +256,8 @@ module.exports = {
   INSECURE_HOST_ADVISORY_MESSAGE,
   VITE_WS_NOISE_PATTERN,
 };
+
+// Pixel-path script: its code and this number both feed the capture pipeline
+// id. Bump the number for a change that alters pixels without changing code.
+const CAPTURE_VISUAL_CONTRACT = 1;
+module.exports.CAPTURE_VISUAL_CONTRACT = CAPTURE_VISUAL_CONTRACT;

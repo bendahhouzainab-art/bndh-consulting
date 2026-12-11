@@ -1,4 +1,6 @@
 import LogoMark from './LogoMark';
+import MobileMenu from './MobileMenu';
+import NavLinkList from './NavLinkList';
 import type { NavLink } from './content';
 
 export default function SiteHeader({ links }: { links: NavLink[] }) {
@@ -8,12 +10,9 @@ export default function SiteHeader({ links }: { links: NavLink[] }) {
         <LogoMark size={42} /> BNDH Consulting
       </a>
       <nav aria-label="Main">
-        {links.map((l) => (
-          <a key={l.href} href={l.href}>
-            {l.label}
-          </a>
-        ))}
+        <NavLinkList links={links} />
       </nav>
+      <MobileMenu links={links} />
     </header>
   );
 }

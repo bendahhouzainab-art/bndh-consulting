@@ -1,0 +1,15 @@
+{
+  "name": "NavLinkList - Default",
+  "id": "0ea250ee-b0ea-4b4f-8602-b2b2d67bda30",
+  "url": "/isolated-components/NavLinkList?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-11T14:58:12Z"
+  },
+  "componentName": "NavLinkList",
+  "scenarioType": "component",
+  "description": "The four in-page links College sports, Academies, Athlete mentoring and How it works, styled as the hero header nav."
+}

@@ -1,0 +1,20 @@
+{
+  "entities": {
+    "prisma/seed.ts::__file_root__": {
+      "filePath": "prisma/seed.ts",
+      "importedBy": [],
+      "imports": [
+        "app/lib/loadEnv.ts::__file_root__"
+      ],
+      "name": "__file_root__"
+    }
+  },
+  "files": {
+    "prisma/seed.ts": {
+      "importedBy": [],
+      "imports": [
+        "app/lib/loadEnv.ts"
+      ]
+    }
+  }
+}

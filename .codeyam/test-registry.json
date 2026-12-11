@@ -1,6 +1,60 @@
 {
   "tests": [
     {
+      "description": "The drop-down panel is hidden until the button is tapped.",
+      "file": "app/components/home/MobileMenu.test.tsx",
+      "format": "vitest",
+      "key": "MobileMenu › hides the panel initially",
+      "line": 16,
+      "registeredAt": "2026-12-11T14:56:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The button points at the panel it controls, for screen readers.",
+      "file": "app/components/home/MobileMenu.test.tsx",
+      "format": "vitest",
+      "key": "MobileMenu › links the button to the panel",
+      "line": 21,
+      "registeredAt": "2026-12-11T14:56:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Every landing-page nav link is listed in the panel.",
+      "file": "app/components/home/MobileMenu.test.tsx",
+      "format": "vitest",
+      "key": "MobileMenu › lists every nav link",
+      "line": 28,
+      "registeredAt": "2026-12-11T14:56:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "On first render the menu is closed: the button reports collapsed and offers to open.",
+      "file": "app/components/home/MobileMenu.test.tsx",
+      "format": "vitest",
+      "key": "MobileMenu › starts closed",
+      "line": 10,
+      "registeredAt": "2026-12-11T14:56:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "An empty list renders nothing.",
+      "file": "app/components/home/NavLinkList.test.tsx",
+      "format": "vitest",
+      "key": "NavLinkList › renders nothing for no links",
+      "line": 15,
+      "registeredAt": "2026-12-11T14:56:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "One anchor per link, in the given order, with no wrapper element.",
+      "file": "app/components/home/NavLinkList.test.tsx",
+      "format": "vitest",
+      "key": "NavLinkList › renders one anchor per link in order",
+      "line": 8,
+      "registeredAt": "2026-12-11T14:56:40Z",
+      "runner": "tests"
+    },
+    {
       "description": "Surrounding whitespace in authored data should not break the lookup.",
       "file": "app/components/home/content.test.ts",
       "format": "vitest",
@@ -73,6 +127,51 @@
       "runner": "tests"
     },
     {
+      "description": "A tap on the button or a link inside the menu is handled by that element, not dismissed here.",
+      "file": "app/components/home/menuState.test.ts",
+      "format": "vitest",
+      "key": "dismissReason › ignores a pointer press inside the menu",
+      "line": 26,
+      "registeredAt": "2026-12-11T14:57:32.108295707+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Other keys such as Tab must not close the menu, so keyboard users can move through the links.",
+      "file": "app/components/home/menuState.test.ts",
+      "format": "vitest",
+      "key": "dismissReason › ignores other keys",
+      "line": 15,
+      "registeredAt": "2026-12-11T14:57:32.108295707+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Unrelated event types never dismiss.",
+      "file": "app/components/home/menuState.test.ts",
+      "format": "vitest",
+      "key": "dismissReason › ignores unrelated events",
+      "line": 31,
+      "registeredAt": "2026-12-11T14:57:32.108295707+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Escape is the keyboard way to close the menu.",
+      "file": "app/components/home/menuState.test.ts",
+      "format": "vitest",
+      "key": "dismissReason › returns escape for the Escape key",
+      "line": 10,
+      "registeredAt": "2026-12-11T14:57:32.108295707+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "A tap anywhere outside the menu closes it.",
+      "file": "app/components/home/menuState.test.ts",
+      "format": "vitest",
+      "key": "dismissReason › returns outside for a pointer press outside the menu",
+      "line": 21,
+      "registeredAt": "2026-12-11T14:57:32.108295707+00:00",
+      "runner": "tests"
+    },
+    {
       "description": "Every icon referenced by the page artwork is a known name.",
       "file": "app/components/home/content.test.ts",
       "format": "vitest",
@@ -136,6 +235,78 @@
       "runner": "tests"
     },
     {
+      "description": "An open menu's button offers to close it.",
+      "file": "app/components/home/menuState.test.ts",
+      "format": "vitest",
+      "key": "menuButtonLabel › reads Close menu when open",
+      "line": 77,
+      "registeredAt": "2026-12-11T14:56:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A closed menu's button offers to open it.",
+      "file": "app/components/home/menuState.test.ts",
+      "format": "vitest",
+      "key": "menuButtonLabel › reads Open menu when closed",
+      "line": 72,
+      "registeredAt": "2026-12-11T14:56:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Choosing a link scrolls to its section, so the panel must get out of the way.",
+      "file": "app/components/home/menuState.test.ts",
+      "format": "vitest",
+      "key": "nextMenuOpen › closes after a link is chosen",
+      "line": 48,
+      "registeredAt": "2026-12-11T14:56:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A second tap on the button closes it again.",
+      "file": "app/components/home/menuState.test.ts",
+      "format": "vitest",
+      "key": "nextMenuOpen › closes an open menu on toggle",
+      "line": 43,
+      "registeredAt": "2026-12-11T14:56:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Escape dismisses the panel for keyboard users.",
+      "file": "app/components/home/menuState.test.ts",
+      "format": "vitest",
+      "key": "nextMenuOpen › closes on Escape",
+      "line": 53,
+      "registeredAt": "2026-12-11T14:56:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Tapping anywhere outside the menu dismisses it.",
+      "file": "app/components/home/menuState.test.ts",
+      "format": "vitest",
+      "key": "nextMenuOpen › closes on an outside tap",
+      "line": 58,
+      "registeredAt": "2026-12-11T14:56:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Dismiss events never open a closed menu.",
+      "file": "app/components/home/menuState.test.ts",
+      "format": "vitest",
+      "key": "nextMenuOpen › keeps a closed menu closed on dismiss events",
+      "line": 63,
+      "registeredAt": "2026-12-11T14:56:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The menu starts closed, so a tap on the button opens it.",
+      "file": "app/components/home/menuState.test.ts",
+      "format": "vitest",
+      "key": "nextMenuOpen › opens a closed menu on toggle",
+      "line": 38,
+      "registeredAt": "2026-12-11T14:56:40Z",
+      "runner": "tests"
+    },
+    {
       "description": "The site description used by search engines says the service is for international athletes.",
       "file": "app/layout.test.ts",
       "format": "vitest",
@@ -151,6 +322,60 @@
       "key": "site metadata › names the business in the browser tab",
       "line": 7,
       "registeredAt": "2026-10-20T14:29:02.385711252+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "While open, pressing Escape anywhere dismisses with reason escape.",
+      "file": "app/components/home/useDismiss.test.ts",
+      "format": "vitest",
+      "key": "useDismiss › dismisses with escape on the Escape key while open",
+      "line": 35,
+      "registeredAt": "2026-12-11T15:02:53.447134626+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "A pointer press whose target is outside the menu root dismisses with reason outside.",
+      "file": "app/components/home/useDismiss.test.ts",
+      "format": "vitest",
+      "key": "useDismiss › dismisses with outside on a pointer press outside the menu",
+      "line": 51,
+      "registeredAt": "2026-12-11T15:02:53.447134626+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Before the menu root mounts, an outside press must not dismiss.",
+      "file": "app/components/home/useDismiss.test.ts",
+      "format": "vitest",
+      "key": "useDismiss › does not dismiss when the root is not mounted",
+      "line": 59,
+      "registeredAt": "2026-12-11T15:02:53.447134626+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Other keys leave the menu open.",
+      "file": "app/components/home/useDismiss.test.ts",
+      "format": "vitest",
+      "key": "useDismiss › ignores other keys",
+      "line": 43,
+      "registeredAt": "2026-12-11T15:02:53.447134626+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "A closed menu attaches no listeners at all.",
+      "file": "app/components/home/useDismiss.test.ts",
+      "format": "vitest",
+      "key": "useDismiss › listens to nothing while closed",
+      "line": 67,
+      "registeredAt": "2026-12-11T15:02:53.447134626+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Closing or unmounting removes both listeners, so later events are ignored.",
+      "file": "app/components/home/useDismiss.test.ts",
+      "format": "vitest",
+      "key": "useDismiss › removes its listeners on cleanup",
+      "line": 77,
+      "registeredAt": "2026-12-11T15:02:53.447134626+00:00",
       "runner": "tests"
     }
   ],

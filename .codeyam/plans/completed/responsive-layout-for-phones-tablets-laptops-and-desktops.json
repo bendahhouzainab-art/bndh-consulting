@@ -1,0 +1,35 @@
+{
+  "claimStartedAt": "2026-12-11T14:26:53Z",
+  "completedAt": "2026-12-11T15:05:31Z",
+  "completedBy": {
+    "agentProvider": "claude",
+    "codeyamEditorVersion": "0.1.27",
+    "currentStep": "ui-step22",
+    "machine": "codespaces-6a6022",
+    "pid": 5406,
+    "priority": 0,
+    "selectedPlan": "responsive-layout-for-phones-tablets-laptops-and-desktops",
+    "sessionId": "1d0d2499-5bc4-46e8-ba86-9529ddf945d5",
+    "startedAt": "2026-12-11T14:26:53Z"
+  },
+  "createdAt": "2026-11-09T17:27:33Z",
+  "deliverables": [
+    ".gitignore",
+    "app/components/home/MobileMenu.test.tsx",
+    "app/components/home/MobileMenu.tsx",
+    "app/components/home/NavLinkList.test.tsx",
+    "app/components/home/NavLinkList.tsx",
+    "app/components/home/SiteHeader.tsx",
+    "app/components/home/icons.tsx",
+    "app/components/home/menuState.test.ts",
+    "app/components/home/menuState.ts",
+    "app/components/home/useDismiss.test.ts",
+    "app/components/home/useDismiss.ts",
+    "app/home.css"
+  ],
+  "journalTimestamp": "2026-12-11T15:05:31Z",
+  "mode": "ui",
+  "planFile": "completed/responsive-layout-for-phones-tablets-laptops-and-desktops.md",
+  "slug": "responsive-layout-for-phones-tablets-laptops-and-desktops",
+  "title": "Responsive Layout for Phones, Tablets, Laptops and Desktops"
+}

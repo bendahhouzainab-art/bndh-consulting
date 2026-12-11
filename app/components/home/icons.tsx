@@ -75,6 +75,8 @@ export const ICONS = {
       <path d="M12 13.5V9.5M10 3h4M12 3v3M18 7.5l1.4-1.4" />
     </g>
   ),
+  menu: <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />,
+  close: <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />,
 } satisfies Record<string, ReactNode>;
 
 export type IconName = keyof typeof ICONS;

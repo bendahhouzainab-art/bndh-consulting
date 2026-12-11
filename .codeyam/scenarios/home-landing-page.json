@@ -4,6 +4,8 @@
   "url": "/",
   "dimensions": [
     "Desktop",
+    "Laptop",
+    "Tablet",
     "Mobile"
   ],
   "mocks": {},

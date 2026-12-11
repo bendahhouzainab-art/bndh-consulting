@@ -103,7 +103,7 @@ codeyam-editor start
 ```
 <!-- codeyam:run-and-edit:end -->
 
-<!-- codeyam:scenario-gallery:start d=b99465a5223e -->
+<!-- codeyam:scenario-gallery:start d=da0f59e63eee -->
 ## Scenario gallery
 
 States captured as runnable scenarios with codeyam-editor:
@@ -113,4 +113,10 @@ States captured as runnable scenarios with codeyam-editor:
 <img src=".codeyam/scenarios/screenshots/home-landing-page--desktop.png" alt="Home - Landing Page" width="280">
 
 The BNDH Consulting landing page at /, in the design 6 split-screen layout with booking up front. The page reads no database data, so the seed is empty.
+
+### Home - Phone Menu Open
+
+<img src=".codeyam/scenarios/screenshots/home-phone-menu-open--mobile.png" alt="Home - Phone Menu Open" width="280">
+
+The landing page on a phone after tapping the menu button: the drop-down panel lists the four in-page links over the navy hero. The page reads no database data, so the seed is empty.
 <!-- codeyam:scenario-gallery:end -->

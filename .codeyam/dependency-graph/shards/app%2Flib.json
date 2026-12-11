@@ -1,0 +1,28 @@
+{
+  "entities": {
+    "app/lib/loadEnv.ts::__file_root__": {
+      "filePath": "app/lib/loadEnv.ts",
+      "importedBy": [
+        "prisma/seed.ts::__file_root__",
+        "prisma.config.ts::__file_root__",
+        "vitest.config.ts::__file_root__"
+      ],
+      "imports": [],
+      "name": "__file_root__"
+    }
+  },
+  "files": {
+    "app/lib/loadEnv.ts": {
+      "importedBy": [
+        "prisma/seed.ts",
+        "prisma.config.ts",
+        "vitest.config.ts"
+      ],
+      "imports": []
+    },
+    "app/lib/prisma.ts": {
+      "importedBy": [],
+      "imports": []
+    }
+  }
+}

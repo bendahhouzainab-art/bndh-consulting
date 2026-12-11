@@ -1,15 +1,16 @@
 {
   "name": "SiteHeader - Default",
-  "id": "1df31403-53e1-4b13-a047-0cc3212fb3e1",
+  "id": "24dd4a1b-59e3-4071-bd32-eb28ed8e0b52",
   "url": "/isolated-components/SiteHeader?s=Default",
   "dimensions": [
-    "Desktop"
+    "Desktop",
+    "Mobile"
   ],
   "mocks": {},
   "clock": {
-    "now": "2026-11-09T15:41:22Z"
+    "now": "2026-11-09T18:47:58Z"
   },
   "componentName": "SiteHeader",
   "scenarioType": "component",
-  "description": "Brand mark and name with the four in-page navigation links on the navy hero."
+  "description": "Brand mark and name with the four in-page navigation links on the navy hero; on a phone the links collapse into the menu button."
 }

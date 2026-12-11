@@ -4,6 +4,8 @@
   "url": "/isolated-components/HeroSplit?s=Default",
   "dimensions": [
     "Desktop",
+    "Laptop",
+    "Tablet",
     "Mobile"
   ],
   "mocks": {},

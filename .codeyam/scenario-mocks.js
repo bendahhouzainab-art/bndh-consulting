@@ -1,5 +1,5 @@
 // codeyam-generated — DO NOT EDIT.
-// codeyam-editor: 0.1.7  build: f63f178ec1b04fcc5393b71da26640daf1529dab  source-sha256: a373745b34c6af5f41f4ee56709a7e00ec4be30c1e06817ce8f2dcef06c09763
+// codeyam-editor: 0.1.27  protocol: 1  build: 79c7679df20c0e2640e1aa65b70d3e00844ab2d1  source-sha256: 1253c2a3bd7a517de1efa1520cc30de8e1fb6b0f79b2c0aca94bc7be50b9f398
 // Route matcher for the capture harness — one of THREE implementations of a
 // single semantic. The authority is the Rust engine
 // (crates/mock-engine/src/route_parser.rs), where the contract is written down;
@@ -23,6 +23,8 @@
 // (`http://…`) with no wildcard matches by PREFIX — the compatibility rule
 // every shipped external mock relies on — while a wildcarded one matches by the
 // wildcard rules.
+const { originOf, createRequestInventory } = require("./scenario-request-inventory");
+
 function matchUrl(pattern, url) {
   // Split the query spec off FIRST — for full-URL and path-only patterns
   // alike. Returning early for full URLs (as this did) meant a spec like
@@ -196,16 +198,6 @@ function requestTargetsMock(targets, url) {
   return false;
 }
 
-// The origin half of a URL, or the raw string when it will not parse. Grouping
-// by origin is what turns twenty tile URLs into one readable line.
-function originOf(url) {
-  try {
-    return new URL(url).origin;
-  } catch {
-    return url;
-  }
-}
-
 // Which declared mock keys actually served a response.
 //
 // This exists because a declared mock whose key never matches any request is
@@ -230,62 +222,17 @@ function createMockUsageTally(httpMocks) {
   };
 }
 
-// Every request the page made, collapsed to one row per `(origin, mocked)` pair.
-// A full URL list is noise (twenty tile URLs); origin + count + a representative
-// URL is the line that ends a "why is this page blank" misdiagnosis.
-function createRequestInventory(appOrigin) {
-  // Keyed by `origin|mocked` rather than origin alone: an origin serving both a
-  // mocked API call and unmocked sub-resources would otherwise collapse into one
-  // row whose `mocked` flag is a coin toss.
-  const groups = new Map();
-
-  function groupFor(url, mocked) {
-    const origin = originOf(url);
-    const groupKey = `${origin}|${mocked ? "mocked" : "unmocked"}`;
-    let row = groups.get(groupKey);
-    if (!row) {
-      row = {
-        origin,
-        count: 0,
-        sampleUrl: url,
-        mocked: !!mocked,
-        failed: false,
-        // `false` when the capture URL did not parse — the caller then has no
-        // origin to compare against, and treating everything as cross-origin
-        // over-reports rather than hiding a request.
-        sameOrigin: !!appOrigin && origin === appOrigin,
-      };
-      groups.set(groupKey, row);
-    }
-    return row;
-  }
-
-  return {
-    recordRequest(url, mocked) {
-      groupFor(url, mocked).count += 1;
-    },
-    recordFailure(url, mocked) {
-      groupFor(url, mocked).failed = true;
-    },
-    // Busiest origin first — the one worth explaining leads the report.
-    get groups() {
-      return [...groups.values()].sort(
-        (a, b) => b.count - a.count || a.origin.localeCompare(b.origin),
-      );
-    },
-  };
-}
-
-// Composes the two independent halves above into the single handle the capture
+// Composes the mock-usage tally above and the request inventory
+// (`scenario-request-inventory.js`) into the single handle the capture
 // harness threads through.
 //
 // Purely observational. Nothing here changes which requests are intercepted:
 // `attachHttpMocks` scopes `page.route` to declared targets so unmocked requests
 // load natively, and that scoping is load-bearing (a blanket catch-all route
 // predicate breaks Vite ESM module loading and blanks the SPA).
-function createMockObserver(httpMocks, appOrigin) {
+function createMockObserver(httpMocks, appOrigin, internalOrigins = []) {
   const usage = createMockUsageTally(httpMocks);
-  const inventory = createRequestInventory(appOrigin);
+  const inventory = createRequestInventory(appOrigin, internalOrigins);
   const suppressedWrites = new Map();
   return {
     // Writes the embedded-preview guard neutralized, once per method + URL.
@@ -378,7 +325,7 @@ function mockKeyMatcher(httpMocks) {
 // one, including for a scenario that declares no mocks at all — that is exactly
 // the case where an unexplained third-party fetch is hardest to account for.
 async function attachHttpMocks(page, httpMocks, options = {}) {
-  const observer = createMockObserver(httpMocks, options.appOrigin);
+  const observer = createMockObserver(httpMocks, options.appOrigin, options.internalOrigins);
   attachRequestInventory(page, observer, httpMocks);
 
   if (!httpMocks || Object.keys(httpMocks).length === 0) return observer;
@@ -415,23 +362,12 @@ async function attachHttpMocks(page, httpMocks, options = {}) {
       const headers = { ...(mock.headers || {}) };
       let body;
       if (mock.body !== undefined) {
-        body =
-          typeof mock.body === "string"
-            ? mock.body
-            : JSON.stringify(mock.body);
-        const hasContentType = Object.keys(headers).some(
-          (key) => key.toLowerCase() === "content-type",
-        );
-        if (!hasContentType) {
-          headers["content-type"] = "application/json";
-        }
+        body = typeof mock.body === "string" ? mock.body : JSON.stringify(mock.body);
+        const hasContentType = Object.keys(headers).some((h) => h.toLowerCase() === "content-type");
+        if (!hasContentType) headers["content-type"] = "application/json";
       }
 
-      await route.fulfill({
-        status: mock.status || 200,
-        headers,
-        body,
-      });
+      await route.fulfill({ status: mock.status || 200, headers, body });
     },
   );
 
@@ -450,7 +386,6 @@ async function attachHttpMocks(page, httpMocks, options = {}) {
 
   return observer;
 }
-
 
 // True when a console "Failed to load resource" error at `url` corresponds to
 // a mock this scenario DECLARED with an error status (>= 400). An intentional
@@ -509,3 +444,8 @@ module.exports = {
   isDeclaredErrorMock,
   unmockedRouteFrom,
 };
+
+// Pixel-path script: its code and this number both feed the capture pipeline
+// id. Bump the number for a change that alters pixels without changing code.
+const CAPTURE_VISUAL_CONTRACT = 1;
+module.exports.CAPTURE_VISUAL_CONTRACT = CAPTURE_VISUAL_CONTRACT;
