@@ -69,18 +69,20 @@ recorded in that panel, of how far this run may go without them:
 - **`scheduled-finalize`** — run unattended through step 7 to merge-ready
   (`verify-full-finalize` exit 0), then stop and report. Do **not** push, and
   do not ask the ship question: it waits in the report for the user.
+  Release the branch hold (`audit-hold release`) before stopping.
 - **`scheduled-merge`** — the same, then treat the ship question as **already
   answered yes**: push → PR create/update → drive CI green → merge without
   asking. Every other rule still holds — the 8b stripped-body rule, the
   read-back-before-retry rule, 8a's investigate-before-classify, and 8a's
   scope-change re-ask.
 
-With that setting on, the schedule also types `scheduled-finalize` **between
-plans**, once the branch owes 25 or more deferred commits (the Large debt
-tier), so the debt is drained before it becomes one enormous pass. That
-checkpoint is always `scheduled-finalize`, never `scheduled-merge`, and
-plans are still queued behind it. Run it exactly like the end-of-run
-finalize, and do not touch the queue.
+The schedule never decides on its own to finalize. The branch's deferred
+debt is never a reason, however large it gets. The only time it types
+`scheduled-finalize` **between plans** is when the user asked for the full
+check (the closing question's "run the full check" answer, recorded by
+`plan-schedule finalize-request`). That run is always `scheduled-finalize`,
+never `scheduled-merge`, and plans are still queued behind it. Run it exactly
+like the end-of-run finalize, and do not touch the queue.
 
 **Release the branch finalize lock when a scheduled run ends.** Before typing
 this skill, the schedule took a branch-wide lock so that only one computer on
@@ -95,9 +97,12 @@ codeyam-editor editor plan-schedule finalize-release
 It is a no-op when this computer holds no lock, so run it on every terminal
 outcome without checking first. Skipping it leaves the next finalize on this
 branch refused, and the Run Schedule panel then reports a finalize "running"
-on this computer that has already ended. After a between-plans checkpoint,
-the same command also queues the schedule's next plan, which starts when
-this turn ends. Without it the run stays stopped.
+on this computer that has already ended. After a full check the user asked
+for between plans, the same command also queues the schedule's next plan,
+which starts when this turn ends. Without it the run stays stopped.
+
+A scheduled run never offers the speed or security review (step 8c): nobody
+is there to answer it.
 
 Judgment calls are decided by rule in **every** mode, so an unattended run
 never waits mid-way for an answer: the rules in step 4b, step 6, and step 8a
@@ -170,16 +175,46 @@ use the workaround it gives (or the closest read-only equivalent), continue,
 and list the gap under **CodeYam improvements** in the final report — what was
 missing, and the workaround used.
 
+**List the re-tests a push handed to this audit.** A push made with
+`editor push --defer-to-audit "<reason>"` skipped its queue-head re-test and
+left a `deferToAudit` note on the pushed tip, in the shipped
+`refs/notes/codeyam/emergency-push` ref. Fetch that ref, then let the merge
+gate name what is still owed:
+
+```bash
+git fetch origin '+refs/notes/codeyam/emergency-push:refs/notes/codeyam/emergency-push' 2>/dev/null || true
+codeyam-editor editor verify-full-finalize --format json   # read its `deferredToAudit` array
+```
+
+Each entry is a commit since the merge-base whose skipped partitions no full
+finalize has re-run yet. They are **owed**, not optional: the whole-repo
+`session-finalize` this procedure runs re-runs every partition and settles
+them, and the branch is not merge-ready until it does. Name each entry (short
+sha, skipped partitions, the quoted reason) under **Decisions** in the final
+report. A `verify-full-finalize` exit 0 means none are left owed.
+
 ---
 
 ## The one unrecoverable rule (read before any commit)
 
-**NEVER rebase, amend, or force-push a branch that may be shared.** A
+**NEVER rebase, amend, or force-push commits that have been pushed.** A
 concurrent session (or a teammate) may have committed under you at any moment.
 Integrate a moved primary branch by **merging it in**, never by rebasing onto
-it — `codeyam-editor editor sync-upstream --base` is the command that does it.
-Every other mistake in this procedure is recoverable; this one rewrites
-history other people may be building on and cannot be undone.
+it — `codeyam-editor editor sync-upstream --base` is the command that does it
+(the `--base` step always records a merge commit). Every other mistake in this
+procedure is recoverable; this one rewrites history other people may be
+building on and cannot be undone.
+
+**What the sync tools may rebase, and how they say so.** Before `--base`,
+`sync-upstream` (and `pre-commit-sync`) level the branch with its own upstream.
+On a branch with no merge commits over that upstream, that step **rebases the
+unpushed local commits** onto it and prints `sync: rebasing N unpushed
+commit(s) onto <upstream> (no shared history affected)`; `sync-upstream`'s JSON
+records it as `"integration": {"strategy": "rebase", "rebasedCommits": N}`.
+Those commit ids change, but no shared history does. It never replays a commit
+that any remote-tracking ref already has — that case integrates by merge
+(`"reason": "published-commits"`). So the rule above is enforced by the tool;
+don't hand-run a `git rebase` to get the same result.
 
 **Assume shared unless told otherwise.** On a genuinely private branch the
 only cost of merging is a slightly less-clean merge commit — which is never
@@ -230,7 +265,28 @@ like those cannot be detected statically; only running them finds them.
 
 ## 1. ORIENT — branch, debt, and the whole-repo preview
 
-Establish where you are before changing anything.
+**First, hold the branch for this whole run:**
+
+```bash
+codeyam-editor editor audit-hold acquire
+```
+
+While the hold stands, any other session's `editor push` to this branch is
+refused (a code push) or rerouted to `main` (a plan-only push), and
+`/codeyam-plan` ships new plans to `main` instead of committing them here. So
+the branch, and the PR CI run you will drive in step 8, move only when this
+run moves them. Your own `editor push` and `merge-pr` pass, because the hold is
+keyed on this session. Exit `2` means another live audit already holds the
+branch: stop and report its holder rather than running a second audit. The
+hold expires an hour after its last heartbeat (every long editor command
+re-stamps it), so a crashed run cannot close the branch forever.
+`audit-hold status` reports it. **Every ending releases it:** `merge-pr` does
+so on a successful merge; on any other ending (ship question answered no, a
+`scheduled-finalize` stop, a too-big plan left open, an abort) run
+`codeyam-editor editor audit-hold release` before the run report. Report-only
+mode touches nothing and takes no hold.
+
+Then establish where you are before changing anything.
 
 ```bash
 git branch --show-current                     # safe default: the current branch
@@ -441,20 +497,86 @@ to it:**
    with `audit --timings`, or read this repo's recent full runs with
    `codeyam-editor editor audit-history --full-only`, rather than trusting any
    duration written in this file.
-2. **Read-only `reconcile-registry`** (no `--auto-apply`, so no partition
+2. **Compile gates** — `codeyam-editor editor verify-build --scope branch`
+   (every static check the branch's whole diff selects, as `session-finalize`
+   measures it), and, when the branch carries platform surface (see
+   "Cross-platform pitfalls"), `codeyam-editor editor cross-check`. A red here
+   is a source fix, so it belongs with step 4's edits, not after the warm.
+   Re-run both on this pass's own edits before the warm: the edits can redden
+   a check the branch passed.
+   **Once `cross-check` is green and the `windows-check` MANDATE applies,
+   dispatch the Windows suite here, before the warm:**
+   `codeyam-editor editor windows-check --scratch`. It pushes the unpushed tip
+   to a throwaway `codeyam-wincheck/<sha>` ref and tests it there, so the PR
+   branch is not pushed and no PR CI starts. The run overlaps the warm, the
+   coverage, and most of the finalize. Read it back with
+   `windows-check --run <id>` **before** `session-finalize`, and land every
+   red it lists with step 4's edits. The readback deletes the scratch ref. In
+   **self-host mode**, run it without asking: it touches no shared branch. In
+   **client mode** it is still a push to the user's remote, so it waits for
+   the ship question unless the user has already said yes to it. A scratch
+   verdict does NOT stand in for the final tip (CI's `prior-verdict` keys on
+   the commit), so the bare `windows-check` on the pushed tip stays. Its only
+   job is to find the reds before the one finalize, not after it. Measured on
+   `editor-improvements-116` (2026-11-27): the Windows suite ran only after the
+   finalize. Its 2 reds cost a 1,485.8 s re-stamp and a second 61-minute
+   Windows run, about 2½ hours in all.
+3. **Read-only `reconcile-registry`** (no `--auto-apply`, so no partition
    pre-flight). It lists the line drifts, stale entries, and unregistered tests
    that would otherwise turn the warm red.
-3. **Source edits** — the step-4b judgment fixes the non-cache-dependent
-   findings call for, plus the drifts the read-only reconcile listed. **Register each new test
+4. **Source edits** — the step-4b judgment fixes the non-cache-dependent
+   findings call for, the compile-gate failures, and the drifts the read-only
+   reconcile listed. **Register each new test
    as you write it** (`register-test`, `register-test-batch`, or
    `reconcile-registry --auto-apply --partition <the partition you touched>`),
    so the registry is complete before the warm rather than changed after it.
-4. **Warm** — a flag-free `codeyam-editor editor refresh-tests`, then re-run
+5. **Warm** — a flag-free `codeyam-editor editor refresh-tests`, then re-run
    the audit. What remains is the true debt.
-5. **Sweep** — step 5's `recapture-stale`, after the checkpoint commit step 5
+6. **Sweep** — step 5's `recapture-stale`, after the checkpoint commit step 5
    requires.
 
-Why the warm is fourth, not first: the warm is only durable until the next
+**One fleet-split decision, after the edits and before the warm.** Both long
+phases can be split across fleet VMs, and they are decided together, at the
+point where both sizes are known. Skip this block when there is no fleet
+(`scripts/operator/fleet-dashboard/` is absent, as on every client project, or
+no VM has a heartbeat): the audit runs as written above. Otherwise, make the
+step-5 checkpoint commit first (the VMs sync to `HEAD`, not the working tree),
+then size both phases:
+
+```bash
+node scripts/operator/fleet-dashboard/vm-test-shard.js --auto --dry-run      # owed tests: per-shard projected seconds
+node scripts/operator/fleet-dashboard/vm-recapture-shard.js --auto --dry-run # stale frames (refuses below its threshold)
+```
+
+The test dry-run prints what finalize's Phase 1 owes (stale partitions, less
+what key proof already credits) and each shard's projected seconds, from
+`refresh-tests --owed --shard 1/N --dry-run`. **Split the tests when that
+projection totals more than 15 minutes; split the sweep when its dispatcher
+does not refuse.** Run each chosen dispatcher without `--dry-run`, then keep
+working locally. A test split replaces the flag-free warm. The VMs publish
+test-result records green or red, and `session-finalize`'s Phase 1 fetches
+them, credits each test a VM proved, and runs the rest here. A red record, or
+a VM that never reports, leaves its tests owed, so nothing is lost and nothing
+waits. A sweep split is collected as step 5 describes. The finalize's
+`[key-credit] finalize: fleet proved N test(s) (vm-5: a, …); M still owed
+locally` line is what the report quotes.
+
+When no VM is eligible (each skip prints its reason: stale heartbeat, busy, on
+another branch, or an editor version older than this one), report that reason
+with the local cost: the projected seconds the dry-run printed. The same
+push rule as the sweep applies: in **self-host mode**, dispatch without
+asking; in **client mode**, the side-ref push waits for the ship question.
+
+Why the compile gates come before the warm: each fix they force is a source
+edit, and every source edit re-stales the partitions the warm just paid for.
+Measured on `editor-improvements-112` (2026-11-17): three full warms (~31, ~23
+and ~20 minutes) where one would have done. After the first, a commit was
+refused by `cargo-clippy` (dead code already on the branch); later
+`cross-check` reported `[FAIL] windows-clippy` (two unix-only test helpers).
+Each was a one-line fix, and each re-staled all 12 cargo partitions. Both
+verdicts were available in minutes before the first warm.
+
+Why the warm is fifth, not first: the warm is only durable until the next
 source or registry edit. Touching one tracked file re-stales the partition
 that owns it, and a moved registry digest re-stales every partition of that
 runner (see 4a's second GOTCHA), so a warm paid before the edits is a warm
@@ -518,8 +640,8 @@ neither can steal the other's port or starve it of cores.
 codeyam-editor editor refresh-tests --max-concurrent-runners 1
 ```
 
-It is the same lever `recapture-stale --concurrency` is for captures, applied
-to test runners. Reach for it when a run's failures look contention-shaped —
+It is the test-runner counterpart of pinning `recapture-stale --concurrency 1`
+for captures: a deliberate one-run override of an adaptive default. Reach for it when a run's failures look contention-shaped —
 a runner that contradicts its own output and was NOT already serially
 retried, or a failure that passes when run alone (a port collision, a timeout
 under load). Both diagnostics now name the flag. Measured on
@@ -842,8 +964,19 @@ the fix, and leave its findings exactly where they are:
 
 ```bash
 codeyam-editor editor plan-create --source codeyam-audit --prefix audit \
-  --mode backend --title "<what the fix is>" --body-file <path>   # prints the slug
+  --mode backend --title "<what the fix is>" --body-file <path> \
+  --owns "<ID>:<subject>" --owns "<ID>:<subject>"   # prints the slug
 ```
+
+Pass one `--owns` per finding item the plan will fix: `<ID>:<subject>`, where
+the subject is the item's name exactly as the audit prints it (for a coverage
+row `name (path)`, the bare `name` is enough), or `<ID>` alone for the whole
+finding. `plan-create` refuses an id that is not on the `audit --only ?` list.
+From then on, while the plan is queued, every audit labels those findings
+`(owned by plan <slug>)` in text and lists them in the JSON `ownedBy[]` array
+(`{id, item, plan}`). The label never changes the verdict: owned findings still
+fail. A claim on a finding that no longer fails shows up under
+`staleOwnershipClaims[]` — drop it from that plan's `owns:`.
 
 Do **not** baseline those findings — not with a `plan:` justification, not with
 any other. CLAUDE.md's "No deferral primitives" rule forbids it: a suppression
@@ -851,8 +984,23 @@ that points at a plan outlives the plan the day the plan is pruned or completed
 without the fix, and nothing gate-strength notices. The findings keep failing
 the strict audit, so `session-finalize` / `verify-full-finalize` will not pass
 and the branch is **not merge-ready** until the plan lands. That is the honest
-state. Carry on with every other fix in this pass, then end at step 7's ship
+state. (The one exception is a capture-timing collision the user explicitly
+approves baselining. See the `SCENARIO_DISTINCT_CAPTURE_COLLISION` rule below.)
+Carry on with every other fix in this pass, then end at step 7's ship
 question naming each open finding and the plan slug that owns it.
+
+**Never weaken a check to pass it, and never make an empty commit.** Do not
+lower a coverage floor, raise a size budget, relax a severity, widen a
+tolerance, or change any other number a gate reads so that this run passes,
+and do not commit a placeholder ("dummy commit", "empty commit") to give the
+run something to finalize. A threshold this run cannot meet ends it **not
+merge-ready**, and the report states the measured value, the threshold, and
+the gap (for example "line coverage 61.2%, floor 90%, short by 28.8 points").
+The commit path enforces both: a `locked` quality setting
+(`qualitySettingPolicy` in `.codeyam/editor.json`) that goes looser is refused
+without the user's recorded approval, any other loosened setting needs a
+recorded reason that lands in the commit message, and a commit that changes
+no files is refused.
 
 The rules:
 
@@ -871,6 +1019,50 @@ The rules:
   forever. Record the call in the report.
 - **Anything that deletes or rewrites content** — see step 6: delete only what
   is clearly dead; leave anything uncertain in place and report it.
+- **A grown file over its size ceiling (`SOURCE_EXCEEDS_SIZE_BUDGET`)** is
+  decided here too, not asked. Re-record only the grown files with
+  `codeyam-editor editor size-ledger-init --force --file <path>…`, and keep it
+  only when its tally reports `lowered 0` (the same check the finalize's
+  size refusal names) — a non-zero count means it rewrote ceilings beyond the
+  growth being accepted; shrink those files instead.
+  For each re-recorded file this branch grew by more than the 25-line bar
+  above, write a paydown plan (`plan-create --prefix audit`) and list it
+  in the report.
+- **A `SCENARIO_DISTINCT_CAPTURE_COLLISION` (two scenarios that should differ
+  capture identical) is root-caused first and decided in this order — no
+  "fix it now or plan it?" question.** The rules below already answer that.
+  1. **Probe.** Add a temporary `waitFor` interaction step to the scenario
+     that should look different, targeting text or a selector that only its
+     state renders, then recapture that one scenario. `waitFor` holds the
+     interaction sequence until the target is visible, so the probe tells the
+     two causes apart. Remove the probe step afterwards.
+  2. **The probe times out → the interaction is dead.** Typical causes: a
+     wrong target, a handler that never fires, or a mock that never produces
+     the state. This is a scenario fix, under the bar. Fix the scenario
+     definition or its data in this pass, recapture, and confirm the
+     collision clears.
+  3. **The probe passes but the captures still match → a capture-timing
+     collision.** The state appeared, then reset before the screenshot. Seen
+     on `gethelpfooterlinks-clipboard-blocked ==
+     gethelpfooterlinks-with-transcript`: "Copied ✓" resets after 2 s, and
+     the post-click stability wait runs past that on the virtual clock. The
+     fix changes the capture harness's timing, a shared boundary every
+     scenario passes through, so it is **over the bar**. Write the plan
+     without asking (`plan-create --owns
+     "SCENARIO_DISTINCT_CAPTURE_COLLISION:<a> == <b>"`).
+  4. **The baseline question is the only one this finding may raise, and it
+     is asked at most once, after the plan exists.** A timing collision is
+     not the indistinguishable case in the next rule: the plan will let a
+     capture tell the two states apart. By default it therefore stays
+     visible, like any plan-owned finding, and the branch waits for the plan.
+     If no scenario-side change can distinguish the state today, ask the user
+     once whether to accept it into the baseline so the branch can merge
+     first. Name the plan slug that owns it and say what each answer does:
+     baseline it now, with a justification that cites the plan, or leave it
+     visible so the branch is not merge-ready until the plan lands. Only the
+     user's answer can make this exception to "Do not baseline those
+     findings" above. Never baseline it on your own judgement, and never ask
+     about it before the plan is written.
 - **Accepting a finding into the audit baseline** is allowed without asking in
   exactly one case: a finding the check's own documentation says a
   capture or test cannot distinguish (e.g. a genuine
@@ -1008,15 +1200,69 @@ crashed as it was about to start a sweep of about an hour.
 > sweep you stop for any reason resumes rather than restarts: each frame is
 > stamped fresh the moment it is captured.
 
-> **A large sweep is not necessarily a two-hour sweep — `--concurrency` is the
-> knob.** `recapture-stale` dispatches one capture at a time by default, which
-> on a 1,700-scenario corpus measured ~7,400s (just over two hours) at ~4.4s
-> each. Pass `codeyam-editor editor recapture-stale --concurrency <N>` to keep
-> N in flight (or set `scenarios.recaptureConcurrency` in `.codeyam/editor.json`
-> as a project default, since the right value is a property of the machine's
-> cores and memory, not of any one run).
+> **A sharded sweep across fleet VMs does NOT need the branch pushed.** When a
+> sweep is split across VMs (an operator relay asks for it, or the stale set is
+> in the thousands), dispatch it with
+> `node scripts/operator/fleet-dashboard/vm-recapture-shard.js --vms … --shards N`
+> (`--dry-run` first) and collect with
+> `codeyam-editor editor recapture-stale --collect-shards`. The dispatcher
+> pushes this checkout's `HEAD` to the side ref
+> `refs/codeyam/sweep-base/<branch>` — not the branch, so no PR CI starts and
+> the ship question still owns the branch push — and each VM syncs to exactly
+> that commit (`recapture-stale --prepare --base-sha <HEAD>`). That side ref is
+> the sanctioned transport: **never `editor push` the branch mid-audit to feed a
+> shard.** In **self-host mode**, dispatch without asking, as with
+> `windows-check --scratch`; in **client mode** it is still a push to the
+> user's remote, so it waits for the ship question unless the user has already
+> said yes to it. Commit the checkpoint first: the VMs sync to `HEAD`, not to
+> the working tree.
 >
-> Raising it is safe because the editor server takes its capture gate
+> **Falling back to a local sweep is a decision with a price — report it.**
+> When the sharded path cannot run (no eligible VM, the dispatcher refuses, the
+> side-ref push is refused), say so in the final report with the cost it adds:
+> the stale-frame count, the VMs that were requested, and the local sweep's
+> measured wall time (from `command-status recapture-stale` or the run's
+> `elapsed`). Measured on `editor-improvements-119` (2026-12-06): a sweep
+> requested across four VMs fell back to local on a refused branch push, and
+> 2,916 stale frames took 223 minutes over 12 `recapture-stale` runs — the
+> session's largest time sink, reported nowhere.
+
+> **A large sweep is not necessarily a two-hour sweep — and the sweep sizes its
+> own width, so leave `--concurrency` off.** With no width pinned,
+> `recapture-stale` tunes how many captures it keeps in flight: it starts at the
+> width this machine settled at last time (or 1), widens while measured
+> throughput keeps improving and host memory stays above its reserve, and halves
+> on an unanswered capture or memory pressure. The ceiling is
+> `min(cores - 1, memory budget / per-capture peak)`. The settled width is
+> remembered per machine in `.codeyam/state/recapture-tuning.json` (gitignored),
+> so the next sweep starts where this one ended. (A serial sweep of a
+> 1,700-scenario corpus measured ~7,400s, just over two hours, at ~4.4s each —
+> that is the cost the tuner exists to cut.) Read what it chose from the run
+> JSON: `effective_concurrency`, and the `concurrency_tuning` block (the path it
+> took and each width's throughput).
+>
+> **A number PINS the width and DISABLES the tuner** — `--concurrency <N>` for
+> one run, or `scenarios.recaptureConcurrency` from config for every run. A
+> guessed pin trades a tuned, memory-aware width for a fixed one: too high pays
+> the saturation retries and back-offs the tuner avoids, too low is just slower.
+> Pin only deliberately:
+>
+> - `--concurrency 1` to debug a capture — the sequential path rules
+>   concurrency in or out.
+> - A cap on a machine shared with other heavy work. Pin it per machine with
+>   `codeyam-editor editor config-override scenarios.recaptureConcurrency <N>`
+>   (written to `.codeyam/editor.local.json`). **Never commit
+>   `scenarios.recaptureConcurrency` to `.codeyam/editor.json`**: that pins every
+>   machine to one width, when the right width is a property of each machine's
+>   cores and memory.
+>
+> To MEASURE the trade-off instead of guessing, run
+> `codeyam-editor editor recapture-stale --calibrate`. It captures a small sample
+> of already-fresh scenarios at widths 1, 2, 4, … and prints a width /
+> seconds-per-capture / peak-memory table. It writes no screenshots, and it
+> records the best width as this machine's learned start.
+>
+> A wide sweep is safe because the editor server takes its capture gate
 > EXCLUSIVELY for any capture that mutates shared state — one that seeds,
 > restarts the dev server, resets a sandbox or container, drives a shared
 > simulator, **or scripts streams or transcripts** (those overlay the scenario's
@@ -1033,8 +1279,9 @@ crashed as it was about to start a sweep of about an hour.
 > `crates/control-api/src/capture_lock_mode.rs::CaptureMutationInputs` before it
 > is safe to run concurrently.
 >
-> The real cost of too high a value is memory — every capture spawns its own
-> browser — so raise it in steps and watch. Native-simulator stacks are pinned
+> The real cost of too wide a sweep is memory — every capture spawns its own
+> browser — which is why the tuner widens one step at a time and watches host
+> memory as it goes. Native-simulator stacks are pinned
 > to 1 (one shared device) and ignore the flag, and a content-collection stack
 > sees little gain because nearly every capture there is exclusive either way.
 >
@@ -1051,9 +1298,11 @@ crashed as it was about to start a sweep of about an hour.
 > is reported honestly, so a genuinely uncapturable scenario is never masked.
 >
 > The JSON reports `captures_recovered_by_retry` for exactly this. Non-zero means
-> the run hit that saturation and absorbed it — the signal that a lower
-> `--concurrency` would have captured the same corpus in one pass. Without it, a
-> rescued run looks identical to one that never needed rescuing.
+> the run hit that saturation and absorbed it. Without the count, a rescued run
+> looks identical to one that never needed rescuing. On an auto-tuned sweep the
+> tuner has already halved its width in response, and the width it remembers
+> reflects that, so there is nothing to do. Under a pin, it is the signal that
+> the pin is too high: drop the pin and let the tuner choose.
 >
 > Two consequences for reading the output. The JSON reports `concurrency`
 > (requested) and `effective_concurrency` (used) — read the latter, since a
@@ -1061,7 +1310,7 @@ crashed as it was about to start a sweep of about an hour.
 > two parts, which is the part worth internalizing:
 >
 > - `capture_seconds` — the capture loop alone. **This is the only number that
->   shrinks when you raise concurrency.**
+>   shrinks as the width grows.**
 > - `elapsed_seconds` — the whole invocation, which also includes the
 >   collision-isolation post-pass. That post-pass re-hashes every screenshot in
 >   the project, so it is a FIXED whole-project cost regardless of how many
@@ -1074,20 +1323,20 @@ crashed as it was about to start a sweep of about an hour.
 > concurrency and leave the fixed portion alone. Dividing `elapsed_seconds`
 > wholesale is the same class of mis-pricing this reporting exists to stop.
 >
-> **`--concurrency` is not the only wall. `recapture-stale` also carries a
-> default 300-second budget, and on a large sweep that is the one you hit
-> first.** Concurrency changes how much gets captured *before* the budget
-> elapses; it does not change *whether* the sweep finishes. Reading the
-> paragraphs above and tuning only `--concurrency` therefore still leaves you
-> short — measured: 1,789 stale, **132 captured**, exit `2`. A sweep you intend
-> to complete wants the budget lifted explicitly:
+> **Concurrency is not the only wall. `recapture-stale` also carries a time
+> budget, and on a large sweep that is the one you hit first.** Width changes how
+> much gets captured *before* the budget elapses; it does not change *whether*
+> the sweep finishes. Under the old flat 300-second default, a wide sweep still
+> fell short — measured: 1,789 stale, **132 captured**, exit `2`. A sweep you
+> intend to complete in one pass, whatever it costs, can lift the wall
+> explicitly while leaving the width on auto:
 >
 > ```bash
-> codeyam-editor editor recapture-stale --concurrency <N> --max-seconds 0
+> codeyam-editor editor recapture-stale --max-seconds 0
 > ```
 >
-> `--max-seconds 0` disables the wall. Set both together — they are one decision
-> about a large sweep, not two independent knobs.
+> `--max-seconds 0` disables the wall. It is the separate decision about a large
+> sweep; the width needs no decision, since the tuner makes it.
 >
 > Distinguish the two outcomes rather than guessing: a budget bail sets
 > **`budget_expired: true`** on the stdout JSON and lists every uncaptured slug
@@ -1100,9 +1349,9 @@ crashed as it was about to start a sweep of about an hour.
 > sweep needs you to get both right.** Concurrency shrinks how long the captures
 > take; the budget bounds how long the run is ALLOWED to take. They are easy to
 > read as one lever and they are not: under a budget too small for the work,
-> raising concurrency changes only how many scenarios get captured before the
-> same wall, never whether the sweep finishes. Following the concurrency advice
-> above and no more is exactly how a reader still gets cut off.
+> a wider sweep changes only how many scenarios get captured before the same
+> wall, never whether the sweep finishes. Trusting the width alone is exactly
+> how a reader still gets cut off.
 >
 > The budget used to be a flat 300 seconds whenever you did not name one —
 > chosen before the command had any idea how much work it had found. Measured
@@ -1184,7 +1433,20 @@ codeyam-editor editor presentability-scan
 
 # Refresh the README how-to + scenario gallery (idempotent).
 codeyam-editor editor readme-sync
+
+# Does the app stay responsive after it paints? Samples the root plus each
+# application scenario's route in a WebGPU/WebGL-enabled browser.
+codeyam-editor editor preview-liveness
 ```
+
+**A `preview-liveness` that exits `2` naming an unresponsive route is a
+release blocker, not a polish item.** A page that paints and then locks its
+main thread passes every screenshot, because the screenshot was taken before
+the lock — and it freezes every real browser that opens it. Read the console
+tail it prints, fix the block, and re-run. A route reported `skipped` (no
+probe script, or the dev server not up) has not been checked; an all-skipped
+run blocks too, so start the app and re-run rather than moving on. A
+non-browser stack has no page to probe: skip this command there.
 
 **A `readme-sync` that exits `2` with `BLOCKED:` is a finding to act on, not a
 step to skip past.** It means the README's gallery or how-to block holds content
@@ -1259,6 +1521,18 @@ plain red test is invisible to them, because only a test run can see it.
 
 ## 7. Commit → finalize → the merge-ready gate
 
+**Order of operations.** Run the chain in this order. Each step creates the
+precondition the next would otherwise refuse on, one refusal per launch:
+
+| # | Step | The refusal it pre-empts |
+|---|---|---|
+| 1 | `pre-commit-sync` | finalize and push refusing on a missing tested-tip record |
+| 2 | `rebuild-self` (only if `rebuild-self --check` reads `stale`) | `finalize-ci-only` refusing because an embedded file changed and the binary is stale |
+| 3 | `session-finalize` (or `finalize-ci-only` for CI-infrastructure-only commits) | `verify-full-finalize` reading no marker for HEAD |
+| 4 | `verify-full-finalize` | push refusing an unproven HEAD |
+| 5 | `push` | the PR having no remote branch |
+| 6 | `windows-check` (when its MANDATE below applies) | a red Windows CI job after merge |
+
 This is the expensive loop; still aim to run it *once*, cleanly — but two
 properties now make its cost proportional to the change rather than flat.
 
@@ -1312,6 +1586,15 @@ on a branch carrying audit debt: on `editor-improvements-103` the agent held
 the first run's findings from `audit --format json` before starting it, and
 the two Phase 0.6 blocks that followed cost 69 minutes.
 
+**The one class that may remain: coverage findings on this pass's own tests.**
+`UNCOVERED_GLOSSARY_ENTRY` on an entity whose test this pass wrote clears only
+through the finalize's own LCOV bootstrap — nothing before it collects the
+coverage that would clear it. Start the finalize with those still listed, and
+name each in the run report. Everything else, including a coverage finding on an
+entity whose test predates this pass, is driven to zero first. On
+`editor-improvements-112` six such findings remained at launch, and the finalize
+passed.
+
 **Commit the audit's own fixes through `commit --out-of-workflow`, never a raw
 `git commit`.** An audit is out-of-workflow work: no editor cycle is parked at
 its commit step, so there is no `advance` to commit through. The sanctioned
@@ -1341,16 +1624,22 @@ codeyam-editor editor fast-commit-stop
 # on a branch one machine pushes is always level, so it never sees main move.
 codeyam-editor editor sync-upstream --base \
   --trailer "<attribution trailer>"            # one --trailer per session attribution line
-codeyam-editor editor pre-commit-sync          # claims the commit queue; --recover if it bails
+codeyam-editor editor pre-commit-sync          # records the tested tip session-finalize requires; --recover if it bails
 codeyam-editor editor verify-merge-consistency # if either integrated a merge — see "After every merge"
 
 # MANDATORY when the branch carries platform surface (see "Cross-platform
 # pitfalls"): the finalize's Phase 4b gates on these same checks and fails on
-# a real cross-target error, so get the verdict cheaply first.
+# a real cross-target error, so get the verdict cheaply first. Its first run
+# belongs at step 2's compile gates, before the warm; this one confirms the
+# edits made since.
 codeyam-editor editor cross-check
 # MANDATORY when this branch repaired a red Windows cross-target build (or the
 # Windows suite has otherwise never run on it): see the windows-check MANDATE.
-codeyam-editor editor windows-check
+# Its scratch dispatch already ran at step 2's compile gates, so read that
+# run back here and fix its reds BEFORE the finalize below:
+codeyam-editor editor windows-check --run <id>   # the run `windows-check --scratch` printed
+# The bare `windows-check` (on the PUSHED tip) is not here: the tip is unpushed
+# until the ship yes. It runs after that push, before `gh pr ready`.
 
 # The full, whole-repo finalize. Stamps lastFullFinalizeSha.
 # Add --linux whenever this host is not Linux and the branch carries platform
@@ -1556,13 +1845,17 @@ questions.
   loop, and the merge (8b's stripped-body rule unchanged) — without asking
   again. The one exception is 8a's scope-change re-ask.
 - **No** stops here: the branch stays merge-ready locally, and the report says
-  so.
+  so. Run `codeyam-editor editor audit-hold release` first, so pushes to the
+  branch resume.
 
 **When a too-big plan from step 4b owns open findings**, the branch never
 reached `verify-full-finalize` exit 0, so it is not merge-ready: nothing is
 pushed or merged (`editor push` would refuse the uncovered range anyway). The
-run report lists each open finding beside the plan slug that owns it, and the
-ship question says so plainly and offers what is still possible, e.g.:
+run report lists each open finding beside the plan slug that owns it. Take
+that list from the audit's `ownedBy[]` array (`editor audit --format json`),
+not by cross-referencing plans by hand. A failing finding absent from
+`ownedBy[]` is owned by no plan, and the report must say so. The ship
+question says so plainly and offers what is still possible, e.g.:
 
 > *"Everything else is fixed. 3 problems remain that need a bigger change, so
 > I wrote a plan for them; the branch can't merge until that plan is done.
@@ -1638,7 +1931,25 @@ With the branch pushed and merge-ready:
   known causes, and they look identical: this one (a conflict — no merge ref),
   and a CI-skip token in the tip commit message (see
   `scripts/lib/ci-skip-token.sh`). Check mergeability first; it is one call.
+- **A CI-skip tip is usually a plan-only push, and it is not a gap to fill.**
+  While the PR's CI is running, `editor push` tags a plan-only tip `[skip ci]`
+  so it does not cancel that run, so the tip gets no checks of its own. Do not
+  push a commit just to start a new run. `editor ci-failures <pr>` and
+  `editor merge-pr` both walk back to the newest commit with a pull-request
+  CI run, and accept the head when that run is green and every later commit
+  touches only planning or state paths. `ci-failures` reports `no failing
+  checks` and names both commits. `merge-pr` posts a `codeyam/ancestor-green`
+  success status on the head, linking the run, so the PR shows why it is
+  green. If that ancestor run is still going or red, or a later commit touches
+  source, `ci-failures` refuses with exit `2` and names which. A source change
+  always needs its own run.
 - Track CI. Any red check is handled by 8a below — there is no shortcut.
+- **`main` moving by plan commits alone is not a reason to merge `main` in
+  again, or to start a new CI run.** While this run holds the branch, other
+  sessions' plans land on `main` (`[skip ci]`, only `.codeyam/plans/` paths).
+  They change nothing CI tests. Merge `main` in only when GitHub reports the
+  PR `CONFLICTING`/`BEHIND`-and-required, never just because `main` has new
+  plan commits.
 - Drive to `gh pr view --json mergeable` → `MERGEABLE` /
   `mergeStateStatus: CLEAN`. A `CONFLICTING` state means origin moved again —
   merge it in (never rebase) and re-run the finalize gate.
@@ -1756,12 +2067,27 @@ question you actually have:
   times, so only the Windows suite can answer it.
 - **Only the final commit, carrying every fix, pays for full PR CI.**
 
-`windows-check` refuses an unpushed tip, and on a PR branch every push also
+A bare `windows-check` refuses an unpushed tip (`--scratch` tests one through a
+throwaway ref, see step 2's compile gates), and on a PR branch every push also
 starts the full PR run. If the CI skips draft PRs, as this repo's does, convert
 the PR to draft first (`gh pr ready <pr> --undo`). Push and iterate with the
 targeted runs, then `gh pr ready <pr>` to start the one full run on the final
 tip. Without that, each targeted run sits beside a full run that cancels the
 previous one and is cancelled by the next.
+
+**One push, one Windows check, one `gh pr ready`.** Where this repo's CI is
+concerned, a green `windows-check` on the final tip is not repeated: the full
+PR run's `prior-verdict` job finds that dispatch on the same commit and skips
+the Windows lanes, and `assert-platform-suites-ran` names the dispatch in their
+place. That holds only while the PR's merge with its base is the same tree as
+the tip, so merge the base before the push, not after. The sequence is then:
+batch every known fix into ONE commit → push (PR in draft) → `windows-check` →
+fix every red its `--run` readback lists in ONE further commit, push, and check
+again → `gh pr ready <pr>` once, with nothing pushed after the green check. A
+push after it starts a Windows run the check already paid for. Measured on PR
+#150: three pushes, three `windows_only` dispatches (~20, ~45 and ~55 Windows
+minutes), and a final full run that re-ran the suite dispatch `43283338571` had
+passed about an hour earlier on the same SHA.
 
 Measured on PR #142: five full PR runs, each 33–50 minutes and ~39 jobs, to
 reach green. Three of the four red rounds were Windows-only: a repaired
@@ -1819,8 +2145,14 @@ cheap — lean on them rather than fighting the ordering:
   static checks whose `filePatterns` match them, the test partitions each
   allowlist entry names, and, for a file the binary embeds (`cicd.yml`), the
   includer module's tests plus a `rebuild-self --check` that must read
-  `current`. It then commits per-commit proof beside the marker, so CI's
-  `verify-full-finalize` passes. On PR #148 each such round cost 2,317–3,217 s
+  `current`. It then commits per-commit proof beside the marker (a
+  `ciInfraEvidence` row keyed on the commit's `git patch-id`). Both CI gates
+  read that proof: `verify-full-finalize` and the compile-free `fast-gates`
+  precheck (`scripts/lib/full-finalize-precheck.sh`). Before the precheck
+  learned to, PR #149's proven `cicd.yml` commit passed `verify-full-finalize`
+  and still failed `fast-gates`. So if `fast-gates` refuses a commit you proved,
+  the proof is missing from the pushed `finalize-debt.json` or the commit was
+  edited after the proof. On PR #148 each such round cost 2,317–3,217 s
   of full finalize. This path skips the whole-repo audit entirely. It refuses
   (`Next valid action: session-finalize`) the moment a commit past the marker
   touches anything else, and `verify-full-finalize` names it as the recovery
@@ -1849,13 +2181,17 @@ cheap — lean on them rather than fighting the ordering:
   fingerprinting re-runs only the phases whose inputs moved; that is the
   mechanism the price above already reflects.
 
-> GOTCHA — **the queue tenure does not survive the push.** Every re-finalize
-> needs a fresh `codeyam-editor editor pre-commit-sync` first. The tenure claimed
-> for the previous finalize was released when `editor push` completed, so
-> `session-finalize` bails immediately with `Commit queue: finalize ran without
-> holding the queue head`. That message says what it is — *"this is a recovery,
-> not an error"* — so re-claim and re-run instead of investigating it as a
-> failure.
+> GOTCHA — **the tested-tip record does not survive a push that pulled.**
+> `session-finalize` requires the tested-tip record `pre-commit-sync` writes. A
+> clean `editor push` re-records it as the sha it landed (it prints `Push:
+> recorded <sha> as the tested tip`), so a re-finalize on a branch level with
+> origin needs no sync. A push that had to pull origin's commits (or took the
+> plan-only route) deletes it, so the first finalize after such a push refuses
+> immediately with `Commit queue: finalize found no tested-tip record`.
+> `finalize-preview` names the same owed step (`Launch precondition: no
+> tested-tip record`). The message says what it is — *"this is a recovery, not
+> an error"* — so run `pre-commit-sync` and re-run instead of investigating it
+> as a failure.
 
 **The flake bar — "flake" requires proof of non-determinism.** A check may be
 labeled a flake ONLY when it **passed on a re-run with no code change**, OR it
@@ -1998,6 +2334,41 @@ non-GitHub remote, or a repo that defines no workflows at all reports
 unknown/not-applicable and exits `0` — this check never turns a network hiccup,
 or a project that simply has no CI, into a red gate.
 
+**More work follows the merge?** Start the next branch with
+`codeyam-editor editor branch-start <name>`, never `git switch -c <name>
+origin/main` (which makes the new branch track `main`, so its plan and
+review-record commits have no sanctioned way to publish). It creates the
+branch from the remote primary without tracking it and publishes it, so
+`editor push` ships its plan commits at any step.
+
+### 8c. Offer a due review — after the ship flow, never inside it
+
+Interactive runs only (no argument): `scheduled-finalize` / `scheduled-merge`
+skip this section. Once step 8 is done — or once the user said no to the
+ship question — ask once:
+
+```bash
+codeyam-editor editor periodic-review status
+```
+
+If nothing is `due`, end the run as usual. Otherwise ask ONE more,
+separate question: never folded into the ship question, which keeps its
+one-question contract. Offer each `due` review with this fixed copy, verbatim,
+plus "Skip it, ask again next time":
+
+- speed due — **"Find what slows down your sessions"**: "Measures where time
+  went in your recent sessions, explains how CodeYam builds and tests this
+  project, and recommends changes. You pick which become plans."
+- security due — **"Check this project for security risks"**: "A read-only
+  security review that changes nothing you wrote. Each problem found is rated
+  by how serious it is, and you pick which become plans."
+- **"Skip it, ask again next time"**: "Nothing runs now. The review stays due
+  and is offered again at the next session end or audit."
+
+On a pick, run that review's skill (`/codeyam-audit-speed` or
+`/codeyam-audit-security`). It records its own run when it finishes, which
+resets that review's clock.
+
 ---
 
 ## Cross-platform pitfalls
@@ -2058,7 +2429,10 @@ footguns behind each (all observed in real CI-fix rounds):
   accepted on — so the branch had no Linux verdict anywhere, local or CI.
 
 **MANDATE — when this surface is present, run the local repros BEFORE the first
-`session-finalize`, not after it (and never after CI tells you):** the finalize
+`session-finalize` — at step 2's compile gates, ahead of the warm — and never
+after CI tells you.** A cross-target fix is a
+source edit that re-stales the warm, so the first `cross-check` belongs ahead of
+it; step 7 re-runs it only to confirm the edits made since. The finalize
 runs these same cross-target checks as a gating Phase 4b, so a failure found
 here costs ~90 seconds instead of a blocked finalize. Measured on
 `editor-improvements-101`: a `session-finalize` spent 21 minutes before
@@ -2095,12 +2469,28 @@ reported the identical `[FAIL] windows-clippy` in ~1.5 minutes.
   was cancelled, or was killed) means the waiver is **unmet**: the branch has
   no Linux verdict at all. Fix or re-run the build until the suite runs; do not
   merge on the waiver alone.
+  The suite starts as soon as the setup phases pass and runs **beside** the
+  local phases (its output goes to `.codeyam/state/command-output/linux-suite.log`),
+  so a red suite stops the finalize while local phases are still running. Before
+  Phase 1, a seconds-long harness probe checks that the container looks like a
+  CI runner: the tests are not in process group 1, there is no git identity
+  (with `user.useConfigOnly` set), and `/workspace/node_modules` is empty. A
+  refusal there is a harness bug, so fix the harness script.
+  **When a test fails in the container because the environment lacks something
+  CI's runners also lack (a git identity, a tool, a free port), that is a
+  FIXTURE bug: fix the test** — e.g. `git config user.email` in the test's own
+  repo. Never give the harness what CI lacks. On `editor-improvements-110`,
+  giving the container a git identity failed the next finalize and hid a real
+  fixture bug that only Windows CI exposed, at about 200 minutes in all.
 - `codeyam-editor editor windows-check` — the Windows verdict. `cross-check`
   only COMPILES for Windows; it never runs a Windows test or touches a Windows
   filesystem, so a green `windows-clippy` says nothing about a `MAX_PATH`
   checkout or a Windows-only test failure. This runs a configured
   `crossPlatformTestCommand.windows` runner, or dispatches CI's `windows_only`
-  input on the pushed tip (`--run <id>` reads the verdict back). Run it BEFORE
+  input on the pushed tip (`--run <id>` reads the verdict back). With
+  `--scratch` it dispatches on a throwaway ref holding the unpushed tip
+  instead, which is how step 2's compile gates get the verdict before the
+  finalize. Run it BEFORE
   a `--start-from-phase 2` re-stamp, not after — a Windows fix verified this
   way costs one ~25-minute narrowed run instead of a re-stamp plus a full CI
   round. **It is MANDATORY whenever the Windows suite was previously DARK** —
@@ -2109,8 +2499,8 @@ reported the identical `[FAIL] windows-clippy` in ~1.5 minutes.
   the Windows test job skipped. Fixing the build is what lets that suite run
   for the first time, so every failure in it is still unseen. With a local
   `crossPlatformTestCommand.windows` runner, run it before pushing; without
-  one, run it on the push that carries the repair, before any further fix
-  round or re-stamp. Measured on `editor-improvements-103`: `04dafd6af`
+  one, run `windows-check --scratch` on the tip that carries the repair,
+  before the finalize and before any further fix round or re-stamp. Measured on `editor-improvements-103`: `04dafd6af`
   repaired the windows-gnu build, the branch went straight to full CI, and two
   rounds (runs `40202657897`, `40215887712`) surfaced 6 and then 4 Windows
   failures that one `windows-check` would have shown together. The same thing

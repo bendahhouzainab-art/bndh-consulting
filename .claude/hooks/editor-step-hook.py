@@ -20,6 +20,7 @@ import json
 import os
 import re
 import sys
+import time
 from datetime import datetime, timezone
 
 # `_step_metadata` lives next to this file; add the hook directory to
@@ -183,6 +184,284 @@ def log_event(project_dir, event, data=None):
 
 QUESTION_COPY_LOG = "question-copy.jsonl"
 
+# ── Answers the editor typed, not the user ──────────────────────────────
+# An Enter the editor types while an `AskUserQuestion` picker is up selects
+# its highlighted option 1, and the agent then acts on it as the user's
+# choice (fleet review 2026-11-11: four answers, every one option 1, each
+# landing beside an editor write). The editor stamps every keystroke write it
+# makes (`crates/control-api/src/editor_input_stamp.rs`); an answer arriving
+# within this window of a stamped Enter is treated as injected.
+EDITOR_INPUT_STAMP = os.path.join(".codeyam", "run", "editor-input.json")
+INJECTED_ANSWER_WINDOW_MS = 2000
+# The UI reports its launch writes just AFTER sending them, so the stamp can
+# trail the answer it explains by a beat. One re-read after this pause
+# catches it; it is paid only on an answer no stamp explained at first read.
+INJECTED_ANSWER_REREAD_S = 0.4
+
+INJECTED_ANSWER_CONTEXT = (
+    "This AskUserQuestion answer was produced by a keystroke the editor typed "
+    "({source}), not by the user — it arrived {age_ms} ms after an editor-typed "
+    "Enter, and an Enter on an open picker selects its first option. Treat the "
+    "question as DISMISSED: do not act on the selected option, record nothing as "
+    "decided by the user (no `--decided-by user`, no `audience --set`, no "
+    "`proposed-plan-write`), and ask it again at the next opportunity."
+)
+
+
+def _read_editor_input_stamp(project_dir):
+    try:
+        with open(os.path.join(project_dir, EDITOR_INPUT_STAMP), "r") as f:
+            stamp = json.load(f)
+        return stamp if isinstance(stamp, dict) else None
+    except Exception:
+        return None
+
+
+def _stamp_explains_answer(stamp, now_ms, window_ms=INJECTED_ANSWER_WINDOW_MS):
+    """The editor write that most likely chose an answer arriving at `now_ms`,
+    as `(source, age_ms)`, or None. Only an Enter can answer a picker, so the
+    stamp's last-Enter fields are what is judged; a stamp from the future
+    (clock skew) or older than the window explains nothing."""
+    if not isinstance(stamp, dict):
+        return None
+    at = stamp.get("lastEnterAtMs")
+    if not isinstance(at, (int, float)) or isinstance(at, bool):
+        return None
+    age = now_ms - at
+    if age < 0 or age > window_ms:
+        return None
+    return (str(stamp.get("lastEnterSource") or "unknown"), int(age))
+
+
+def _injected_answer_source(project_dir, sleep=time.sleep, clock=time.time):
+    """`(source, age_ms)` when the answer just returned was most likely typed
+    by the editor, else None. Never raises."""
+    try:
+        found = _stamp_explains_answer(_read_editor_input_stamp(project_dir), clock() * 1000)
+        if found is None:
+            sleep(INJECTED_ANSWER_REREAD_S)
+            found = _stamp_explains_answer(
+                _read_editor_input_stamp(project_dir), clock() * 1000
+            )
+        return found
+    except Exception:
+        return None
+
+
+# ── Editor-config parse backstop ───────────────────────────────────────
+#
+# The pretool hook refuses an Edit/Write whose RESULT would not parse, but a
+# shell command (`node patch_editor_json.js`, a truncating redirect) changes the
+# file with no payload to judge. On VM-3 the file was left without its final
+# `}` and the next CLI call failed far from the cause. So after any tool that
+# can change a file, each editor config whose mtime moved is re-parsed, and a
+# break is reported on the call that made it. The record keys each file on the
+# mtime last judged, so one broken version is reported once, not on every call.
+# The file list mirrors the pretool hook's `_EDITOR_CONFIG_FILES`; each hook is a
+# self-contained script, so it is kept here rather than in a shared module.
+_EDITOR_CONFIG_FILES = (".codeyam/editor.json", ".codeyam/editor.local.json")
+_EDITOR_CONFIG_PARSE_REL = os.path.join(".codeyam", "state", "editor-config-parse.json")
+_FILE_CHANGING_TOOLS = ("Bash", "Write", "Edit", "MultiEdit", "NotebookEdit")
+
+
+def _load_parse_record(path):
+    """The `{rel_path: mtime_ns}` record of configs last judged, or {} when it
+    is absent, unreadable, or not an object."""
+    return _read_json_dict(path) or {}
+
+
+def _save_parse_record(path, record):
+    """Write `record` to `path` atomically (temp file + rename), creating the
+    directory. Best-effort: a failed write only means a break may be reported
+    again."""
+    try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        tmp = f"{path}.tmp{os.getpid()}"
+        with open(tmp, "w") as f:
+            json.dump(record, f)
+        os.replace(tmp, path)
+    except OSError:
+        pass
+
+
+def _config_breaks(project_dir, record):
+    """`(breaks, changed)`: `breaks` is `[(rel_path, error)]` for each editor
+    config whose mtime differs from `record` and which `json.loads` now
+    rejects; `changed` says whether `record` (updated in place) needs saving.
+    A missing file is not a break (`editor.local.json` is optional) and drops
+    its record entry."""
+    breaks, changed = [], False
+    for rel in _EDITOR_CONFIG_FILES:
+        path = os.path.join(project_dir, rel)
+        try:
+            mtime = os.stat(path).st_mtime_ns
+        except OSError:
+            if record.pop(rel, None) is not None:
+                changed = True
+            continue
+        if record.get(rel) == mtime:
+            continue
+        record[rel], changed = mtime, True
+        try:
+            with open(path, encoding="utf-8") as f:
+                json.load(f)
+        except ValueError as error:  # JSONDecodeError and UnicodeDecodeError
+            breaks.append((rel, error))
+        except OSError:
+            pass
+    return breaks, changed
+
+
+def _describe_json_error(error):
+    """`"<msg> at line L column C"` for a `json.JSONDecodeError`, or just the
+    message for any other error (a `UnicodeDecodeError` has no position). Pure."""
+    msg = getattr(error, "msg", None) or str(error)
+    if hasattr(error, "lineno") and hasattr(error, "colno"):
+        return f"{msg} at line {error.lineno} column {error.colno}"
+    return msg
+
+
+def _editor_config_breaks(project_dir):
+    """`[(rel_path, error)]` for each editor config whose mtime changed since
+    it was last judged and which `json.loads` now rejects, saving the updated
+    record. Best-effort: an unreadable record reads as nothing judged."""
+    record_path = os.path.join(project_dir, _EDITOR_CONFIG_PARSE_REL)
+    record = _load_parse_record(record_path)
+    breaks, changed = _config_breaks(project_dir, record)
+    if changed:
+        _save_parse_record(record_path, record)
+    return breaks
+
+
+def _editor_config_break_text(breaks):
+    """The agent-facing notice for `_editor_config_breaks` output. Pure."""
+    cli = cli_command()
+    parts = []
+    for rel, error in breaks:
+        parts.append(
+            f"`{rel}` no longer parses as JSON after this tool call "
+            f"({_describe_json_error(error)}). "
+            f"Every editor command and the PTY broker parse it on start, so the next "
+            f"one fails. Repair it before anything else: `git diff {rel}` shows what "
+            f"changed, `git checkout -- {rel}` restores the committed copy."
+        )
+    parts.append(
+        f"Change config values through the editor's writers rather than by hand: "
+        f"`{cli} editor config-override <path> <value>`, `{cli} editor "
+        f"configure-test-runner '<json>'`, `{cli} editor project-info '<json>'`."
+    )
+    return "WARNING: " + " ".join(parts)
+
+
+def _editor_config_break_output(project_dir, event_type, event_data):
+    """The PostToolUse document reporting an editor config this tool call left
+    unparseable, or None. Judged only after a tool that can change a file."""
+    if event_type != "post_tool_use":
+        return None
+    if event_data.get("tool_name") not in _FILE_CHANGING_TOOLS:
+        return None
+    breaks = _editor_config_breaks(project_dir)
+    if not breaks:
+        return None
+    return json.dumps(
+        {
+            "hookSpecificOutput": {
+                "hookEventName": "PostToolUse",
+                "additionalContext": _editor_config_break_text(breaks),
+            }
+        }
+    )
+
+
+def _injected_answer_output(found):
+    """The PostToolUse document that tells the agent the answer was injected."""
+    source, age_ms = found
+    return json.dumps(
+        {
+            "hookSpecificOutput": {
+                "hookEventName": "PostToolUse",
+                "additionalContext": INJECTED_ANSWER_CONTEXT.format(
+                    source=source, age_ms=age_ms
+                ),
+            }
+        }
+    )
+
+
+def _observe_question_answer(project_dir, event_data, in_cycle=True):
+    """Record one answered AskUserQuestion: log the question copy with the
+    answer's source, and save the audience answer only when the user gave it.
+    Returns the injected `(source, age_ms)`, or None for a user's answer —
+    the caller tells the agent when it is not None."""
+    injected = _injected_answer_source(project_dir)
+    remote = _consume_remote_answer(project_dir)
+    _log_question_copy(
+        project_dir, event_data, in_cycle=in_cycle, injected=injected, remote=remote
+    )
+    if not injected:
+        _record_audience_answer(project_dir, event_data)
+        _record_quality_setting_approval(project_dir, event_data)
+        _record_acceptance_row_approval(project_dir, event_data)
+    return injected
+
+
+def _answer_payload(event_data):
+    """The `{tool_input, tool_response}` JSON bytes every `--record-answer`
+    recorder reads on stdin — one shape, so the recorders cannot drift."""
+    return json.dumps(
+        {
+            "tool_input": event_data.get("tool_input", {}) or {},
+            "tool_response": event_data.get("tool_response"),
+        }
+    ).encode("utf-8")
+
+
+def _record_quality_setting_approval(project_dir, event_data):
+    """Hand an answered question to `quality-setting-approval --record-answer`.
+
+    A locked quality setting (a coverage floor, a size cap) may be loosened
+    only with the user's approval, and this observer is the ONLY writer of
+    one: the recorder approves exactly the change its question named, and only
+    when the user — never an injected keystroke, which the caller excludes —
+    chose "Allow this change". Prints nothing and never raises.
+    """
+    _run_answer_recorder(project_dir, event_data, "quality-setting-approval")
+
+
+def _record_acceptance_row_approval(project_dir, event_data):
+    """Hand an answered question to `acceptance-row-approval --record-answer`.
+
+    A `required` row of the selected plan's acceptance table may change only
+    with the user's approval, and this observer is the ONLY writer of one: the
+    recorder approves exactly the change the `acceptance-row-question` it
+    rendered named, and only when the user — never an injected keystroke,
+    which the caller excludes — chose an accepting option. Without it the
+    pretool guard refused the approved edit forever and the user had to edit
+    the plan by hand (VM-2, 2026-12-07). Prints nothing and never raises.
+    """
+    _run_answer_recorder(project_dir, event_data, "acceptance-row-approval")
+
+
+def _run_answer_recorder(project_dir, event_data, verb):
+    """Pipe the answered question to `editor <verb> --record-answer -`, silently.
+    The approval recorders share this one call so their argv, payload and
+    timeout cannot drift apart. Never raises: it runs after every answered
+    question, and a hook that raises interrupts the user's turn."""
+    try:
+        import subprocess
+
+        subprocess.run(
+            [cli_command(), "editor", verb, "--record-answer", "-"],
+            cwd=project_dir,
+            input=_answer_payload(event_data),
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=AUDIENCE_RECORD_TIMEOUT_S,
+        )
+    except Exception:
+        pass
+
+
 # Seconds to wait for the jargon check before giving up on it. The check
 # is a nicety; the record of what was asked is the point, so a slow or
 # absent binary costs the flagged terms and nothing else.
@@ -290,16 +569,10 @@ def _record_audience_answer(project_dir, event_data):
     try:
         import subprocess
 
-        payload = json.dumps(
-            {
-                "tool_input": event_data.get("tool_input", {}) or {},
-                "tool_response": event_data.get("tool_response"),
-            }
-        )
         result = subprocess.run(
             [cli_command(), "editor", "audience", "--record-answer", "-"],
             cwd=project_dir,
-            input=payload.encode("utf-8"),
+            input=_answer_payload(event_data),
             stdout=subprocess.DEVNULL,
             stderr=subprocess.PIPE,
             timeout=AUDIENCE_RECORD_TIMEOUT_S,
@@ -378,7 +651,67 @@ def _consume_question_bounce(project_dir, session_id):
         return False
 
 
-def _log_question_copy(project_dir, event_data, in_cycle=True):
+def _chosen_answer(event_data, question_text):
+    """The label the reader chose for `question_text`, or None.
+
+    The tool's response keys answers by question text. Recorded so the copy
+    check can see that the user already chose a direction and must not tell
+    the agent to decide it alone (`question_log::newest_user_answer`). Any
+    shape other than a string answer — no response, a typed note, a list —
+    reads as no answer rather than an error."""
+    response = event_data.get("tool_response")
+    answers = response.get("answers") if isinstance(response, dict) else None
+    if not isinstance(answers, dict):
+        return None
+    answer = answers.get(question_text)
+    return answer if isinstance(answer, str) else None
+
+
+# `POST /api/agent-answer` writes this just before it types a remote answer,
+# so the answer it causes is logged as `remote` and attributed to the caller
+# rather than to the user at the keyboard. Machine-local, beside the
+# awaiting-user marker.
+_REMOTE_ANSWER_MARKER = os.path.join(".codeyam", "run", "remote-answer.json")
+# A marker older than this did not cause the answer being logged now: the
+# endpoint types within seconds of writing it.
+REMOTE_ANSWER_FRESH_S = 120
+
+
+def _consume_remote_answer(project_dir, clock=time.time):
+    """`answeredBy` (possibly "") when a fresh remote-answer marker explains
+    the answer just returned, else None. The marker is removed either way, so
+    one remote answer never attributes a later one. Never raises."""
+    path = os.path.join(project_dir, _REMOTE_ANSWER_MARKER)
+    try:
+        with open(path) as f:
+            marker = json.load(f)
+    except (OSError, ValueError):
+        return None
+    try:
+        os.remove(path)
+    except OSError:
+        pass
+    if not isinstance(marker, dict):
+        return None
+    at_ms = marker.get("atMs")
+    if not isinstance(at_ms, (int, float)) or clock() * 1000 - at_ms > REMOTE_ANSWER_FRESH_S * 1000:
+        return None
+    answered_by = marker.get("answeredBy")
+    return answered_by if isinstance(answered_by, str) else ""
+
+
+def _answer_source(injected, remote):
+    """The `answerSource` a logged answer carries: `injected` beats `remote`
+    (an editor-typed Enter is not anyone's choice), and `remote` beats
+    `user`."""
+    if injected:
+        return "injected"
+    if remote is not None:
+        return "remote"
+    return "user"
+
+
+def _log_question_copy(project_dir, event_data, in_cycle=True, injected=None, remote=None):
     """Append one line per question asked, to .codeyam/logs/question-copy.jsonl.
 
     `in_cycle=False` is a question asked outside an editor session. It is
@@ -422,8 +755,12 @@ def _log_question_copy(project_dir, event_data, in_cycle=True):
         with open(log_path, "a") as f:
             for question in questions:
                 text = question.get("question", "") or ""
+                # A bare-string option (Antigravity's `ask_question` shape,
+                # should the shim miss one) is its own label: it once raised
+                # here and the blanket `except` dropped the whole question.
                 options = [
-                    option or {} for option in (question.get("options", []) or [])
+                    {"label": option} if isinstance(option, str) else (option or {})
+                    for option in (question.get("options", []) or [])
                 ]
                 labels = [option.get("label", "") or "" for option in options]
                 # Descriptions are recorded index-aligned with the labels:
@@ -449,6 +786,15 @@ def _log_question_copy(project_dir, event_data, in_cycle=True):
                                 " ".join([text] + labels + descriptions),
                             ),
                             "bouncedFirst": bounced_first,
+                            # `injected` when an editor-typed Enter most
+                            # likely chose the answer (see
+                            # `_injected_answer_source`), else `user`.
+                            # `remote` when `POST /api/agent-answer` typed it
+                            # (see `_consume_remote_answer`).
+                            "answerSource": _answer_source(injected, remote),
+                            "injectedBy": injected[0] if injected else None,
+                            "answeredBy": remote,
+                            "answer": _chosen_answer(event_data, text),
                         }
                     )
                     + "\n"
@@ -484,6 +830,14 @@ def _terminal_signal_missing(project_dir, state):
         return False
 
 
+_EVENT_BY_HOOK_NAME = {
+    "SessionStart": "session_start",
+    "PostToolUse": "post_tool_use",
+    "Stop": "stop",
+    "UserPromptSubmit": "user_prompt",
+}
+
+
 def detect_event():
     """Detect whether this is a PostToolUse, Stop, UserPromptSubmit, or SessionStart hook from stdin."""
     try:
@@ -491,8 +845,14 @@ def detect_event():
         if not raw.strip():
             return "unknown", {}
         data = json.loads(raw)
-        if data.get("hook_event_name") == "SessionStart":
-            return "session_start", data
+        # The named event is the provider-agnostic contract: the Antigravity
+        # and OpenCode shims send `hook_event_name` but not Claude's
+        # `stop_hook_active`, so sniffing keys alone classified their Stop as
+        # "unknown" and skipped the whole turn-end backstop. The key heuristics
+        # below stay as the fallback for a payload that names no known event.
+        named = _EVENT_BY_HOOK_NAME.get(data.get("hook_event_name"))
+        if named:
+            return named, data
         if "tool_name" in data:
             return "post_tool_use", data
         elif "stop_hook_active" in data:
@@ -904,14 +1264,10 @@ def _wakeup_check(project_dir, token):
     return verdict if isinstance(verdict, dict) else None
 
 
-def _stale_wakeup_lines(project_dir, event_data):
-    """The `<stale-wakeup>` block for this prompt, or `[]`.
-
-    Only a token the editor itself judges STALE produces one; a LIVE or
-    WAITING wakeup, or one the editor could not judge, passes through
-    untouched."""
-    # Each verdict is a subprocess AND prunes its token's record, so it is
-    # asked once and shared by both readers below.
+def _wakeup_checker(project_dir):
+    """A memoized `token -> verdict` reader. Each verdict is a subprocess AND
+    prunes its token's record, so every reader of one prompt must share the
+    same checker rather than asking twice."""
     verdicts = {}
 
     def check(token):
@@ -919,7 +1275,405 @@ def _stale_wakeup_lines(project_dir, event_data):
             verdicts[token] = _wakeup_check(project_dir, token)
         return verdicts[token]
 
+    return check
+
+
+# The fallback wakeup's own prompt (`wakeup.rs::wakeup_prompt_line`) once its
+# token is removed. Matched loosely on the binary name inside the backticks, so
+# a `codeyam-editor-dev` arm is recognised too.
+_WAKEUP_TEMPLATE_RE = re.compile(
+    r"Before doing anything else, run `[^`]*wakeup-check --token\s*`\.\s*"
+    r"If it reports STALE, .*? also\s+without re-fetching\.",
+    re.S,
+)
+
+
+def _is_wakeup_template_only(prompt_text, tokens):
+    """Whether `prompt_text` is nothing but the wakeup's template around its
+    `tokens` — no text a user typed alongside it."""
+    rest = prompt_text
+    for token in tokens:
+        rest = rest.replace(token, "")
+    return not _WAKEUP_TEMPLATE_RE.sub("", rest).strip()
+
+
+_STALE_WAKEUP_BLOCK_REASON = (
+    "Dropped a leftover CodeYam check-in reminder: it was set for work that has "
+    "already finished, so the agent was not woken for it."
+)
+
+
+def _question_open(project_dir):
+    """Whether a question to the user is open (the awaiting-user marker). Must
+    be read before the prompt hook removes that marker."""
+    return os.path.exists(
+        os.path.join(project_dir, ".codeyam", "run", "awaiting-user.json")
+    )
+
+
+def _utc_now_iso():
+    """Now, as the second-precision RFC3339 UTC stamp the speed ledger's waits
+    sidecar uses (`take_waiting_ms` parses it back)."""
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+def _record_speed_wait(project_dir):
+    """Append the open question's `{askedAt, answeredAt}` interval to the speed
+    ledger's machine-local waits sidecar, so a plan cycle's row can separate
+    active time from time spent waiting on the user. Must run before the
+    awaiting-user marker is removed. Best-effort; prints nothing."""
+    run_dir = os.path.join(project_dir, ".codeyam", "run")
+    try:
+        with open(os.path.join(run_dir, "awaiting-user.json")) as f:
+            asked_at = json.load(f).get("askedAt")
+        if not asked_at:
+            return
+        answered_at = _utc_now_iso()
+        with open(os.path.join(run_dir, "speed-waits.jsonl"), "a") as f:
+            f.write(json.dumps({"askedAt": asked_at, "answeredAt": answered_at}) + "\n")
+    except (OSError, ValueError, AttributeError):
+        pass
+
+
+_TURN_ENDED_MARKER = "turn-ended.json"
+
+
+def _record_turn_end(project_dir):
+    """Stamp when the agent's turn ended. A turn that ends hands the session to
+    the user, so the gap until their next prompt is time waiting on them — the
+    wait a plan cycle with its check-ins waived spends, since it asks no
+    structured question. A later stop overwrites the stamp, so a stop the hook
+    refused (the agent kept working) is superseded by the real one."""
+    run_dir = os.path.join(project_dir, ".codeyam", "run")
+    try:
+        os.makedirs(run_dir, exist_ok=True)
+        with open(os.path.join(run_dir, _TURN_ENDED_MARKER), "w") as f:
+            json.dump({"endedAt": _utc_now_iso()}, f)
+    except OSError:
+        pass
+
+
+# ── A refused action is not handed to the user ─────────────────────────
+# On 2026-12-01 three fleet agents had an edit refused by a guard and ended
+# the turn telling the user to run a `! python3 …` script "since only a person
+# can make this edit". The refusal was the system working; forwarding it to a
+# user with no context turned it into a chore they could not judge. So a turn
+# that saw a guard refusal may not END on a command for the user to run.
+_TURN_STARTED_MARKER = "turn-started.json"
+_REFUSAL_LOG = os.path.join(".codeyam", "state", "refusal-fingerprints.json")
+
+# Wording that hands the reader a command to run in the agent's place.
+_HANDOFF_PHRASES = (
+    "type this in the prompt",
+    "type it in the prompt",
+    "paste this in the prompt",
+    "run this yourself",
+    "run it yourself",
+    "run the following yourself",
+    "you'll need to run",
+    "you will need to run",
+    "you need to run",
+    "please run",
+    "only a person can",
+    "only a human can",
+    "only you can run",
+    # A file edit handed over in the agent's place (VM-2, 2026-12-07: "the
+    # simplest fix is for you to edit line 60 … The guard only stops my edits,
+    # not yours").
+    "for you to edit",
+    "you can edit",
+    "you could edit",
+    "edit it yourself",
+    "edit the plan yourself",
+    "only stops my edits",
+)
+_BANG_COMMAND = re.compile(r"(?m)(^\s*!\s*\S)|(`!\s*[\w./~$-])")
+_EDIT_LINE_HANDOFF = re.compile(
+    r"\bedit line \d+ of\b|\bguard\b[^.\n]*\bnot yours\b", re.IGNORECASE
+)
+
+
+def _record_turn_start(project_dir, now=None):
+    """Stamp when this turn began, so the Stop check can tell which guard
+    refusals happened in it. Best-effort; prints nothing."""
+    run_dir = os.path.join(project_dir, ".codeyam", "run")
+    try:
+        os.makedirs(run_dir, exist_ok=True)
+        with open(os.path.join(run_dir, _TURN_STARTED_MARKER), "w") as f:
+            json.dump({"startedAt": time.time() if now is None else now}, f)
+    except OSError:
+        pass
+
+
+def _step_started_at(project_dir):
+    """When the current workflow step began (`startedAt` of the step state),
+    as unix seconds, or None when there is no step state or it is unreadable."""
+    try:
+        with open(os.path.join(project_dir, ".codeyam", "editor-step.json")) as f:
+            stamp = json.load(f).get("startedAt")
+        return datetime.fromisoformat(str(stamp).replace("Z", "+00:00")).timestamp()
+    except (OSError, ValueError, TypeError, AttributeError):
+        return None
+
+
+def _turn_refusal_rules(project_dir):
+    """Rule names of guard refusals recorded since this turn — or, when
+    earlier, the current workflow step — began, oldest first. The step
+    window matters because the hand-off can come a turn after the refusal
+    (VM-2, 2026-12-07). Question-copy bounces are excluded: they refuse
+    wording, not an action, so there is no command the agent could forward.
+    [] on any read failure or when no turn start was recorded."""
+    try:
+        with open(os.path.join(project_dir, ".codeyam", "run", _TURN_STARTED_MARKER)) as f:
+            started = float(json.load(f).get("startedAt"))
+        with open(os.path.join(project_dir, _REFUSAL_LOG)) as f:
+            doc = json.load(f)
+    except (OSError, ValueError, TypeError, AttributeError):
+        return []
+    step_started = _step_started_at(project_dir)
+    if step_started is not None:
+        started = min(started, step_started)
+    entries = doc.get("entries") if isinstance(doc, dict) else doc
+    rules = []
+    for entry in entries if isinstance(entries, list) else []:
+        if not isinstance(entry, dict):
+            continue
+        at = entry.get("at")
+        if not isinstance(at, (int, float)) or at < started:
+            continue
+        rule = str(entry.get("fingerprint") or "").split("\x00", 1)[0]
+        if rule and "question" not in rule and rule not in rules:
+            rules.append(rule)
+    return rules
+
+
+def _hands_user_a_command(message):
+    """Whether `message` tells the reader to run a command, or make a file
+    edit, themselves."""
+    if not isinstance(message, str) or not message.strip():
+        return False
+    lower = message.lower()
+    return (
+        bool(_BANG_COMMAND.search(message))
+        or bool(_EDIT_LINE_HANDOFF.search(message))
+        or any(p in lower for p in _HANDOFF_PHRASES)
+    )
+
+
+def _final_assistant_text(event_data):
+    """The text the turn ends on: the Stop payload's `last_assistant_message`
+    when the harness sends it, else the trailing assistant text blocks of the
+    transcript (after the last tool result or prompt). "" when unreadable."""
+    message = event_data.get("last_assistant_message")
+    if isinstance(message, str) and message.strip():
+        return message
+    path = event_data.get("transcript_path")
+    return _transcript_trailing_text(path) if path else ""
+
+
+def _transcript_trailing_text(path):
+    """The assistant text blocks a JSONL transcript ends on, joined in order:
+    everything after the last user row or tool call. "" when unreadable."""
+    try:
+        with open(path) as f:
+            rows = [json.loads(line) for line in f if line.strip()]
+    except (OSError, ValueError):
+        return ""
+    texts = []
+    for row in reversed(rows):
+        if not isinstance(row, dict):
+            continue
+        if row.get("type") == "user":
+            break
+        if row.get("type") != "assistant":
+            continue
+        content = (row.get("message") or {}).get("content")
+        blocks = content if isinstance(content, list) else []
+        if any(isinstance(b, dict) and b.get("type") == "tool_use" for b in blocks):
+            break
+        texts.extend(
+            b.get("text", "") for b in reversed(blocks)
+            if isinstance(b, dict) and b.get("type") == "text"
+        )
+    return "\n".join(reversed(texts))
+
+
+def refused_handoff_block(project_dir, event_data):
+    """Reopen a turn that saw a guard refusal and ends handing the user a
+    command. Returns True when it printed the block decision (the caller must
+    print nothing else). Never blocks a turn the hook already reopened, nor
+    one with no refusal: a genuine user procedure (an account login, a secret
+    only the user holds) is legitimate when no guard refused anything."""
+    if event_data.get("stop_hook_active"):
+        return False
+    rules = _turn_refusal_rules(project_dir)
+    if not rules or not _hands_user_a_command(_final_assistant_text(event_data)):
+        return False
+    print(json.dumps({"decision": "block", "reason": _refused_handoff_reason(rules)}))
+    return True
+
+
+def _refused_handoff_reason(rules):
+    """The Stop block's BLOCKED / Next valid action text, naming the guard
+    rules that refused the agent this turn."""
+    return (
+        "BLOCKED: this turn ends by handing the user a command to run or a file to "
+        f"edit, after a guard refused you this step ({', '.join(rules)}). The refusal "
+        "was meant for you, not the user.\nNext valid action: meet what the guard "
+        "protects, or use the route its `Next valid action:` named. The user does not "
+        "run it for you. If a required acceptance value truly cannot be met, run "
+        f"`{cli_command()} editor acceptance-row-question --test <row> --measured "
+        "<value>` and ask the question it prints; the user's answer unlocks the edit "
+        "it approves. Never hand over a command or a file edit."
+    )
+
+
+def _prompt_is_from_the_user(prompt_text):
+    """Whether a submitted prompt is the user coming back, rather than the
+    harness re-invoking the agent: a background task's completion notification
+    or a scheduled wakeup arrives as a prompt too, but nobody was waited on."""
+    if not isinstance(prompt_text, str):
+        return False
+    if "<task-notification>" in prompt_text:
+        return False
+    return not _wakeup_tokens(prompt_text)
+
+
+def _turn_wait_interval(ended_at, prompt_text, question_was_open, now):
+    """The `{askedAt, answeredAt}` wait from the turn ending at `ended_at` to
+    this prompt, or None when it is not a wait on the user: no recorded turn
+    end, a prompt the harness sent, or an open question (whose own, earlier
+    `askedAt` interval already covers this gap — recording both double counts)."""
+    if not ended_at or question_was_open or not _prompt_is_from_the_user(prompt_text):
+        return None
+    return {"askedAt": ended_at, "answeredAt": now}
+
+
+def _record_turn_wait(project_dir, prompt_text):
+    """Append the turn-end → user-prompt wait to the speed ledger's waits
+    sidecar and consume the turn-end stamp. Must run before the awaiting-user
+    marker is removed. Best-effort; prints nothing."""
+    run_dir = os.path.join(project_dir, ".codeyam", "run")
+    marker = os.path.join(run_dir, _TURN_ENDED_MARKER)
+    try:
+        with open(marker) as f:
+            ended_at = json.load(f).get("endedAt")
+    except (OSError, ValueError, AttributeError):
+        return
+    try:
+        os.remove(marker)
+    except OSError:
+        pass
+    interval = _turn_wait_interval(
+        ended_at,
+        prompt_text,
+        _question_open(project_dir),
+        _utc_now_iso(),
+    )
+    if not interval:
+        return
+    try:
+        with open(os.path.join(run_dir, "speed-waits.jsonl"), "a") as f:
+            f.write(json.dumps(interval) + "\n")
+    except OSError:
+        pass
+
+
+def _stale_wakeup_refusal(project_dir, event_data, check):
+    """The `{"decision": "block"}` document refusing a fully-stale wakeup
+    prompt, or None to let the prompt through. A refusal is logged to the
+    foreign-prompt log, since the agent never sees the prompt it erased.
+
+    A question open when the wakeup fired is never refused: the agent must
+    re-ask it, which needs the turn a block erases."""
     prompt_text = event_data.get("prompt")
+    reason = _stale_wakeup_decision(prompt_text, check, _question_open(project_dir))
+    if not reason:
+        return None
+    _log_foreign_prompt(
+        project_dir,
+        {
+            "ts": datetime.now(timezone.utc).isoformat(),
+            "sessionId": event_data.get("session_id"),
+            "kind": "stale-wakeup-blocked",
+            "tokens": _wakeup_tokens(prompt_text),
+        },
+    )
+    return json.dumps({"decision": "block", "reason": reason})
+
+
+def _stale_wakeup_decision(prompt_text, check, question_open):
+    """The reason to refuse this prompt outright, or None to let it through.
+
+    Refused only when every token in it is STALE, no question to the user was
+    open when it fired (the agent must re-ask that, which needs a turn), and
+    the prompt is only the wakeup's template (a user may have typed alongside
+    it). Anything else keeps today's `<stale-wakeup>` advisory path."""
+    if not isinstance(prompt_text, str) or question_open:
+        return None
+    tokens = _wakeup_tokens(prompt_text)
+    if not tokens:
+        return None
+    for token in tokens:
+        verdict = check(token)
+        if not (verdict and verdict.get("stale") is True):
+            return None
+    if not _is_wakeup_template_only(prompt_text, tokens):
+        return None
+    # A stale reminder for a step this open cycle already finished still owes
+    # the current step a turn when nothing else will wake the agent (VM-16):
+    # let it through so `_stale_wakeup_lines` can hand over the resume.
+    if _stale_wakeup_resume(prompt_text, check):
+        return None
+    return _STALE_WAKEUP_BLOCK_REASON
+
+
+def _stale_wakeup_resume(prompt_text, check):
+    """The editor's resume text for the first STALE token in `prompt_text`
+    whose verdict carries one, or None. The editor decides (`wakeup-check`'s
+    `resume`): set only when the reminder's step is behind the current step of
+    an open cycle and nothing else will wake the agent."""
+    for token in _wakeup_tokens(prompt_text):
+        verdict = check(token)
+        if verdict and verdict.get("stale") is True:
+            resume = verdict.get("resume")
+            if isinstance(resume, str) and resume.strip():
+                return resume
+    return None
+
+
+def _stale_wakeup_resume_block(resume):
+    """The `<stale-wakeup-resume>` lines handing the agent the current step's
+    resume in place of a dismissal."""
+    return [
+        "",
+        "<stale-wakeup-resume>",
+        "A leftover check-in reminder fired for a step that has already finished, "
+        "but the workflow is still mid-cycle and nothing else will wake you:",
+        f"  {resume}",
+        "Do not dismiss this turn. Tell the user in one line that you are picking "
+        "the workflow back up, then do it.",
+        "</stale-wakeup-resume>",
+    ]
+
+
+def _stale_wakeup_lines(project_dir, event_data, check=None):
+    """The `<stale-wakeup>` block for this prompt, or `[]`.
+
+    Only a token the editor itself judges STALE produces one; a LIVE or
+    WAITING wakeup, or one the editor could not judge, passes through
+    untouched. A STALE token whose verdict carries a `resume` yields the
+    `<stale-wakeup-resume>` block instead — unless a question to the user is
+    open, where re-asking it is the turn's job and the dismissal stands. Must
+    be read before the prompt hook removes the awaiting-user marker."""
+    if check is None:
+        check = _wakeup_checker(project_dir)
+
+    prompt_text = event_data.get("prompt")
+    if not _question_open(project_dir):
+        resume = _stale_wakeup_resume(prompt_text, check)
+        if resume:
+            return _stale_wakeup_resume_block(resume)
     return _stale_wakeup_block(
         _stale_wakeup_reasons(prompt_text, check),
         end_loop=_stale_wakeup_ends_loop(prompt_text, check),
@@ -976,6 +1730,214 @@ def _stale_wakeup_block(reasons, end_loop=False):
         *loop_line,
         "</stale-wakeup>",
     ]
+
+
+# ── Arrived-during-reset detector ──────────────────────────────────────
+#
+# The backstop for a prompt with no wakeup token to judge. A phase-boundary
+# reset types `/clear` and then a resume prompt; anything the PREVIOUS
+# conversation scheduled can land between the two, and the fresh
+# conversation then reads it as its first instruction (VM 13: a freehand
+# "resume step 9" wakeup arrived 52s ahead of the resume, at step 15). While
+# the server's own records say a reset is in flight, any prompt that is not
+# the resume is marked possibly stale. The windows mirror the server's
+# (`PENDING_STALE_SECS` in context_reset.rs, `DELIVERY_STALE_SECS` in
+# context_reset_delivery.rs), so a record the server has abandoned holds
+# nothing here either.
+
+_RESET_PENDING_REL = os.path.join(".codeyam", "state", "context-reset-pending.json")
+_RESET_DELIVERY_REL = os.path.join(".codeyam", "state", "context-reset-delivering.json")
+_RESET_PENDING_WINDOW_S = 600
+_RESET_DELIVERY_WINDOW_S = 120
+# A sentence of `resume_prompt_keystrokes` (context_reset.rs) that nothing
+# else the server types carries.
+_RESUME_PROMPT_MARK = "The previous conversation was reset at a workflow phase boundary"
+# A line the user queued during the last turn is copied into the carry note
+# under this heading before `/clear` (`QUEUED_SECTION_HEADING` in
+# context_reset_queued.rs). Such a prompt is the user's, never stale.
+_CARRY_REL = os.path.join(".codeyam", "state", "context-carry.md")
+_QUEUED_SECTION_HEADING = "## User message received during reset"
+
+
+def _read_json_dict(path):
+    """The JSON object at `path`, or None when it is absent, unreadable, or
+    not an object."""
+    try:
+        with open(path, "r") as f:
+            doc = json.load(f)
+    except (OSError, ValueError):
+        return None
+    return doc if isinstance(doc, dict) else None
+
+
+def _record_is_for(record_session, own_session):
+    """Whether a reset record keyed on `record_session` concerns this agent.
+    Unknown on either side counts as ours: a missed warning is the failure
+    this exists to prevent, and a spurious one only asks for a dismissal."""
+    return not record_session or not own_session or record_session == own_session
+
+
+def _parse_rfc3339_unix(stamp):
+    """Unix seconds for an RFC 3339 `stamp`, or None when it does not parse.
+
+    chrono's `to_rfc3339` writes nanoseconds; `fromisoformat` before Python
+    3.11 accepts at most six fraction digits, so the excess is trimmed."""
+    if not isinstance(stamp, str) or not stamp:
+        return None
+    trimmed = re.sub(r"(\.\d{6})\d+", r"\1", stamp).replace("Z", "+00:00")
+    try:
+        parsed = datetime.fromisoformat(trimmed)
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        return None
+    return parsed.timestamp()
+
+
+def _within_window(since_unix, now_unix, window_s):
+    """True when `since_unix` is no later than `now_unix` and less than
+    `window_s` seconds before it."""
+    return since_unix is not None and 0 <= now_unix - since_unix < window_s
+
+
+def _pending_reset_active(pending, own_session, now_unix):
+    """Whether a `context-reset-pending.json` record is this agent's and
+    still inside the server's pending window."""
+    if not pending or not _record_is_for(pending.get("editorSessionId"), own_session):
+        return False
+    created = _parse_rfc3339_unix(pending.get("createdAt"))
+    return _within_window(created, now_unix, _RESET_PENDING_WINDOW_S)
+
+
+def _delivery_reset_active(delivery, own_session, now_unix):
+    """Whether a `context-reset-delivering.json` record is this agent's and
+    still inside the server's delivery window."""
+    if not delivery:
+        return False
+    record = delivery.get("pending") if isinstance(delivery.get("pending"), dict) else {}
+    at_unix = delivery.get("atUnix")
+    if isinstance(at_unix, bool) or not isinstance(at_unix, (int, float)):
+        return False
+    return _record_is_for(record.get("editorSessionId"), own_session) and _within_window(
+        at_unix, now_unix, _RESET_DELIVERY_WINDOW_S
+    )
+
+
+def _reset_in_flight(project_dir, own_session, now_unix):
+    """True while a phase-boundary reset for this agent is pending or being
+    delivered and its resume prompt has not landed."""
+    pending = _read_json_dict(os.path.join(project_dir, _RESET_PENDING_REL))
+    delivery = _read_json_dict(os.path.join(project_dir, _RESET_DELIVERY_REL))
+    return _pending_reset_active(pending, own_session, now_unix) or _delivery_reset_active(
+        delivery, own_session, now_unix
+    )
+
+
+def _reset_exempt_prompt(stripped):
+    """Whether a prompt is one the reset detector must never mark: the resume
+    prompt itself, a slash command (the reset's own `/clear`), or a tokened
+    prompt (the stale-wakeup detector judges those exactly)."""
+    return (
+        _RESUME_PROMPT_MARK in stripped
+        or stripped.startswith("/")
+        or bool(_wakeup_tokens(stripped))
+    )
+
+
+def _unquote_carry_line(line):
+    """A blockquote line with its `> ` (or bare `>`) marker removed."""
+    return line[2:] if line.startswith("> ") else line[1:]
+
+
+def _parse_carried_section(text):
+    """The quoted messages under the carry note's queued-message heading, in
+    order, or `[]`. Each blockquote is one message; the section ends at the
+    next `## ` heading."""
+    at = text.find(_QUEUED_SECTION_HEADING)
+    if at < 0:
+        return []
+    messages, current = [], []
+    for line in text[at + len(_QUEUED_SECTION_HEADING):].splitlines():
+        if line.startswith("## "):
+            break
+        if line.startswith(">"):
+            current.append(_unquote_carry_line(line))
+        elif current:
+            messages.append("\n".join(current))
+            current = []
+    if current:
+        messages.append("\n".join(current))
+    return messages
+
+
+def _carried_user_messages(project_dir):
+    """The user lines the server copied into the carry note before `/clear`
+    (`context_reset_queued.rs`), un-quoted, or `[]`."""
+    try:
+        with open(os.path.join(project_dir, _CARRY_REL), "r") as f:
+            return _parse_carried_section(f.read())
+    except OSError:
+        return []
+
+
+def _is_carried_user_message(project_dir, prompt_text):
+    """Whether `prompt_text` is one of the carried user lines, compared with
+    whitespace collapsed."""
+    wanted = " ".join(prompt_text.split())
+    return any(" ".join(m.split()) == wanted for m in _carried_user_messages(project_dir))
+
+
+def _user_message_arrival_lines():
+    """The `<arrived-during-reset>` block for a prompt the server carried as
+    the user's own queued message: act on it."""
+    return [
+        "",
+        "<arrived-during-reset>",
+        "FROM THE USER: this prompt arrived while a phase-boundary context reset "
+        "was in flight, but it is a message the user typed during the previous "
+        "conversation's last turn. The server carried it into "
+        "`.codeyam/state/context-carry.md` under \"User message received during "
+        "reset\". It is not stale.",
+        "Act on it: read the carry note for the context it refers to and do what "
+        "it asks. Do not set it aside.",
+        "</arrived-during-reset>",
+    ]
+
+
+def _possibly_stale_arrival_lines():
+    """The `<arrived-during-reset>` block for any other prompt: most likely a
+    leftover check-in, but never stale if it is the user talking."""
+    return [
+        "",
+        "<arrived-during-reset>",
+        "POSSIBLY STALE: this prompt arrived while a phase-boundary context reset is "
+        "in flight, before its resume prompt. It is most likely a check-in or "
+        "notification the previous conversation scheduled for itself, not an "
+        "instruction for this one.",
+        "A message from the user is never stale: if this is the user talking to you "
+        "(a request or a reply), not a check-in or notification, act on it.",
+        "Otherwise do not act on it: run nothing it asks for and ask the user nothing "
+        "about it. Say in one line that a leftover prompt arrived during the reset and "
+        "was set aside, then end the turn — the resume prompt carries the workflow forward.",
+        "</arrived-during-reset>",
+    ]
+
+
+def _reset_arrival_lines(project_dir, prompt_text, own_session, now_unix):
+    """The `<arrived-during-reset>` block for this prompt, or `[]`.
+
+    Fires only for a prompt `_reset_exempt_prompt` does not exempt, and only
+    while a reset is in flight. A prompt the server carried as the user's
+    queued message gets the act-on-it block; anything else the stale one."""
+    if not isinstance(prompt_text, str) or not prompt_text.strip():
+        return []
+    if _reset_exempt_prompt(prompt_text.strip()):
+        return []
+    if not _reset_in_flight(project_dir, own_session, now_unix):
+        return []
+    if _is_carried_user_message(project_dir, prompt_text):
+        return _user_message_arrival_lines()
+    return _possibly_stale_arrival_lines()
 
 
 def _step_reminder_due(project_dir, key):
@@ -1191,6 +2153,81 @@ def _record_machine_task_tools(project_dir, available):
         pass
 
 
+# The per-project record of which Demo capture frames the agent actually
+# opened with its file-read tool. Shared with `FRAME_VIEWS_REL` in
+# `crates/codeyam-editor/src/commands/editor/demo_frame_views.rs`, which
+# `demo-attest` reads to refuse an attestation of a frame nobody looked at.
+_FRAME_VIEWS_REL = os.path.join(".codeyam", "run", "frame-views.json")
+# Where every capture command writes its immutable per-capture frame snapshot.
+_CAPTURES_DIR_MARKER = ".codeyam/run/captures/"
+# Enough history for every capture a Demo step plausibly takes, small enough
+# that the read-modify-write on every Read stays cheap.
+_FRAME_VIEWS_MAX = 50
+
+
+def _project_relative(project_dir, path):
+    """`path` relative to `project_dir`, with `/` separators, when it lies
+    inside it; otherwise `path` unchanged (separators normalized)."""
+    normalized = path.replace(os.sep, "/")
+    root = os.path.abspath(project_dir).replace(os.sep, "/").rstrip("/") + "/"
+    if normalized.startswith(root):
+        return normalized[len(root):]
+    return normalized
+
+
+def _observe_frame_view(project_dir, tool_name, tool_input, now=None):
+    """Record what a just-finished file read proves for the Demo attestation.
+
+    Two facts, both written to `_FRAME_VIEWS_REL`:
+    - `readsObservedAt`: this harness's file reads DO reach this hook. Set on
+      any `Read`, whatever the path. `demo-attest` only demands a frame view
+      where this is recorded, so a harness whose reads never reach the hook
+      (Codex, OpenCode, an unmapped future tool) is never wedged.
+    - `views`: each `Read` of a capture frame under `.codeyam/run/captures/`,
+      with the time it happened. `demo-attest` accepts only a view newer than
+      the capture it attests.
+
+    A shell `cat` of the frame is deliberately not a view: it shows the agent
+    bytes, not a picture. Never raises: a hook failure must not break the
+    tool call it observes."""
+    if tool_name != "Read":
+        return
+    path = (tool_input or {}).get("file_path") or ""
+    if not isinstance(path, str):
+        return
+    at = time.time() if now is None else now
+    record_path = os.path.join(project_dir, _FRAME_VIEWS_REL)
+    try:
+        doc = _frame_views_with_read(
+            _read_json_dict(record_path) or {},
+            _project_relative(project_dir, path),
+            at,
+        )
+        if doc is None:
+            return
+        os.makedirs(os.path.dirname(record_path), exist_ok=True)
+        with open(record_path, "w") as f:
+            json.dump(doc, f)
+    except Exception:
+        pass
+
+
+def _frame_views_with_read(doc, relative, at):
+    """The view record `doc` after a `Read` of project-relative `relative` at
+    unix time `at`, or None when the read changes nothing (a non-frame read
+    once `readsObservedAt` is already stamped), so the hook skips the write."""
+    is_frame = _CAPTURES_DIR_MARKER in "/" + relative
+    if not is_frame and doc.get("readsObservedAt"):
+        return None
+    doc = dict(doc)
+    doc.setdefault("readsObservedAt", at)
+    if is_frame:
+        views = list(doc["views"]) if isinstance(doc.get("views"), list) else []
+        views.append({"path": relative, "at": at})
+        doc["views"] = views[-_FRAME_VIEWS_MAX:]
+    return doc
+
+
 def _session_start_tool_preload(project_dir):
     """The SessionStart tool-preload instructions, ending in a newline.
 
@@ -1217,6 +2254,53 @@ def _session_start_tool_preload(project_dir):
         f"  2. `{SESSION_START_MONITOR_QUERY}` — loads `Monitor`'s schema before any "
         "call that needs it; a Monitor invoked without its schema fails with "
         "`InputValidationError`.\n"
+    )
+
+
+# The pretool hook's refusal log (`_REFUSAL_LOG` there). Its `rules` map is the
+# durable per-rule count that renders that hook's RECURRING GUARDRAIL line.
+_REFUSAL_LOG_REL = os.path.join(".codeyam", "state", "refusal-fingerprints.json")
+
+
+def _scripted_rewrite_refusal_count(project_dir):
+    """How many calls this project's scripted-rewrite guard has refused, read
+    from the pretool hook's per-rule count. 0 when the log is missing,
+    unreadable, or carries no usable count (a bool or a non-int is not one)."""
+    try:
+        with open(os.path.join(project_dir, _REFUSAL_LOG_REL)) as f:
+            count = json.load(f)["rules"]["scripted-rewrite"]["count"]
+    except Exception:
+        return 0
+    if isinstance(count, bool) or not isinstance(count, int):
+        return 0
+    return max(count, 0)
+
+
+def _scripted_edit_reminder_text(count):
+    """The SessionStart "editing tracked source" block for a project whose
+    scripted-rewrite guard has refused `count` calls, or "" when it has refused
+    none. Pure.
+
+    The rule otherwise reaches the agent only as a refusal, and every reset
+    (startup, `/clear`, compaction) wipes it — so agents met it fresh 3–4 times
+    per plan, and after the refusal reached for a whole-file Write or a
+    line-slicing split script instead of Edit. SessionStart is the one place
+    that runs after every reset, before the first edit. Gated on the project
+    having tripped the rule, so a project that never has pays no context for
+    it. Names no language, extension or toolchain: client projects carry none
+    of codeyam's docs."""
+    if count < 1:
+        return ""
+    return (
+        f"Editing tracked source (this project's scripted-rewrite guard has refused "
+        f"{count} call(s) here):\n"
+        "  1. Change tracked source with Edit, never a scripted rewrite (a heredoc "
+        "`replace`, `sed -i`, `perl -pi`). Several Edits in one message run in "
+        "parallel, and `replace_all` covers a true replace-everywhere.\n"
+        "  2. Split a file with Write for the new file (the moved code verbatim) plus "
+        "Edit to delete it from the original — never a script that slices lines.\n"
+        "  3. A whole-file Write over an existing tracked file is not a substitute for "
+        "Edit: the reviewer sees no old/new text.\n"
     )
 
 
@@ -1358,12 +2442,18 @@ def main():
     if not os.environ.get("CODEYAM_EDITOR_ACTIVE"):
         if os.path.isdir(os.path.join(project_dir, ".codeyam")):
             event_type, event_data = detect_event()
+            # Any session: a broken editor config stops the editor whoever broke it.
+            broken = _editor_config_break_output(project_dir, event_type, event_data)
+            if broken:
+                print(broken)
+                return
             if (
                 event_type == "post_tool_use"
                 and event_data.get("tool_name") == "AskUserQuestion"
             ):
-                _log_question_copy(project_dir, event_data, in_cycle=False)
-                _record_audience_answer(project_dir, event_data)
+                injected = _observe_question_answer(project_dir, event_data, in_cycle=False)
+                if injected:
+                    print(_injected_answer_output(injected))
         return
 
     state_path = os.path.join(project_dir, ".codeyam", "editor-step.json")
@@ -1371,6 +2461,13 @@ def main():
 
     metadata = load_step_metadata(project_dir)
     event_type, event_data = detect_event()
+
+    # One JSON document is the whole of what PostToolUse may write, so a break
+    # report ends the event; the step reminder it displaces is periodic anyway.
+    broken = _editor_config_break_output(project_dir, event_type, event_data)
+    if broken:
+        print(broken)
+        return
 
     # ── SessionStart: fires before any state file may exist. Remind Claude
     # to preload the tools every editor step depends on. Silent when
@@ -1398,13 +2495,25 @@ def main():
             "(AskUserQuestion is already resident in editor sessions, so it needs no "
             "preload.)"
         )
+        reminder = _scripted_edit_reminder_text(_scripted_rewrite_refusal_count(project_dir))
+        if reminder:
+            print(reminder, end="")
         print("</session-start-hook>")
         return
 
     # Judged once, before anything else reads the prompt: a stale wakeup is
     # neither a feature request to capture nor a request to route.
+    wakeup_check = _wakeup_checker(project_dir)
+    if event_type == "user_prompt":
+        # Judged BEFORE the awaiting-user marker is removed below.
+        refusal = _stale_wakeup_refusal(project_dir, event_data, wakeup_check)
+        if refusal:
+            print(refusal)
+            return
     stale_wakeup_lines = (
-        _stale_wakeup_lines(project_dir, event_data) if event_type == "user_prompt" else []
+        _stale_wakeup_lines(project_dir, event_data, wakeup_check)
+        if event_type == "user_prompt"
+        else []
     )
 
     # ── Capture user's feature request prompt ──────────────────────────
@@ -1438,20 +2547,37 @@ def main():
     # returning first would blind the log to exactly the ad-hoc questions
     # the contract most needs to see. Falls through afterwards — this
     # observer prints nothing and changes no control flow.
+    injected = None
     if event_type == "post_tool_use" and event_data.get("tool_name") == "AskUserQuestion":
-        _log_question_copy(project_dir, event_data)
-        _record_audience_answer(project_dir, event_data)
+        injected = _observe_question_answer(project_dir, event_data)
 
     # The user answered (or typed a new prompt, which also means they are
     # back): the session is no longer parked on them. Removes the marker the
     # pretool hook wrote when the question was raised.
+    if event_type == "user_prompt":
+        _record_turn_wait(project_dir, event_data.get("prompt"))
+        _record_turn_start(project_dir)
+    if event_type == "stop":
+        # Before the state-file return: a guard refuses outside a cycle too
+        # (the scripted-rewrite guard), and the handoff is the same defect.
+        if refused_handoff_block(project_dir, event_data):
+            return
+        _record_turn_end(project_dir)
     if event_type == "user_prompt" or (
         event_type == "post_tool_use" and event_data.get("tool_name") == "AskUserQuestion"
     ):
+        _record_speed_wait(project_dir)
         try:
             os.remove(os.path.join(project_dir, ".codeyam", "run", "awaiting-user.json"))
         except OSError:
             pass
+
+    # The answer was the editor's keystroke: say so and stop. Nothing below
+    # prints for an AskUserQuestion result, and one JSON document is the
+    # whole of what PostToolUse may write for it to reach the agent.
+    if injected:
+        print(_injected_answer_output(injected))
+        return
 
     if not os.path.exists(state_path):
         # No editor-step.json — a stateless session entry. This is the exact
@@ -1517,6 +2643,9 @@ def main():
         _observe_task_tool_capability(
             project_dir, tool_name, tool_input, event_data.get("tool_response")
         )
+        # Record a Read of a Demo capture frame, the proof `demo-attest`
+        # demands that the agent looked before describing what it shows.
+        _observe_frame_view(project_dir, tool_name, tool_input)
         # TaskCreate → mark the current step's task as created, provided
         # the subject references this step. If no subject is provided, trust
         # the agent and flip the flag anyway.
@@ -1596,6 +2725,15 @@ def main():
 
         # Up front, so the agent reads it before anything telling it to act.
         lines.extend(stale_wakeup_lines)
+        if not stale_wakeup_lines:
+            lines.extend(
+                _reset_arrival_lines(
+                    project_dir,
+                    event_data.get("prompt"),
+                    os.environ.get("CODEYAM_EDITOR_SESSION_ID"),
+                    time.time(),
+                )
+            )
         lines.extend(_foreign_prompt_lines(project_dir, event_data, step, mode))
 
         # One-shot per session: the tool-loading-protocol is a session-entry

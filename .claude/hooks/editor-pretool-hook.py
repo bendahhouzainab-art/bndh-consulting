@@ -72,10 +72,23 @@ from _step_metadata import cli_command, load_step_metadata, resolve_mode_table  
 PLAN_PATH_PREFIX = ".codeyam/plans/"
 
 
+def is_planning_path(project_dir, path):
+    """True for a plan file, a built-in planning-state store
+    (`PLANNING_STATE_FILES`, which includes the periodic-review log), or a
+    project-declared `git.planningFiles` entry — the same set the plan-only
+    push route ships at any step. `project_dir=None` reads no declarations."""
+    if path.startswith(PLAN_PATH_PREFIX) or path in PLANNING_STATE_FILES:
+        return True
+    return project_dir is not None and path in declared_planning_files(project_dir)
+
+
 def staged_paths_are_plans_only(project_dir):
-    """True iff `git diff --cached --name-only` is non-empty and every path
-    starts with `.codeyam/plans/`. An empty staged set returns False — the
-    commit would be a no-op and the existing error path is more useful."""
+    """True iff `git diff --cached --name-only` is non-empty and every path is
+    a planning path (`is_planning_path`: plans, planning-state stores such as
+    `.codeyam/periodic-reviews.jsonl`, declared `git.planningFiles`). So the
+    speed / security procedures' "record the run" commit works at any step.
+    An empty staged set returns False — the commit would be a no-op and the
+    existing error path is more useful."""
     try:
         result = subprocess.run(
             ["git", "diff", "--cached", "--name-only"],
@@ -91,15 +104,35 @@ def staged_paths_are_plans_only(project_dir):
     lines = [l for l in result.stdout.splitlines() if l.strip()]
     if not lines:
         return False
-    return all(l.startswith(PLAN_PATH_PREFIX) for l in lines)
+    return all(is_planning_path(project_dir, l) for l in lines)
 
 
-# The planning-state stores a proposed-plan decision commits beside the plan,
-# and the state directory a `chore: update codeyam state` commit touches.
-# Mirrors `PLANNING_STATE_FILES` / `STATE_DIR_PREFIX` in
-# `crates/codeyam-editor/src/commands/editor/push_plan_only.rs`.
-PLANNING_STATE_FILES = (".codeyam/proposed-plans.json", ".codeyam/project-deliverables.json")
+# The planning-state stores a proposed-plan decision commits beside the plan
+# (plus the periodic-review log), and the state directory a `chore: update
+# codeyam state` commit touches. Mirrors `PLANNING_STATE_FILES` in
+# `crates/codeyam-editor/src/commands/editor/planning_paths.rs` and
+# `STATE_DIR_PREFIX` in `.../push_plan_only.rs`; a test pins the two lists.
+PLANNING_STATE_FILES = (
+    ".codeyam/proposed-plans.json",
+    ".codeyam/project-deliverables.json",
+    ".codeyam/periodic-reviews.jsonl",
+)
 STATE_DIR_PREFIX = ".codeyam/state/"
+
+
+def declared_planning_files(project_dir):
+    """`git.planningFiles` from the project's COMMITTED `.codeyam/editor.json`
+    (never `editor.local.json`, matching `PlanningPaths::load`). Any read or
+    parse failure, or a malformed value, yields an empty tuple — the built-ins
+    alone, which is the behavior before a project declared anything."""
+    try:
+        with open(os.path.join(project_dir, ".codeyam", "editor.json"), encoding="utf-8") as fh:
+            declared = json.load(fh).get("git", {}).get("planningFiles", [])
+    except Exception:
+        return ()
+    if not isinstance(declared, list) or not all(isinstance(p, str) for p in declared):
+        return ()
+    return tuple(declared)
 
 
 def _git_lines(project_dir, args):
@@ -124,19 +157,21 @@ def unpushed_range_is_plan_only(project_dir):
     shas = _git_lines(project_dir, ["rev-list", "@{upstream}..HEAD"])
     if not shas:
         return False
+    planning_files = PLANNING_STATE_FILES + declared_planning_files(project_dir)
     for sha in shas:
         files = _git_lines(project_dir, ["diff-tree", "--no-commit-id", "--name-only", "-r", sha])
         if not files:
             return False
-        planning = all(f.startswith(PLAN_PATH_PREFIX) or f in PLANNING_STATE_FILES for f in files)
+        planning = all(f.startswith(PLAN_PATH_PREFIX) or f in planning_files for f in files)
         state = all(f.startswith(STATE_DIR_PREFIX) for f in files)
         if not (planning or state):
             return False
     return True
 
 
-def git_add_paths_are_plans_only(command):
-    """True iff a `git add` command targets only paths under .codeyam/plans/.
+def git_add_paths_are_plans_only(command, project_dir=None):
+    """True iff a `git add` command targets only planning paths
+    (`is_planning_path`; `project_dir` adds the declared `git.planningFiles`).
 
     Conservatively rejects any flag-like arg (-A/--all, -p/--patch,
     -i/--interactive, etc.) and a bare "." pathspec, since we cannot infer
@@ -152,7 +187,7 @@ def git_add_paths_are_plans_only(command):
     for tok in args:
         if tok.startswith("-") or tok == ".":
             return False
-    return all(p.startswith(PLAN_PATH_PREFIX) for p in args)
+    return all(is_planning_path(project_dir, p) for p in args)
 
 
 def merge_in_progress(project_dir):
@@ -165,12 +200,142 @@ def merge_in_progress(project_dir):
     refused, wedging the very step that printed it. The gate was always this
     broad; it only became reachable once the hook's exit code stopped being
     swallowed. `git commit` stays gated regardless, so this cannot land a commit
-    outside the commit slug — it only lets an in-flight rebase be finished."""
+    outside the commit slug — it only lets an in-flight rebase be finished.
+
+    `pre-commit-sync --continue-rebase` re-applies the parked recovery commit
+    with `git cherry-pick --no-commit`, and a conflicting `--no-commit` pick
+    writes none of git's markers above. The editor records that paused re-apply
+    in `.codeyam/state/pre-commit-sync-reapply-in-progress` instead; without
+    reading it here, the Edits and `git add` that resolve the conflict were
+    refused (VM18, 2026-12-03)."""
     git_dir = os.path.join(project_dir, ".git")
-    return any(
+    if any(
         os.path.exists(os.path.join(git_dir, marker))
         for marker in ("rebase-merge", "rebase-apply", "MERGE_HEAD", "CHERRY_PICK_HEAD")
+    ):
+        return True
+    return os.path.exists(
+        os.path.join(project_dir, ".codeyam", "state", "pre-commit-sync-reapply-in-progress")
     )
+
+
+# The Build tab's inline-activity marker. Mirrors `MARKER_FILENAME` in
+# `crates/control-api/src/build_activity_state.rs`.
+BUILD_ACTIVITY_MARKER = os.path.join(".codeyam", "state", "build-activity.json")
+
+
+def prototype_activity_in_progress(project_dir):
+    """True while the Build tab records a prototype in progress: a
+    `prototype` activity, or a `chat` that escalated itself into prototyping.
+    An absent or unreadable marker is False — no prototype is known."""
+    try:
+        with open(os.path.join(project_dir, BUILD_ACTIVITY_MARKER), "r") as f:
+            marker = json.load(f)
+    except (OSError, ValueError):
+        return False
+    if not isinstance(marker, dict):
+        return False
+    activity = marker.get("activity")
+    return activity == "prototype" or (activity == "chat" and marker.get("escalated") is True)
+
+
+def _workflow_slug(project_dir):
+    """The workflow step slug in `.codeyam/editor-step.json`, or ''."""
+    try:
+        with open(os.path.join(project_dir, ".codeyam", "editor-step.json"), "r") as f:
+            state = json.load(f)
+    except (OSError, ValueError):
+        return ""
+    return (state.get("slug") or "") if isinstance(state, dict) else ""
+
+
+def prototype_git_refusal(project_dir, command, git_start):
+    """`(rule, reason, evidence)` when `command` is a `git commit` / `git push`
+    the prototype skill forbids, else None.
+
+    The prototype skill already says "Do NOT run `git add` or `git commit`";
+    nothing enforced it, and a laptop prototype commit broke nine UI tests for
+    every machine on a shared Fast Commit branch. A prototype pane is an inline
+    pane, which exports no `CODEYAM_EDITOR_ACTIVE`, so this runs before that
+    short-circuit. A pane that IS driving a workflow step keeps its own step
+    gates instead. Plan-only commits and pushes stay allowed: the prototype's
+    "Finish and Formalize in Build" writes and commits a plan."""
+    if not prototype_activity_in_progress(project_dir):
+        return None
+    if os.environ.get("CODEYAM_EDITOR_ACTIVE") and _workflow_slug(project_dir):
+        return None
+    if invokes_git_subcommand(command, "commit"):
+        if staged_paths_are_plans_only(project_dir) or runs_git_outside_project(
+            command, "commit", project_dir, git_start
+        ):
+            return None
+        return (
+            "prototype-git-commit",
+            "a prototype does not commit — its source changes ride into the feature "
+            "commit of the Build cycle that formalizes it. A raw commit carries no test "
+            "run, and once pushed every machine on the branch pays for its reds.",
+            "the Build tab records a prototype in progress "
+            f"({BUILD_ACTIVITY_MARKER}); `git commit` is in command position; the "
+            "staged set is not plans-only",
+        )
+    if invokes_git_subcommand(command, "push"):
+        if unpushed_range_is_plan_only(project_dir) or runs_git_outside_project(
+            command, "push", project_dir, git_start
+        ):
+            return None
+        return (
+            "prototype-git-push",
+            "a prototype does not push — the unpushed commits carry no test run, and "
+            "once on the shared branch every machine pays for their reds.",
+            "the Build tab records a prototype in progress "
+            f"({BUILD_ACTIVITY_MARKER}); `git push` is in command position; the "
+            "unpushed range is not plan-only",
+        )
+    return None
+
+
+# An upstream ref named in a `git merge` / `git rebase`: that integration stops
+# on a dirty tree exactly like `git pull` does.
+_UPSTREAM_REF = re.compile(r"(^|\s)(origin/\S+|\S*@\{(u|upstream)\})")
+
+
+def dirty_codeyam_paths(project_dir):
+    """Tracked `.codeyam/` paths with uncommitted changes, or [] when git fails."""
+    lines = _git_lines(
+        project_dir, ["status", "--porcelain", "--untracked-files=no", "--", ".codeyam"]
+    )
+    return [line[3:] for line in (lines or []) if len(line) > 3]
+
+
+def summarize_paths(paths, limit=5):
+    """The first `limit` paths comma-joined, with a `(+N more)` tail when
+    there are more — so a refusal names files without flooding the line."""
+    shown = ", ".join(paths[:limit])
+    extra = len(paths) - limit
+    return f"{shown} (+{extra} more)" if extra > 0 else shown
+
+
+def raw_pull_refusal(project_dir, command, git_start):
+    """`(dirty_paths, verb)` when `command` runs a raw upstream integration
+    (`git pull`, or `git merge` / `git rebase` onto an upstream ref) in this
+    project while codeyam's own tracked state is uncommitted, else None.
+
+    git refuses to integrate over an uncommitted change before any merge driver
+    runs, so that pull stops on files codeyam wrote and leaves the user to clean
+    them up. `codeyam-editor editor pull` commits that state first. A clean
+    tree passes through untouched."""
+    verb = next(
+        (v for v in ("pull", "merge", "rebase") if invokes_git_subcommand(command, v)),
+        None,
+    )
+    if verb is None:
+        return None
+    if verb != "pull" and not _UPSTREAM_REF.search(command):
+        return None
+    if runs_git_outside_project(command, verb, project_dir, git_start):
+        return None
+    dirty = dirty_codeyam_paths(project_dir)
+    return (dirty, verb) if dirty else None
 
 
 def _slug_label(state, slug):
@@ -295,7 +460,7 @@ def _load_refusal_log(path, now):
     return entries, rules
 
 
-def _record_refusal(project_dir, fingerprint, rule=None, now=None):
+def _record_refusal(project_dir, fingerprint, rule=None, now=None, refused_path=None):
     """Record a refusal and return `(call_count, rule_count)`, both
     INCLUDING this one. `(1, 1)` means a first refusal on either tier.
 
@@ -316,6 +481,10 @@ def _record_refusal(project_dir, fingerprint, rule=None, now=None):
     being emitted anyway, so an unreadable or unwritable log must never
     turn a clean refusal into a crash. Every failure path returns
     `(1, 1)`, which renders exactly today's message.
+
+    `refused_path` is the repo-relative file the refusal protected, stored on the
+    entry so `recent_scripted_refusal_age` can pair a later whole-file Write
+    with it. Older entries carry none and read as no path.
     """
     now = time.time() if now is None else now
     # The scripted-rewrite guard fires before the editor-mode short-circuit,
@@ -327,7 +496,10 @@ def _record_refusal(project_dir, fingerprint, rule=None, now=None):
     entries, rules = _load_refusal_log(path, now)
 
     count = sum(1 for e in entries if e.get("fingerprint") == fingerprint) + 1
-    entries.append({"fingerprint": fingerprint, "at": now})
+    entry = {"fingerprint": fingerprint, "at": now}
+    if refused_path:
+        entry["path"] = refused_path
+    entries.append(entry)
 
     rule_count = 1
     if rule:
@@ -432,6 +604,8 @@ def _emit_verdict(verdict, rule, detail, message):
         lines.append(f"DETAIL: {detail}")
     if message:
         lines.append(message)
+    if _UPDATED_INPUT is not None:
+        lines.append(f"REWRITTEN COMMAND: {_UPDATED_INPUT.get('command', '')}")
     lines.extend(_PENDING_CONTEXT)
     print("\n".join(lines))
     sys.exit(0)
@@ -443,10 +617,11 @@ def allow(reason):
     Every allow path in `main` funnels through here so `--explain` can report
     WHICH allow fired. Under enforcement this is exactly `sys.exit(0)`; the
     reason string is never printed, so it costs a normal call nothing."""
+    apply_zsh_compat()
     if _EXPLAIN_MODE:
         _emit_verdict("ALLOWED", "", "", reason)
     elif _AWAITING_USER_PROJECT_DIR:
-        record_awaiting_user(_AWAITING_USER_PROJECT_DIR)
+        record_awaiting_user(_AWAITING_USER_PROJECT_DIR, _AWAITING_USER_QUESTIONS)
     _deliver_context_on_allow()
     sys.exit(0)
 
@@ -456,9 +631,67 @@ def allow(reason):
 # the session is about to park on its user. A refusal never reaches `allow`, so
 # a question the preview gate turns away does not stamp the marker.
 _AWAITING_USER_PROJECT_DIR = ""
+# The `questions` payload of that same `AskUserQuestion`, recorded into the
+# marker so a remote orchestrator can read what is being asked, not only that
+# something is.
+_AWAITING_USER_QUESTIONS = []
 
 
-def record_awaiting_user(project_dir):
+def awaiting_user_question_content(questions):
+    """The marker's copy of `questions`: only the fields a remote answerer
+    needs (`question`, `header`, `options[{label, description}]`,
+    `multiSelect`), each coerced to its type so a malformed payload records
+    empty strings rather than failing the marker write."""
+    content = []
+    for question in questions if isinstance(questions, list) else []:
+        if not isinstance(question, dict):
+            continue
+        options = []
+        for option in question.get("options") or []:
+            option = option if isinstance(option, dict) else {}
+            options.append(
+                {
+                    "label": str(option.get("label") or ""),
+                    "description": str(option.get("description") or ""),
+                }
+            )
+        content.append(
+            {
+                "question": str(question.get("question") or ""),
+                "header": str(question.get("header") or ""),
+                "options": options,
+                "multiSelect": bool(question.get("multiSelect")),
+            }
+        )
+    return content
+
+
+def awaiting_user_question_id(content, asked_at):
+    """A stable id for one asking of `content`: the same payload asked twice
+    gets two ids (the stamp differs), so an answer aimed at the first can
+    never land on the second."""
+    canonical = json.dumps(content, sort_keys=True, ensure_ascii=False) + "|" + asked_at
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
+
+
+def awaiting_user_marker(questions, asked_at):
+    """The awaiting-user marker body. `askedAt` is always present; the
+    question content and its id only when there is a structured payload.
+
+    Each recorded question may also carry `"allowsOther": false` when the
+    harness's picker offers no free-text "Other" row. Claude's picker always
+    offers one, so this hook omits the field and readers default it to true;
+    another harness's hook records `false` so a remote "Other" answer is
+    refused instead of typed into a picker that has no row for it."""
+    marker = {"askedAt": asked_at}
+    content = awaiting_user_question_content(questions)
+    if content:
+        marker["questionId"] = awaiting_user_question_id(content, asked_at)
+        marker["questions"] = content
+    return marker
+
+
+def record_awaiting_user(project_dir, questions=None):
     """Record when the session raised a question to its user.
 
     Two readers want this: this machine's commit-queue liveness beat (which
@@ -468,12 +701,14 @@ def record_awaiting_user(project_dir):
     workflow step is active, and the closing question is asked after
     feature-complete has deleted the step state — so this is written on every
     allowed question, not only inside the step gates. The step hook removes
-    the file once the answer arrives. Best-effort."""
+    the file once the answer arrives. A third reader, `GET /api/agent-question`,
+    serves the recorded question content to a remote answerer. Best-effort."""
     try:
         run_dir = os.path.join(project_dir, ".codeyam", "run")
         os.makedirs(run_dir, exist_ok=True)
+        asked_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         with open(os.path.join(run_dir, "awaiting-user.json"), "w") as f:
-            json.dump({"askedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, f)
+            json.dump(awaiting_user_marker(questions or [], asked_at), f)
     except OSError:
         pass
 
@@ -491,13 +726,16 @@ def record_awaiting_user(project_dir):
 # payload goes through, so a finding the agent judges wrong costs one round
 # trip, never a stranded question — the checker's vocabulary has known false
 # positives, and a hard gate would teach agents to word around the lint
-# instead of for the reader. The step hook reads the same file to record
+# instead of for the reader. The `recommended` finding is the exception: it
+# is not a wording judgment but "this is yours to decide", so a re-send of a
+# choice already told that is refused (`gate_question_copy`). The step hook reads the same file to record
 # `bouncedFirst` on the question that finally reaches the user.
 QUESTION_COPY_BOUNCE_FILE = "question-copy-bounce.json"
 QUESTION_COPY_CHECK_TIMEOUT_S = 3
 # Bounded so the file cannot grow without limit across a long-lived project.
 QUESTION_COPY_BOUNCE_MAX_SESSIONS = 20
 QUESTION_COPY_BOUNCE_MAX_HASHES = 20
+QUESTION_COPY_BOUNCE_MAX_RAISED = 100
 
 
 def question_payload_hash(questions):
@@ -524,14 +762,70 @@ def question_payload_was_bounced(project_dir, session_id, payload_hash):
     return payload_hash in (entry.get("hashes") or [])
 
 
-def next_bounce_record(bounces, key, payload_hash):
+def question_findings_already_raised(project_dir, session_id):
+    """The finding keys this session has already been shown, as a set.
+
+    A malformed record reads as "none raised" — the worst case is one more
+    bounce for a finding the agent has seen, never a crash."""
+    entry = _load_question_copy_bounces(project_dir).get(session_id or "") or {}
+    raised = entry.get("raised") if isinstance(entry, dict) else None
+    return set(raised) if isinstance(raised, list) else set()
+
+
+def question_recommended_already_raised(project_dir, session_id):
+    """The recommended-subjects this session was already told are its own call.
+
+    Same fail-open rule as `question_findings_already_raised`: a malformed
+    record reads as "none", so the worst case is one more advisory bounce."""
+    entry = _load_question_copy_bounces(project_dir).get(session_id or "") or {}
+    subjects = entry.get("recommendedSubjects") if isinstance(entry, dict) else None
+    return set(subjects) if isinstance(subjects, list) else set()
+
+
+def recommended_subject(question):
+    """A stable key for "this choice", taken from its option labels.
+
+    Keyed on the options, not the body, because the body is what an agent
+    rewords to clear the other findings: VM-21 cae4881b reworded only a gloss
+    and re-sent the same three options. The `(Recommended)` marker and case
+    are dropped so moving the marker or re-casing a label is the same choice."""
+    labels = sorted(
+        re.sub(r"\(recommended\)", "", (label or "").lower()).strip()
+        for label in _option_labels(question)
+    )
+    digest = hashlib.sha256("\x1f".join(labels).encode("utf-8")).hexdigest()[:16]
+    return f"rec:{digest}"
+
+
+def recommended_subjects(questions, keyed):
+    """The subjects of every question in `questions` whose findings in
+    `keyed` include the `recommended` advisory (key `q<i>:recommended`)."""
+    keys = {key for key, _ in keyed}
+    return [
+        recommended_subject(question)
+        for index, question in enumerate(questions)
+        if f"q{index}:recommended" in keys
+    ]
+
+
+def next_bounce_record(bounces, key, payload_hash, raised=(), recommended=()):
     """Return `bounces` with `payload_hash` recorded for session `key`.
 
     Pure, so the caps are testable without a file: the session's hashes are
     de-duplicated and capped to the newest `QUESTION_COPY_BOUNCE_MAX_HASHES`,
     the session is marked `pending`, and it moves to the END of the mapping
     so the oldest sessions are the first evicted once there are more than
-    `QUESTION_COPY_BOUNCE_MAX_SESSIONS`. A malformed entry starts over."""
+    `QUESTION_COPY_BOUNCE_MAX_SESSIONS`. A malformed entry starts over.
+
+    `raised` is the finding keys this bounce showed. They are merged into the
+    session's `raised` list (capped to the newest
+    `QUESTION_COPY_BOUNCE_MAX_RAISED`), which is what lets a REWORDED draft
+    through when every finding it still carries was already shown. The key is
+    omitted while the list is empty, so a record without it is unchanged.
+
+    `recommended` is the subjects (`recommended_subject`) this bounce told the
+    agent were its own call. They are merged into `recommendedSubjects` the
+    same way, and a re-send of any of them is refused, never let through."""
     bounces = dict(bounces)
     entry = bounces.pop(key, None)
     if not isinstance(entry, dict):
@@ -541,21 +835,43 @@ def next_bounce_record(bounces, key, payload_hash):
         previous = []
     hashes = [h for h in previous if h != payload_hash]
     hashes.append(payload_hash)
-    bounces[key] = {"hashes": hashes[-QUESTION_COPY_BOUNCE_MAX_HASHES:], "pending": True}
+    record = {"hashes": hashes[-QUESTION_COPY_BOUNCE_MAX_HASHES:], "pending": True}
+    merged = _merged_raised(entry.get("raised"), raised)
+    if merged:
+        record["raised"] = merged
+    subjects = _merged_raised(entry.get("recommendedSubjects"), recommended)
+    if subjects:
+        record["recommendedSubjects"] = subjects
+    bounces[key] = record
     while len(bounces) > QUESTION_COPY_BOUNCE_MAX_SESSIONS:
         bounces.pop(next(iter(bounces)))
     return bounces
 
 
-def remember_question_bounce(project_dir, session_id, payload_hash):
-    """Record that this payload was bounced, so its re-send passes.
+def _merged_raised(previous, raised):
+    """`previous` raised keys with `raised` appended, de-duplicated so a
+    re-raised key moves to the newest end, capped to the newest
+    `QUESTION_COPY_BOUNCE_MAX_RAISED`. A non-list `previous` starts over."""
+    if not isinstance(previous, list):
+        previous = []
+    merged = [k for k in previous if k not in raised] + list(dict.fromkeys(raised))
+    return merged[-QUESTION_COPY_BOUNCE_MAX_RAISED:]
+
+
+def remember_question_bounce(project_dir, session_id, payload_hash, raised=(), recommended=()):
+    """Record that this payload was bounced, so its re-send passes, and which
+    findings it showed, so a reworded draft is not shown them again.
 
     `pending` is what the step hook consumes: the next question this session
     actually asks is logged with `bouncedFirst: true`. Best-effort — a write
     failure means the re-send is bounced once more, never that it is stuck."""
     try:
         bounces = next_bounce_record(
-            _load_question_copy_bounces(project_dir), session_id or "", payload_hash
+            _load_question_copy_bounces(project_dir),
+            session_id or "",
+            payload_hash,
+            raised,
+            recommended,
         )
         path = _question_copy_bounce_path(project_dir)
         os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -565,56 +881,100 @@ def remember_question_bounce(project_dir, session_id, payload_hash):
         pass
 
 
-def _question_copy_finding_lines(row):
-    """Render one structured-checker row as short, actionable lines.
+def _option_position(labels, label):
+    """The option's position in the question, or its label when it is not
+    found. A finding about an option keys on its POSITION so that rewording
+    the label — the very fix the finding asks for — keeps the same key."""
+    try:
+        return str(list(labels).index(label))
+    except ValueError:
+        return f"label:{label}"
+
+
+def _question_copy_keyed_findings(row, labels=()):
+    """Render one structured-checker row as `(key, line)` pairs.
 
     The checker's JSON is the source of truth; this only lays it out. Each
     line names the exact words that were flagged, so the agent can find
-    them in the payload it just tried to send."""
-    lines = []
+    them in the payload it just tried to send. The key is the finding's kind
+    plus its STABLE subject — the term for a jargon hit, the option position
+    (from `labels`, the question's option labels in order) for an option
+    finding — so a reworded draft carrying the same finding has the same
+    key, and the gate does not raise it twice."""
+    findings = []
     for term in row.get("terms") or []:
-        lines.append(
+        # `blocking: false` is a word the project uses in its own domain
+        # ("push a face" in a CAD app): reported by the checker, never bounced.
+        # A row from an older binary has no `blocking` key and still bounces.
+        if term.get("blocking") is False:
+            continue
+        # Every un-glossed term in the question is listed in this one bounce,
+        # and the line says to gloss in place: swapping a flagged word for
+        # another ("merge" -> "main") is what made one question bounce 7 times.
+        findings.append((
+            f"term:{(term.get('term') or term.get('matched') or '').lower()}",
             f"`{term.get('matched') or term.get('term')}` is stated with no gloss — "
-            f"add the outcome, e.g. ({term.get('gloss')})"
-        )
+            f"keep the word and add the outcome, e.g. ({term.get('gloss')})",
+        ))
     recommended = row.get("recommended")
     if recommended:
-        lines.append(recommended.get("guidance") or "an option is marked recommended without saying why")
+        findings.append((
+            "recommended",
+            recommended.get("guidance") or "an option is marked recommended without saying why",
+        ))
     for stake in row.get("stakes") or []:
-        lines.append(f"names a mechanism and no outcome — {stake.get('guidance')}")
+        kind = stake.get("kind") or ""
+        if kind in (QUESTION_OWN_WORK_KIND, QUESTION_READER_TASK_KIND):
+            findings.append((f"stakes:{kind}", f"do not ask this — {stake.get('guidance')}"))
+            continue
+        findings.append((
+            f"stakes:{kind}",
+            f"names a mechanism and no outcome — {stake.get('guidance')}",
+        ))
     unaccompanied = row.get("unaccompanied")
     if unaccompanied:
         excerpt = (unaccompanied.get("marker") or {}).get("excerpt", "")
-        lines.append(
+        findings.append((
+            "unaccompanied",
             f"the body carries technical detail (`{excerpt}`) with no plain sentence "
-            f"beside it — {unaccompanied.get('guidance')}"
-        )
+            f"beside it — {unaccompanied.get('guidance')}",
+        ))
     for shape in row.get("shapes") or []:
-        lines.append(f"`{shape.get('matched')}` ({shape.get('shape')}) — {shape.get('guidance')}")
-    lines.extend(_option_finding_lines(row.get("options") or {}))
+        findings.append((
+            f"shape:{shape.get('shape')}:{shape.get('matched')}",
+            f"`{shape.get('matched')}` ({shape.get('shape')}) — {shape.get('guidance')}",
+        ))
+    findings.extend(_option_keyed_findings(row.get("options") or {}, labels))
     for entry in row.get("optionUnaccompanied") or []:
         finding = entry.get("finding") or {}
         excerpt = (finding.get("marker") or {}).get("excerpt", "")
-        lines.append(
+        findings.append((
+            f"option-unaccompanied:{_option_position(labels, entry.get('label'))}",
             f'option "{entry.get("label")}" describes itself with technical detail '
-            f"(`{excerpt}`) and no plain sentence beside it — {finding.get('guidance')}"
+            f"(`{excerpt}`) and no plain sentence beside it — {finding.get('guidance')}",
+        ))
+    return findings
+
+
+def _option_keyed_findings(options, labels=()):
+    """`(key, line)` pairs for the checker's `options` block: options that
+    name a mechanism instead of an outcome, and groups of options the reader
+    cannot tell apart. Keyed on option positions, never labels."""
+    findings = [
+        (
+            f"option-mechanism:{_option_position(labels, label)}",
+            f'option "{label}" says what it operates on, not what happens to the reader',
         )
-    return lines
-
-
-def _option_finding_lines(options):
-    """Lines for the checker's `options` block: options that name a mechanism
-    instead of an outcome, and groups of options the reader cannot tell apart."""
-    lines = [
-        f'option "{label}" says what it operates on, not what happens to the reader'
         for label in options.get("mechanismOptions") or []
     ]
     for group in options.get("indistinguishable") or []:
-        lines.append(
+        positions = sorted(_option_position(labels, label) for label in group)
+        findings.append((
+            "option-indistinguishable:" + ",".join(positions),
             "options " + " and ".join(f'"{label}"' for label in group)
-            + " differ in nothing the reader can weigh"
-        )
-    return lines
+            + " differ in nothing the reader can weigh",
+        ))
+    return findings
 
 
 def run_structured_question_check(project_dir, questions):
@@ -642,29 +1002,168 @@ def run_structured_question_check(project_dir, questions):
     return rows if isinstance(rows, list) else None
 
 
-def question_copy_findings(project_dir, questions):
-    """The finding lines for the real payload, or [] when the copy is clean OR
-    the check could not run (see `run_structured_question_check`). Each line is
-    prefixed `Qn:` when the payload asks more than one question."""
+def _option_labels(question):
+    """The question's option labels in order, or () for a malformed one."""
+    if not isinstance(question, dict):
+        return ()
+    return tuple(
+        (option or {}).get("label") if isinstance(option, dict) else None
+        for option in question.get("options") or []
+    )
+
+
+def question_copy_keyed_findings(project_dir, questions):
+    """`(key, line)` pairs for the real payload, or [] when the copy is clean
+    OR the check could not run (see `run_structured_question_check`). Each
+    line is prefixed `Qn:` when the payload asks more than one question, and
+    each key with its question's position."""
     rows = run_structured_question_check(project_dir, questions) or []
-    lines = []
+    findings = []
     for index, row in enumerate(rows):
         prefix = f"Q{index + 1}: " if len(rows) > 1 else ""
-        lines.extend(prefix + line for line in _question_copy_finding_lines(row or {}))
-    return lines
+        question = questions[index] if index < len(questions) else None
+        findings.extend(
+            (f"q{index}:{key}", prefix + line)
+            for key, line in _question_copy_keyed_findings(row or {}, _option_labels(question))
+        )
+    return findings
+
+
+def refuse_recommended_resend(project_dir, session_id, subjects, payload_hash, call):
+    """Refuse (exit 2) when any of `subjects` was already told to this session
+    as its own call; return otherwise. No escape: an identical re-send is
+    refused too, because the finding is not about wording."""
+    told = question_recommended_already_raised(project_dir, session_id)
+    if not any(subject in told for subject in subjects):
+        return
+    block(
+        project_dir,
+        "question-recommended-resend",
+        "you were already told this choice is yours to make: a wrong pick can be undone, "
+        "and you marked one option Recommended. Asking it again would park the run on a "
+        "question you can answer yourself.",
+        "take the Recommended option, do the work, and tell the user in one line what you "
+        "chose and how to undo it. Do not ask. If the choice genuinely cannot be undone, "
+        "say so in the question body and drop the (Recommended) marker.",
+        detail=payload_hash,
+        evidence=f"payload {payload_hash}; bounce record at {_question_copy_bounce_path(project_dir)}",
+        call=call,
+        count_rule=False,
+    )
+
+
+# The checker's `kind` for a question that asks the reader to judge the
+# agent's own work (`question_own_work::OWN_WORK_KIND`). On 2026-12-01 four
+# fleet agents asked a user with no context to move their own test limits,
+# skip their own tests, or choose whether they kept working — the advisory
+# finding named the shape and none of them stopped. So this one finding is
+# refused outright, with no re-send escape.
+QUESTION_OWN_WORK_KIND = "judges-own-work"
+
+
+def refuse_own_work_question(project_dir, keyed, payload_hash, call):
+    """Refuse (exit 2) a question carrying the own-work finding; return
+    otherwise. No escape: an identical re-send is refused too, because the
+    finding is about who owns the decision, not about wording."""
+    _refuse_stakes_kind(
+        project_dir,
+        keyed,
+        QUESTION_OWN_WORK_KIND,
+        "this question asks the user to judge your own work — a test threshold, a "
+        "skipped test, or whether you keep working. They do not have the measurements "
+        "or the history to answer it:",
+        "do not ask. Keep working while progress is possible. If a required value "
+        "truly cannot be met, ask ONE question about the requirement itself: state the "
+        "plan's value, what you measured, and what you tried, and ask whether the "
+        "product can accept that. Anything else, decide it and report what you chose.",
+        payload_hash,
+        call,
+    )
+
+
+def _refuse_stakes_kind(project_dir, keyed, kind, reason, fix, payload_hash, call):
+    """Refuse (exit 2) under rule `question-<kind>` when any keyed finding is
+    the `stakes` finding `kind`, listing each one under `reason`; return
+    otherwise. Never counted toward the re-send escape: these kinds have none."""
+    lines = [line for key, line in keyed if key.endswith(f":stakes:{kind}")]
+    if not lines:
+        return
+    block(
+        project_dir,
+        f"question-{kind}",
+        reason + "\n" + "\n".join(f"  - {line}" for line in lines),
+        fix,
+        detail=payload_hash,
+        evidence=f"payload {payload_hash}",
+        call=call,
+        count_rule=False,
+    )
+
+
+# The checker's `kind` for an option that hands the reader a developer task —
+# editing harness settings, granting a permission, or typing a command
+# (`question_reader_task::READER_TASK_KIND`). On 2026-12-03 (VM20 29f78620)
+# such a question was reworded around the flagged tokens, went through on
+# its third send, and the run sat 2h41m on it. The checker drops this kind
+# for a reader recorded as `technical`, so whenever it arrives here it is
+# refused outright, with no re-send escape.
+QUESTION_READER_TASK_KIND = "hands-reader-a-technical-act"
+
+
+def refuse_reader_task_question(project_dir, keyed, payload_hash, call):
+    """Refuse (exit 2) a question carrying the reader-task finding; return
+    otherwise. No escape: rewording cannot make a developer task something a
+    plain reader can do."""
+    _refuse_stakes_kind(
+        project_dir,
+        keyed,
+        QUESTION_READER_TASK_KIND,
+        "this question asks the user to do a developer task — change a settings file, "
+        "grant a permission, or type a command. They cannot do it:",
+        "do not ask. Run the operation yourself through an editor command. If a human "
+        "truly must act (an operator, not this user), say what they must do in one plain "
+        "sentence and end the turn with no question — you are resumed when it clears.",
+        payload_hash,
+        call,
+    )
 
 
 def gate_question_copy(project_dir, session_id, questions, call):
-    """Bounce a question whose real payload has copy findings — once."""
+    """Bounce a question whose real payload has copy findings the session has
+    not already been shown.
+
+    Two escapes, both per session. An identical re-send passes (its hash was
+    bounced). And a REWORDED draft passes when every finding it still carries
+    was already raised: the agent has seen that finding and judged it, and
+    bouncing it again on every reword is what made one closing question cost
+    three round trips. A draft with any NEW finding still bounces, listing only
+    the new ones.
+
+    The one finding with NO escape is `recommended`: the checker only raises
+    it where a wrong pick can be undone and the question is not one a gate
+    requires the user to answer (the test-expectation gate and the approval
+    gates are exempt in the checker). Once the session has been told a choice
+    is its own call, re-sending that choice — unchanged or reworded — is
+    refused. VM-21 cae4881b re-sent one twice and the run stalled 4h16m on it."""
     if not questions:
         return
     payload_hash = question_payload_hash(questions)
+    keyed = question_copy_keyed_findings(project_dir, questions)
+    refuse_own_work_question(project_dir, keyed, payload_hash, call)
+    refuse_reader_task_question(project_dir, keyed, payload_hash, call)
+    subjects = recommended_subjects(questions, keyed)
+    refuse_recommended_resend(project_dir, session_id, subjects, payload_hash, call)
     if question_payload_was_bounced(project_dir, session_id, payload_hash):
         return
-    findings = question_copy_findings(project_dir, questions)
+    if not keyed:
+        return
+    raised = question_findings_already_raised(project_dir, session_id)
+    findings = [line for key, line in keyed if key not in raised]
     if not findings:
         return
-    remember_question_bounce(project_dir, session_id, payload_hash)
+    remember_question_bounce(
+        project_dir, session_id, payload_hash, [key for key, _ in keyed], subjects
+    )
     block(
         project_dir,
         "question-copy",
@@ -673,9 +1172,80 @@ def gate_question_copy(project_dir, session_id, questions, call):
         + "\n".join(f"  - {line}" for line in findings),
         "fix those words and send the revised question. If a finding is wrong, send the "
         "SAME question again unchanged — each payload is bounced at most once, so the "
-        "re-send goes through.",
+        "re-send goes through. A finding is raised once per session: a reworded question "
+        "is bounced again only for a finding it has not been shown yet. The exception is a "
+        "finding that says the choice is yours to make: decide it and report it, because "
+        "re-sending that choice is refused.",
         detail=payload_hash,
         evidence=f"payload {payload_hash}; bounce record at {_question_copy_bounce_path(project_dir)}",
+        call=call,
+        count_rule=False,
+    )
+
+
+# A waived check-in's body says "REPORT, DO NOT ASK". Claude obeyed the text;
+# a Gemini agent asked anyway through its question tool and parked an
+# unattended scheduled run on a question nobody was watching. The verdict is
+# the CLI's (`check-in-status --format json`), resolved by the same rule that
+# renders the waived body, so the refusal and the step text cannot disagree.
+WAIVED_QUESTION_CHECK_TIMEOUT_S = 5
+
+
+def read_waived_question_verdict(project_dir, slug):
+    """`(questions_waived, exception_open, next_action)` for `slug`, or None
+    when the verdict could not be read. None fails OPEN: a waived run that asks
+    is today's behaviour, while a hook bug refusing every question would be
+    worse. `next_action` is the CLI's per-slug `waivedNextAction` (at `push`,
+    run the push rather than advance past it), or None from an older binary."""
+    try:
+        proc = subprocess.run(
+            [cli_command(), "editor", "check-in-status", "--slug", slug, "--format", "json"],
+            cwd=project_dir,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            timeout=WAIVED_QUESTION_CHECK_TIMEOUT_S,
+        )
+        if proc.returncode != 0:
+            return None
+        doc = json.loads(proc.stdout.decode("utf-8", "replace"))
+    except Exception:
+        return None
+    if not isinstance(doc, dict):
+        return None
+    waived = doc.get("questionsWaived")
+    exception_open = doc.get("testExpectationExceptionOpen")
+    if not isinstance(waived, bool) or not isinstance(exception_open, bool):
+        return None
+    next_action = doc.get("waivedNextAction")
+    if not isinstance(next_action, str) or not next_action.strip():
+        next_action = None
+    return waived, exception_open, next_action
+
+
+def gate_waived_check_in_question(project_dir, slug, call):
+    """Refuse a question at a check-in the user waived, unless the review
+    check-in's changed-test-expectation question is still owed."""
+    if not slug:
+        return
+    verdict = read_waived_question_verdict(project_dir, slug)
+    if verdict is None:
+        return
+    questions_waived, exception_open, next_action = verdict
+    if not questions_waived or exception_open:
+        return
+    cli = cli_command()
+    block(
+        project_dir,
+        "waived-check-in-question",
+        f"this check-in ({slug}) is waived — the user turned approvals off for this "
+        f"work, so nobody is there to answer a question and the run would stall on it.",
+        next_action
+        or f"report the step's results to the user as a statement (no question), then run "
+        f"`{cli} editor advance` in this same turn.",
+        reference=f"`{cli} editor check-in-status --slug {slug}` shows the waiver.",
+        detail=slug,
+        evidence=f"check-in-status --slug {slug}: questionsWaived=true, "
+        f"testExpectationExceptionOpen=false",
         call=call,
     )
 
@@ -701,7 +1271,18 @@ def notice(rule, message):
     _PENDING_CONTEXT.append(f"NOTICE ({rule}): {message}" if _EXPLAIN_MODE else message)
 
 
-def block(project_dir, rule, reason, next_action, reference="", detail="", evidence="", call=""):
+def block(
+    project_dir,
+    rule,
+    reason,
+    next_action,
+    reference="",
+    detail="",
+    evidence="",
+    call="",
+    count_rule=True,
+    refused_path="",
+):
     """Emit a phase-gate refusal on the two-line contract and exit 2.
 
     Every refusal this hook emits goes through here, which is what makes
@@ -738,13 +1319,26 @@ def block(project_dir, rule, reason, next_action, reference="", detail="", evide
 
     The text is laid out by `refusal_text` — action first, evidence last,
     and a repeat collapsed to two lines; see there for why.
+
+    `count_rule=False` keeps the refusal out of the per-rule tally, so it can
+    never render the RECURRING GUARDRAIL tier. That tier calls a rule "a known
+    recurring trap" whose next valid action is "the canonical path" — true
+    for a hard gate, false for an advisory whose escape is "re-send if the
+    finding is wrong". On the question-copy bounce it pushed agents to reword
+    rather than to judge. The exact-call tier still applies.
+
+    `refused_path` records which file the refusal protected, on the log entry
+    (see `_record_refusal`); it changes nothing in the message.
     """
     if _EXPLAIN_MODE:
         _emit_verdict(
             "BLOCKED", rule, detail, refusal_text(reason, next_action, reference, evidence)
         )
     count, rule_count = _record_refusal(
-        project_dir, "\x00".join((rule, detail, call, evidence)), rule
+        project_dir,
+        "\x00".join((rule, detail, call, evidence)),
+        rule if count_rule else None,
+        refused_path=refused_path or None,
     )
     # The leading newline is for the harness, which prints
     # `PreToolUse:<Tool> hook error: [<the hook's whole shell command>]: `
@@ -810,7 +1404,7 @@ def resolved_context(project_dir, consulted=""):
     return "; ".join(parts)
 
 
-def _test_run_block_message(state, slug, info, project_dir=None):
+def _test_run_block_message(state, slug, info, project_dir=None, at_test_edit_slug=False):
     """Word the test-run block for `slug` from its phase kind.
 
     Returns a `(reason, next_action)` pair for `block`, which owns the
@@ -853,12 +1447,24 @@ def _test_run_block_message(state, slug, info, project_dir=None):
             f"none is needed: a rebase is in progress, and when the sync "
             f"finishes it runs the tests of the partitions that own every file "
             f"you resolved by hand. A compile check (e.g. a build or type "
-            f"check) is not a test run and is allowed.",
+            f"check) is not a test run and is allowed, and so is a "
+            f"seconds-long `{cli_command()} editor refresh-tests --test <key>` "
+            f"check of one test.",
             f"`{cli_command()} editor pre-commit-sync --continue-rebase` — it "
             f"finishes the rebase and runs those owed tests.",
         )
     next_slug = info.get("nextTestRunSlug")
-    if next_slug:
+    if slug in _TEST_GATING_SLUGS:
+        # The sync or push itself refuses on a red test, so "advance" would
+        # name a step that refuses the same red (VM21 737763df). The targeted
+        # check is the seconds-long way to judge a fix; the step's own re-run
+        # is what discharges the gate.
+        recovery = (
+            f"`{cli_command()} editor refresh-tests --test <the failing test>` "
+            f"to check a fix in seconds; then re-run `{cli_command()} editor "
+            f"{slug}`, which re-checks the whole partition."
+        )
+    elif next_slug:
         recovery = (
             f"advance to `{next_slug}` — the next step in this mode where "
             f"test runs are in scope."
@@ -868,28 +1474,113 @@ def _test_run_block_message(state, slug, info, project_dir=None):
             "advance — no test-running step remains in this mode, so there is "
             "nowhere left to re-run this."
         )
+    file_clause = _file_narrowed_clause(slug, at_test_edit_slug)
     return (
         f"test runs are not allowed at {where} "
         f"(test_scope: none). The hardening phases already ran the tests; this "
         f"step is a presentation / commit gate, where a test run is out of "
-        f"scope. A stale-partition refusal's own recovery, "
-        f"`{cli_command()} editor refresh-tests --partition <name>`, is the "
-        f"one run allowed here.",
+        f"scope. Two narrowed runs are allowed here: `{cli_command()} editor "
+        f"refresh-tests --test <key>` to check one failing test, and "
+        f"`{cli_command()} editor refresh-tests --partition <name>`, a "
+        f"stale-partition refusal's own recovery.{file_clause}",
         recovery,
     )
 
 
-def is_partition_refresh_only(command, project_dir):
-    """True when every test run in `command` is codeyam's own `refresh-tests`
-    narrowed by at least one `--partition` — the exact recovery a stale-
-    partition refusal prints — and nothing else.
+# Post-hardening slugs whose own command refuses on a red test. A test-run
+# refusal there must never recommend `advance`: the step being advanced from
+# is the one refusing.
+_TEST_GATING_SLUGS = ("pre-commit-sync", "push")
 
-    That recovery is what `commit --out-of-workflow` names when the commit's
+# Post-hardening slugs where a `--file`-narrowed `refresh-tests` is also
+# admitted. The deferred-commit push refusal
+# (`deferred_push_commits.rs::refusal_next_action`) names per-file runs, and
+# refusing them verbatim forced a hand translation to `--partition`, which
+# widened a few-file run to a 30k-test partition (~10 min). It fires only at
+# push, so the `--file` admission stays there.
+_FILE_NARROWED_SLUGS = ("push",)
+
+
+def _file_narrowed_clause(slug, at_test_edit_slug):
+    """The test-run refusal's sentence naming which `refresh-tests --file` run
+    `slug` admits: any path at push, test code only at a test-edit slug, and
+    none (the empty string) everywhere else."""
+    if slug in _FILE_NARROWED_SLUGS:
+        return (
+            f" At push, `{cli_command()} editor refresh-tests --file <path>` — the "
+            f"deferred-commit push refusal's own recovery — is allowed too."
+        )
+    if at_test_edit_slug:
+        return (
+            f" This step allows TEST edits, so `{cli_command()} editor "
+            f"refresh-tests --file <the test file you wrote>` is allowed too — "
+            f"for a test file, or a Rust file included as a `#[cfg(test)]` "
+            f"module; a `--file` naming production code is not."
+        )
+    return ""
+
+
+def _is_refresh_tests(tokens):
+    """True when the tokenized segment `tokens` runs codeyam's own
+    `refresh-tests` verb."""
+    return bool(
+        tokens
+        and _program_name(tokens[0]) in _CODEYAM_CLIS
+        and _codeyam_verb(tokens[1:]) == "refresh-tests"
+    )
+
+
+def refresh_file_args(command):
+    """Every `--file` value passed to a `refresh-tests` in `command`, in order.
+    An untokenizable segment contributes nothing; the caller's other checks
+    refuse it on their own."""
+    out = []
+    for segment in _split_commands(command):
+        try:
+            tokens = shlex.split(segment, posix=True)
+        except ValueError:
+            continue
+        if not _is_refresh_tests(tokens):
+            continue
+        for i, tok in enumerate(tokens):
+            if tok == "--file" and i + 1 < len(tokens):
+                out.append(tokens[i + 1])
+            elif tok.startswith("--file="):
+                out.append(tok[len("--file="):])
+    return out
+
+
+def file_narrowed_run_is_test_code(command, project_dir):
+    """True when `command` names at least one `refresh-tests --file` and every
+    one is test code by `is_test_file`. That is the narrowed run that checks a
+    test written at a test-edit slug; a `--file` on production code stays a
+    test run outside this step's scope."""
+    files = refresh_file_args(command)
+    if not files:
+        return False
+    for path in files:
+        rel = _repo_relative(path, project_dir)
+        if rel is None or not is_test_file(rel, project_dir):
+            return False
+    return True
+
+
+def is_narrowed_refresh_only(command, project_dir, allow_file=False):
+    """True when every test run in `command` is codeyam's own `refresh-tests`
+    narrowed by at least one `--partition` or `--test` (or `--file`, when
+    `allow_file`) — the exact recoveries a stale-partition refusal, a red owed
+    run, and the deferred-commit push refusal print — and nothing else.
+
+    `--partition` is what `commit --out-of-workflow` names when the commit's
     partitions are stale, and it fires at the commit and push slugs. Refusing
     it there left a refusal whose only named way out was itself refused, and
     the observed escape was stepping the workflow back to Glossary to run it.
-    A whole-suite or `--changed` run, a raw runner, or a mixed compound stays
-    a test run and stays blocked."""
+    `--test <key>` is the seconds-long check a red at pre-commit-sync / push
+    names (`retry_action_because`, `proof_command`); refusing it cost VM13
+    a4d95432 two extra 9–11 minute syncs and sent VM21 737763df to raw
+    `cargo test`. Neither discharges a gate on its own — the sync or push
+    still re-checks the whole partition. A whole-suite or `--changed` run, a
+    raw runner, or a mixed compound stays a test run and stays blocked."""
     saw_refresh = False
     for segment in _split_commands(command):
         try:
@@ -902,15 +1593,13 @@ def is_partition_refresh_only(command, project_dir):
             or _shell_c_payload(tokens)
         ):
             continue
-        is_refresh = (
-            tokens
-            and _program_name(tokens[0]) in _CODEYAM_CLIS
-            and _codeyam_verb(tokens[1:]) == "refresh-tests"
+        is_refresh = _is_refresh_tests(tokens)
+        flags =("--partition", "--test") + (("--file",) if allow_file else ())
+        is_narrowed = any(
+            tok in flags or tok.startswith(tuple(f"{f}=" for f in flags))
+            for tok in tokens
         )
-        has_partition = any(
-            tok == "--partition" or tok.startswith("--partition=") for tok in tokens
-        )
-        if not (is_refresh and has_partition):
+        if not (is_refresh and is_narrowed):
             return False
         saw_refresh = True
     return saw_refresh
@@ -965,6 +1654,14 @@ _CODEYAM_TEST_VERBS = frozenset(("refresh-tests",))
 # Shells that run a script named as their argument, so a configured test script
 # reached through one is still an invocation of it.
 _SCRIPT_INTERPRETERS = frozenset(("bash", "sh", "zsh", "ksh", "dash"))
+
+# The builtins that run a script file in the CURRENT shell. Sourcing is a script
+# run like any other: VM 15 08c64753 ran a refused script by sourcing it.
+_SOURCE_BUILTINS = frozenset((".", "source"))
+
+# The language a script executed by path (`./x.py`) is scanned in. Anything
+# else — `.sh`, `.bash`, no extension — is read as shell.
+_SCRIPT_EXTENSION_LANGS = {".py": "py", ".js": "js", ".mjs": "js", ".cjs": "js"}
 
 
 def _configured_test_scripts(project_dir):
@@ -1114,22 +1811,35 @@ def _program_name(token):
 def _invokes_configured_script(tokens, project_dir):
     """True when one of the project's configured test scripts is what this
     command runs — in command position (`./scripts/run-shell-tests.sh`) or as the
-    script argument of a shell (`bash scripts/run-shell-tests.sh`).
+    script argument of a shell (`bash scripts/run-shell-tests.sh`) or of `.` /
+    `source`.
 
     Comparing whole tokens is what keeps `git commit -m "fixes
     scripts/run-shell-tests.sh"` allowed: a quoted message is one token, and one
-    token is never equal to the script path inside it."""
+    token is never equal to the script path inside it. The shell must itself be
+    in command position: VM 4 c8d1c6d8's `grep -n bash scripts/run-shell-tests.sh`
+    names `bash` only as a search term, and was refused as a test run."""
     scripts = {_program_name(s) for s in _configured_test_scripts(project_dir)}
     if not scripts:
         return False
     for index, tok in enumerate(tokens):
         if _program_name(tok) not in scripts:
             continue
-        if _in_command_position(tokens, index):
-            return True
-        if _program_name(tokens[index - 1]) in _SCRIPT_INTERPRETERS:
+        if _in_command_position(tokens, index) or _runs_as_script_argument(tokens, index):
             return True
     return False
+
+
+def _runs_as_script_argument(tokens, index):
+    """True when `tokens[index]` is the script a shell or `.`/`source` directly
+    before it runs — and that runner is itself in command position, so
+    `grep -n bash x.sh` (where `bash` is a search term) is not a run of x.sh."""
+    if index == 0:
+        return False
+    runner = tokens[index - 1]
+    if _program_name(runner) not in _SCRIPT_INTERPRETERS and runner not in _SOURCE_BUILTINS:
+        return False
+    return _in_command_position(tokens, index - 1)
 
 
 def is_test_run_command(command, project_dir):
@@ -1666,26 +2376,53 @@ def _in_command_position(tokens, index):
     return prior in _COMMAND_PREFIXES or bool(_ASSIGNMENT.match(prior))
 
 
-def _has_inplace_editor(command):
+def _has_inplace_editor(command, script_file=False):
     """True iff `command` invokes `sed`/`perl` with an in-place flag.
 
     Scoped to one command and blind to quoted text. A `sed` in one command says
     nothing about a flag in the next, so the scan restarts at every separator;
     and quoted regions collapse into single tokens, so a `-i` inside a grep
     pattern is data. Fails closed: a command that cannot be tokenized counts as
-    an in-place edit, so a malformed quote is never an evasion path."""
+    an in-place edit, so a malformed quote is never an evasion path.
+
+    `script_file` relaxes that for the text of a script file the command RUNS
+    (`script_run_write_targets`): a file is not a command line, and an
+    apostrophe in its prose (`echo it's done`) untokenizes it while editing
+    nothing. There an untokenizable segment counts only when a whitespace split
+    of it still shows `sed`/`perl` in command position with an in-place flag."""
     for segment in _split_commands(command):
         try:
             tokens = shlex.split(segment, posix=True)
         except ValueError:
-            return True
-        for index, tok in enumerate(tokens):
-            if tok.rsplit("/", 1)[-1] not in ("sed", "perl"):
-                continue
-            if not _in_command_position(tokens, index):
-                continue
-            if any(_INPLACE_FLAG.match(t) for t in tokens[index + 1:]):
+            if not script_file or _untokenizable_has_inplace_editor(segment):
                 return True
+            continue
+        if _tokens_have_inplace_editor(tokens):
+            return True
+    return False
+
+
+def _tokens_have_inplace_editor(tokens):
+    """True when the tokens of one command run `sed`/`perl` in command position
+    with an in-place flag."""
+    for index, tok in enumerate(tokens):
+        if tok.rsplit("/", 1)[-1] not in ("sed", "perl"):
+            continue
+        if not _in_command_position(tokens, index):
+            continue
+        if any(_INPLACE_FLAG.match(t) for t in tokens[index + 1:]):
+            return True
+    return False
+
+
+def _untokenizable_has_inplace_editor(segment):
+    """The lenient reading of a script-file segment shlex cannot tokenize: each
+    line (and each `;`/`&`/`|`-separated piece of one) split on whitespace,
+    then checked as `_tokens_have_inplace_editor` checks real tokens. Quotes are
+    ignored, so an unbalanced one cannot hide a `sed -i` on the next line."""
+    for piece in re.split(r"[\n;&|()]", segment):
+        if _tokens_have_inplace_editor(piece.split()):
+            return True
     return False
 
 
@@ -1855,27 +2592,38 @@ def _pipelines(command):
     pipeline rather than extending it. That empty-segment check is the whole
     difference between `audit || echo failed` (allowed — two pipelines) and
     `audit | tail` (one two-stage pipeline)."""
-    pipelines = []
-    current = []
     pairs = _split_commands_with_separators(command)
+    return [[pairs[index][0] for index in span] for span in _pipeline_spans(pairs)]
+
+
+def _pipeline_spans(pairs):
+    """The pipelines of a `_split_commands_with_separators` result, as lists of
+    indices into `pairs` rather than stage text — what a caller that rebuilds
+    the command needs, since an index carries the separator with it.
+
+    The single grouping rule `_pipelines` is defined by, so the rewrite in
+    `dewindowed_live_handoff` cannot see different pipelines from the guards
+    that judged the call."""
+    spans = []
+    current = []
     for index, (segment, separator) in enumerate(pairs):
         if not segment.strip():
             if current:
-                pipelines.append(current)
+                spans.append(current)
                 current = []
             continue
-        current.append(segment)
+        current.append(index)
         piped_into_next = (
             separator == "|"
             and index + 1 < len(pairs)
             and pairs[index + 1][0].strip()
         )
         if not piped_into_next:
-            pipelines.append(current)
+            spans.append(current)
             current = []
     if current:
-        pipelines.append(current)
-    return pipelines
+        spans.append(current)
+    return spans
 
 
 def _gating_subcommand(stage):
@@ -2135,6 +2883,94 @@ _PGREP_LONG_VALUE_FLAGS = frozenset(
 _PGREP_WORD = re.compile(r"\bpgrep\b")
 
 
+# The `codeyam-editor editor` subcommands that write a Demo capture frame. One
+# of these chained with `demo-attest` in a single command writes the
+# attestation before the frame exists, so the "observation" cannot be one.
+_CAPTURE_SUBCOMMANDS = frozenset(
+    ("preview-verify", "preview", "preview-interact", "preview-flow", "capture")
+)
+
+
+def _editor_subcommands(command):
+    """Every `codeyam-editor editor <subcommand>` that `command` RUNS, in
+    order. Position-aware like `_gating_subcommand`, so the name inside a
+    quoted message or a `grep` pattern is not an invocation. A stage that
+    cannot be tokenized contributes nothing."""
+    found = []
+    for segment in _split_commands(command):
+        try:
+            tokens = shlex.split(segment, posix=True)
+        except ValueError:
+            continue
+        for index, tok in enumerate(tokens):
+            if not _in_command_position(tokens, index):
+                continue
+            if _program_name(tok) not in _CODEYAM_CLIS:
+                continue
+            rest = tokens[index + 1:]
+            if len(rest) >= 2 and rest[0] == "editor":
+                found.append(rest[1])
+                break
+    return found
+
+
+# Where `advance` looks up the harness transcript of the session advancing, so
+# it can read how large the conversation is before arming a phase-boundary
+# reset (`advance_context_size.rs`). One file per `CODEYAM_EDITOR_SESSION_ID`.
+_AGENT_TRANSCRIPT_DIR = os.path.join(".codeyam", "state", "agent-transcript")
+
+
+def record_advance_transcript(project_dir, command, transcript_path, session_id):
+    """Record `transcript_path` for `session_id` when `command` runs
+    `editor advance`. Returns the sidecar path written, or None.
+
+    Best-effort and verdict-neutral: any missing input or write failure is
+    swallowed, because a reset that cannot see the conversation size simply
+    fires as it always has. A session id that could escape the sidecar
+    directory is refused."""
+    try:
+        session = (session_id or "").strip()
+        path = (transcript_path or "").strip()
+        if not session or not path or "/" in session or "\\" in session or ".." in session:
+            return None
+        if "advance" not in _editor_subcommands(command or ""):
+            return None
+        directory = os.path.join(project_dir, _AGENT_TRANSCRIPT_DIR)
+        os.makedirs(directory, exist_ok=True)
+        sidecar = os.path.join(directory, f"{session}.json")
+        tmp = f"{sidecar}.tmp.{os.getpid()}"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(
+                {
+                    "transcriptPath": path,
+                    "recordedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                },
+                fh,
+            )
+        os.replace(tmp, sidecar)
+        return sidecar
+    except Exception:
+        return None
+
+
+def capture_and_attest_command(command):
+    """The capture subcommand `command` runs alongside `demo-attest`, or None.
+
+    Measured on VM-2's unattended Gemini run (2026-11-26):
+    `preview-verify '{…}' && codeyam-editor editor demo-attest --observed "…"`
+    in ONE shell command recorded what the capture "showed" before the capture
+    existed, and the attestation described a view that was not on screen.
+    Whatever order the two appear in, the agent cannot have looked at the
+    frame in between, so the shape is refused outright."""
+    subcommands = _editor_subcommands(command)
+    if "demo-attest" not in subcommands:
+        return None
+    for subcommand in subcommands:
+        if subcommand in _CAPTURE_SUBCOMMANDS:
+            return subcommand
+    return None
+
+
 def _pgrep_calls(command):
     """The argument text of every `pgrep` invocation in `command`, each cut at
     the next UNQUOTED command boundary.
@@ -2280,6 +3116,186 @@ def self_matching_pgrep_notice(pattern):
         f"Observed 2026-08-25: a session waited on a commit that had already "
         f"finished, because the only process still matching was the waiter."
     )
+
+
+# The pieces of the unbounded-poll rule. Mirrored, regex for regex, by
+# `crates/codeyam-editor/src/commands/editor/unbounded_poll.rs`; both sides are
+# tested against `tests/fixtures/unbounded-poll-commands.txt`. `for` is absent
+# from the head on purpose: a `for` loop iterates a finite list, and
+# `for i in $(seq N)` is the bound this rule recommends.
+_POLL_LOOP_HEAD = re.compile(r"\b(?:while|until)\b")
+_POLL_LOOP_BODY = re.compile(r"\bdo\b(.*)\bdone\b", re.DOTALL)
+_POLL_SLEEP = re.compile(r"\bsleep\b")
+_POLL_BOUND = re.compile(
+    r"\bg?timeout\s+(?:-\S+\s+)*\d|\bseq\s|\$\(\(|\(\(|\blet\s|\$\{?SECONDS\b"
+)
+# The loop as `<pre> while|until <cond>; do <body>; done <post>`, for rendering
+# the bounded rewrite of the agent's own command.
+_POLL_LOOP_PARTS = re.compile(
+    r"^(?P<pre>.*?)\b(?P<kw>while|until)\s+(?P<cond>.+?)\s*;\s*do\b\s*"
+    r"(?P<body>.*?)\s*;?\s*\bdone\b(?P<post>.*)$",
+    re.DOTALL,
+)
+_POLL_SLEEP_SECS = re.compile(r"\bsleep\s+(\d+(?:\.\d+)?)")
+_QUOTED = re.compile(r"'[^']*'|\"(?:[^\"\\]|\\.)*\"")
+_RUNS_ITS_ARGUMENT = re.compile(r"(?:\s-c|\beval)\s*$")
+# A bounded loop should give up after about this long.
+_POLL_BOUND_SECS = 1200
+
+
+def _without_inert_quotes(command):
+    """`command` with every quoted string blanked unless the shell RUNS it.
+
+    A loop inside quotes runs only when the string is handed to `sh -c` /
+    `bash -c` / `eval`; anywhere else (a `printf` payload, a JSON event, a
+    commit message) it is data. Blanked to `''` so the surrounding shell keeps
+    its shape."""
+    def keep_or_blank(match):
+        before = command[: match.start()]
+        return match.group(0) if _RUNS_ITS_ARGUMENT.search(before) else "''"
+
+    return _QUOTED.sub(keep_or_blank, command)
+
+
+def unbounded_background_poll(command):
+    """True for a `while`/`until` loop whose body sleeps and that has no bound.
+
+    Such a loop exits only when its condition comes true. Backgrounded, it is
+    the one wait whose completion notification can never arrive: VM 7
+    `2000458a` (2026-11-09) ended two turns on
+    `until ls …_bg.wasm | grep -qv …; do sleep 3; done`, the dev server never
+    rebuilt, and the agent idled 79 minutes until the user asked.
+
+    A `timeout <n>` / `gtimeout <n>` wrapper, a `seq` counter, a shell
+    arithmetic counter, or a `$SECONDS` deadline is a bound. A process watcher
+    (`while kill -0 <pid>`) is not: a hung build never ends."""
+    if not command:
+        return False
+    # The shell-tokenizing heredoc view: a data body (`cat <<EOF`) and a
+    # non-shell program's body (`python3 - <<'EOF'`) are both another
+    # program's input, so a loop written in them is not a shell wait loop.
+    shell = _without_inert_quotes(elide_heredoc_bodies(command, keep_programs=False))
+    if not _POLL_LOOP_HEAD.search(shell):
+        return False
+    body = _POLL_LOOP_BODY.search(shell)
+    if not body or not _POLL_SLEEP.search(body.group(1)):
+        return False
+    # The bound is read off the WHOLE command: `timeout 900 sh -c '…'` bounds
+    # the loop inside its quotes.
+    return not _POLL_BOUND.search(command)
+
+
+def bounded_poll_rewrite(command):
+    """The agent's own loop rewritten with a portable counter bound.
+
+    `for i in $(seq N); do <cond> && break; <body>; done; <follow-up>`, with
+    N × the loop's sleep near 20 minutes. A counter rather than `timeout`,
+    because `timeout` is GNU coreutils and a stock macOS has none. `None` when
+    the loop is not in a shape this can take apart; the caller then shows the
+    template instead."""
+    parts = _POLL_LOOP_PARTS.match(command.strip())
+    if not parts:
+        return None
+    cond = parts.group("cond").strip()
+    # `until C` loops while C is false, so it stops when C succeeds: `C && break`.
+    # `while C` stops when C fails: `C || break`. A leading `!` flips either.
+    stop_on_success = parts.group("kw") == "until"
+    if cond.startswith("! "):
+        cond = cond[2:].strip()
+        stop_on_success = not stop_on_success
+    joiner = "&&" if stop_on_success else "||"
+    sleep = _POLL_SLEEP_SECS.search(parts.group("body"))
+    secs = float(sleep.group(1)) if sleep else 5.0
+    count = max(1, round(_POLL_BOUND_SECS / secs)) if secs > 0 else 240
+    return (
+        f"{parts.group('pre')}for i in $(seq {count}); do {cond} {joiner} break; "
+        f"{parts.group('body').strip()}; done{parts.group('post')}"
+    )
+
+
+def unbounded_background_poll_text(command, backgrounded):
+    """The reason and next action for an unbounded poll loop.
+
+    One text for the refusal and the notice, so the two forms cannot describe
+    the hazard differently."""
+    rewrite = bounded_poll_rewrite(command) or (
+        "for i in $(seq 240); do <condition> && break; sleep 5; done; <follow-up>"
+    )
+    where = (
+        "backgrounded, so if its condition never comes true it never exits, its "
+        "completion notification never fires, and nothing re-invokes you"
+        if backgrounded
+        else "if its condition never comes true it runs until this call's timeout"
+    )
+    reason = (
+        f"this is a wait loop with no time limit — {where}. VM 7 idled 79 minutes "
+        f"on exactly this shape (2026-11-09)."
+    )
+    next_action = (
+        f"relaunch it with a bound, which exits within ~20 minutes either way:\n"
+        f"    {rewrite}\n"
+        f"  Waiting on a codeyam command? Use `{cli_command()} editor wait-for "
+        f"<task-id>` instead of a loop."
+    )
+    pid = _kill_zero_pid(command)
+    if pid:
+        next_action += (
+            f"\n  `kill -0` also succeeds on a finished-but-unreaped (zombie) "
+            f"process, so this loop can run its whole bound. Use "
+            f"`{cli_command()} editor wait-for --command <cmd>` for a codeyam "
+            f"command, or `{cli_command()} editor pid-status {pid}`."
+        )
+    return reason, next_action
+
+
+_KILL_ZERO = re.compile(r"\bkill\s+-0\s+(\S+)")
+
+
+def _kill_zero_pid(command):
+    """The pid a `while kill -0 <pid>` / `until ! kill -0 <pid>` loop watches,
+    or `None` when the loop's condition is not a `kill -0` probe.
+
+    `kill -0` reports a zombie as alive, so a bounded loop over a finished but
+    unreaped sync ran its full ~20 minutes (VM18 `192e8d90`, 2026-12-03)."""
+    parts = _POLL_LOOP_PARTS.match((command or "").strip())
+    if not parts:
+        return None
+    probe = _KILL_ZERO.search(parts.group("cond"))
+    return probe.group(1) if probe else None
+
+
+def _workflow_in_flight(project_dir):
+    """True when the editor is active and a workflow step is recorded — the
+    state in which nobody is watching the pane between agent turns."""
+    return bool(os.environ.get("CODEYAM_EDITOR_ACTIVE")) and os.path.exists(
+        os.path.join(project_dir, ".codeyam", "editor-step.json")
+    )
+
+
+def _unbounded_poll_guard(project_dir, tool_input, call):
+    """Refuse or flag a Bash call that is a wait loop with no time limit.
+
+    Refused only when it can strand an unattended session: backgrounded (a
+    foreground loop is bounded by the call's own timeout) AND inside a
+    workflow. Anywhere else it is a notice, and a bounded loop passes."""
+    command = tool_input.get("command", "")
+    if not unbounded_background_poll(command):
+        return
+    backgrounded = bool(tool_input.get("run_in_background"))
+    reason, next_action = unbounded_background_poll_text(command, backgrounded)
+    if backgrounded and _workflow_in_flight(project_dir):
+        block(
+            project_dir,
+            "unbounded-background-poll",
+            reason,
+            next_action,
+            evidence=(
+                "run_in_background is true, a workflow step is in flight, and "
+                "the loop carries no timeout, seq/arithmetic counter, or $SECONDS bound"
+            ),
+            call=call,
+        )
+    notice("unbounded-poll", f"NOTE: {reason}\n  Next: {next_action}")
 
 
 # `pkill` in command position. It shares `pgrep`'s flag set, so its operand is
@@ -2664,23 +3680,89 @@ def _shell_script_operand(texts, index):
 def _script_operand(texts):
     """`(word_index, lang)` of the script file the program in command position
     of a lexed command runs, or None when it runs none — `-c` code, stdin, a
-    module, or a program that is not an interpreter."""
+    module, or a bare program name that is not an interpreter.
+
+    Three spellings run a script without naming an interpreter, and each is a
+    script run: sourcing it (`. x.sh`, `source x.sh`) and executing it by path
+    (`./x.sh`, `scripts/x.sh`). A path-qualified program is read by its
+    extension; a compiled binary is excluded later, by its content.
+
+    A parse-only check (`node --check x.mjs`, `bash -n x.sh`) runs nothing, so
+    it names no script either — see `_runs_parse_only`."""
     wi = _command_word_index(texts)
     if wi is None:
         return None
-    program = _program_name(texts[wi])
-    if _PYTHON_INTERPRETER.match(program) or program in _JS_INTERPRETERS:
-        lang = "py" if _PYTHON_INTERPRETER.match(program) else "js"
+    lang = _interpreter_lang(_program_name(texts[wi]))
+    if lang is None:
+        found = _unnamed_interpreter_operand(texts, wi)
+        if found is None:
+            return None
+        operand, lang = found
+    elif _runs_parse_only(texts, wi):
+        return None
+    elif lang == "sh":
+        operand = _shell_script_operand(texts, wi)
+    else:
         kind, operand = _interpreter_code_source(texts, wi, lang)
         if kind != "file":
             return None
-    elif program in _SCRIPT_INTERPRETERS:
-        lang, operand = "sh", _shell_script_operand(texts, wi)
-    else:
-        return None
     if operand is None or not texts[operand]:
         return None
     return operand, lang
+
+
+# Interpreters whose `--check` / `-c` parses the script and exits without running
+# it. Bun and Deno spell their checks differently, so they are not listed.
+_NODE_PROGRAMS = frozenset(("node", "nodejs"))
+
+
+def _runs_parse_only(texts, wi):
+    """True when the interpreter at `texts[wi]` is asked only to PARSE its
+    script: `node --check` / `node -c`, or a shell option cluster carrying `n`
+    (`bash -n`, `sh -nv`). Only the options before the operand are read, so a
+    `-c` the script itself receives does not count. (`python -m py_compile` and
+    `ruby -c` already name no script operand.)
+
+    VM 29 8bf78016 ran `node --check scripts/issues.mjs && echo syntax-ok`; the
+    guard read the script, found a write in it, and refused a command that
+    executed none of it — so the agent dropped the syntax check."""
+    program = _program_name(texts[wi])
+    for tok in texts[wi + 1:]:
+        if not tok.startswith("-") or tok in ("-", "--"):
+            return False
+        if program in _NODE_PROGRAMS and tok in ("--check", "-c"):
+            return True
+        if program in _SCRIPT_INTERPRETERS and re.match(r"^-[A-Za-z]*n[A-Za-z]*$", tok):
+            return True
+    return False
+
+
+def _interpreter_lang(program):
+    """The language `program` (a bare name, see `_program_name`) interprets —
+    `"py"`, `"js"` or `"sh"` — or None when it is not a script interpreter."""
+    if _PYTHON_INTERPRETER.match(program):
+        return "py"
+    if program in _JS_INTERPRETERS:
+        return "js"
+    if program in _SCRIPT_INTERPRETERS:
+        return "sh"
+    return None
+
+
+def _unnamed_interpreter_operand(texts, wi):
+    """`(operand_index, lang)` when the word at `wi` — not an interpreter — runs
+    a script anyway: `.`/`source` run their operand as shell, and a
+    path-qualified program (`./x.py`, `scripts/x.sh`) is itself the script, read
+    in the language its extension names (shell when it names none). A bare
+    program name (`grep`) runs no script, so None. `operand_index` is None for
+    a `source` with nothing after it."""
+    word = texts[wi]
+    if word in _SOURCE_BUILTINS:
+        return (wi + 1 if wi + 1 < len(texts) else None), "sh"
+    if "/" in word:
+        extension = os.path.splitext(_program_name(word))[1]
+        return wi, _SCRIPT_EXTENSION_LANGS.get(extension, "sh")
+    return None
 
 
 def _script_operands(command):
@@ -3325,20 +4407,23 @@ def _perl_operands(tokens):
     return operands
 
 
-def inplace_edit_targets(command):
+def inplace_edit_targets(command, script_file=False):
     """`(found, paths)` for the in-place `sed`/`perl` edits in `command`:
     `found` is True when there is one, and `paths` lists every file they
     rewrite — or is None when any of them cannot be resolved (a positional
     list fed by `xargs`/`find -exec`, an unknown option, an unresolvable
     variable, an untokenizable command). Fails closed exactly as
-    `_has_inplace_editor` does."""
-    if not _has_inplace_editor(command):
+    `_has_inplace_editor` does, `script_file` included: an untokenizable
+    script-file segment is unresolvable only when it carries an in-place edit."""
+    if not _has_inplace_editor(command, script_file):
         return False, []
     paths = []
     for segment in _split_commands(command):
         try:
             tokens = shlex.split(segment, posix=True)
         except ValueError:
+            if script_file and not _untokenizable_has_inplace_editor(segment):
+                continue
             return True, None
         for index, tok in enumerate(tokens):
             program = tok.rsplit("/", 1)[-1]
@@ -3359,6 +4444,63 @@ def inplace_edit_targets(command):
                     return True, None
                 paths.extend(expanded)
     return True, paths or None
+
+
+def _tee_stage_operands(args):
+    """`(appends, operands)` for the arguments that follow one `tee`: `appends`
+    is True when `-a` / `--append` (alone or in a short-flag cluster such as
+    `-ai`) is given, and `operands` are the file names it writes. Reading stops
+    at the first redirect token, which ends `tee`'s own argument list; a `--`
+    makes every later argument an operand. Pure."""
+    appends = False
+    operands = []
+    options_done = False
+    for arg in args:
+        if _REDIRECT_TOKEN.match(arg):
+            break
+        if not options_done and arg == "--":
+            options_done = True
+        elif not options_done and arg.startswith("-") and len(arg) > 1:
+            if arg == "--append" or (not arg.startswith("--") and "a" in arg[1:]):
+                appends = True
+        else:
+            operands.append(arg)
+    return appends, operands
+
+
+def tee_write_targets(command):
+    """`(found, appending, paths)` for the `tee` stages in `command`: `found`
+    is True when one runs, `appending` when every one of them is `tee -a`, and
+    `paths` lists the files they write — or is None when an operand cannot be
+    resolved (an unbound variable, an untokenizable stage).
+
+    `tee` writes its file operands exactly as `>` / `>>` does, but carries no
+    redirect token, so `_SHELL_REDIRECT` never saw `cat <<'EOF' | tee -a
+    crates/…/a.rs` and the guard waved the append through (2026-11-15 fleet
+    review). A heredoc body is elided by `_split_commands`, and scanning stops
+    at the first redirect token, so `tee -a f.rs <<'EOF'` names only `f.rs`."""
+    found = False
+    appending = True
+    paths = []
+    for segment in _split_commands(command):
+        try:
+            tokens = shlex.split(segment, posix=True)
+        except ValueError:
+            if re.search(r"(?:^|[\s/])tee\b", segment):
+                return True, False, None
+            continue
+        for index, tok in enumerate(tokens):
+            if tok.rsplit("/", 1)[-1] != "tee" or not _in_command_position(tokens, index):
+                continue
+            found = True
+            stage_appends, operands = _tee_stage_operands(tokens[index + 1:])
+            appending = appending and stage_appends
+            for operand in operands:
+                expanded = _expand_shell_operand(command, operand)
+                if expanded is None:
+                    return True, False, None
+                paths.extend(expanded)
+    return found, appending and found, paths
 
 
 def _resolved_expression(command, expr):
@@ -3511,6 +4653,18 @@ def _cd_directory(command, position, start=""):
     return directory
 
 
+def _common_cd_directory(command, positions, start=""):
+    """The directory every one of `positions` runs in (see `_cd_directory`),
+    or `start` when they disagree or there are none.
+
+    A write construct whose operands carry no position of their own (an
+    in-place `sed -i`, a `tee`) is rebased only when every occurrence of its
+    program runs in the SAME directory; otherwise the operands keep the reading
+    from the directory the command started in."""
+    directories = {_cd_directory(command, position, start) for position in positions}
+    return directories.pop() if len(directories) == 1 else start
+
+
 def _rebased_on_cd(command, position, paths, start=""):
     """`paths` with each relative entry joined onto the directory a preceding
     `cd` moved the shell to (see `_cd_directory`).
@@ -3638,7 +4792,7 @@ def _write_data_spans(command, lang="sh"):
     return write_construct_data_spans(command)
 
 
-def write_targets(command, start="", lang="sh"):
+def write_targets(command, start="", lang="sh", script_file=False):
     """Parse `command` for in-process file-write constructs. Relative targets
     are rebased onto the directory the command runs in — `start` (see
     `session_start_directory`) composed with any `cd` before the write.
@@ -3648,6 +4802,8 @@ def write_targets(command, start="", lang="sh"):
     interpreter runs (`script_run_write_targets`). Code is scanned for its own
     write constructs only — shell redirects and in-place `sed` are skipped,
     and the caller rebases the paths onto the interpreter's directory.
+    `script_file` marks shell text read from a script file rather than typed as
+    a command line; see `_has_inplace_editor`.
 
     Returns `(explicit, opaque, append_only)`: `explicit` lists the paths the
     command writes to — literal, or resolved from a variable bound to a
@@ -3664,7 +4820,29 @@ def write_targets(command, start="", lang="sh"):
     what the command did, so the distinction has to survive the parse instead
     of being discarded here. Mixed commands report False — of "this appends"
     and "this rewrites", the stronger claim is the true one."""
+    explicit, opaque, append_only, _ = _scan_writes(command, start, lang, script_file)
+    return explicit, opaque, append_only
+
+
+def append_targets(command, start="", lang="sh", script_file=False):
+    """The resolved paths `command` APPENDS to (`>>`, `tee -a`, `open(p, "a")`),
+    rebased exactly as `write_targets` rebases them.
+
+    `write_targets` folds a whole command into one `append_only` flag, so an
+    unrelated truncating write anywhere in it — VM-23 bca321fd's trailing
+    `> .codeyam/tmp/rt4.txt` — made `cat >> src/new.rs` read as "not an
+    append" and the untracked-append guard never judged it. This answers per
+    target instead. An unresolved append target is simply absent: the guard
+    built on it fails open, as before."""
+    return _scan_writes(command, start, lang, script_file)[3]
+
+
+def _scan_writes(command, start, lang, script_file):
+    """`write_targets`' triple plus the list of resolved paths written by an
+    appending construct. One scan serves both, so the two cannot disagree on
+    what a write construct is."""
     explicit = []
+    appended = []
     opaque = False
     appending = False
     truncating = False
@@ -3677,14 +4855,15 @@ def write_targets(command, start="", lang="sh"):
     code = lang in ("py", "js")
     data = _write_data_spans(command, lang)
 
-    def add(resolved, position):
+    def add(resolved, position, append=False):
         nonlocal opaque
         if resolved is None:
             opaque = True
-        elif code:
-            explicit.extend(resolved)
-        else:
-            explicit.extend(_rebased_on_cd(command, position, resolved, start))
+            return
+        paths = list(resolved) if code else _rebased_on_cd(command, position, resolved, start)
+        explicit.extend(paths)
+        if append:
+            appended.extend(paths)
 
     for match in _OPEN_CALL.finditer(command):
         if _in_spans(match.start(), data):
@@ -3699,7 +4878,7 @@ def write_targets(command, start="", lang="sh"):
             appending = True
         else:
             truncating = True
-        add(_resolved_expression(command, args[0]), match.start())
+        add(_resolved_expression(command, args[0]), match.start(), append="a" in mode)
 
     for pattern in (_WRITE_TEXT, _NODE_WRITE):
         for match in pattern.finditer(command):
@@ -3719,34 +4898,47 @@ def write_targets(command, start="", lang="sh"):
                 )
 
     if code:
-        return explicit, opaque, appending and not truncating
+        return explicit, opaque, appending and not truncating, appended
 
     for match in _SHELL_REDIRECT.finditer(command):
         if _in_spans(match.start(), data):
             continue
-        if match.group(0).startswith(">>"):
+        redirect_appends = match.group(0).startswith(">>")
+        if redirect_appends:
             appending = True
         else:
             truncating = True
-        add([match.group("path")], match.start())
+        add([match.group("path")], match.start(), append=redirect_appends)
 
-    found, paths = inplace_edit_targets(command)
+    found, paths = inplace_edit_targets(command, script_file)
     if found:
         truncating = True
-        # The operands carry no position, so they are rebased only when every
-        # in-place editor in the command runs in the SAME directory; otherwise
-        # they keep the reading from the directory the command started in.
-        directories = {
-            _cd_directory(command, m.start(), start)
-            for m in _INPLACE_PROGRAM.finditer(command)
-        }
-        directory = directories.pop() if len(directories) == 1 else start
+        directory = _common_cd_directory(
+            command, (m.start() for m in _INPLACE_PROGRAM.finditer(command)), start
+        )
         if paths is None:
             add(None, 0)
         else:
             explicit.extend(_join_onto(directory, paths))
 
-    return explicit, opaque, appending and not truncating
+    found, tee_appends, paths = tee_write_targets(command)
+    if found:
+        if tee_appends:
+            appending = True
+        else:
+            truncating = True
+        directory = _common_cd_directory(
+            command, (m.start() for m in re.finditer(r"\btee\b", command)), start
+        )
+        if paths is None:
+            add(None, 0)
+        else:
+            joined = _join_onto(directory, paths)
+            explicit.extend(joined)
+            if tee_appends:
+                appended.extend(joined)
+
+    return explicit, opaque, appending and not truncating, appended
 
 
 def _repo_relative(path, project_dir):
@@ -3777,14 +4969,22 @@ def eligible_pathspecs(paths, project_dir):
 
     Pure — no git, no filesystem. Split from `tracked_source_paths` so the
     normalize-and-filter half is testable without a git repository."""
+    # Agrees with `on_disk_source_paths`: an internal cache directory never
+    # holds authored source, so a `.codeyam/tmp` payload is no candidate.
+    return _eligible_paths(paths, project_dir, SOURCE_SUFFIXES, _INTERNAL_DIRS)
+
+
+def _eligible_paths(paths, project_dir, suffixes, excluded_dirs):
+    """The repo-relative, pathspec-safe subset of `paths` ending in one of
+    `suffixes` and outside every directory named in `excluded_dirs`,
+    de-duplicated and capped at `_MAX_PATH_CANDIDATES`. Pure — the shared core
+    of `eligible_pathspecs` and `eligible_json_pathspecs`."""
     candidates = []
     for path in paths:
         rel = _repo_relative(path, project_dir)
-        if not rel or not rel.lower().endswith(SOURCE_SUFFIXES):
+        if not rel or not rel.lower().endswith(suffixes):
             continue
-        # Agrees with `on_disk_source_paths`: an internal cache directory never
-        # holds authored source, so a `.codeyam/tmp` payload is no candidate.
-        if set(rel.split("/")[:-1]) & _INTERNAL_DIRS:
+        if set(rel.split("/")[:-1]) & excluded_dirs:
             continue
         if not _PATHSPEC_SAFE.match(rel) or rel in candidates:
             continue
@@ -3818,11 +5018,7 @@ def tracked_source_lookup(paths, project_dir):
         return [], "git ls-files"
     listed = _git_ls_files(candidates, project_dir)
     if listed is None:
-        return (
-            on_disk_source_paths(candidates, project_dir),
-            f"files on disk (git ls-files did not answer within "
-            f"{_GIT_LOOKUP_TIMEOUT_SECS}s, so existence stood in for tracked-ness)",
-        )
+        return on_disk_source_paths(candidates, project_dir), _DISK_FALLBACK_CONSULTED
     return listed, "git ls-files"
 
 
@@ -3831,6 +5027,13 @@ def tracked_source_lookup(paths, project_dir):
 # then proceeds unjudged; a git query allowed to consume the whole budget made
 # that the common failure under load instead of the rare one.
 _GIT_LOOKUP_TIMEOUT_SECS = 2
+
+# The evidence phrase for a tracked-ness verdict git could not give, shared by
+# `tracked_source_lookup` and `textual_json_rewrite_targets`.
+_DISK_FALLBACK_CONSULTED = (
+    f"files on disk (git ls-files did not answer within "
+    f"{_GIT_LOOKUP_TIMEOUT_SECS}s, so existence stood in for tracked-ness)"
+)
 
 
 def _git_ls_files(candidates, project_dir):
@@ -3954,9 +5157,10 @@ _UNREAD_SCRIPT_DIRS = frozenset(("node_modules", "target"))
 
 def script_run_write_targets(command, project_dir, start=""):
     """The write targets inside every script file `command` runs, one
-    `(script, explicit, opaque, append_only, mentions)` per script that has a
-    write construct. `explicit` and `mentions` are rebased onto the directory
-    the interpreter runs in — where `open('x.rs', 'w')` actually lands.
+    `(script, explicit, opaque, append_only, mentions, text)` per script that
+    has a write construct. `explicit` and `mentions` are rebased onto the
+    directory the interpreter runs in — where `open('x.rs', 'w')` actually
+    lands. `text` is the script as read (shell comments stripped).
 
     VM21 4405d5c1 wrote `split_list.py` to its scratchpad, with
     `open('/workspace/crates/app/src/mcp/tools.rs', 'w')` in it, then ran
@@ -3981,7 +5185,12 @@ def script_run_write_targets(command, project_dir, start=""):
         text = _read_run_script(on_disk, project_dir)
         if text is None:
             continue
-        explicit, opaque, append_only = write_targets(text, lang=lang)
+        if lang == "sh":
+            # A script FILE is scanned as a file: its comments are prose, and
+            # VM 15 08c64753's `# the previous push's run` and `<job>` made a
+            # harmless script read as an opaque write of every path it named.
+            text = _strip_shell_comments(text)
+        explicit, opaque, append_only = write_targets(text, lang=lang, script_file=True)
         if explicit or opaque:
             found.append((
                 path,
@@ -3989,8 +5198,38 @@ def script_run_write_targets(command, project_dir, start=""):
                 opaque,
                 append_only,
                 _join_onto(directory, _path_tokens(text)),
+                text,
             ))
     return found
+
+
+def _strip_shell_comments(text):
+    """`text` with every shell `#` comment removed up to its end of line. A `#`
+    opens a comment only at the start of a word and outside quotes, so `$#`,
+    `${#arr}`, `a#b` and `"# not a comment"` survive. Quote state carries across
+    lines, as the shell's does; a backslash escapes outside single quotes."""
+    out = []
+    quote = None
+    i = 0
+    n = len(text)
+    while i < n:
+        ch = text[i]
+        if quote is None and ch == "#" and (i == 0 or text[i - 1] in " \t\n;&|()"):
+            end = text.find("\n", i)
+            i = n if end == -1 else end
+            continue
+        if ch == "\\" and quote != "'":
+            out.append(text[i:i + 2])
+            i += 2
+            continue
+        if ch in "'\"":
+            if quote is None:
+                quote = ch
+            elif quote == ch:
+                quote = None
+        out.append(ch)
+        i += 1
+    return "".join(out)
 
 
 def _read_run_script(on_disk, project_dir):
@@ -4007,16 +5246,20 @@ def _read_run_script(on_disk, project_dir):
         if not os.path.isfile(on_disk) or os.path.getsize(on_disk) > _MAX_SCRIPT_BYTES:
             return None
         with open(on_disk, encoding="utf-8", errors="replace") as handle:
-            return handle.read()
+            text = handle.read()
     except OSError:
         return None
+    # A program executed by path may be a compiled binary, not a script.
+    return None if "\x00" in text else text
 
 
 # One place a write was found: the command's own text (`script == ""`) or a
 # script file it runs. `mentions` is filled only for an opaque write, whose
-# candidates are every path the source mentions rather than `explicit`.
+# candidates are every path the source mentions rather than `explicit`. `text`
+# is the program the write lives in, which the tracked-JSON check reads for a
+# textual transform (`textual_json_rewrite_targets`).
 _WriteSource = collections.namedtuple(
-    "_WriteSource", "explicit opaque append_only mentions script"
+    "_WriteSource", "explicit opaque append_only mentions script text", defaults=("",)
 )
 
 
@@ -4028,12 +5271,14 @@ def _rewrite_sources(command, project_dir, start=""):
     explicit, opaque, append_only = write_targets(command, start)
     if explicit or opaque:
         mentions = _join_onto(start, _path_tokens(command)) if opaque else []
-        sources.append(_WriteSource(explicit, opaque, append_only, mentions, ""))
-    for script, s_explicit, s_opaque, s_append, mentions in script_run_write_targets(
+        sources.append(_WriteSource(explicit, opaque, append_only, mentions, "", command))
+    for script, s_explicit, s_opaque, s_append, mentions, text in script_run_write_targets(
         command, project_dir, start
     ):
         sources.append(
-            _WriteSource(s_explicit, s_opaque, s_append, mentions if s_opaque else [], script)
+            _WriteSource(
+                s_explicit, s_opaque, s_append, mentions if s_opaque else [], script, text
+            )
         )
     return sources
 
@@ -4062,7 +5307,11 @@ def scripted_rewrite_details(command, project_dir, cwd=None):
         candidates.extend(source.mentions if source.opaque else source.explicit)
     tracked, consulted = tracked_source_lookup(candidates, project_dir)
     if not tracked:
-        return None, consulted, ""
+        textual, json_consulted = textual_json_rewrite_targets(command, sources, project_dir)
+        if not textual:
+            return None, consulted, ""
+        found, script = _textual_json_found(command, textual)
+        return found, json_consulted, script
     resolved = eligible_pathspecs([p for s in sources for p in s.explicit], project_dir)
     target = next((path for path in tracked if path in resolved), tracked[0])
     script = _script_carrying(sources, target, target in resolved, project_dir)
@@ -4070,6 +5319,267 @@ def scripted_rewrite_details(command, project_dir, cwd=None):
     stages = _split_commands(command)
     found = (target, _offending_stage(stages), len(stages), append_only, target not in resolved)
     return found, consulted, script
+
+
+def untracked_source_append_target(command, project_dir, cwd=None):
+    """The UNTRACKED source file `command` appends to when that file already
+    exists and sits beside tracked source of the same suffix, else None.
+
+    `scripted_rewrite_details` judges only tracked targets, so an append into
+    a file this cycle created was waved through. VM 7 f5258afc created a `.rs`
+    module, let a later `Write` drop its test module, and restored it with
+    `cat >> … <<'EOF'` — new code in a tracked source directory, which CLAUDE.md
+    treats as tracked source for the Edit-only rule. Only a RESOLVED append
+    target already on disk qualifies: creating a new file and writing to /tmp,
+    the scratchpad, or a directory with no tracked source of that suffix are
+    all unaffected. When git cannot answer, this answers None — the tracked
+    guard above is the fail-closed one; this widening fails open rather than
+    refuse on a guess.
+
+    Each append target is judged on its own (`append_targets`). Judging the
+    command whole let VM-23 bca321fd's `cat >> new.rs …; … > rt4.txt` through:
+    the unrelated log redirect made the command "not append-only". A script
+    file the command runs is still judged whole, by its own source verdict."""
+    start = session_start_directory(cwd, project_dir)
+    appended = []
+    for source in _rewrite_sources(command, project_dir, start):
+        if not source.script:
+            appended.extend(append_targets(command, start))
+        elif source.append_only and not source.opaque:
+            appended.extend(source.explicit)
+    candidates = eligible_pathspecs(appended, project_dir)
+    for path in on_disk_source_paths(candidates, project_dir):
+        if _untracked_beside_tracked(path, project_dir):
+            return path
+    return None
+
+
+def _untracked_beside_tracked(path, project_dir):
+    """True when git does not track the project-relative `path` but does track
+    a file of the same suffix in its directory. A repo-root file (no directory)
+    is never judged, and an unanswered `git ls-files` answers False — the
+    fail-open direction `untracked_source_append_target` documents."""
+    directory = os.path.dirname(path)
+    if not directory:
+        return False
+    suffix = os.path.splitext(path)[1]
+    listed = _git_ls_files([path, f":(glob){directory}/*{suffix}"], project_dir)
+    return bool(listed) and path not in listed
+
+
+# --- Per-harness edit vocabulary --------------------------------------------
+#
+# The scripted-rewrite refusals tell the agent what to do instead, and that
+# answer is a tool call. Claude Code's tool is `Edit` with `old_string` /
+# `new_string` / `replace_all`; Antigravity's is `edit_file` with `Target` /
+# `Replacement` and no replace-all. Naming Claude's parameters to a Gemini agent
+# hands it a recovery it cannot perform — on VM-2 (2026-11-26) one run was
+# refused ~15 times and followed each with a failed `edit_file`. The harness is
+# read from the payload's `harness` marker (the Antigravity shim stamps it);
+# Claude Code sends none, so an absent or unknown marker keeps Claude's wording.
+#
+#   tool    — how the recovery names the edit tool
+#   batch   — the answer to "batching is why I scripted it"
+#   anchor  — how to append: the tool's own parameter names
+#   replace — the replace-every-occurrence advice; a harness with no
+#             replace-all says "one edit per occurrence" instead
+_EDIT_VOCAB = {
+    "claude": {
+        "tool": "the Edit tool",
+        "batch": "several Edit calls in ONE message run in parallel",
+        "anchor": (
+            "`old_string` is that construct verbatim, `new_string` is that same "
+            "construct followed by the new content"
+        ),
+        "replace": "use Edit with `replace_all: true`",
+    },
+    "antigravity": {
+        "tool": "your file-edit tool (`edit_file`, with `Target` / `Replacement`)",
+        "batch": "make one `edit_file` call per change, several in one turn",
+        "anchor": (
+            "`Target` is that construct verbatim, `Replacement` is that same "
+            "construct followed by the new content"
+        ),
+        "replace": "make one `edit_file` call per occurrence",
+    },
+}
+
+
+def edit_vocab(harness):
+    """The `_EDIT_VOCAB` row for `harness` — Claude's when it is absent or
+    unknown, so a payload without a marker reads exactly as before. Pure."""
+    return _EDIT_VOCAB.get(harness or "claude", _EDIT_VOCAB["claude"])
+
+
+def untracked_source_append_refusal(path, harness=None):
+    """The `(reason, next_action)` pair for an `untracked_source_append_target`
+    match. Says why an untracked file is judged at all, so the refusal is not
+    read as the tracked check misfiring. `harness` picks the edit vocabulary
+    (`edit_vocab`). Pure."""
+    vocab = edit_vocab(harness)
+    return (
+        f"this command appends to `{path}`, an untracked source file beside "
+        f"tracked source of the same kind. Code written there is reviewed as "
+        f"source once staged, so the Edit-only rule covers it: an append's diff "
+        f"is computed at runtime, so the change never appears in the transcript "
+        f"a reviewer reads, and it bypasses the file-state tracking that lets "
+        f"Edit refuse a file that changed underneath it.",
+        f"use {vocab['tool']} anchored on the file's existing final construct: "
+        f"{vocab['anchor']} (Read the file first). Writing "
+        f"to /tmp or to the scratchpad is unaffected.",
+    )
+
+
+# --- Textual rewrites of tracked JSON --------------------------------------
+#
+# `.json` is outside `SOURCE_SUFFIXES` because rewriting JSON THROUGH A PARSER
+# is structurally sound. VM10 dbae0c51 rewrote the committed `testRunners` of
+# `.codeyam/editor.json` with `s.replace(old, new)` — no parser anywhere — and
+# every guard waved it through: this one for the suffix, the state-read guard
+# because it exempts `.codeyam/` writes. A text transform of JSON has every
+# defect the source rule names (wrong grammar, a runtime-computed diff, no
+# file-state tracking), so a tracked `.json` target is judged here when the
+# program transforms text and never parses.
+
+# String surgery in python/node: `.replace(` / `.replaceAll(`, `re.sub(` /
+# `re.subn(`. In-place `sed`/`perl` is detected by `_has_inplace_editor`.
+_TEXTUAL_TRANSFORM = re.compile(r"\.replace(?:All)?\s*\(|\bre\.subn?\s*\(")
+
+# Cache directories that never hold a reviewed `.json`. `.codeyam` is NOT here,
+# unlike `_INTERNAL_DIRS`: its tracked JSON is exactly what dbae0c51 rewrote.
+_UNJUDGED_JSON_DIRS = frozenset(("node_modules", ".git", "target"))
+
+
+def is_textual_json_transform(text):
+    """True when the program `text` edits by text surgery and never parses JSON.
+
+    A parse anywhere (`json.load(s)`, `JSON.parse`, `jq`) makes it the
+    sanctioned parse-and-dump shape, which stays allowed. A data heredoc body is
+    elided first, so a commit message quoting `.replace(` is not a transform.
+    The in-place check runs in its lenient `script_file` mode: its fail-closed
+    default reads any untokenizable command — an apostrophe in a python heredoc
+    — as `sed -i`, which would turn every `json.dumps` writer into a refusal."""
+    program = elide_heredoc_bodies(text)
+    if parses_json(program):
+        return False
+    return bool(_TEXTUAL_TRANSFORM.search(program)) or _has_inplace_editor(
+        program, script_file=True
+    )
+
+
+def eligible_json_pathspecs(paths, project_dir):
+    """The repo-relative, pathspec-safe `.json` subset of `paths` outside
+    `_UNJUDGED_JSON_DIRS`, de-duplicated and capped. Pure — the JSON twin of
+    `eligible_pathspecs`."""
+    return _eligible_paths(paths, project_dir, ".json", _UNJUDGED_JSON_DIRS)
+
+
+def _textual_json_found(command, textual):
+    """`(found, script)` for the first of `textual`'s `(path, script)` pairs,
+    `found` shaped as `scripted_rewrite_stage`'s tuple. A JSON target is never
+    append-only (the transform reads the file whole) and never inferred (only
+    resolved targets reach `textual`)."""
+    target, script = textual[0]
+    stages = _split_commands(command)
+    return (target, _offending_stage(stages), len(stages), False, False), script
+
+
+def textual_json_rewrite_targets(command, sources, project_dir):
+    """`(found, consulted)`: `[(path, script)]` for every git-tracked `.json`
+    file a source in `sources` writes by text surgery
+    (`is_textual_json_transform`), plus the phrase naming how tracked-ness was
+    decided — the same wording `tracked_source_lookup` uses. Only
+    RESOLVED write targets are judged: an opaque one would fall back to every
+    JSON path the program mentions, and a parse-free script that merely names
+    `.codeyam/editor.json` beside its real output is not rewriting it.
+
+    A write of the preview-origin keys is left to `preview_origin_hand_write_target`,
+    whose refusal names the one verb that performs both coupled writes.
+
+    When git cannot answer, existence on disk stands in for tracked-ness — the
+    fail-closed direction `tracked_source_lookup` takes.
+
+    A scenario file `register` wrote this session is judged too
+    (`_registered_scenario_files`): it is untracked only until the commit that
+    carries it. VM-4 12b0c76c `sed -i`'d one and went unrefused."""
+    consulted = "git ls-files"
+    if preview_origin_hand_write_target(command):
+        return [], consulted
+    found = []
+    for source in sources:
+        if not source.explicit or not is_textual_json_transform(source.text):
+            continue
+        candidates = eligible_json_pathspecs(source.explicit, project_dir)
+        if not candidates:
+            continue
+        listed = _git_ls_files(candidates, project_dir)
+        if listed is None:
+            listed = [p for p in candidates if os.path.isfile(os.path.join(project_dir, p))]
+            consulted = _DISK_FALLBACK_CONSULTED
+        else:
+            registered = _registered_scenario_files(
+                [p for p in candidates if p not in listed], project_dir
+            )
+            if registered:
+                listed = sorted(listed + registered)
+                consulted = _REGISTERED_SCENARIO_CONSULTED
+        found.extend((path, source.script) for path in listed)
+    return found, consulted
+
+
+# Where `register` writes scenario files. An untracked, non-ignored file here
+# is one the feature's commit will carry, not scratch output.
+_SCENARIOS_DIR = ".codeyam/scenarios/"
+
+# The evidence phrase when a judged target was a not-yet-committed scenario.
+_REGISTERED_SCENARIO_CONSULTED = (
+    "git ls-files, plus untracked non-ignored files under .codeyam/scenarios/ "
+    "(register wrote them and the commit carries them)"
+)
+
+
+def _registered_scenario_files(untracked, project_dir):
+    """The members of `untracked` (repo-relative, not listed by git) that sit
+    under `.codeyam/scenarios/`, exist on disk, and are not git-ignored.
+
+    Scoped to that one directory: the general untracked exemption (for /tmp,
+    the scratchpad, fresh generator output) is unchanged everywhere else. When
+    `git check-ignore` cannot answer, none count as ignored — the fail-closed
+    direction."""
+    present = [
+        p
+        for p in untracked
+        if p.startswith(_SCENARIOS_DIR) and os.path.isfile(os.path.join(project_dir, p))
+    ]
+    if not present:
+        return []
+    ignored = _git_ignored_paths(present, project_dir)
+    return [p for p in present if p not in ignored]
+
+
+def _git_ignored_paths(paths, project_dir):
+    """The set of `paths` (repo-relative) that `git check-ignore` reports as
+    ignored in `project_dir`. Empty when none are, and empty when git cannot
+    answer (not a repo, git missing, timeout) — callers treat an unanswered
+    path as NOT ignored, the fail-closed direction for a guard."""
+    if not paths:
+        return set()
+    try:
+        # `-z` is only accepted with `--stdin`; without it git refuses and the
+        # guard would silently treat every path as not ignored.
+        result = subprocess.run(
+            ["git", "check-ignore", "--stdin", "-z"],
+            cwd=project_dir,
+            input="\0".join(paths) + "\0",
+            capture_output=True,
+            text=True,
+            timeout=_GIT_LOOKUP_TIMEOUT_SECS,
+        )
+    except Exception:
+        return set()
+    if result.returncode != 0:
+        return set()
+    return {p for p in result.stdout.split("\0") if p}
 
 
 def scripted_source_rewrite_target(command, project_dir, cwd=None):
@@ -4090,7 +5600,9 @@ def scripted_source_rewrite_target(command, project_dir, cwd=None):
 # tracked file is tracked source in every way that matters, since a reviewer
 # reads it as a diff. So this WARNS rather than refuses: a generator that writes
 # fresh output beside its input has the same shape, and the hook cannot tell
-# the two apart.
+# the two apart. The one exception is a split carved out by line range or marker
+# search (`line_range_split`), which no generator does and which produced both
+# measured broken splits — that shape is refused.
 
 
 def is_split_destination(source, written):
@@ -4103,6 +5615,66 @@ def is_split_destination(source, written):
         return False
     parent = os.path.dirname(source)
     return written.startswith(f"{parent}/" if parent else f"{stem}/")
+
+
+def _has_brace_group(command):
+    """True when `command` holds a `{ …; }` group, whose shared redirect writes
+    what every member printed — so no member's output is its own."""
+    return any(
+        segment.strip()[:1] in ("{", "}")
+        for segment, _ in _split_commands_with_separators(command)
+    )
+
+
+def _nested_segments(command):
+    """The segments of `command` that run inside a `$( … )` / backtick capture
+    or a `( … )` subshell, whose output can feed a write in another statement
+    (`X=$(sed -n 1,9p a.rs); echo "$X" > b.rs`). A segment at the top level
+    prints to the terminal unless its own pipeline redirects."""
+    nested = []
+    depth, in_backtick = 0, False
+    for segment, separator in _split_commands_with_separators(command):
+        if depth > 0 or in_backtick:
+            nested.append(segment)
+        if separator == "(":
+            depth += 1
+        elif separator == ")":
+            depth = max(0, depth - 1)
+        elif separator == "`":
+            in_backtick = not in_backtick
+    return nested
+
+
+def terminal_only_paths(command, project_dir):
+    """The eligible paths `command` names ONLY in top-level pipelines that write
+    nothing, so their content cannot flow into a write — `sed -n 1,10p a.rs`
+    run as its own statement prints to the terminal. A path named inside a
+    capture or subshell (`_nested_segments`) is never quiet, and a `{ …; } > f`
+    group anywhere makes every path count (empty result).
+
+    A capture elsewhere in the command does not disqualify a top-level read.
+    VM 20 cfa9ac3d's `rustfmt highlight_due.rs post.rs` stood beside a `$( … )`
+    in another statement, and the whole command was judged a split of
+    `highlight_due.rs` because of it.
+
+    A path that appears in no shell pipeline at all — named inside an
+    interpreter heredoc body, which the splitter elides — is never returned:
+    that program may read it and write the new file in one process.
+
+    VM 19 1e3b8969 appended to a new `scenario_data_file.rs` with `cat >>` and,
+    as a separate statement, printed `sed -n 388,400p preview_kind.rs`; the
+    split guard refused a command that moved nothing."""
+    if _has_brace_group(command):
+        return set()
+    flowing, quiet = set(), set()
+    for segment in _nested_segments(command):
+        flowing.update(eligible_pathspecs(_path_tokens(segment), project_dir))
+    for stages in _pipelines(command):
+        text = " | ".join(stages)
+        explicit, opaque, _ = write_targets(text)
+        paths = eligible_pathspecs(_path_tokens(text), project_dir)
+        (flowing if explicit or opaque else quiet).update(paths)
+    return quiet - flowing
 
 
 def split_by_script_target(command, project_dir):
@@ -4121,10 +5693,11 @@ def split_by_script_target(command, project_dir):
     new_files = [path for path in written if path not in already_tracked]
     if not new_files:
         return None
+    terminal_only = terminal_only_paths(command, project_dir)
     mentioned = [
         path
         for path in eligible_pathspecs(_path_tokens(command), project_dir)
-        if path not in written
+        if path not in written and path not in terminal_only
     ]
     sources = tracked_source_paths(mentioned, project_dir)
     for new_file in new_files:
@@ -4141,7 +5714,7 @@ def split_by_script_notice(source, written):
         f"WARNING (split-by-script): this command reads the tracked source file "
         f"`{source}` and writes the new file `{written}` beside it, which is the "
         f"shape of splitting a file by script. Content moved out of a tracked file "
-        f"counts as tracked source for CLAUDE.md's Edit-tool rule, even though the "
+        f"counts as tracked source for this project's Edit-tool rule, even though the "
         f"new file stays untracked until it is staged. A script's diff is computed "
         f"at runtime, so a reviewer never sees what moved. And a script that counts "
         f"braces or function ends parses the language with the wrong grammar: an "
@@ -4151,6 +5724,159 @@ def split_by_script_notice(source, written):
         f"`{cli_command()} editor rename-symbol` renames an identifier across "
         f"source, glossary and registry. This command is NOT blocked: if it is a "
         f"generator writing fresh output, carry on."
+    )
+
+
+# The `split-by-script` shapes that are REFUSED rather than warned about: the
+# command carves the new file out of the source by line number or by a marker
+# search. Both broken splits measured (an awk that cut a function in half, a
+# python marker search that "matched in the wrong place") had this shape, and a
+# generator writing fresh output never does. Every other match stays a warning.
+_LINE_RANGE_SPLIT_SHAPES = (
+    # python: `lines = f.readlines()` / `.splitlines()` / `.split('\n')`, then a
+    # slice such as `L[316:443]` or `lines[start:end]`.
+    (
+        re.compile(r"\.(?:readlines|splitlines)\(|\.split\(\s*['\"]\\n['\"]\s*\)"),
+        re.compile(r"\[[^\[\]\n]*:[^\[\]\n]*\]"),
+        "a python line slice",
+    ),
+    # `sed -n '120,240p'`, `sed -n '/^fn a/,/^}/p'`
+    (
+        re.compile(
+            r"\bsed\b[^|;&\n]*['\"]?(?:\d+|/[^/\n]+/)\s*,\s*(?:\d+|\$|/[^/\n]+/)\s*p"
+        ),
+        None,
+        "a `sed` line range",
+    ),
+    # `awk 'NR>=120 && NR<=240'`
+    (re.compile(r"\bawk\b[^\n]*\bNR\s*(?:[<>]=?|==)\s*\d+"), None, "an `awk` NR range"),
+)
+
+# `head -n 240 src | tail -n +120 > new`. Judged per pipeline, unlike the shapes
+# above (see `_pipeline_carves_by_line_count`).
+_HEAD_TAIL_LINE_COUNT = re.compile(
+    r"\b(?:head|tail)\s+(?:-n\s*\+?\d+|-\+?\d+|--lines(?:=|\s+)\+?\d+)"
+)
+
+
+def _pipeline_carves_by_line_count(command, split=None, project_dir=None):
+    """True when ONE pipeline of `command` holds a `head`/`tail` line count and
+    redirects into a file. Given `split` — `(source, written)` from
+    `split_by_script_target` — that same pipeline must also name `source` (as an
+    argument, or behind `cat`/`<`) and write `written`. Pure.
+
+    A head/tail count is the most common output filter there is: VM 20
+    cfa9ac3d's `refresh-tests … | tail -60` and VM 29 a3c90d29's
+    `grep -n … units.rs | head -3` each carved nothing, but matching the count
+    anywhere in the command called both a split "by a head/tail line count"."""
+    for stages in _pipelines(command):
+        text = " | ".join(stages)
+        if not _HEAD_TAIL_LINE_COUNT.search(text):
+            continue
+        explicit, _, _ = write_targets(text)
+        if not explicit:
+            continue
+        if split is None:
+            return True
+        source, written = split
+        if written in eligible_pathspecs(explicit, project_dir) and source in eligible_pathspecs(
+            _path_tokens(text), project_dir
+        ):
+            return True
+    return False
+
+
+def line_range_split(command, split=None, project_dir=None):
+    """A short phrase naming the line-range or marker-search shape `command`
+    uses to carve out a file, else None. Pure.
+
+    Judged only alongside `split_by_script_target`, which has already proven
+    the command reads a tracked source and writes a new sibling of it; pass its
+    `split` (and `project_dir`) so a head/tail count is credited only to the
+    pipeline that carries that move."""
+    for primary, secondary, label in _LINE_RANGE_SPLIT_SHAPES:
+        if primary.search(command) and (secondary is None or secondary.search(command)):
+            return label
+    if _pipeline_carves_by_line_count(command, split, project_dir):
+        return "a `head`/`tail` line count"
+    return None
+
+
+def line_range_split_refusal(source, written, shape):
+    """The `(reason, next_action, evidence)` triple for a split done by line
+    range. Pure."""
+    return (
+        f"this command reads the tracked source file `{source}` and writes the new "
+        f"file `{written}` beside it by {shape}, which is splitting a file by "
+        f"script. A line count or a marker search parses the language with the "
+        f"wrong grammar: one such split cut a function in half, another matched "
+        f"its markers in the wrong place. Content moved out of a tracked file "
+        f"counts as tracked source for this project's Edit-tool rule, even though "
+        f"the new file stays untracked until it is staged.",
+        f"create `{written}` with Write holding the moved items verbatim, then "
+        f"delete them from `{source}` with Edit (several Edits in one message run "
+        f"in parallel), then fix the imports the move breaks.",
+        f"`{source}` is git-tracked; `{written}` is an untracked write target at "
+        f"its split destination; carved out by {shape}",
+    )
+
+
+def recent_scripted_refusal_age(project_dir, rel_path, now=None):
+    """Seconds since the newest `scripted-rewrite` refusal that protected
+    `rel_path`, when it is younger than `_REPEAT_WINDOW_SEC`, else None.
+
+    Reads the same log `_record_refusal` writes; an entry with no `path` (one
+    written before paths were recorded) never matches. Best-effort: an
+    unreadable log reads as no refusal."""
+    now = time.time() if now is None else now
+    entries, _ = _load_refusal_log(os.path.join(project_dir, _REFUSAL_LOG), now)
+    ages = [
+        now - e["at"]
+        for e in entries
+        if e.get("path") == rel_path
+        and str(e.get("fingerprint", "")).startswith("scripted-rewrite\x00")
+    ]
+    return min(ages) if ages else None
+
+
+def write_after_scripted_refusal_target(tool_input, project_dir):
+    """`(rel_path, age_secs)` when this Write replaces an existing tracked file
+    whose scripted rewrite was refused within `_REPEAT_WINDOW_SEC`, else None.
+
+    A path outside the project, a file that does not exist yet (a new file is
+    the split recipe, not a substitute for Edit), or an untracked file never
+    match."""
+    rel = _repo_relative(tool_input.get("file_path", ""), project_dir)
+    if not rel:
+        return None
+    age = recent_scripted_refusal_age(project_dir, rel)
+    if age is None or not os.path.isfile(os.path.join(project_dir, rel)):
+        return None
+    if not tracked_source_paths([rel], project_dir):
+        return None
+    return rel, age
+
+
+def write_after_scripted_refusal_notice(rel_path, age_secs, harness=None):
+    """The notice for a whole-file Write over a tracked file shortly after a
+    scripted rewrite of that same file was refused. `harness` picks the edit
+    vocabulary (`edit_vocab`). Pure.
+
+    A notice, not a block: a whole-file Write is sometimes right (a generated
+    file, a rewrite the user asked for). But every measured case came minutes
+    after the refusal on the same path — the agent swapping one way around the
+    Edit rule for another."""
+    vocab = edit_vocab(harness)
+    minutes = round(age_secs / 60)
+    when = "under a minute ago" if minutes < 1 else f"about {minutes} minute(s) ago"
+    return (
+        f"NOTICE (write-after-scripted-refusal): a scripted rewrite of `{rel_path}` "
+        f"was refused {when}, and this Write replaces the "
+        f"whole tracked file. A whole-file Write shows the reviewer no old/new text, "
+        f"which is what the refusal protected. The move the refusal named is "
+        f"{vocab['tool']}: {vocab['batch']}, and for a true replace-everywhere "
+        f"{vocab['replace']}. If a full rewrite is genuinely intended (the user "
+        f"asked for one, or the file is generated), carry on."
     )
 
 
@@ -4424,7 +6150,7 @@ def _prefix_trap_lead(command):
     )
 
 
-def _inferred_target_refusal(path, append_only, command=""):
+def _inferred_target_refusal(path, append_only, command="", harness=None):
     """The `(reason, next_action)` pair when the write's destination could not
     be resolved and `path` is only a tracked file the command MENTIONS.
 
@@ -4438,6 +6164,7 @@ def _inferred_target_refusal(path, append_only, command=""):
     did not resolve, so the reason leads with it and the corrected form."""
     construct = "an append" if append_only else "a scripted write"
     prefix = _prefix_trap_lead(command)
+    vocab = edit_vocab(harness)
     return (
         f"{prefix}this command performs {construct} whose destination could not be "
         f"resolved statically, and `{path}` is a tracked source file the command "
@@ -4450,18 +6177,20 @@ def _inferred_target_refusal(path, append_only, command=""):
         f"`open(p, \"w\")`, or `F=path; python3 - \"$F\"` (a separate "
         f"assignment, not a `F=path python3 …` prefix) reading "
         f"`sys.argv[1]` — and the hook judges that path instead of every path the "
-        f"command mentions. If it IS tracked source, use the Edit tool; several "
-        f"Edit calls in ONE message run in parallel, and `replace_all: true` covers "
-        f"a replace-every-occurrence pass.",
+        f"command mentions. If it IS tracked source, use {vocab['tool']}; "
+        f"{vocab['batch']}, and for a replace-every-occurrence pass "
+        f"{vocab['replace']}.",
     )
 
 
-def _script_run_refusal(path, append_only, target_inferred, script, command=""):
+def _script_run_refusal(path, append_only, target_inferred, script, command="", harness=None):
     """`scripted_rewrite_refusal` for a write found inside the script file
     `script` rather than in the command. Its first sentence — the claim about
     what THIS command does — is replaced with one about running the script; the
     explanation and the recovery are the command-text variant's, unchanged."""
-    reason, next_action = scripted_rewrite_refusal(path, append_only, target_inferred)
+    reason, next_action = scripted_rewrite_refusal(
+        path, append_only, target_inferred, harness=harness
+    )
     lead = _prefix_trap_lead(command) if target_inferred else ""
     if target_inferred:
         construct = "an append" if append_only else "a scripted write"
@@ -4481,7 +6210,9 @@ def _script_run_refusal(path, append_only, target_inferred, script, command=""):
     )
 
 
-def scripted_rewrite_refusal(path, append_only=False, target_inferred=False, script="", command=""):
+def scripted_rewrite_refusal(
+    path, append_only=False, target_inferred=False, script="", command="", harness=None
+):
     """The `(reason, next_action)` pair for a refused scripted write. Names the
     path that matched and the sanctioned alternatives — batching is the reason
     agents reach for a script, so the refusal has to answer it.
@@ -4505,11 +6236,22 @@ def scripted_rewrite_refusal(path, append_only=False, target_inferred=False, scr
     reason says what running it would do.
 
     `command`, when given, is the Bash command refused; an inferred target's
-    reason then names a prefix-assignment binding that left it unresolved."""
+    reason then names a prefix-assignment binding that left it unresolved.
+
+    A `.json` path reaches here only through `textual_json_rewrite_targets` —
+    the suffix is outside `SOURCE_SUFFIXES` — so it gets its own wording.
+
+    `harness` (the payload's `harness` marker) picks the edit tool the recovery
+    names — see `edit_vocab`; absent, the wording is Claude Code's."""
+    if path.lower().endswith(".json"):
+        return textual_json_rewrite_refusal(path, script, harness)
     if script:
-        return _script_run_refusal(path, append_only, target_inferred, script, command)
+        return _script_run_refusal(
+            path, append_only, target_inferred, script, command, harness
+        )
     if target_inferred:
-        return _inferred_target_refusal(path, append_only, command)
+        return _inferred_target_refusal(path, append_only, command, harness)
+    vocab = edit_vocab(harness)
     if append_only:
         return (
             f"this command appends to the tracked source file `{path}`. "
@@ -4517,10 +6259,9 @@ def scripted_rewrite_refusal(path, append_only=False, target_inferred=False, scr
             f"the change never appears in the transcript a reviewer reads; and "
             f"it bypasses the file-state tracking that lets Edit refuse a file "
             f"that changed underneath it.",
-            f"use the Edit tool anchored on the file's existing final construct: "
-            f"`old_string` is that construct verbatim, `new_string` is that same "
-            f"construct followed by the new content. Batching is not a reason to "
-            f"script — several Edit calls in ONE message run in parallel. Writing "
+            f"use {vocab['tool']} anchored on the file's existing final construct: "
+            f"{vocab['anchor']}. Batching is not a reason to "
+            f"script — {vocab['batch']}. Writing "
             f"to an untracked file, to /tmp, or to the scratchpad is unaffected.",
         )
     return (
@@ -4531,13 +6272,626 @@ def scripted_rewrite_refusal(path, append_only=False, target_inferred=False, scr
         f"grammar and self-matches the code it just generated; and it bypasses the "
         f"file-state tracking that lets Edit refuse a file that changed underneath "
         f"it.",
-        f"use the Edit tool. Batching is not a reason to script — "
-        f"several Edit calls in ONE message run in parallel. For a genuine "
-        f"replace-every-occurrence pass use Edit with `replace_all: true`; to rename "
+        f"use {vocab['tool']}. Batching is not a reason to script — "
+        f"{vocab['batch']}. For a genuine "
+        f"replace-every-occurrence pass {vocab['replace']}; to rename "
         f"an identifier across source + glossary + registry run "
         f"`{cli_command()} editor rename-symbol`. Writing to an untracked file, to "
         f"/tmp, or to the scratchpad is unaffected.",
     )
+
+
+def textual_json_rewrite_refusal(path, script="", harness=None):
+    """The `(reason, next_action)` pair for a text-surgery rewrite of the
+    tracked JSON file `path`. Says why parse-and-dump is still fine, so the
+    refusal is not read as "JSON may never be scripted"; for
+    `.codeyam/editor.json` it names the editor's own writers, because a
+    `testRunners` command or a per-machine override is what dbae0c51 was
+    actually changing. `harness` picks the edit vocabulary (`edit_vocab`)."""
+    vocab = edit_vocab(harness)
+    actor = f"running `{script}`" if script else "this command"
+    reason = (
+        f"{actor} rewrites the tracked JSON file `{path}` by text surgery "
+        f"(`.replace(`, `re.sub(`, `sed -i`/`perl -pi`) without ever parsing it. "
+        f"That edits JSON with the wrong grammar, computes its diff at runtime so "
+        f"the change never appears in the transcript a reviewer reads, and "
+        f"bypasses the file-state tracking that lets Edit refuse a file that "
+        f"changed underneath it. Rewriting JSON THROUGH a parser (load, change, "
+        f"dump) is the sanctioned shape and is not refused."
+    )
+    if path == ".codeyam/editor.json" or path.endswith("/.codeyam/editor.json"):
+        cli = cli_command()
+        next_action = (
+            f"for a `testRunners` entry run `{cli} editor configure-test-runner "
+            f"'<json>'`; for a per-machine change run `{cli} editor "
+            f"config-override <path> <value>` (it writes `editor.local.json`); "
+            f"otherwise use {vocab['tool']} — {vocab['batch']}."
+        )
+    else:
+        next_action = (
+            f"use {vocab['tool']} — {vocab['batch']}, and for a "
+            f"replace-every-occurrence pass {vocab['replace']} — or "
+            f"rewrite it through a parser: load the JSON, change the value, dump it."
+        )
+    return reason, next_action
+
+
+# --- Edits that would leave the editor config unparseable --------------------
+#
+# The textual-rewrite guard above judges HOW a file is changed; this one judges
+# WHAT the change leaves behind. On VM-3 an Antigravity agent edited
+# `.codeyam/editor.json` ~89 times with its Replace tool and one of those edits
+# dropped the final `}`; every later CLI call and the broker failed on a file
+# nothing had checked. Edit/Write are the sanctioned tools, so the refusal is
+# not of the tool but of the result: the post-edit text is computed from the
+# current file and refused only when `json.loads` rejects it. The step hook's
+# PostToolUse backstop keeps its own copy of the file list: each hook is a
+# self-contained script, so a shared module would be one more file every
+# installer and copy-drift check must ship before either hook can import.
+_EDITOR_CONFIG_FILES = (".codeyam/editor.json", ".codeyam/editor.local.json")
+
+
+def editor_config_rel(project_dir, file_path):
+    """The project-relative editor config path `file_path` names, or None.
+    A relative `file_path` resolves against `project_dir`. Pure."""
+    if not isinstance(file_path, str) or not file_path:
+        return None
+    if not os.path.isabs(file_path):
+        file_path = os.path.join(project_dir, file_path)
+    rel = os.path.relpath(os.path.normpath(file_path), os.path.normpath(project_dir))
+    rel = rel.replace(os.sep, "/")
+    return rel if rel in _EDITOR_CONFIG_FILES else None
+
+
+def edited_text(current, tool_name, tool_input):
+    """The text a Write/Edit/MultiEdit call would leave, applied to `current`,
+    or None when it cannot be computed — an anchor missing from the file, or a
+    payload shape this does not know. None is never a refusal: the tool itself
+    rejects a missing anchor, and the PostToolUse backstop sees what it wrote.
+    Edit replaces the first occurrence unless `replace_all`, as the tool does
+    (a non-unique anchor is the tool's own refusal). Pure."""
+    if tool_name == "Write":
+        content = tool_input.get("content")
+        return content if isinstance(content, str) else None
+    if current is None:
+        return None
+    edits = tool_input.get("edits") if tool_name == "MultiEdit" else [tool_input]
+    if not isinstance(edits, list) or not edits:
+        return None
+    text = current
+    for edit in edits:
+        if not isinstance(edit, dict):
+            return None
+        old, new = edit.get("old_string"), edit.get("new_string")
+        if not isinstance(old, str) or not isinstance(new, str) or not old or old not in text:
+            return None
+        text = text.replace(old, new) if edit.get("replace_all") else text.replace(old, new, 1)
+    return text
+
+
+def json_parse_error(text):
+    """`(error, line_text)` when `json.loads(text)` fails, else None.
+    `line_text` is the line the parser stopped on, stripped — "" when the
+    position is past the last line (a truncated file). Pure."""
+    try:
+        json.loads(text)
+    except ValueError as error:
+        lines = text.splitlines()
+        lineno = getattr(error, "lineno", 0)
+        line_text = lines[lineno - 1].strip() if 0 < lineno <= len(lines) else ""
+        return error, line_text
+    return None
+
+
+def describe_json_error(error):
+    """`"<msg> at line L column C"` for a `json.JSONDecodeError`, or just the
+    message for any other error (a `UnicodeDecodeError` has no position). Pure."""
+    msg = getattr(error, "msg", None) or str(error)
+    if hasattr(error, "lineno") and hasattr(error, "colno"):
+        return f"{msg} at line {error.lineno} column {error.colno}"
+    return msg
+
+
+def editor_config_edit_parse_error(project_dir, tool_name, tool_input):
+    """`(rel_path, error, line_text)` when this Write/Edit/MultiEdit of an
+    editor config file would leave text `json.loads` rejects, else None.
+    Reads the current file for an Edit; an unreadable one is not judged."""
+    if tool_name not in ("Write", "Edit", "MultiEdit"):
+        return None
+    rel = editor_config_rel(project_dir, tool_input.get("file_path"))
+    if rel is None:
+        return None
+    current = None
+    if tool_name != "Write":
+        try:
+            with open(os.path.join(project_dir, rel), encoding="utf-8") as f:
+                current = f.read()
+        except (OSError, UnicodeDecodeError):
+            return None
+    text = edited_text(current, tool_name, tool_input)
+    found = json_parse_error(text) if text is not None else None
+    if found is None:
+        return None
+    error, line_text = found
+    return rel, error, line_text
+
+
+def _without_glossary_skip(doc):
+    """`doc` with `audit.glossarySkip` removed — and an `audit` block left
+    empty by that removal dropped too, since the editor's writer drops a table
+    it empties. A non-object `doc` or `audit` is returned unchanged. Pure."""
+    if not isinstance(doc, dict):
+        return doc
+    audit = doc.get("audit")
+    if not isinstance(audit, dict) or "glossarySkip" not in audit:
+        return doc
+    rest = {k: v for k, v in audit.items() if k != "glossarySkip"}
+    out = {k: v for k, v in doc.items() if k != "audit"}
+    if rest:
+        out["audit"] = rest
+    return out
+
+
+def glossary_skip_hand_edit(project_dir, tool_name, tool_input):
+    """True when this Write/Edit/MultiEdit of `.codeyam/editor.json` changes
+    `audit.glossarySkip` and nothing else. A hand edit breaks editor.json's
+    write-record chain, so `commit-state` holds the whole file — the cycle's
+    own `glossary-skip-add` rows included — out of the feature commit as an
+    outside edit; every skip-list change has an exact CLI equivalent. Compares
+    PARSED documents, so an edit that also changes another key (many have no
+    writer command) is not judged here, and an unparseable result is left to
+    the `editor-json-would-not-parse` guard. The skip list lives only in
+    `editor.json`, never `editor.local.json`."""
+    if tool_name not in ("Write", "Edit", "MultiEdit"):
+        return False
+    if editor_config_rel(project_dir, tool_input.get("file_path")) != ".codeyam/editor.json":
+        return False
+    try:
+        with open(os.path.join(project_dir, ".codeyam", "editor.json"), encoding="utf-8") as f:
+            current = f.read()
+    except (OSError, UnicodeDecodeError):
+        return False
+    text = edited_text(current, tool_name, tool_input)
+    if text is None:
+        return False
+    try:
+        before, after = json.loads(current), json.loads(text)
+    except ValueError:
+        return False
+    return before != after and _without_glossary_skip(before) == _without_glossary_skip(after)
+
+
+def glossary_skip_hand_edit_refusal(tool_name):
+    """The `(reason, next_action)` for a skip-list-only hand edit of
+    `editor.json`. Pure."""
+    cli = cli_command()
+    reason = (
+        f"this {tool_name} changes only `audit.glossarySkip` in `.codeyam/editor.json`. "
+        f"A hand edit breaks the file's write record, so `commit-state` holds the "
+        f"WHOLE file — this cycle's own skip-adds included — out of the feature "
+        f"commit as an edit made outside the editor (the VM-3 incident)."
+    )
+    next_action = (
+        f"use the editor's writers: `{cli} editor glossary-skip-remove --missing-files` "
+        f"drops every row whose file is gone; `{cli} editor glossary-skip-remove "
+        f"--file <f> --name <n>` drops one row; `{cli} editor glossary-skip-add "
+        f"--file <f> --name <n> --reason <r>` adds one (remove then add to change a reason)."
+    )
+    return reason, next_action
+
+
+# A plan's `## Acceptance Values` table is the numbers the cycle's tests must
+# pin, and the review gate checks the tests against it. On a client's
+# unattended physics build the tests drifted to match code that was 2.5% off;
+# the same drift is one Edit away on the table itself, which would turn the
+# gate into a rubber stamp. Only `required` rows block a build, so only they
+# are protected: once a cycle starts BUILDING a plan, an agent edit that moves
+# a `required` row's value or bound, loosens its tolerance, lowers its level,
+# or deletes it is refused. Everything else passes — formatting, `target` /
+# `advisory` rows, raising a level — and any edit at or before Confirm Plan,
+# when no code exists yet to drift toward. When a `required` value truly cannot
+# be met, the agent asks the user about the requirement (measured vs planned),
+# never hands them the edit to make.
+_ACCEPTANCE_HEADING = "## acceptance values"
+
+# Workflow slugs at or before the plan's Confirm step.
+_ACCEPTANCE_PRE_BUILD_SLUGS = frozenset(
+    (
+        "assist-triage",
+        "ui-plan",
+        "backend-plan",
+        "explore",
+        "ui-confirm-plan",
+        "backend-confirm-plan",
+    )
+)
+
+# Mirrors `Bound::SPELLINGS` in plan_acceptance_values.rs, longest first.
+_ACCEPTANCE_BOUNDS = (("<=", "le"), (">=", "ge"), ("≤", "le"), ("≥", "ge"), ("<", "lt"), (">", "gt"))
+_ACCEPTANCE_NO_TOLERANCE = frozenset(("", "-", "—", "exact", "n/a", "none"))
+# Mirrors `Level` in plan_acceptance_values.rs: rank orders "lowering".
+_ACCEPTANCE_LEVELS = {"advisory": 0, "target": 1, "required": 2}
+
+
+def _acceptance_level(cell):
+    """The rank of a Level cell (empty → target), or None for an unknown word."""
+    word = cell.strip().lower()
+    return _ACCEPTANCE_LEVELS["target"] if word in ("", "-", "—") else _ACCEPTANCE_LEVELS.get(word)
+
+
+def _acceptance_number(text):
+    """The leading number of `text`, as the Rust `parse_number` reads it
+    (`10 s` → 10.0, `−9.81` → -9.81); None when it does not start with one."""
+    match = re.match(r"[0-9.eE+\-_]+", text.strip().replace("−", "-"))
+    if not match:
+        return None
+    try:
+        value = float(match.group(0).replace("_", ""))
+    except ValueError:
+        return None
+    return value if value == value and abs(value) != float("inf") else None
+
+
+def _acceptance_tolerance(text):
+    """`("abs", v)` / `("rel", fraction)`, or `("raw", text)` when unreadable.
+    A leading bound (`≤ 0.001`) reads as the same absolute width."""
+    body = text.strip()
+    for spelling, _ in _ACCEPTANCE_BOUNDS:
+        if body.startswith(spelling):
+            body = body[len(spelling):].strip()
+            break
+    body = body.lstrip("±")
+    if body.startswith("+/-"):
+        body = body[3:]
+    body = body.strip()
+    relative = body.endswith("%")
+    value = _acceptance_number(body[:-1] if relative else body)
+    if value is None:
+        return ("raw", text.strip())
+    return ("rel", value / 100.0) if relative else ("abs", value)
+
+
+def _acceptance_row(cells, columns, raw):
+    """One data row as `(test, expected, tolerance, bound, level)`, or
+    `("raw", row)` when the Rust parser would call it malformed (mid-build
+    such a row is advisory, so it is never protected)."""
+    test_i, expected_i, tolerance_i, level_i = columns
+
+    def cell(i):
+        return cells[i] if i is not None and i < len(cells) else ""
+
+    level = _acceptance_level(cell(level_i))
+    if level is None:
+        return ("raw", raw)
+    test = cell(test_i)
+    while test.endswith("()"):
+        test = test[:-2]
+    test = test.strip()
+    expected = cell(expected_i)
+    inline = None
+    for marker in ("±", "+/-"):
+        if marker in expected:
+            expected, inline = (p.strip() for p in expected.split(marker, 1))
+            break
+    expected = expected.strip()
+    bound = None
+    for spelling, name in _ACCEPTANCE_BOUNDS:
+        if expected.startswith(spelling):
+            bound, expected = name, expected[len(spelling):].strip()
+            break
+    number = _acceptance_number(expected)
+    if not test or number is None:
+        return ("raw", raw)
+    tolerance_text = cell(tolerance_i)
+    if tolerance_text.lower() in _ACCEPTANCE_NO_TOLERANCE:
+        tolerance_text = inline
+    tolerance = _acceptance_tolerance(tolerance_text) if tolerance_text is not None else None
+    return (test, number, tolerance, bound, level)
+
+
+def acceptance_rows(section):
+    """The parsed rows of an acceptance section: one tuple per data row (see
+    `_acceptance_row`). A header without Test/Expected reads as one raw row.
+    A small mirror of `parse_acceptance_values`. Pure."""
+    rows = []
+    columns = None
+    for line in (section or "").splitlines()[1:]:
+        trimmed = line.strip()
+        if not trimmed.startswith("|"):
+            continue
+        cells = [c.replace("`", "").strip() for c in trimmed.strip("|").split("|")]
+        if all(c.strip(":") and set(c.strip(":")) == {"-"} for c in cells):
+            continue
+        if columns is None:
+            lower = [c.lower() for c in cells]
+            if "test" not in lower or "expected" not in lower:
+                return [("raw", trimmed)]
+            tolerance = lower.index("tolerance") if "tolerance" in lower else None
+            level = lower.index("level") if "level" in lower else None
+            columns = (lower.index("test"), lower.index("expected"), tolerance, level)
+            continue
+        rows.append(_acceptance_row(cells, columns, trimmed))
+    return rows
+
+
+def _acceptance_width(tolerance, expected):
+    """A tolerance as an absolute width: exact is 0, unreadable is loosest."""
+    if tolerance is None:
+        return 0.0
+    kind, value = tolerance
+    if kind == "abs":
+        return value
+    if kind == "rel":
+        return value * abs(expected)
+    return float("inf")
+
+
+def _required_row_kept(row, after_rows):
+    """True when `after_rows` holds a row for `row`'s test that is still
+    `required`, with the same expected value and bound and a tolerance no
+    looser. A tighter tolerance passes."""
+    test, expected, tolerance, bound, _level = row
+    width = _acceptance_width(tolerance, expected)
+    return any(
+        len(other) == 5
+        and other[0] == test
+        and other[1] == expected
+        and other[3] == bound
+        and other[4] == _ACCEPTANCE_LEVELS["required"]
+        and _acceptance_width(other[2], other[1]) <= width
+        for other in after_rows
+    )
+
+
+def acceptance_required_rows_preserved(before, after, approvals=()):
+    """True when every `required` row of section `before` survives in section
+    `after` (see `_required_row_kept`), or changes exactly as one of
+    `approvals` — the user's recorded answers — allows (see
+    `_acceptance_change_approved`). Rows below `required`, unparseable rows,
+    formatting and added rows are not judged. Pure."""
+    after_rows = acceptance_rows(after)
+    return all(
+        _required_row_kept(row, after_rows)
+        or any(_acceptance_change_approved(a, row, after_rows) for a in approvals)
+        for row in acceptance_rows(before)
+        if len(row) == 5 and row[4] == _ACCEPTANCE_LEVELS["required"]
+    )
+
+
+# Where `acceptance-row-approval --record-answer` (the question hook's
+# observer, fed only by a human answer) records the user's choice.
+_ACCEPTANCE_APPROVALS_LOG = ".codeyam/logs/acceptance-row-approvals.jsonl"
+_ACCEPTANCE_APPROVAL_VERB = re.compile(r"\beditor\s+acceptance-row-approval\b")
+
+
+def acceptance_row_approvals(project_dir, selected_plan):
+    """The recorded approvals for `selected_plan`, oldest first. A missing log
+    or a malformed line is skipped, never an error."""
+    try:
+        with open(os.path.join(project_dir, _ACCEPTANCE_APPROVALS_LOG), encoding="utf-8") as f:
+            lines = f.read().splitlines()
+    except (OSError, UnicodeDecodeError):
+        return []
+    approvals = []
+    for line in lines:
+        try:
+            entry = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(entry, dict) and entry.get("plan") == selected_plan:
+            approvals.append(entry)
+    return approvals
+
+
+_QUESTION_COPY_LOG = ".codeyam/logs/question-copy.jsonl"
+
+
+def unrecorded_acceptance_answer(project_dir, selected_plan, approvals):
+    """The Test of a `required` row whose `acceptance-row-question` the user
+    answered (per the question log) without that answer reaching the
+    recorder, else None.
+
+    An answer that is not "Keep working toward …", or that was logged with no
+    answer at all, should have produced an approval for that plan and Test; its
+    absence means the harness's answer never reached the recorder (Antigravity,
+    2026-12-08) — a defect to report, not something more asking can fix."""
+    prefix = f"The plan `{selected_plan}` requires `"
+    recorded = {a.get("test") for a in approvals}
+    try:
+        with open(os.path.join(project_dir, _QUESTION_COPY_LOG), encoding="utf-8") as f:
+            lines = f.read().splitlines()
+    except (OSError, UnicodeDecodeError):
+        return None
+    for line in reversed(lines):
+        try:
+            entry = json.loads(line)
+        except ValueError:
+            continue
+        if not isinstance(entry, dict) or entry.get("answerSource") != "user":
+            continue
+        question = entry.get("question")
+        if not isinstance(question, str) or not question.startswith(prefix):
+            continue
+        test = question[len(prefix):].split("`", 1)[0]
+        answer = entry.get("answer")
+        declined = isinstance(answer, str) and answer.startswith("Keep working toward")
+        if test and not declined and test not in recorded:
+            return test
+    return None
+
+
+def acceptance_edit_next_action(project_dir, selected_plan):
+    """The `Next valid action:` for a refused `required` acceptance-row edit.
+
+    Normally: meet the value, or ask `acceptance-row-question`'s question.
+    When the user already answered it and the answer never reached the
+    recorder, repeating "recorded automatically" sent a Gemini agent round
+    the loop until it handed the edit to the user — so name the defect."""
+    unrecorded = unrecorded_acceptance_answer(
+        project_dir, selected_plan, acceptance_row_approvals(project_dir, selected_plan)
+    )
+    if unrecorded:
+        return (
+            f"the user already answered the `acceptance-row-question` for `{unrecorded}`, "
+            "but that answer never reached the approval recorder, so no approval exists "
+            "for this edit. This is an editor bug in how this harness forwards answers: "
+            "report it to the user as one, with this message. Do not ask the question "
+            "again, and do not ask the user to edit the plan or run a command."
+        )
+    return (
+        "meet the requirement: fix the code until a test pins the plan's value and "
+        "passes, and keep working while progress is possible. If the value truly "
+        f"cannot be met, run `{cli_command()} editor acceptance-row-question --test "
+        "<the row's Test> --measured <what you measured> --tried \"<what you tried>\"` "
+        "and ask the question it prints exactly as printed. The user's answer is "
+        "recorded automatically, and the one edit their chosen option names then "
+        "passes this guard. Never hand the user a command, script or file edit: the "
+        "table and its edit stay yours."
+    )
+
+
+def _approval_row(spec):
+    """An approval's `before` spec as `(expected, tolerance, bound, level)` in
+    `_acceptance_row`'s terms, or None when malformed."""
+    if not isinstance(spec, dict):
+        return None
+    expected = spec.get("expected")
+    level = _ACCEPTANCE_LEVELS.get(spec.get("level"))
+    if not isinstance(expected, (int, float)) or level is None:
+        return None
+    tolerance = spec.get("tolerance")
+    if isinstance(tolerance, dict) and tolerance.get("kind") in ("abs", "rel"):
+        tolerance = (tolerance["kind"], float(tolerance.get("value", 0.0)))
+    elif tolerance is not None:
+        return None
+    return (float(expected), tolerance, spec.get("bound"), level)
+
+
+def _acceptance_change_approved(approval, row, after_rows):
+    """True when `approval` was given for `row` exactly as it stands, and
+    `after_rows` holds the change the user chose for it:
+    `accept` — the measured value, still `required`, same bound, a tolerance
+    no looser; `advisory` — the planned or measured value at `advisory` or
+    `target`, same bound, a tolerance no looser. Approving 120 → 137 does not
+    approve 120 → 0, and deleting the row is never approved."""
+    test, expected, tolerance, bound, level = row
+    if tolerance is not None and tolerance[0] == "raw":
+        return False
+    if approval.get("test") != test or _approval_row(approval.get("before")) != (
+        expected,
+        tolerance,
+        bound,
+        level,
+    ):
+        return False
+    measured = approval.get("measured")
+    if not isinstance(measured, (int, float)):
+        return False
+    choice = approval.get("choice")
+    if choice == "accept":
+        values, levels = (float(measured),), (_ACCEPTANCE_LEVELS["required"],)
+    elif choice == "advisory":
+        values = (expected, float(measured))
+        levels = (_ACCEPTANCE_LEVELS["advisory"], _ACCEPTANCE_LEVELS["target"])
+    else:
+        return False
+    return any(
+        len(other) == 5
+        and other[0] == test
+        and other[1] in values
+        and other[3] == bound
+        and other[4] in levels
+        and _acceptance_width(other[2], other[1]) <= _acceptance_width(tolerance, other[1])
+        for other in after_rows
+    )
+
+
+def acceptance_section(text):
+    """The `## Acceptance Values` section of a plan's text, heading through the
+    line before the next `#`/`##` heading, trailing whitespace dropped per line;
+    None when the plan has no such section. Pure."""
+    lines = text.splitlines()
+    for start, line in enumerate(lines):
+        if line.strip().lower() != _ACCEPTANCE_HEADING:
+            continue
+        end = next(
+            (j for j in range(start + 1, len(lines)) if lines[j].strip().startswith(("# ", "## "))),
+            len(lines),
+        )
+        return "\n".join(l.rstrip() for l in lines[start:end]).strip()
+    return None
+
+
+def acceptance_table_edit_target(project_dir, selected_plan, tool_name, tool_input, slug=None):
+    """The project-relative path of the selected plan's file when this
+    Write/Edit/MultiEdit would weaken a `required` row of its `## Acceptance
+    Values` section, else None. At a pre-build `slug` (Confirm Plan or
+    earlier) every edit passes. Edits elsewhere in the plan pass; an edit
+    whose result cannot be computed (a missing anchor) is the tool's own
+    refusal, not judged here."""
+    if tool_name not in ("Write", "Edit", "MultiEdit"):
+        return None
+    if slug in _ACCEPTANCE_PRE_BUILD_SLUGS:
+        return None
+    if not isinstance(selected_plan, str) or not selected_plan:
+        return None
+    file_path = tool_input.get("file_path")
+    if not isinstance(file_path, str) or not file_path:
+        return None
+    if not os.path.isabs(file_path):
+        file_path = os.path.join(project_dir, file_path)
+    rel = os.path.relpath(os.path.normpath(file_path), os.path.normpath(project_dir))
+    rel = rel.replace(os.sep, "/")
+    if rel not in (
+        f".codeyam/plans/completed/{selected_plan}.md",
+        f".codeyam/plans/{selected_plan}.md",
+    ):
+        return None
+    try:
+        with open(os.path.join(project_dir, rel), encoding="utf-8") as f:
+            current = f.read()
+    except (OSError, UnicodeDecodeError):
+        current = None
+    after = edited_text(current, tool_name, tool_input)
+    if after is None:
+        return None
+    before = acceptance_section(current) if current is not None else None
+    after_section = acceptance_section(after)
+    if acceptance_required_rows_preserved(before, after_section):
+        return None
+    approvals = acceptance_row_approvals(project_dir, selected_plan)
+    return None if acceptance_required_rows_preserved(before, after_section, approvals) else rel
+
+
+def editor_config_parse_refusal(rel, error, line_text, tool_name, harness=None):
+    """The `(reason, next_action, evidence)` for an edit that would leave the
+    editor config `rel` unparseable. Names the editor's own writers first,
+    because a config value is what such an edit is almost always changing;
+    `harness` picks the edit vocabulary (`edit_vocab`). Pure."""
+    vocab = edit_vocab(harness)
+    cli = cli_command()
+    reason = (
+        f"this {tool_name} would leave `{rel}` as text that is not valid JSON. "
+        f"Every editor command and the PTY broker parse this file on start, so a "
+        f"single dropped brace or comma stops the whole editor (the VM-3 "
+        f"incident). The edit itself is fine; its result is what is refused."
+    )
+    next_action = (
+        f"change the value through the editor's writers: `{cli} editor "
+        f"config-override <path> <value>` (per-machine, writes "
+        f"`editor.local.json`), `{cli} editor configure-test-runner '<json>'` "
+        f"for a `testRunners` entry, or `{cli} editor project-info '<json>'` for "
+        f"the project description. Otherwise re-issue {vocab['tool']} with the "
+        f"braces, brackets and commas balanced; `git checkout -- {rel}` restores "
+        f"the committed copy if it is already damaged."
+    )
+    evidence = (
+        f"applying this {tool_name} to `{rel}` gives text json.loads rejects: "
+        f"{describe_json_error(error)}"
+    )
+    if line_text:
+        evidence = f"{evidence}; that line reads `{line_text[:160]}`"
+    return reason, next_action, evidence
 
 
 def unparseable_command_refusal(command):
@@ -4623,6 +6977,91 @@ def preview_origin_hand_write_target(command):
         return None
     candidates = _path_tokens(command) if opaque else explicit
     return next((p for p in candidates if p.endswith(_PREVIEW_ORIGIN_FILES)), None)
+
+
+# ── quality-setting approval forgery guard ─────────────────────────────
+#
+# A `locked` quality setting (a coverage floor, a size cap) is loosened only
+# with the user's approval, and the question hook is the ONLY writer of one: it
+# hands a human-answered question to `quality-setting-approval --record-answer`.
+# That verb is hidden, not unreachable, and the log it appends to is a plain
+# file — so an agent that called the verb with a hand-written payload, or
+# appended to the log, would mint the approval the lock exists to require.
+_QUALITY_APPROVAL_VERB = re.compile(r"\beditor\s+quality-setting-approval\b")
+_QUALITY_APPROVALS_LOG = ".codeyam/logs/quality-setting-approvals.jsonl"
+
+
+def _approval_forgery(command, verb, log):
+    """What in `command` would record an approval without a human answer —
+    `"verb"` for a direct call of the recorder `verb` matches, the log path
+    for a write into `log` — or None. Reading the log is fine."""
+    if verb.search(elide_heredoc_bodies(command, keep_programs=False)):
+        return "verb"
+    explicit, opaque, _append_only = write_targets(command)
+    candidates = _path_tokens(command) if opaque else explicit
+    return next((p for p in candidates if p.endswith(log)), None)
+
+
+def quality_approval_forgery(command):
+    """`_approval_forgery` for the quality-setting approval recorder and log."""
+    return _approval_forgery(command, _QUALITY_APPROVAL_VERB, _QUALITY_APPROVALS_LOG)
+
+
+def acceptance_approval_forgery(command):
+    """`_approval_forgery` for the acceptance-row approval recorder and log:
+    an approval there unlocks an edit to a `required` plan value, so one the
+    agent wrote itself would be the drift the table guard exists to stop."""
+    return _approval_forgery(command, _ACCEPTANCE_APPROVAL_VERB, _ACCEPTANCE_APPROVALS_LOG)
+
+
+def forged_approval(tool_name, tool_input, command_forgery, log):
+    """What this tool call would forge into approvals `log`: for Bash,
+    `command_forgery(command)`'s answer; for a file-writing tool aimed at the
+    log, the log path; otherwise None. One resolver for every approval log so
+    each forgery guard judges the same tools the same way."""
+    if tool_name == "Bash":
+        return command_forgery(tool_input.get("command", ""))
+    if tool_name in ("Write", "Edit", "MultiEdit"):
+        target = str(tool_input.get("file_path", "") or "")
+        if target.endswith(log):
+            return log
+    return None
+
+
+def acceptance_approval_forgery_refusal(shape):
+    """The `(reason, next_action)` pair for a refused acceptance-row approval
+    forgery."""
+    what = (
+        "calls the acceptance-row approval recorder directly"
+        if shape == "verb"
+        else f"writes into `{shape}`"
+    )
+    return (
+        f"this command {what}. A change to a `required` acceptance value is "
+        f"approved only by the user's own answer to the question "
+        f"`acceptance-row-question` prints; one written any other way is not an "
+        f"approval.",
+        f"run `{cli_command()} editor acceptance-row-question --test <row> "
+        f"--measured <value>` and ask the question it prints exactly as printed — "
+        f"the user's answer is recorded automatically.",
+    )
+
+
+def quality_approval_forgery_refusal(shape):
+    """The `(reason, next_action)` pair for a refused approval forgery."""
+    what = (
+        "calls the quality-setting approval recorder directly"
+        if shape == "verb"
+        else f"writes into `{shape}`"
+    )
+    return (
+        f"this command {what}. An approval to loosen a locked quality setting "
+        f"is recorded only from the user's own answer to the approval question; "
+        f"one written any other way is not an approval.",
+        "restore the setting's value and re-stage it, or ask the user the exact "
+        "question the refused commit printed (options \"Allow this change\" / "
+        "\"Keep the current value\") — their answer is recorded automatically.",
+    )
 
 
 def preview_origin_hand_write_refusal(path):
@@ -4870,9 +7309,10 @@ _INSPECTOR_BY_STORE = [
     (".codeyam/state/finalize-debt.json", "finalize-debt"),
     (".codeyam/state/last-advance.txt", "step-handoff --section <NAME> (bare to list sections)"),
     (".codeyam/dependency-graph.json", "deps-imports / deps-imported-by"),
+    (".codeyam/dependency-graph/", "deps-imports / deps-imported-by"),
     (".codeyam/test-registry.json", "registry-query"),
     (".codeyam/per-test-evidence.json", "evidence-query"),
-    (".codeyam/project-deliverables.json", "deliverables"),
+    (".codeyam/project-deliverables.json", "deliverables (--this-cycle / --open)"),
     (".codeyam/editor.local.json", "config-show --source"),
     (".codeyam/scenarios/coverage-plan", "scenario-coverage-plan"),
     (".codeyam/scenarios/_shared", "shared-data"),
@@ -4882,7 +7322,11 @@ _INSPECTOR_BY_STORE = [
     (".codeyam/stack.json", "project-info"),
     (".codeyam/starter", "starter-context"),
     (".codeyam/design/starter-seeded.json", "starter-context"),
-    (".codeyam/scenarios", "scenarios / scenario-explain (edit mocks: add-mock / remove-mock)"),
+    (
+        ".codeyam/scenarios",
+        "scenarios (--props-match <pointer>=<json>) / scenario-explain <slug> (--props) "
+        "(edit mocks: add-mock / remove-mock)",
+    ),
     (".codeyam/test-cache", "test-cache-query"),
     (".codeyam/journal", "journal-find"),
     (".codeyam/plans", "plans / plan-show"),
@@ -5014,6 +7458,100 @@ def inspector_nudge(command):
     return None
 
 
+# ── build-output deletion nudge ────────────────────────────────────────
+#
+# On VM 15 every cleanup across 14 transcripts was a hand-run
+# `rm -rf <target>/debug/examples` or `cargo clean -p …`; not one ran
+# `editor disk --reclaim`, which is lock-aware and names where the space went.
+# A NOTICE, never a refusal: deleting build output is wasteful, not wrong, and
+# a block would strand an agent on a host with no guard at all.
+#
+# Stack assumption: keys on cargo's own `CACHEDIR.TAG` marker and the `cargo
+# clean` verb, so it is inert on every other stack.
+
+_RECURSIVE_RM_FLAG = re.compile(r"^-[a-zA-Z]*[rR][a-zA-Z]*$")
+_GLOB_CHARS = re.compile(r"[*?\[]")
+
+
+def _inside_cargo_target(path, cwd):
+    """True when `path` (or, for a glob, its literal prefix) lies inside a
+    cargo target root: some ancestor carries a `CACHEDIR.TAG` naming cargo."""
+    literal = _GLOB_CHARS.split(path, 1)[0] or "."
+    current = os.path.abspath(os.path.join(cwd, os.path.expanduser(literal)))
+    while True:
+        tag = os.path.join(current, "CACHEDIR.TAG")
+        try:
+            with open(tag, encoding="utf-8", errors="replace") as handle:
+                if "cargo" in handle.read(4096):
+                    return True
+        except OSError:
+            pass
+        parent = os.path.dirname(current)
+        if parent == current:
+            return False
+        current = parent
+
+
+def _is_cargo_clean(program, args):
+    """True for `cargo clean …` (any subcommand flags after it)."""
+    return program == "cargo" and args[:1] == ["clean"]
+
+
+def _recursive_rm_paths(args):
+    """The path operands of an `rm` whose flags make it recursive, or [] when
+    it is not recursive (a plain `rm` cannot take a directory tree)."""
+    recursive = any(_RECURSIVE_RM_FLAG.match(a) or a == "--recursive" for a in args)
+    if not recursive:
+        return []
+    return [a for a in args if not a.startswith("-")]
+
+
+def _deletes_build_output(tokens, cwd):
+    """True when one command's tokens run `rm -r` on a path inside a cargo
+    target root, or `cargo clean`, in command position."""
+    for index, tok in enumerate(tokens):
+        if not _in_command_position(tokens, index):
+            continue
+        program = tok.rsplit("/", 1)[-1]
+        args = tokens[index + 1:]
+        if _is_cargo_clean(program, args):
+            return True
+        if program == "rm" and any(
+            _inside_cargo_target(p, cwd) for p in _recursive_rm_paths(args)
+        ):
+            return True
+    return False
+
+
+def _build_output_deletion_notice(cli):
+    """The notice text, naming the lock-aware command that replaces the
+    hand-run deletion."""
+    return (
+        "NOTE: this deletes cargo build output by hand. "
+        f"`{cli} editor disk` shows where the space went, and "
+        f"`{cli} editor disk --reclaim` frees it safely while builds run "
+        "(idle linked binaries, dead deps and incremental state, scratch "
+        "targets); `--aggressive` also wipes debug/ and, with `--wait-idle`, "
+        "waits for an in-flight build instead of refusing. Not blocking; "
+        "your command still runs."
+    )
+
+
+def build_output_deletion_nudge(command, cwd):
+    """The notice for a command that deletes cargo build output by hand, or
+    None. Heredoc bodies and quoted text are data, so a commit message or a
+    grep that mentions `rm -rf` stays silent."""
+    command = elide_heredoc_bodies(command)
+    for segment in _split_commands(command):
+        try:
+            tokens = shlex.split(segment, posix=True)
+        except ValueError:
+            continue
+        if _deletes_build_output(tokens, cwd):
+            return _build_output_deletion_notice(cli_command())
+    return None
+
+
 # ── windowed hand-off read guard ───────────────────────────────────────
 #
 # The saved step hand-off is an INSTRUCTION file, and a window of one is the
@@ -5128,6 +7666,15 @@ _HANDOFF_CONTENT_SNIFFED = (_HANDOFF_TOOL_RESULT, _HANDOFF_TASK_OUTPUT)
 _HANDOFF_CONTENT_MARKERS = ("CODEYAM_FULL_HANDOFF", "━━━ BEGIN STEP ")
 _HANDOFF_SNIFF_BYTES = 8192
 
+# The sniff of an opaque file needs each marker at the START of a line. A real
+# hand-off prints both at column 0. A tool result that only QUOTES one, inside
+# JSON (`"…\n━━━ BEGIN STEP 4…"`) or behind a `grep -n` prefix (`12:━━━ BEGIN
+# STEP 4`), is a diagnosis of a hand-off, not a hand-off, and refusing it
+# stranded agents reading their own transcripts.
+_HANDOFF_LINE_START_MARKER = re.compile(
+    r"(?m)^(?:" + "|".join(re.escape(m) for m in _HANDOFF_CONTENT_MARKERS) + r")"
+)
+
 
 def _handoff_paths_in(text):
     """Every hand-off-carrying path `text` names, opaque tool results included.
@@ -5162,13 +7709,16 @@ def _file_holds_handoff(path):
     files by an opaque id. Fails OPEN — an unreadable or missing path is not a
     hand-off — because this guard's job is to refuse a read of a KNOWN
     instruction file, and refusing an unrelated tool result the agent has every
-    right to window would strand it for no benefit."""
+    right to window would strand it for no benefit.
+
+    A marker counts only at the start of a line (`_HANDOFF_LINE_START_MARKER`),
+    so a result that merely quotes advance output is not classified as one."""
     try:
         with open(path, "rb") as handle:
             head = handle.read(_HANDOFF_SNIFF_BYTES).decode("utf-8", "replace")
     except OSError:
         return False
-    return any(marker in head for marker in _HANDOFF_CONTENT_MARKERS)
+    return bool(_HANDOFF_LINE_START_MARKER.search(head))
 
 
 def _run_transcript_path(text, match):
@@ -5287,16 +7837,26 @@ def _live_handoff_idiom(stage):
     return None
 
 
-def _handoff_emits_body(upstream):
-    """True when some stage in `upstream` emits a contiguous BODY of a store.
+def _handoff_body_reaches(upstream):
+    """True when a stage in `upstream` emits a contiguous BODY of a store AND
+    that body reaches the end of `upstream` without being reduced.
 
-    Fails CLOSED: any stage that reads a hand-off and is not a recognised
-    reducer counts as a body emitter, so an unfamiliar reader piped into
-    `head`/`tail` is still refused."""
-    return any(
-        _handoff_paths_in(stage) and not _HANDOFF_REDUCER.search(stage)
-        for stage in upstream
-    )
+    Walks backwards from the stage nearest the window. A reducer on the way
+    (`_reduces_output`: grep, rg, wc — not an inverted `grep -v`) turns the
+    body into a match list, so the window downstream truncates matches, not a
+    section: `cat F | grep -n X | head` is a search. The live guard makes the
+    same cut with its `break`.
+
+    Fails CLOSED: any stage that reads a hand-off and is not itself a reducer
+    counts as a body emitter, and an unfamiliar stage between it and the
+    window (`sort`, `cut`) is not a reducer, so `cat F | sort | head` is still
+    refused."""
+    for stage in reversed(upstream):
+        if _reduces_output(stage):
+            return False
+        if _handoff_paths_in(stage) and not _HANDOFF_REDUCER.search(stage):
+            return True
+    return False
 
 
 def windowed_handoff_read(command):
@@ -5321,6 +7881,8 @@ def windowed_handoff_read(command):
     `grep PATTERN FILE | head` — which truncates grep's OUTPUT, not the file —
     and refused a `head` belonging to an entirely different command joined by
     `;`, handing the agent a refusal that named its own command as permitted.
+    An upstream body counts only when it reaches the window unreduced
+    (`_handoff_body_reaches`), so `cat F | grep X | head` is a search too.
 
     Pure and side-effect free, so the idiom set is assertable directly without
     going through captured stdout."""
@@ -5334,7 +7896,7 @@ def windowed_handoff_read(command):
             idiom = _handoff_idiom(stage)
             if not idiom:
                 continue
-            if _handoff_paths_in(stage) or _handoff_emits_body(pipeline[:index]):
+            if _handoff_paths_in(stage) or _handoff_body_reaches(pipeline[:index]):
                 return idiom
     return None
 
@@ -5370,12 +7932,17 @@ def _handoff_subcommand(stage):
 
     Position-aware for the reason `_gating_subcommand` is: the name is only an
     invocation when it is the program the stage runs, so
-    `grep "editor advance" notes.md | head` is not a hit."""
+    `grep "editor advance" notes.md | head` is not a hit.
+
+    `--help` / `-h` is not a hit either: `advance --help` prints clap's help
+    text, which carries no step instructions to lose."""
     try:
         tokens = shlex.split(stage, posix=True)
     except ValueError:
         match = _HANDOFF_PRODUCER_INVOCATION.search(stage)
-        return match.group(1) if match else None
+        if not match or _HELP_FLAG.search(stage[match.end():]):
+            return None
+        return match.group(1)
     for index, tok in enumerate(tokens):
         if _program_name(tok) not in _CODEYAM_CLIS:
             continue
@@ -5383,6 +7950,8 @@ def _handoff_subcommand(stage):
             continue
         rest = tokens[index + 1:]
         if len(rest) >= 2 and rest[0] == "editor" and rest[1] in _HANDOFF_PRODUCING_SUBCOMMANDS:
+            if any(arg in ("--help", "-h") for arg in rest[2:]):
+                return None
             if rest[1] == "step-handoff" and any(
                 arg == "--section" or arg.startswith("--section=") for arg in rest[2:]
             ):
@@ -5426,6 +7995,210 @@ def windowed_live_handoff(command):
     return None
 
 
+# The label `_handoff_subcommand` gives a `step-handoff --section` answer.
+_SECTION_ANSWER = "step-handoff --section"
+
+
+def _pipeline_texts(command):
+    """Each pipeline of `command` re-joined into one ` | `-separated string,
+    heredoc bodies elided, so a per-pipeline predicate sees one command at a
+    time and never a `head` that belongs to a neighbouring `;` segment."""
+    return [
+        " | ".join(stage.strip() for stage in pipeline)
+        for pipeline in _pipelines(elide_heredoc_bodies(command or ""))
+    ]
+
+
+def _live_handoff_windows(command):
+    """Every `windowed_live_handoff` match in `command`, one per pipeline."""
+    windows = []
+    for text in _pipeline_texts(command):
+        live = windowed_live_handoff(text)
+        if live:
+            windows.append(live)
+    return windows
+
+
+def refused_live_handoff(command):
+    """The first live window in `command` the hook REFUSES, or None.
+
+    A window of a `step-handoff --section` answer is not refused: the agent
+    already chose a bounded unit by name, the answer reports any required
+    section it left out, and refusing it threw away the whole compound — the
+    `track-step` riding beside it included — in about 35 of 219 measured fleet
+    sessions. It gets `windowed_section_notice` instead. A window of the whole
+    store (`advance | head`, `step | sed -n …`, bare `step-handoff | head`)
+    still is refused."""
+    for live in _live_handoff_windows(command):
+        if live[0] != _SECTION_ANSWER:
+            return live
+    return None
+
+
+def windowed_section_answer(command):
+    """The idiom of the first windowed `--section` answer in `command`, or None."""
+    for subcommand, idiom in _live_handoff_windows(command):
+        if subcommand == _SECTION_ANSWER:
+            return idiom
+    return None
+
+
+def windowed_section_notice(idiom):
+    """The advisory a windowed `--section` answer carries instead of a refusal."""
+    return (
+        f"this pipes a `step-handoff --section` answer into `{idiom}`, which can "
+        f"cut a section short. The answer ends with the line `step-handoff: N "
+        f"REQUIRED section(s) of this step are NOT shown above: …`, the only "
+        f"signal a required section went unread, and a window drops that line "
+        f"first. Running `{cli_command()} editor step-handoff --section <name>` "
+        f"bare is the complete read. Not blocking; your command still runs."
+    )
+
+
+# The programs a window stage dropped by `dewindowed_live_handoff` may run.
+# Each one only reads stdin and writes stdout, so dropping it changes what the
+# caller SEES and nothing else. `tee`, `xargs`, and `while read` are left out
+# on purpose: each one writes a file or runs a command, and dropping it would
+# change what the call DOES.
+_DROPPABLE_WINDOW_PROGRAMS = frozenset(
+    ("head", "tail", "sed", "awk", "grep", "egrep", "fgrep", "rg", "cat", "cut", "sort", "uniq")
+)
+
+# A construct that lets an otherwise read-only stage write or execute: an
+# output redirection, or awk's `system(`. Matched over the raw stage text with
+# quotes included, so a `>` inside a quoted pattern also refuses. That fails
+# closed and keeps today's refusal.
+_WINDOW_STAGE_SIDE_EFFECT = re.compile(r">|\bsystem\s*\(")
+
+# `sed`'s own ways to write: `-i` / `--in-place`, and the `w FILE` command.
+_SED_WRITES = re.compile(r"(?:^|\s)-[A-Za-z]*i|--in-place|\bw\s")
+
+
+def _droppable_window_stage(stage):
+    """True when `stage` can be dropped from a pipeline without changing
+    anything except what reaches the terminal."""
+    try:
+        tokens = shlex.split(stage, posix=True)
+    except ValueError:
+        return False
+    if not tokens:
+        return False
+    program = _program_name(tokens[0])
+    if program not in _DROPPABLE_WINDOW_PROGRAMS or _WINDOW_STAGE_SIDE_EFFECT.search(stage):
+        return False
+    if program == "sed" and _SED_WRITES.search(stage):
+        return False
+    # awk can read from a command with `"cmd" | getline`; the quoted `|` stays
+    # inside the stage, so any `|` left in an awk stage refuses.
+    return not (program == "awk" and "|" in stage)
+
+
+def _unrewritable_construct(command, pairs):
+    """True when `command` carries a heredoc, a subshell, or a command
+    substitution — a shape whose window output could feed something the
+    rewrite cannot see, such as `x=$(advance | tail)`. `pairs` is the
+    command's `_split_commands_with_separators` result."""
+    if elide_heredoc_bodies(command, keep_programs=False) != command:
+        return True
+    return any(separator and separator in "()`" for _, separator in pairs)
+
+
+def _live_window_drops(pairs):
+    """What `dewindowed_live_handoff` removes from `pairs`: the indices of every
+    stage piped after a live hand-off producer, and for each producer the
+    separator it inherits from its pipeline's last stage. None when any such
+    stage could change what the call DOES (`_droppable_window_stage`)."""
+    dropped = set()
+    separators = {}
+    for span in _pipeline_spans(pairs):
+        segments = [pairs[index][0] for index in span]
+        if not refused_live_handoff(" | ".join(s.strip() for s in segments)):
+            continue
+        producer = next(k for k, s in enumerate(segments) if _handoff_subcommand(s))
+        window = span[producer + 1:]
+        if not window or not all(_droppable_window_stage(pairs[i][0]) for i in window):
+            return None
+        dropped.update(window)
+        separators[span[producer]] = pairs[span[-1]][1]
+    return dropped, separators
+
+
+def _rejoin_pairs(pairs, dropped, separators):
+    """The command text of `pairs` without the `dropped` indices, each index in
+    `separators` taking that separator instead of its own. A stage left with no
+    separator (the end of the command) loses its trailing whitespace."""
+    parts = []
+    for index, (segment, separator) in enumerate(pairs):
+        if index in dropped:
+            continue
+        separator = separators.get(index, separator)
+        parts.append((segment if separator else segment.rstrip()) + separator)
+    return "".join(parts)
+
+
+def dewindowed_live_handoff(command):
+    """`command` with each refused live hand-off window removed, or None when
+    that cannot be done safely.
+
+    The window is everything piped AFTER the hand-off producer in the same
+    pipeline: `advance 2>&1 | tail -40 && track-step completed` becomes
+    `advance 2>&1 && track-step completed`. Every other part of the call is
+    kept byte for byte, separators included, so a command chained after the
+    window still runs. The refusal used to throw those commands away with the
+    read, and the agent had to re-issue them. That happened on all four VMs
+    on 2026-11-21.
+
+    None, so the caller refuses as before, when:
+      - nothing in `command` is a refused live window;
+      - the command carries a heredoc, a subshell, or a command
+        substitution, since the window's output could then feed something
+        this rewrite cannot see, such as `x=$(advance | tail)`;
+      - a dropped stage could write or run something
+        (`_droppable_window_stage`), e.g. `advance | tee out.txt | tail`,
+        because a later command may read `out.txt`;
+      - the result still carries a refused window. That should never happen,
+        and refusing is the safe answer if it does.
+
+    Pure, so the rewrite is assertable directly."""
+    if not command or not refused_live_handoff(command):
+        return None
+    pairs = _split_commands_with_separators(command)
+    if _unrewritable_construct(command, pairs):
+        return None
+    drops = _live_window_drops(pairs)
+    if drops is None:
+        return None
+    rewritten = _rejoin_pairs(pairs, *drops)
+    if refused_live_handoff(rewritten):
+        return None
+    return rewritten
+
+
+def harness_applies_updated_input(event):
+    """True when the caller is Claude Code itself, which applies the
+    `updatedInput` a PreToolUse hook returns.
+
+    Claude Code puts a `tool_use_id` on every PreToolUse event. The OpenCode
+    plugin and the Antigravity shim each build their own Claude-shaped payload
+    without one, and neither reads `updatedInput` back, so a rewrite there
+    would silently run the windowed command as written. This fails closed: an
+    event with no id gets no rewrite and keeps today's refusal."""
+    return bool((event or {}).get("tool_use_id"))
+
+
+def rewritten_handoff_notice(subcommand, idiom):
+    """The pointer an allowed, de-windowed call carries."""
+    cli = cli_command()
+    return (
+        f"the `{idiom}` window piped after `{cli} editor {subcommand}` was "
+        f"removed before this call ran, so you get the WHOLE step hand-off, and "
+        f"every command chained after it ran as written. A window of a hand-off "
+        f"can end on a `━━━ … ━━━` banner and drop that section's body without "
+        f"any sign. Run `{cli} editor {subcommand}` bare. To narrow it, use "
+        f"`{cli} editor step-handoff --section <NAME>`."
+    )
+
+
 def handoff_refusal_collateral(command):
     """The pipelines of `command` that read no hand-off window — what a
     pre-execution refusal discards along with the read.
@@ -5435,9 +8208,8 @@ def handoff_refusal_collateral(command):
     like that, one of them discarding a `track-step completed` workflow
     mutation, and nothing said so. Naming them is the fix."""
     collateral = []
-    for pipeline in _pipelines(elide_heredoc_bodies(command or "")):
-        text = " | ".join(stage.strip() for stage in pipeline)
-        if windowed_handoff_read(text) or windowed_live_handoff(text):
+    for text in _pipeline_texts(command):
+        if windowed_handoff_read(text) or refused_live_handoff(text):
             continue
         collateral.append(text)
     return collateral
@@ -5452,11 +8224,10 @@ def handoff_refusal_offender(command):
     piped `step-handoff`, and the refusal — advice about hand-off sections —
     read as an answer about the `grep`. Quoting the matched part is what
     makes clear the rest of the line was not the problem."""
-    pipelines = _pipelines(elide_heredoc_bodies(command or ""))
-    for pipeline in pipelines:
-        text = " | ".join(stage.strip() for stage in pipeline)
-        if windowed_handoff_read(text) or windowed_live_handoff(text):
-            return compound_stage_evidence(text, len(pipelines))
+    texts = _pipeline_texts(command)
+    for text in texts:
+        if windowed_handoff_read(text) or refused_live_handoff(text):
+            return compound_stage_evidence(text, len(texts))
     return ""
 
 
@@ -5513,10 +8284,12 @@ def _live_handoff_recovery(subcommand):
             f"instructions it printed, "
         ),
         "step": (
-            f"run `{cli} editor step` BARE — it prints the current step's "
-            f"instructions once and saves the same text to `{_HANDOFF_STORE}`, "
-            f"so there is nothing to window and nothing to lose by reading "
-            f"all of it. To narrow, "
+            f"run `{cli} editor step` BARE, as a call of its own — it prints "
+            f"the current step's instructions once and saves the same text to "
+            f"`{_HANDOFF_STORE}`, so there is nothing to window and nothing to "
+            f"lose by reading all of it. Reading another file first (e.g. "
+            f"`.codeyam/state/context-carry.md` after a reset) is a SEPARATE "
+            f"call before it, never `;`-joined to it. To narrow, "
         ),
         "step-handoff --section": (
             "run it WITHOUT the window — the command already saves and prints "
@@ -5868,7 +8641,7 @@ def without_standalone_inspections(command):
     separators, so a substituted `ls .codeyam/…` would look standalone while
     its output is in fact an argument of the parse. Unscoped is the old,
     stricter verdict, which is the safe direction to fail."""
-    if "$(" in command or "`" in command or "<(" in command:
+    if _holds_substitution(command):
         return command
     scoped = command
     for stages in _pipelines(command):
@@ -5879,6 +8652,192 @@ def without_standalone_inspections(command):
         for stage in stages:
             scoped = scoped.replace(stage, " ", 1)
     return scoped
+
+
+# What may precede a store path inside the literal that holds it: a root prefix
+# (`/workspace/`, `$P/`, `{root}/`) the scan steps back over.
+_PATH_PREFIX_TAIL = re.compile(r"[\w./~${}*-]*$")
+# An opening quote, with python's string-prefix letters (`f'`, `rb"`).
+_OPENING_QUOTE_TAIL = re.compile(r"(?:\b[fFrRbBuU]{1,2})?(['\"`])$")
+# A call whose argument can hand a file's bytes to a parse: `open(`,
+# `Path(`, `read_text(`, `readFileSync(`, `glob(`, `os.path.join(`, `listdir(` …
+# Deliberately broad — it is the "this might be read" side, and a false match
+# keeps the old, stricter verdict. `_ACCESS_CALL_NAME` is the callee half,
+# shared with `_assigned_name_is_read`, which asks the same question of a name.
+_ACCESS_CALL_NAME = r"(?i:\b[\w.]*(?:open|read|load|glob|path|join|walk|dir|file|stream)\w*)"
+_ACCESS_CALL_TAIL = re.compile(_ACCESS_CALL_NAME + r"\s*\(\s*$")
+# A loop binding the store to a name the body can open.
+_LOOP_HEAD_TAIL = re.compile(r"\bfor\s+\w+\s+in\s*[\[(]?\s*$")
+# A scalar assignment: `p = '<store>'`, `F=<store>`. Never `==`/`!=`/`<=`.
+_SCALAR_ASSIGNMENT_TAIL = re.compile(r"(?:^|[\s;(,])([A-Za-z_]\w*)\s*(?<![=!<>])=\s*$")
+# Programs that read a file operand straight into the parser's pipeline.
+_FILE_OPERAND_PROGRAM = re.compile(
+    r"^\s*(?:\w+=\S*\s+)*(?:\S*/)?(?:cat|jq|tac|head|tail|less|more)\b"
+)
+# The program reads its input from argv / an env var / fileinput, so where the
+# store sits cannot be told apart from what is parsed.
+_INDIRECT_INPUT = re.compile(r"\bsys\.argv\b|\bprocess\.argv\b|\bfileinput\b")
+
+
+def _shell_stage_tail(text):
+    """The text after the last shell separator (`|`, `;`, `&`, newline) that
+    sits OUTSIDE quotes, or None when `text` ends inside an open quote — the
+    shell's quote state, approximately. None means what follows sits inside a
+    `-c` program, not at shell level; a separator inside quotes (jq's
+    `'.tests | length'`) belongs to its argument and does not end the stage."""
+    quote = None
+    stage_start = 0
+    for index, ch in enumerate(text):
+        if ch in "'\"":
+            if quote is None:
+                quote = ch
+            elif quote == ch:
+                quote = None
+        elif quote is None and ch in "|;&\n":
+            stage_start = index + 1
+    return None if quote is not None else text[stage_start:]
+
+
+def _assigned_name_is_read(command, name, after):
+    """True when the variable `name`, assigned at offset `after`, later reaches
+    an access call (`open(p)`, `Path(p)`), a shell expansion (`$F`, `${F}`), or
+    an environment read."""
+    rest = command[after:]
+    escaped = re.escape(name)
+    return bool(
+        re.search(_ACCESS_CALL_NAME + rf"\s*\(\s*{escaped}\b", rest)
+        or re.search(rf"\$\{{?{escaped}\b", rest)
+        or re.search(rf"(?:environ|getenv|env)\W+{escaped}\b", rest)
+    )
+
+
+def _occurrence_is_access(command, start, end):
+    """True when the store occurrence `command[start:end]` sits where its bytes
+    can feed a parse. See `store_in_access_position`."""
+    prefix = command[:start]
+    prefix = prefix[: len(prefix) - len(_PATH_PREFIX_TAIL.search(prefix).group(0))]
+    quoted = _OPENING_QUOTE_TAIL.search(prefix)
+    outer = prefix[: quoted.start()] if quoted else prefix
+    if _ACCESS_CALL_TAIL.search(outer) or _LOOP_HEAD_TAIL.search(outer):
+        return True
+    if not quoted and re.search(r"<\s*$", outer):
+        return True
+    assigned = _SCALAR_ASSIGNMENT_TAIL.search(outer)
+    if assigned and _assigned_name_is_read(command, assigned.group(1), end):
+        return True
+    stage = _shell_stage_tail(outer)
+    return stage is not None and bool(_FILE_OPERAND_PROGRAM.search(stage))
+
+
+def store_in_access_position(command, store):
+    """True when `store` appears in `command` where it can feed the JSON parse,
+    rather than only being MENTIONED.
+
+    An access position is an access call's argument (`open(`, `Path(`,
+    `read_text`, `readFileSync(`, `load(open(`), a scalar assignment that is
+    later opened or expanded (`p = '<store>'` … `open(p)`), a loop head, a
+    shell operand of `cat`/`jq`/`head`/`tail` in the stage, or a `<` redirect.
+    A store inside some other string — a list of search needles, a `print`, a
+    regex, an `in` test — is a mention. VM10 findings §21: a transcript-analysis
+    script that parsed its OWN JSONL and searched it for the string
+    `.codeyam/editor.json` was refused as a hand-parse of that store.
+
+    Unresolvable shapes keep the old, unscoped verdict (True), the safe
+    direction to fail: a program that reads its input from `sys.argv` /
+    `process.argv` / `fileinput`, and an occurrence inside a top-level segment
+    (`_top_level_segment_spans`) that holds a command or process substitution,
+    whose output may be the parse's argument. The substitution fallback is
+    scoped to ITS segment: VM-3 b480e328 parsed the sanctioned `runs/` document
+    through `f=$(ls …)` and then listed `.codeyam/journal/entries/` in a
+    separate `;` segment, and one substitution anywhere used to turn that
+    listing into an "access". A variable a substitution segment binds is still
+    caught where it is read, because that segment itself names the store.
+    Pure."""
+    if store not in command:
+        return False
+    if _INDIRECT_INPUT.search(command):
+        return True
+    substituted = [
+        (start, end)
+        for start, end in _top_level_segment_spans(command)
+        if _holds_substitution(command[start:end])
+    ]
+    for m in re.finditer(re.escape(store), command):
+        if any(start <= m.start() < end for start, end in substituted):
+            return True
+        if _occurrence_is_access(command, m.start(), m.end()):
+            return True
+    return False
+
+
+def _holds_substitution(text):
+    """True when `text` holds a command or process substitution (`$(…)`, a
+    backtick, `<(…)`)."""
+    return "$(" in text or "`" in text or "<(" in text
+
+
+def _top_level_segment_spans(command):
+    """`(start, end)` offsets of `command`'s top-level commands: split at `;`,
+    `&&`, `||` and newlines that sit outside quotes, parentheses and backticks.
+    Pipes stay inside their segment, so a substitution feeding a parse through
+    `|` shares the parse's segment.
+
+    Unlike `_split_commands`, a separator inside `$(…)` or `` `…` `` does not
+    split: `f=$(ls <store> | head -1)` is one segment, so the store it names
+    stays beside the substitution that hands it on. Pure."""
+    spans = []
+    start = 0
+    quote = ""
+    depth = 0
+    backtick = False
+    escaped = False
+    index = 0
+    while index < len(command):
+        ch = command[index]
+        pair = command[index : index + 2]
+        if escaped:
+            escaped = False
+        elif ch == "\\" and quote != "'":
+            escaped = True
+        elif quote == "'":
+            if ch == "'":
+                quote = ""
+        elif ch == "`":
+            backtick = not backtick
+        elif quote == '"' and ch == '"' and depth == 0 and not backtick:
+            quote = ""
+        elif ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth = max(depth - 1, 0)
+        elif depth or backtick:
+            pass
+        elif ch in "'\"":
+            quote = ch
+        elif quote:
+            pass
+        elif pair in ("&&", "||"):
+            spans.append((start, index))
+            start = index + 2
+            index += 1
+        elif ch in ";\n":
+            spans.append((start, index))
+            start = index + 1
+        index += 1
+    spans.append((start, len(command)))
+    return [(s, e) for s, e in spans if command[s:e].strip()]
+
+
+def accessed_inspector(command):
+    """The `(store, inspector)` pair whose store `command` reads in an access
+    position (`store_in_access_position`), or None. Walks `_INSPECTOR_BY_STORE`
+    in its longest-path-first order, as `matching_inspector` does, so a nested
+    store still resolves to its own row; a store that is only mentioned is
+    skipped rather than ending the search."""
+    for store, inspector in _INSPECTOR_BY_STORE:
+        if store_in_access_position(command, store):
+            return (store, inspector)
+    return None
 
 
 def scripted_state_read_target(command):
@@ -5939,14 +8898,56 @@ def scripted_state_read_target(command):
         return ("journal-entry", _JOURNAL_ENTRIES_STORE, None)
     if writes_into_codeyam(command):
         return None
-    matched = matching_inspector(command)
+    # A store that is only mentioned — a search needle, a printed string — is
+    # not what the parse reads (`store_in_access_position`).
+    matched = accessed_inspector(command)
     if not matched:
         return None
     store, inspector = matched
     return ("inspectable", store, inspector)
 
 
-def scripted_state_read_refusal(kind, store=None, inspector=None):
+# One named scenario file: `.codeyam/scenarios/<slug>.json`. The slug class
+# excludes `/` and `*`, so a glob over the directory never reads as a slug.
+_SCENARIO_FILE_SLUG = re.compile(r"\.codeyam/scenarios/([A-Za-z0-9_.-]+?)\.json")
+
+# A walk over every scenario file rather than a read of one.
+_SCENARIO_WALK = re.compile(r"scenarios/\*|\bglob\b|listdir|scandir|iterdir|\bos\.walk\b")
+
+
+def scenarios_read_recovery(command):
+    """The exact recovery for a refused parse of `.codeyam/scenarios`, chosen
+    by what the parse was doing, or None when its shape is not one of the two
+    observed ones.
+
+    Sessions hand-parsed scenario files for two things: a search across every
+    scenario for one holding some state (a loop over `*.json`), and a read of
+    one scenario's `props` (to inspect it or copy it into a new scenario).
+    Each has its own command; naming the generic `scenarios / scenario-explain`
+    pair left the agent to discover the flag, which is the guess the
+    hand-parse was."""
+    if _SCENARIO_WALK.search(command):
+        return (
+            f"search props across every scenario instead: "
+            f"`{cli_command()} editor scenarios --props-match <json-pointer>=<json> "
+            f"--format slugs` (e.g. `--props-match /sim/day=28`), then read a "
+            f"match's props with `{cli_command()} editor scenario-explain <slug> "
+            f"--props`."
+        )
+    if "props" in command:
+        found = _SCENARIO_FILE_SLUG.search(command)
+        slug = found.group(1) if found else "<slug>"
+        return (
+            f"print the props directly: `{cli_command()} editor scenario-explain "
+            f"{slug} --props` (one pretty JSON document; add a JSON Pointer such "
+            f"as `--props /sim` for one sub-tree). To start a new scenario from "
+            f"this one, register it with `\"basedOn\": \"{slug}\"` — it inherits "
+            f"componentName, scenarioType, dimensions, clock and props."
+        )
+    return None
+
+
+def scripted_state_read_refusal(kind, store=None, inspector=None, command=""):
     """The `(reason, next_action)` pair for a refused scripted state read.
 
     Branches on the KIND, not the store, because the blocking cases fail for
@@ -5958,14 +8959,24 @@ def scripted_state_read_refusal(kind, store=None, inspector=None):
     The `inspectable` recovery names the SPECIFIC command for `store`, taken
     from `_INSPECTOR_BY_STORE`. That command is the fact the agent was
     missing; a generic "use the query commands" pointer leaves it to guess
-    which one, which is the guess the hand-parse was."""
+    which one, which is the guess the hand-parse was. For the scenarios store
+    the refused `command` narrows it further — see
+    `scenarios_read_recovery`."""
     if kind == "inspectable":
-        return (
+        reason = (
             f"this hand-parses `{store}`, an internal codeyam state store whose "
             f"schema is internal and moves — so a parse that is right today "
             f"throws (`KeyError`, `'str' object has no attribute 'get'`) or "
             f"silently reads wrong the day the shape changes, and a guessed "
-            f"path throws `FileNotFoundError` on a store that is absent.",
+            f"path throws `FileNotFoundError` on a store that is absent."
+        )
+        specific = (
+            scenarios_read_recovery(command) if store == ".codeyam/scenarios" else None
+        )
+        if specific:
+            return (reason, specific)
+        return (
+            reason,
             f"ask the store's read-only query command instead: "
             f"`{cli_command()} editor {inspector}`. It reads the store through "
             f"the editor's own schema, so it stays right when the shape moves; "
@@ -6087,6 +9098,303 @@ def classify_write_target(file_path, project_dir):
     if normalized.startswith((".codeyam/", ".claude/")):
         return ("editor-state", normalized)
     return ("code", normalized)
+
+
+# Stack assumption: these are the test-file conventions of the runners codeyam
+# supports today — a `tests/` / `test/` / `__tests__/` / `spec/` directory, the
+# JS/TS `*.test.*` / `*.spec.*` names, pytest's `test_*` / `*_test`, Go's
+# `*_test.go`, and Rust's colocated `#[cfg(test)]` module. A test file outside
+# every convention reads as PRODUCTION, which is refused with the `editor
+# change` recovery — today's behavior — so an unknown stack degrades to the old
+# cost, never to a production edit slipping through a test-only gate.
+_TEST_DIR_SEGMENTS = frozenset({"tests", "test", "__tests__", "spec"})
+_INLINE_TEST_MARKER = "#[cfg(test)]"
+
+
+def is_test_path(rel):
+    """True when the repo-relative `rel` names a test file by convention."""
+    parts = rel.replace("\\", "/").split("/")
+    if any(part in _TEST_DIR_SEGMENTS for part in parts[:-1]):
+        return True
+    name = parts[-1].lower()
+    if ".test." in name or ".spec." in name:
+        return True
+    stem = name.rsplit(".", 1)[0] if "." in name else ""
+    # `_test_cases` is this repo's own test-module stem: the
+    # `llvm-cov-blind-spot` static check forbids `*_tests.rs` under
+    # `crates/*/src`, so every test-only module file is named this way.
+    return stem.startswith("test_") or stem.endswith(("_test", "_tests", "_test_cases"))
+
+
+# The item a column-0 `#[cfg(test)]` decorates, when that item is an INLINE
+# module: any further single-line attributes, an optional visibility, then
+# `mod <ident> {`. Anything else it decorates — a `use a::{b, c};`, a `fn`, an
+# `impl`, an out-of-line `mod x;` — is not a test module.
+_INLINE_TEST_MOD_RE = re.compile(
+    r"\s*(?:#\[[^\n]*\]\s*)*"
+    r"(?:pub(?:\([^)\n]*\))?[ \t]+)?mod[ \t]+[A-Za-z_][A-Za-z0-9_]*[ \t]*\{"
+)
+
+
+def inline_test_module_span(body):
+    """`(start, end)` character offsets of the first top-level `#[cfg(test)]`
+    module in a Rust source `body`, or None when it has no inline one.
+
+    A column-0 `#[cfg(test)]` opens a span only when the item it decorates is
+    `mod <ident> {` (after any further attributes). Every other decorated item
+    is skipped — a brace-grouped `#[cfg(test)] use a::{b, c};` puts its `{`
+    before its `;`, and reading that as a module opening once gave push.rs a
+    span that ended hundreds of lines before its real `mod tests` (VM-3
+    06c72b9e).
+
+    The span runs from the marker to the end of the first column-0 `}` line
+    after the module's `{`. That relies on rustfmt's layout — every line inside
+    the module is indented — which `cargo fmt` enforces on this kind of file."""
+    padded = "\n" + body
+    search_from = 0
+    while True:
+        hit = padded.find("\n" + _INLINE_TEST_MARKER, search_from)
+        if hit < 0:
+            return None
+        start = hit  # offset into `body`: `padded` is one character longer
+        after = start + len(_INLINE_TEST_MARKER)
+        item = _INLINE_TEST_MOD_RE.match(body, after)
+        if item:
+            brace = item.end() - 1
+            close = body.find("\n}", brace)
+            return None if close < 0 else (start, close + 2)
+        search_from = hit + 1
+
+
+# A `#[cfg(test)]` declaring an out-of-line module, with the attributes between
+# them (group 1) and the module's name (group 2). Indentation-agnostic: the
+# declaration may sit inside an inline module of its includer.
+_CFG_TEST_OUT_OF_LINE_MOD_RE = re.compile(
+    r"#\[cfg\(test\)\]\s*((?:#\[[^\]\n]*\]\s*)*)"
+    r"(?:pub(?:\([^)\n]*\))?\s+)?mod\s+([A-Za-z_][A-Za-z0-9_]*)\s*;"
+)
+_PATH_ATTR_RE = re.compile(r'#\[path\s*=\s*"([^"]+)"\s*\]')
+
+
+def _includer_candidates(abs_path):
+    """The files that could declare `abs_path` as a module: every sibling `.rs`
+    (a `#[path]` include names its file relative to the includer's directory)
+    and the parent module file `<dir>.rs` one level up."""
+    directory = os.path.dirname(abs_path)
+    try:
+        names = sorted(os.listdir(directory))
+    except OSError:
+        names = []
+    out = [
+        os.path.join(directory, n)
+        for n in names
+        if n.endswith(".rs") and os.path.join(directory, n) != abs_path
+    ]
+    parent_mod = directory + ".rs"
+    if os.path.isfile(parent_mod):
+        out.append(parent_mod)
+    return out
+
+
+def included_as_test_module(rel, project_dir):
+    """True when the Rust file `rel` is a test-only module: some includer
+    declares it under `#[cfg(test)]`, either as `#[path = "<file>"] mod …;` or
+    as `mod <stem>;` from its parent module (`mod.rs` / `lib.rs` / `main.rs`
+    beside it, or `<dir>.rs` above it).
+
+    Stack assumption: Rust-only, like the inline-module check it extends. A
+    file no includer declares this way reads as production — today's
+    behaviour — so a miss costs an `editor change`, never a production edit
+    slipping through."""
+    if not rel.endswith(".rs"):
+        return False
+    abs_path = os.path.normpath(os.path.join(project_dir, rel))
+    stem = os.path.basename(abs_path)[: -len(".rs")]
+    for includer in _includer_candidates(abs_path):
+        try:
+            with open(includer, "r", encoding="utf-8") as f:
+                text = f.read()
+        except (OSError, UnicodeDecodeError):
+            continue
+        if stem in text and _declares_test_module(text, includer, abs_path):
+            return True
+    return False
+
+
+def _is_parent_module_file(includer, directory):
+    """True when `includer` is the parent module of files in `directory`, so a
+    bare `mod <stem>;` in it resolves there: a `mod.rs` / `lib.rs` / `main.rs`
+    (the caller only offers ones beside the file) or `<directory>.rs` above."""
+    return os.path.basename(includer) in ("mod.rs", "lib.rs", "main.rs") or (
+        includer == directory + ".rs"
+    )
+
+
+def _declares_test_module(text, includer, abs_path):
+    """True when the Rust source `text` of the file `includer` declares the
+    file `abs_path` as a `#[cfg(test)]` out-of-line module — by a `#[path]`
+    resolving to it from `includer`'s directory, or, when `includer` is its
+    parent module file, by a bare `mod <stem>;`. Pure over `text`: no disk."""
+    stem = os.path.basename(abs_path)[: -len(".rs")]
+    includer_dir = os.path.dirname(includer)
+    parent_style = _is_parent_module_file(includer, os.path.dirname(abs_path))
+    for m in _CFG_TEST_OUT_OF_LINE_MOD_RE.finditer(text):
+        path_attr = _PATH_ATTR_RE.search(m.group(1))
+        if path_attr:
+            target = os.path.normpath(os.path.join(includer_dir, path_attr.group(1)))
+            if target == abs_path:
+                return True
+        elif parent_style and m.group(2) == stem:
+            return True
+    return False
+
+
+def is_test_file(rel, project_dir):
+    """The path half of `is_test_edit`: a test file by naming convention, or a
+    Rust file an includer declares as a `#[cfg(test)]` module."""
+    return is_test_path(rel) or included_as_test_module(rel, project_dir)
+
+
+def edits_only_inline_tests(tool_name, tool_input, abs_path):
+    """True when an `Edit` to a Rust source file replaces text that lies wholly
+    inside the file's colocated `#[cfg(test)]` module.
+
+    `Write` is never one: it replaces the whole file, production half included.
+    An `old_string` absent from the file is not one either — that Edit fails on
+    its own, and allowing it would only defer the refusal to a retry."""
+    if tool_name != "Edit" or not abs_path.endswith(".rs"):
+        return False
+    old = tool_input.get("old_string") or ""
+    if not old:
+        return False
+    try:
+        with open(abs_path, "r", encoding="utf-8") as f:
+            body = f.read()
+    except (OSError, UnicodeDecodeError):
+        return False
+    span = inline_test_module_span(body)
+    first = body.find(old)
+    if span is None or first < 0:
+        return False
+    last = body.rfind(old) if tool_input.get("replace_all") else first
+    return first >= span[0] and last + len(old) <= span[1]
+
+
+def is_test_edit(tool_name, tool_input, rel, project_dir):
+    """True when this Write/Edit touches test code only — a test file by path
+    convention or `#[cfg(test)]` inclusion, or an Edit confined to a Rust
+    file's inline test module."""
+    if is_test_file(rel, project_dir):
+        return True
+    return edits_only_inline_tests(tool_name, tool_input, os.path.join(project_dir, rel))
+
+
+def test_edit_allowed(
+    slug, test_edit_slugs, code_change_slugs, tool_name, tool_input, rel, project_dir
+):
+    """True when the slug-level test-edit carve-out admits this Write/Edit: the
+    active slug is a test-edit slug, it is NOT already a code-change slug (where
+    the ordinary path allows everything and this check would be moot), and the
+    target is test code."""
+    if not slug or slug not in test_edit_slugs or slug in code_change_slugs:
+        return False
+    return is_test_edit(tool_name, tool_input, rel, project_dir)
+
+
+def test_edit_refusal_suffix(at_test_edit_slug):
+    """The sentence appended to the code-change refusal at a test-edit slug, so
+    the reader learns a TEST edit would have passed; empty elsewhere."""
+    if not at_test_edit_slug:
+        return ""
+    return (
+        " This step does allow TEST edits — a test file, or a Rust "
+        "file's `#[cfg(test)]` module — without `editor change`; this "
+        "target is production code."
+    )
+
+
+def code_change_refusal(state, slug, code_change_slugs, test_edit_slugs):
+    """`(reason, next_action, reference)` for the `code-change` step refusal.
+    One wording for every write route — an `Edit` / `Write` and a shell write
+    are the same code change, so their refusals must not drift apart. Pure.
+
+    The list of permitted slugs is REFERENCE, deliberately below both contract
+    lines. Led with, it reads as a set to reason about — which is how this
+    block came to be the most-retried one in the transcripts (four in a row at
+    `backend-journal`). One named command reads as an instruction to follow,
+    so the action is just that command; what it does is reference too."""
+    allowed = ", ".join(sorted(code_change_slugs))
+    test_only = test_edit_refusal_suffix(slug in test_edit_slugs)
+    return (
+        f"This step ({_slug_label(state, slug)}) does not allow code changes.",
+        f"run `{cli_command()} editor change`, then make this edit.",
+        (
+            f"`editor change` reopens the build loop: it MOVES the workflow "
+            f"cursor back to the nearest earlier slug that permits edits and "
+            f"prints the command to return here. Code changes are allowed at "
+            f"slugs: {allowed}.{test_only}"
+        ),
+    )
+
+
+def shell_write_step_target(command, project_dir, cwd, slug, code_change_slugs, test_edit_slugs):
+    """The repo source file a `Bash` command writes at a slug that does not
+    allow code changes, else None.
+
+    The `Edit` / `Write` step guard used to be the only one: VM-23 bca321fd at
+    `ui-present` had two `Edit`s refused, then `cat >> <same file> <<'EOF'`
+    went through, and said so. Whether code may change at a step cannot depend
+    on which tool carries the write. A target counts when it resolves to a
+    source-suffixed file inside the repo, outside the editor-state and cache
+    directories, and is not test code that a test-edit slug admits. A log
+    redirect (`> out.txt`), /tmp, the scratchpad and an unresolved target are
+    never judged — the last fails open, as the rewrite guards do."""
+    if not slug or not code_change_slugs or slug in code_change_slugs:
+        return None
+    start = session_start_directory(cwd, project_dir)
+    written = [p for s in _rewrite_sources(command, project_dir, start) for p in s.explicit]
+    for rel in eligible_pathspecs(written, project_dir):
+        placement, normalized = classify_write_target(rel, project_dir)
+        if placement != "code":
+            continue
+        if test_edit_allowed(
+            slug, test_edit_slugs, code_change_slugs, "Bash", {}, normalized, project_dir
+        ):
+            continue
+        return normalized
+    return None
+
+
+def gate_shell_write_step(project_dir, command, cwd, state, state_path, slug, slug_sets, call):
+    """Refuse (`block`, rule `code-change`) a `Bash` command that writes repo
+    source at a slug that does not allow code changes; return otherwise.
+    `slug_sets` is `(code_change_slugs, test_edit_slugs)`. A paused merge or
+    rebase is let through, the same escape the `Edit` / `Write` branch gives
+    a conflict resolution."""
+    code_change_slugs, test_edit_slugs = slug_sets
+    target = shell_write_step_target(
+        command, project_dir, cwd, slug, code_change_slugs, test_edit_slugs
+    )
+    if not target or merge_in_progress(project_dir):
+        return
+    reason, next_action, reference = code_change_refusal(
+        state, slug, code_change_slugs, test_edit_slugs
+    )
+    block(
+        project_dir,
+        "code-change",
+        reason,
+        next_action,
+        reference=reference,
+        detail=f"{slug}\x00{target}",
+        evidence=(
+            f"{resolved_context(project_dir, state_path)}; this shell command "
+            f"writes `{target}` INSIDE the repo; slug `{slug}` is not in "
+            "codeChangeSlugs"
+        ),
+        call=call,
+        refused_path=target,
+    )
 
 
 def preview_marker_state(marker_path, step):
@@ -6313,13 +9621,108 @@ _UNFINISHED_WARNING = ""
 _PENDING_CONTEXT = []
 
 
-def allow_context_json(message):
-    """The stdout document that hands `message` to the model on an allowed
-    call. Carries no `permissionDecision`, so it grants nothing — the call
-    still goes through the normal permission flow. Pure."""
-    return json.dumps(
-        {"hookSpecificOutput": {"hookEventName": "PreToolUse", "additionalContext": message}}
+# The rewritten tool input an allow hands back as `updatedInput`, or None.
+# Set by `rewrite_bash_command`, the hook's only rewrite so far.
+_UPDATED_INPUT = None
+
+
+def rewrite_bash_command(tool_input, command):
+    """Swap `command` into the in-flight Bash call.
+
+    `tool_input` is mutated in place so every gate after the rewrite judges
+    the command that will actually run. The same input is recorded for the
+    allow to return as `updatedInput`."""
+    global _UPDATED_INPUT
+    tool_input["command"] = command
+    _UPDATED_INPUT = dict(tool_input)
+
+
+def rewrite_windowed_handoff(event, tool_input, command, live):
+    """Strip the refused live window `live` (a `(subcommand, idiom)` pair) out
+    of `command` and swap the result into the call, when the harness applies
+    a rewrite and the rewrite is safe. True when it did, so the caller skips
+    the refusal; False leaves the call untouched for the refusal to judge."""
+    if not harness_applies_updated_input(event):
+        return False
+    rewritten = dewindowed_live_handoff(command)
+    if not rewritten:
+        return False
+    rewrite_bash_command(tool_input, rewritten)
+    notice("windowed-handoff-rewrite", rewritten_handoff_notice(*live))
+    return True
+
+
+# What makes zsh run the bash agents write: unquoted `$F` splits on IFS, and an
+# unmatched glob passes through literally instead of aborting the command.
+# `2>/dev/null` and `;` (not `&&`) keep a mis-detected bash running the command.
+ZSH_COMPAT_PREFIX = "setopt SH_WORD_SPLIT NO_NOMATCH 2>/dev/null; "
+
+# A leading `setopt` already naming either option — the agent chose its own
+# zsh semantics, so the call is left alone. zsh ignores case and underscores
+# in option names, and `NO` negates, so match on the normalized word.
+_ZSH_COMPAT_OPTION_WORDS = {"shwordsplit", "noshwordsplit", "nomatch", "nonomatch"}
+
+# Set in `main` for a Bash call on a harness that applies `updatedInput`; the
+# allow verdict prefixes the command that will run. Never set for a refusal.
+_ZSH_COMPAT_TOOL_INPUT = None
+
+
+def zsh_compat_command(command, shell, os_name, opt_out):
+    """`command` prefixed so zsh runs it with bash word-splitting and glob
+    semantics, or None when the prefix does not apply: the shell is not zsh,
+    the host is Windows, the user opted out, the command is empty, or it
+    already opens with a `setopt` touching either option. Pure.
+
+    Stack assumption: none — this is about the agent's shell, not the
+    project's stack, so it holds for every project type."""
+    if opt_out or os_name == "nt" or not command or not command.strip():
+        return None
+    if os.path.basename((shell or "").rstrip("/")) != "zsh":
+        return None
+    words = command.lstrip().split(None, 8)
+    if words and words[0] == "setopt":
+        named = {w.lower().replace("_", "").rstrip(";") for w in words[1:]}
+        if named & _ZSH_COMPAT_OPTION_WORDS:
+            return None
+    return ZSH_COMPAT_PREFIX + command
+
+
+def zsh_compat_opted_out(env):
+    """True when `CODEYAM_ZSH_BASH_COMPAT=0` asks for raw zsh. Pure."""
+    return (env.get("CODEYAM_ZSH_BASH_COMPAT") or "").strip() == "0"
+
+
+def apply_zsh_compat():
+    """Prefix the allowed Bash call for zsh, composed over any earlier rewrite
+    (the de-windowed hand-off), so the prefix is outermost. Runs on the allow
+    path only, after every gate judged the original command."""
+    global _UPDATED_INPUT
+    if _ZSH_COMPAT_TOOL_INPUT is None:
+        return
+    base = _UPDATED_INPUT if _UPDATED_INPUT is not None else _ZSH_COMPAT_TOOL_INPUT
+    prefixed = zsh_compat_command(
+        base.get("command", ""),
+        os.environ.get("SHELL", ""),
+        os.name,
+        zsh_compat_opted_out(os.environ),
     )
+    if prefixed is None:
+        return
+    _UPDATED_INPUT = dict(base)
+    _UPDATED_INPUT["command"] = prefixed
+
+
+def allow_context_json(message, updated_input=None):
+    """The stdout document that hands `message` to the model on an allowed
+    call, plus `updated_input` as `updatedInput` when the call was rewritten.
+    Carries no `permissionDecision`, so it grants nothing — the call, rewritten
+    or not, still goes through the normal permission flow. Pure."""
+    output = {"hookEventName": "PreToolUse"}
+    if message:
+        output["additionalContext"] = message
+    if updated_input is not None:
+        output["updatedInput"] = updated_input
+    return json.dumps({"hookSpecificOutput": output})
 
 
 def allow_context_message(parts):
@@ -6334,8 +9737,8 @@ def allow_context_message(parts):
 
 def _deliver_context_on_allow(message=""):
     text = allow_context_message([message, *_PENDING_CONTEXT, _UNFINISHED_WARNING])
-    if text:
-        print(allow_context_json(text))
+    if text or _UPDATED_INPUT is not None:
+        print(allow_context_json(text, _UPDATED_INPUT))
 
 
 def describe_call(tool_name, tool_input):
@@ -6371,11 +9774,41 @@ def describe_call(tool_name, tool_input):
     return f"{base} #{digest}"
 
 
+# The head of a `wakeup-arm` token (`cyw1|<mode>|<step>|<epoch>`). The step
+# hook's `_WAKEUP_TOKEN_RE` spells out the epoch too, because it must read a
+# token exactly to judge it; here the question is only "was it armed through
+# `wakeup-arm` at all", and an epoch typo is the step hook's to catch.
+_WAKEUP_TOKEN_HEAD_RE = re.compile(r"\bcyw1\|[A-Za-z-]+\|\d{1,3}\|")
+
+
+def schedule_wakeup_lacks_token(tool_input):
+    """True when a `ScheduleWakeup` call would arm a wakeup the step hook can
+    never judge stale: a prompt with no `wakeup-arm` token.
+
+    A harness cannot cancel a scheduled wakeup, so a freehand one fires
+    whether or not its work finished — on VM 13 one landed in the
+    conversation a phase-boundary reset had just started, ahead of the resume
+    prompt, and read as a live "resume step 9" instruction at step 15. Three
+    shapes are not that and pass: `stop: true` (ends a loop, arms nothing), a
+    slash command (a user-invoked `/loop` re-arming its own input), and the
+    `<<autonomous-loop…>>` sentinels the runtime resolves itself."""
+    if not isinstance(tool_input, dict) or tool_input.get("stop") is True:
+        return False
+    prompt = tool_input.get("prompt")
+    if not isinstance(prompt, str) or not prompt.strip():
+        return False
+    stripped = prompt.strip()
+    if stripped.startswith("/") or stripped.startswith("<<autonomous-loop"):
+        return False
+    return _WAKEUP_TOKEN_HEAD_RE.search(prompt) is None
+
+
 def main():
     """Claude Code PreToolUse hook entry point: read the current
     editor step from `.codeyam/editor-step.json` and either allow or
     block the in-flight tool call based on the active step's rules."""
-    global _EXPLAIN_MODE, _AWAITING_USER_PROJECT_DIR
+    global _EXPLAIN_MODE, _AWAITING_USER_PROJECT_DIR, _AWAITING_USER_QUESTIONS
+    global _ZSH_COMPAT_TOOL_INPUT
     # Set from argv ONCE, before any rule runs, and never read from the
     # environment or the event — see `_EXPLAIN_MODE`.
     _EXPLAIN_MODE = explain_requested(sys.argv[1:])
@@ -6392,8 +9825,22 @@ def main():
     if tool_name == "AskUserQuestion":
         # Ahead of the editor-mode exits below — see `record_awaiting_user`.
         _AWAITING_USER_PROJECT_DIR = project_dir
+        _AWAITING_USER_QUESTIONS = tool_input.get("questions") or []
+    if tool_name == "Bash" and harness_applies_updated_input(event):
+        # The original input: a later in-place rewrite mutates this same dict.
+        _ZSH_COMPAT_TOOL_INPUT = tool_input
     call = describe_call(tool_name, tool_input)
     report_unfinished_runs(project_dir, call)
+
+    # Let `advance` see how large the conversation is before it arms a
+    # phase-boundary reset. Never decides the call.
+    if tool_name == "Bash":
+        record_advance_transcript(
+            project_dir,
+            tool_input.get("command", ""),
+            event.get("transcript_path"),
+            os.environ.get("CODEYAM_EDITOR_SESSION_ID"),
+        )
 
     # Scripted-source-rewrite guard. Unlike every other rule here this one is
     # neither step-scoped nor editor-mode-scoped — the ban on machine-rewriting
@@ -6410,7 +9857,7 @@ def main():
             rewrite_target, stage, stage_count, append_only, target_inferred = found
             reason, next_action = scripted_rewrite_refusal(
                 rewrite_target, append_only, target_inferred, script,
-                tool_input.get("command", ""),
+                tool_input.get("command", ""), event.get("harness"),
             )
             evidence = resolved_context(project_dir, consulted)
             if session_start_directory(session_cwd, project_dir):
@@ -6426,12 +9873,90 @@ def main():
                 detail=rewrite_target,
                 evidence=evidence,
                 call=call,
+                refused_path=rewrite_target,
+            )
+        appended = untracked_source_append_target(
+            tool_input.get("command", ""), project_dir, session_cwd
+        )
+        if appended:
+            reason, next_action = untracked_source_append_refusal(
+                appended, event.get("harness")
+            )
+            block(
+                project_dir,
+                "scripted-rewrite",
+                reason,
+                next_action,
+                detail=appended,
+                evidence=resolved_context(project_dir, "git ls-files"),
+                call=call,
+                refused_path=appended,
             )
         # Its non-blocking twin, same scope: a split into untracked files passes
         # the guard above, and is still a scripted move of tracked source.
+        # The line-range shape is the exception: it is refused (see
+        # `_LINE_RANGE_SPLIT_SHAPES`, and `_pipeline_carves_by_line_count` for
+        # the head/tail count, which only the pipeline making the move earns).
         split = split_by_script_target(tool_input.get("command", ""), project_dir)
         if split:
+            shape = line_range_split(tool_input.get("command", ""), split, project_dir)
+            if shape:
+                reason, next_action, evidence = line_range_split_refusal(*split, shape)
+                block(
+                    project_dir,
+                    "split-by-script",
+                    reason,
+                    next_action,
+                    detail=split[1],
+                    evidence=evidence,
+                    call=call,
+                )
             notice("split-by-script", split_by_script_notice(*split))
+
+    # A whole-file Write right after a scripted rewrite of that file was
+    # refused. Same scope as the guard above (every session), so it sits before
+    # the editor-mode short-circuit; a notice, so it never decides the call.
+    if tool_name == "Write":
+        after_refusal = write_after_scripted_refusal_target(tool_input, project_dir)
+        if after_refusal:
+            notice(
+                "write-after-scripted-refusal",
+                write_after_scripted_refusal_notice(
+                    *after_refusal, harness=event.get("harness")
+                ),
+            )
+
+    # An edit that would leave the editor config unparseable. Every session,
+    # every harness: a broken `editor.json` stops the editor whoever wrote it.
+    broken = editor_config_edit_parse_error(project_dir, tool_name, tool_input)
+    if broken:
+        rel, error, line_text = broken
+        reason, next_action, evidence = editor_config_parse_refusal(
+            rel, error, line_text, tool_name, event.get("harness")
+        )
+        block(
+            project_dir,
+            "editor-json-would-not-parse",
+            reason,
+            next_action,
+            detail=rel,
+            evidence=evidence,
+            call=call,
+        )
+
+    # A hand edit whose only effect is on the glossary skip list. Every
+    # session, every harness: the broken write record hurts whoever edited.
+    if glossary_skip_hand_edit(project_dir, tool_name, tool_input):
+        reason, next_action = glossary_skip_hand_edit_refusal(tool_name)
+        block(
+            project_dir,
+            "editor-json-glossary-skip-hand-edit",
+            reason,
+            next_action,
+            detail=".codeyam/editor.json",
+            evidence="the edit's parsed result differs from the current file only under `audit.glossarySkip`",
+            call=call,
+        )
 
     # Preview-origin hand-write guard. Same scope as the guard above: a
     # half-applied origin switch breaks the preview in any session.
@@ -6448,6 +9973,37 @@ def main():
                 call=call,
             )
 
+    # Quality-setting approval forgery guard. Unscoped like the guard above: a
+    # forged approval unlocks a locked gate in any session. It must sit before
+    # the "always allow codeyam-editor editor" short-circuit further down.
+    forged = forged_approval(tool_name, tool_input, quality_approval_forgery, _QUALITY_APPROVALS_LOG)
+    if forged:
+        reason, next_action = quality_approval_forgery_refusal(forged)
+        block(
+            project_dir,
+            "quality-approval-forgery",
+            reason,
+            next_action,
+            detail=forged,
+            call=call,
+        )
+
+    # Acceptance-row approval forgery guard: the same shape, for the log that
+    # unlocks an edit to a `required` row of the plan's acceptance table.
+    forged = forged_approval(
+        tool_name, tool_input, acceptance_approval_forgery, _ACCEPTANCE_APPROVALS_LOG
+    )
+    if forged:
+        reason, next_action = acceptance_approval_forgery_refusal(forged)
+        block(
+            project_dir,
+            "acceptance-approval-forgery",
+            reason,
+            next_action,
+            detail=forged,
+            call=call,
+        )
+
     # Scripted state-read guard. Neither step-scoped nor editor-mode-scoped,
     # for the same reason as the guard above: a commit body carrying another
     # feature's description is just as wrong outside the editor workflow, and
@@ -6462,7 +10018,9 @@ def main():
         state_read = scripted_state_read_target(tool_input.get("command", ""))
         if state_read:
             kind, store, inspector = state_read
-            reason, next_action = scripted_state_read_refusal(kind, store, inspector)
+            reason, next_action = scripted_state_read_refusal(
+                kind, store, inspector, command=tool_input.get("command", "")
+            )
             block(
                 project_dir,
                 "scripted-state-read",
@@ -6497,7 +10055,7 @@ def main():
     if tool_name == "Bash":
         command = tool_input.get("command", "")
         piped = piped_gating_command(command)
-        if piped and windowed_live_handoff(command):
+        if piped and refused_live_handoff(command):
             piped = None
         if piped:
             if not _capture_available():
@@ -6527,8 +10085,29 @@ def main():
         # anywhere but last reports a status the caller cannot attribute. One
         # advisory per call: the piped one already names the status read.
         compound = None if piped else compound_gating_command(command)
-        if compound and not windowed_live_handoff(command):
+        if compound and not refused_live_handoff(command):
             notice("compound-gating-command", compound_gating_notice(*compound))
+
+    # Capture-and-attest guard. Not step-scoped: `demo-attest` is only ever
+    # meaningful after looking at the frame, in any session.
+    if tool_name == "Bash":
+        capture = capture_and_attest_command(tool_input.get("command", ""))
+        if capture:
+            block(
+                project_dir,
+                "capture-and-attest",
+                f"this runs `{cli_command()} editor {capture}` and `demo-attest` "
+                f"in ONE command, so the attestation is written before you could "
+                f"have looked at the frame the capture produces. `--observed` must "
+                f"describe what you saw, not what you expect.",
+                f"run `{cli_command()} editor {capture} …` on its own, open the "
+                f"frame it prints (under `.codeyam/run/captures/`) with your "
+                f"file-read tool, then run `{cli_command()} editor demo-attest` "
+                f"as a separate command describing what the frame shows.",
+                detail=capture,
+                evidence=f"one Bash command runs both `{capture}` and `demo-attest`",
+                call=call,
+            )
 
     # Recursive-delete guard. Neither step-scoped nor editor-mode-scoped, for
     # the same reason as the two above: `rm -rf` over tracked files is a loss in
@@ -6591,7 +10170,11 @@ def main():
                 ),
                 call=call,
             )
-        live = windowed_live_handoff(command)
+        live = refused_live_handoff(command)
+        # On Claude Code the window is stripped instead of refused, and every
+        # gate below judges the rewritten command. See `dewindowed_live_handoff`.
+        if live and rewrite_windowed_handoff(event, tool_input, command, live):
+            live = None
         if live:
             subcommand, idiom = live
             reason, next_action = windowed_handoff_read_refusal(
@@ -6612,6 +10195,11 @@ def main():
                 ),
                 call=call,
             )
+        # A windowed `--section` answer runs, with a pointer: see
+        # `refused_live_handoff` for why it is not refused.
+        section_idiom = windowed_section_answer(command)
+        if section_idiom:
+            notice("windowed-section-read", windowed_section_notice(section_idiom))
 
     # A `Read` of the hand-off carrying NEITHER key is a whole-file read and
     # stays allowed — it is one of the two complete alternatives the refusal
@@ -6668,6 +10256,52 @@ def main():
         pgrep_pattern = self_matching_pgrep_loop(tool_input.get("command", ""))
         if pgrep_pattern:
             notice("self-matching-pgrep", self_matching_pgrep_notice(pgrep_pattern))
+        # The pgrep notice above is queued first, so a loop that is both rides
+        # out on the unbounded-poll refusal naming both.
+        _unbounded_poll_guard(project_dir, tool_input, call)
+
+        refusal = prototype_git_refusal(
+            project_dir,
+            tool_input.get("command", ""),
+            session_start_directory(event.get("cwd"), project_dir),
+        )
+        if refusal:
+            rule, reason, evidence = refusal
+            block(
+                project_dir,
+                rule,
+                reason,
+                "leave committing to Build — click \"Finish and Formalize in Build\" (or run "
+                "`codeyam-editor editor launch-plan <slug>` for the plan it wrote), and the "
+                "cycle commits these changes after its tests. If this change must ship "
+                "outside the workflow, run `codeyam-editor editor commit --out-of-workflow "
+                '-m "<msg>"`, which runs the test-cache gate before committing.',
+                reference="Plan-file commits (.codeyam/plans/*.md) and plan-only pushes are "
+                "allowed during a prototype.",
+                evidence=evidence,
+                call=call,
+            )
+
+        pull_refusal = raw_pull_refusal(
+            project_dir,
+            tool_input.get("command", ""),
+            session_start_directory(event.get("cwd"), project_dir),
+        )
+        if pull_refusal:
+            dirty, verb = pull_refusal
+            shown = summarize_paths(dirty)
+            block(
+                project_dir,
+                "raw-git-pull",
+                f"`git {verb}` stops on codeyam's own uncommitted state ({shown}) and "
+                "leaves it for you to clean up.",
+                "run `codeyam-editor editor pull` instead (add `--ff-only`, or "
+                "`<remote> <branch>`, as you would for git). It commits codeyam's state as "
+                "one `chore: update codeyam state` commit, then pulls.",
+                evidence=f"`git {verb}` is in command position; `git status` shows "
+                f"{len(dirty)} modified tracked .codeyam/ path(s)",
+                call=call,
+            )
 
     # Every remaining rule is a workflow-step gate — only enforce in editor mode
     if not os.environ.get("CODEYAM_EDITOR_ACTIVE"):
@@ -6691,6 +10325,50 @@ def main():
     if not step:
         allow(f"step state at {state_path} carries no step number")
 
+    # The selected plan's acceptance table is fixed for the cycle building it.
+    selected_plan = state.get("selectedPlan") if isinstance(state, dict) else None
+    acceptance_target = acceptance_table_edit_target(
+        project_dir, selected_plan, tool_name, tool_input, slug
+    )
+    if acceptance_target:
+        block(
+            project_dir,
+            "plan-acceptance-values-edit",
+            "this edit weakens a `required` row of the `## Acceptance Values` table of "
+            f"the plan this cycle is building (`{acceptance_target}`): it moves the row's "
+            "value or bound, loosens its tolerance, lowers its level, or deletes it. A "
+            "`required` value is one the plan says is wrong if missed; moving it to match "
+            "the code is the drift the review gate exists to catch. Formatting, `target` "
+            "and `advisory` rows, and raising a level are all allowed.",
+            acceptance_edit_next_action(project_dir, selected_plan),
+            detail=acceptance_target,
+            evidence=f"{resolved_context(project_dir, state_path)}; workflow at step {step}",
+            call=call,
+        )
+
+    if tool_name == "ScheduleWakeup":
+        prompt = tool_input.get("prompt")
+        if schedule_wakeup_lacks_token(tool_input):
+            block(
+                project_dir,
+                "tokenless-wakeup",
+                "this wakeup carries no `cyw1|…` token, so if it fires after the "
+                "workflow has moved on (or into the conversation a phase-boundary "
+                "reset starts) nothing can tell it is stale, and it reads as a live "
+                "instruction.",
+                f"run `{cli_command()} editor wakeup-arm` (add `--task <task-id>` "
+                "when it hedges a backgrounded command) and use the line it prints "
+                "as this ScheduleWakeup's prompt.",
+                detail=slug,
+                evidence=(
+                    f"{resolved_context(project_dir, state_path)}; workflow at step "
+                    f"{step}; prompt is {len(prompt) if isinstance(prompt, str) else 0} "
+                    "chars with no token"
+                ),
+                call=call,
+            )
+        allow("ScheduleWakeup carries a wakeup token, stops the loop, or re-arms a /loop")
+
     metadata = load_step_metadata(project_dir)
     mode, mode_table = resolve_mode_table(state, metadata)
 
@@ -6698,6 +10376,7 @@ def main():
     commit_slugs = set(mode_table.get("commitSlugs", []))
     push_slugs = set(mode_table.get("pushSlugs", []))
     preview_required_slugs = set(mode_table.get("previewRequiredSlugs", []))
+    test_edit_slugs = set(mode_table.get("testEditSlugs", []))
     test_run_slugs = set(mode_table.get("testRunSlugs", []))
     no_test_slugs = mode_table.get("noTestSlugs", {}) or {}
 
@@ -6724,20 +10403,36 @@ def main():
         # An untokenizable command (None) is refused on the honest
         # unparseable reason rather than asserted to be a test run.
         #
-        # Post-hardening slugs carve out ONE shape: a partition-narrowed
-        # `refresh-tests`, which is the recovery a stale-partition commit
-        # refusal names at exactly these slugs. Pre-Demo slugs get no carve-out.
+        # Post-hardening slugs carve out ONE shape: a `--partition`- or
+        # `--test`-narrowed `refresh-tests`, the recoveries a stale-partition
+        # commit refusal and a red owed run name at exactly these slugs. At
+        # push (`_FILE_NARROWED_SLUGS`) a `--file`-narrowed one is admitted
+        # too: the deferred-commit push refusal's own recovery. At a test-edit
+        # slug (`testEditSlugs`) a `--file` run is admitted when every path is
+        # test code: the step admits writing a test, so it admits the narrowed
+        # run that checks it (VM-13 635fbc17).
+        # Pre-Demo slugs get no carve-out.
         test_run = False
+        at_test_edit_slug = bool(slug) and slug in test_edit_slugs
         if slug and test_run_slugs and slug not in test_run_slugs:
             test_run = is_test_run_command(command, project_dir)
             post_hardening = (no_test_slugs.get(slug) or {}).get("kind") == "post-hardening"
-            if test_run and post_hardening and is_partition_refresh_only(command, project_dir):
+            allow_file = slug in _FILE_NARROWED_SLUGS or (
+                at_test_edit_slug and file_narrowed_run_is_test_code(command, project_dir)
+            )
+            if test_run and post_hardening and is_narrowed_refresh_only(
+                command, project_dir, allow_file=allow_file
+            ):
                 test_run = False
         if test_run is None:
             refuse_unparseable(project_dir, command, call)
         if test_run:
             reason, next_action = _test_run_block_message(
-                state, slug, no_test_slugs.get(slug), project_dir
+                state,
+                slug,
+                no_test_slugs.get(slug),
+                project_dir,
+                at_test_edit_slug=at_test_edit_slug,
             )
             kind = (no_test_slugs.get(slug) or {}).get("kind") or "unclassified"
             block(
@@ -6760,6 +10455,16 @@ def main():
         nudge = inspector_nudge(command)
         if nudge:
             _PENDING_CONTEXT.append(nudge)
+        deletion_nudge = build_output_deletion_nudge(command, project_dir)
+        if deletion_nudge:
+            _PENDING_CONTEXT.append(deletion_nudge)
+
+        # BEFORE the editor-command allow: VM-23's append shared a command
+        # with a `refresh-tests`.
+        gate_shell_write_step(
+            project_dir, command, event.get("cwd"), state, state_path, slug,
+            (code_change_slugs, test_edit_slugs), call,
+        )
 
         # Position-aware, unlike the substring test it replaces: a command that
         # merely MENTIONS the CLI — most of all inside a quoted commit message —
@@ -6778,6 +10483,7 @@ def main():
 
     # Gate AskUserQuestion at preview-required slugs — require preview marker first
     if tool_name == "AskUserQuestion":
+        gate_waived_check_in_question(project_dir, slug, call)
         if slug and slug in preview_required_slugs:
             marker_path = os.path.join(project_dir, ".codeyam", "preview-shown.json")
             preview_ok, observed = preview_marker_state(marker_path, step)
@@ -6872,30 +10578,37 @@ def main():
         # PAUSED mid-operation, and `git commit` stays gated by its own slug
         # check regardless, so this cannot land a commit outside the commit
         # slug — it only lets an in-flight integration be finished.
+        #
+        # A test-edit slug (`backend-review`) admits test code ahead of that
+        # refusal. Without it, a missing test found at review cost an `editor
+        # change` walk-back to step 12 and a 15-minute replay of 12–13 for an
+        # edit neither step's output depends on. Production paths fall through
+        # to the refusal unchanged.
+        if test_edit_allowed(
+            slug,
+            test_edit_slugs,
+            code_change_slugs,
+            tool_name,
+            tool_input,
+            normalized_target,
+            project_dir,
+        ):
+            allow(f"{normalized_target} is test code and `{slug}` allows test edits")
         if (
             slug
             and code_change_slugs
             and slug not in code_change_slugs
             and not merge_in_progress(project_dir)
         ):
-            allowed = ", ".join(sorted(code_change_slugs))
-            # The list of permitted slugs is REFERENCE, deliberately below
-            # both contract lines. Led with, it reads as a set to reason
-            # about — which is how this block came to be the most-retried
-            # one in the transcripts (four in a row at `backend-journal`).
-            # One named command reads as an instruction to follow, so the
-            # action is just that command; what it does is reference too.
+            reason, next_action, reference = code_change_refusal(
+                state, slug, code_change_slugs, test_edit_slugs
+            )
             block(
                 project_dir,
                 "code-change",
-                f"This step ({_slug_label(state, slug)}) does not allow code changes.",
-                f"run `{cli_command()} editor change`, then make this edit.",
-                reference=(
-                    f"`editor change` reopens the build loop: it MOVES the workflow "
-                    f"cursor back to the nearest earlier slug that permits edits and "
-                    f"prints the command to return here. Code changes are allowed at "
-                    f"slugs: {allowed}."
-                ),
+                reason,
+                next_action,
+                reference=reference,
                 detail=f"{slug}\x00{file_path}",
                 evidence=(
                     f"{resolved_context(project_dir, state_path)}; target "
@@ -6976,7 +10689,7 @@ def main():
                     "If this commit genuinely belongs OUTSIDE the workflow (re-triggering a "
                     "stalled deploy, a release pass), advancing the whole workflow is not a "
                     "route to that goal — run `codeyam-editor editor commit --out-of-workflow "
-                    '-m "<msg>"` instead (add `--allow-empty` for an empty commit). It runs the '
+                    '-m "<msg>"` instead (it never makes an empty commit). It runs the '
                     "static-check and test-cache gates itself before committing, and is the "
                     "gated replacement for `git commit --no-verify`, which skips every gate. "
                     "Committing the fix for a test this session claimed with `test-fix-claim "
@@ -7000,7 +10713,7 @@ def main():
                 slug
                 and commit_slugs
                 and slug not in commit_slugs
-                and not git_add_paths_are_plans_only(command)
+                and not git_add_paths_are_plans_only(command, project_dir)
                 and not merge_in_progress(project_dir)
                 and not runs_git_outside_project(command, "add", project_dir, git_start)
             ):
@@ -7015,9 +10728,12 @@ def main():
                     "Staging the fix for a test this session claimed with `test-fix-claim "
                     "take`? Run `codeyam-editor editor commit --out-of-workflow --fixes "
                     "'<test>' --stage <path> -m \"fix: …\"` — it stages exactly those paths "
-                    "and commits them — then `codeyam-editor editor push --fix-only HEAD`.",
+                    "and commits them — then `codeyam-editor editor push --fix-only HEAD`. "
+                    "Out-of-workflow work that is not a claimed fix? Run `codeyam-editor "
+                    "editor commit --out-of-workflow --stage <path> -m \"…\"`.",
                     reference="Plan-file commits (.codeyam/plans/*.md) are allowed at any step, "
-                    "and `git add` is permitted while a rebase/merge is paused mid-operation.",
+                    "and `git add` is permitted while a rebase/merge — or pre-commit-sync's "
+                    "re-apply of your parked work — is paused mid-operation.",
                     detail=slug,
                     evidence=(
                         f"{resolved_context(project_dir, state_path)}; `git add` is in "
@@ -7028,7 +10744,15 @@ def main():
                 )
 
         if invokes_git_subcommand(command, "push"):
-            if slug and push_slugs and slug not in push_slugs:
+            # A push from a scratch repository (`cd $S/repo && git push`,
+            # `git -C /tmp/r push`) publishes nothing of this project's — VM 17
+            # 3475dcbd was refused twice testing fetch flags in a throwaway repo.
+            if (
+                slug
+                and push_slugs
+                and slug not in push_slugs
+                and not runs_git_outside_project(command, "push", project_dir, git_start)
+            ):
                 allowed = ", ".join(sorted(push_slugs))
                 if unpushed_range_is_plan_only(project_dir):
                     next_action = (
