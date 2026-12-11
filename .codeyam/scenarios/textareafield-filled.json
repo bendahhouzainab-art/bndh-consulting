@@ -1,0 +1,22 @@
+{
+  "name": "TextAreaField - Filled",
+  "id": "f175069c-d0b8-47f3-85fd-96cea5c76cd5",
+  "url": "/isolated-components/TextAreaField?s=Filled",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-11T16:06:45Z"
+  },
+  "componentName": "TextAreaField",
+  "scenarioType": "component",
+  "description": "Question box after the visitor types a two-part question about scholarships and the SAT.",
+  "interactions": [
+    {
+      "action": "fill",
+      "selector": "textarea[name=questions]",
+      "value": "How much scholarship could I realistically get at an NCAA Division I school, and should I take the SAT again?"
+    }
+  ]
+}

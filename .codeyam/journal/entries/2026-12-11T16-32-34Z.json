@@ -1,0 +1,317 @@
+{
+  "timestamp": "2026-12-11T16:32:34Z",
+  "title": "Pre-meeting questionnaire in the booking form",
+  "feature": "Pre-meeting questionnaire in the booking form",
+  "type": "feature",
+  "userRequest": "## Summary\n\nPre-meeting questionnaire so the expert knows about the athlete before the meeting\n\nWhy it was left open: Design-mockup-only cycle (simpler booking panel in design 6); no app code built yet. Not yet planned.\n\nThis was left undone by an earlier build cycle. Investigate the current code before planning the implementation.\n\n## Decisions (user, 2026-12-11)\n\n- **Placement:** inside the existing booking form, under the current fields. One submit sends everything.\n- **Required:** booking only goes through once the questionnaire is answered.\n- **Topics:** sport and level; school and grades; goals; budget and questions; plus a short,\n  concise mentoring question: long-term mentoring wanted, and how long they expect to work with\n  a mentor until they reach their goals and after.\n\n## Implementation\n\n- `app/components/home/booking.ts`: extend `BookingRequest` with the questionnaire fields and add an\n  \"About the athlete\" block to `buildBookingBody`, so the answers land in the same email the expert receives.\n- `app/components/home/BookingPanel.tsx`: add a \"Before we meet\" section to the form, using the\n  existing input / radio-pill (`.choice`) patterns:\n  - Sport and level: main sport, years playing, current level or ranking, recent results\n  - School and grades: current school year, graduation year, grades (GPA), English test scores (TOEFL/SAT)\n  - Goal: College scholarship / Pro tennis academy / Not sure yet (pills) + target start (e.g. \"Fall 2027\")\n  - Mentoring: long-term mentoring? Yes / No / Maybe, and expected length: Until I reach my goal /\n    Until my goal and beyond / Not sure (pills)\n  - Budget: rough yearly budget (pills: Under $10k / $10–30k / $30k+ / Not sure)\n  - Free text: \"What do you most want to ask?\"\n  - Required via native `required`; the browser blocks submit and points at the first missing answer.\n  Free-text and grade/score fields that not every athlete has (test scores, recent results) are optional.\n- `app/home.css`: section heading/divider and 3–4 column pill grids, which collapse cleanly on phones.\n\n## Scenarios\n\n- BookingPanel Default (empty form, the day-one state) and Filled Form (all answers filled).\n- A \"missing answers\" state showing the browser blocking an incomplete booking.\n- Home landing page on Mobile, to check that the longer form still reads well on a phone.\n\n## Risk\n\n- Long free-text answers make the email link long; very long `mailto:` links can be truncated by some\n  email apps. Keep the free-text box short (max ~500 characters).",
+  "description": "The booking form now includes an \"About the athlete\" questionnaire (level, goals, mentoring history and preferences, budget, and open questions) so the expert knows the athlete before the meeting; answers are added to the booking email under an \"About the athlete\" block, with unanswered optional fields shown as \"Not provided\". The booking panel was split into small single-purpose components (text field, choice pills, text area, contact fields, questionnaire section, intro and help). Scope verdict: this cycle owns no project deliverables, so none were delivered or deferred; a follow-up remains for the empty navy column beside the taller form on desktop, and sending through a real mail app was not verified in this environment.",
+  "modifiedFiles": [
+    {
+      "path": ".codeyam/glossary.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/per-test-evidence.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/plans/completed/pre-meeting-questionnaire-so-the-expert-knows-about-the-athlete-before-the-meeting.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/plans/pre-meeting-questionnaire-so-the-expert-knows-about-the-athlete-before-the-meeting.md",
+      "status": "deleted"
+    },
+    {
+      "path": ".codeyam/scenarios/bookingpanel-filled-form.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/speed-history.jsonl",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/state/finalize-debt.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-cache.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-registry.json",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/home/BookingPanel.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/home/booking.test.ts",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/home/booking.ts",
+      "status": "modified"
+    },
+    {
+      "path": "app/home.css",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/isolation-props/BookingHelp.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/BookingHelp.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/BookingIntro.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/BookingIntro.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ChoicePills.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ChoicePills.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ContactFields.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ContactFields.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/QuestionnaireSection.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/QuestionnaireSection.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/TextAreaField.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/TextAreaField.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/TextField.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/TextField.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/bookinghelp-after-sending.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/bookinghelp-before-sending.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/bookingintro-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/choicepills-budget-picked.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/choicepills-stacked.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/choicepills-two-choices.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/contactfields-empty.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/contactfields-filled.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/home-booking-questionnaire.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/questionnairesection-empty.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/questionnairesection-filled.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/textareafield-empty.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/textareafield-filled.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/textfield-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/textfield-filled.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/textfield-optional.json",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/BookingHelp.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/BookingIntro.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/ChoicePills.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/ContactFields.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/QuestionnaireSection.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/TextAreaField.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/TextField.tsx",
+      "status": "added"
+    }
+  ],
+  "generated": {
+    "screenshots": 51,
+    "testCache": 8,
+    "dependencyGraph": 2
+  },
+  "scenarioScreenshots": [
+    {
+      "name": "Home - Booking Questionnaire",
+      "screenshotPath": "home-booking-questionnaire--desktop.png"
+    },
+    {
+      "name": "Home - Landing Page",
+      "screenshotPath": "home-landing-page--desktop.png"
+    },
+    {
+      "name": "Home - Phone Menu Open",
+      "screenshotPath": "home-phone-menu-open--mobile.png"
+    },
+    {
+      "name": "BookingHelp - After Sending",
+      "screenshotPath": "bookinghelp-after-sending--desktop.png"
+    },
+    {
+      "name": "BookingHelp - Before Sending",
+      "screenshotPath": "bookinghelp-before-sending--desktop.png"
+    },
+    {
+      "name": "BookingIntro - Default",
+      "screenshotPath": "bookingintro-default--desktop.png"
+    },
+    {
+      "name": "BookingPanel - Default",
+      "screenshotPath": "bookingpanel-default--desktop.png"
+    },
+    {
+      "name": "BookingPanel - Filled Form",
+      "screenshotPath": "bookingpanel-filled-form--desktop.png"
+    },
+    {
+      "name": "ChoicePills - Budget Picked",
+      "screenshotPath": "choicepills-budget-picked--desktop.png"
+    },
+    {
+      "name": "ChoicePills - Stacked",
+      "screenshotPath": "choicepills-stacked--desktop.png"
+    },
+    {
+      "name": "ChoicePills - Two Choices",
+      "screenshotPath": "choicepills-two-choices--desktop.png"
+    },
+    {
+      "name": "ContactFields - Empty",
+      "screenshotPath": "contactfields-empty--desktop.png"
+    },
+    {
+      "name": "ContactFields - Filled",
+      "screenshotPath": "contactfields-filled--desktop.png"
+    },
+    {
+      "name": "HeroSplit - Default",
+      "screenshotPath": "herosplit-default--desktop.png"
+    },
+    {
+      "name": "LandingPage - Default",
+      "screenshotPath": "landingpage-default--desktop.png"
+    },
+    {
+      "name": "QuestionnaireSection - Empty",
+      "screenshotPath": "questionnairesection-empty--desktop.png"
+    },
+    {
+      "name": "QuestionnaireSection - Filled",
+      "screenshotPath": "questionnairesection-filled--desktop.png"
+    },
+    {
+      "name": "TextAreaField - Empty",
+      "screenshotPath": "textareafield-empty--desktop.png"
+    },
+    {
+      "name": "TextAreaField - Filled",
+      "screenshotPath": "textareafield-filled--desktop.png"
+    },
+    {
+      "name": "TextField - Default",
+      "screenshotPath": "textfield-default--desktop.png"
+    },
+    {
+      "name": "TextField - Filled",
+      "screenshotPath": "textfield-filled--desktop.png"
+    },
+    {
+      "name": "TextField - Optional",
+      "screenshotPath": "textfield-optional--desktop.png"
+    }
+  ],
+  "testResults": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "runners": [
+      {
+        "name": "tests",
+        "total": 14,
+        "passed": 14
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "TextField - Filled",
+  "id": "2cc3458c-ac31-4904-9624-79a969399ea7",
+  "url": "/isolated-components/TextField?s=Filled",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-11T16:06:22Z"
+  },
+  "componentName": "TextField",
+  "scenarioType": "component",
+  "description": "Level or ranking field filled with ITF 450."
+}

@@ -1,0 +1,15 @@
+{
+  "name": "BookingHelp - Before Sending",
+  "id": "d418fd1d-905e-491e-8ff1-4d5266a64ff8",
+  "url": "/isolated-components/BookingHelp?s=Before%20Sending",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-11T16:07:17Z"
+  },
+  "componentName": "BookingHelp",
+  "scenarioType": "component",
+  "description": "Help line explaining the button opens the visitor's email app."
+}

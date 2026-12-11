@@ -1,0 +1,15 @@
+{
+  "name": "BookingIntro - Default",
+  "id": "bbe01011-9f4b-4ec3-8d05-652d048422aa",
+  "url": "/isolated-components/BookingIntro?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-11T16:07:14Z"
+  },
+  "componentName": "BookingIntro",
+  "scenarioType": "component",
+  "description": "Book a consultation heading, subtitle and the three checklist points."
+}

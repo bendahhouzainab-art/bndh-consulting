@@ -1,17 +1,17 @@
 {
   "name": "BookingPanel - Filled Form",
-  "id": "5a98a1b5-c2bf-46c7-a51b-789fa7f7bd99",
+  "id": "29fade2e-34da-4b3a-9b04-993990721e50",
   "url": "/isolated-components/BookingPanel?s=Filled%20Form",
   "dimensions": [
     "Desktop"
   ],
   "mocks": {},
   "clock": {
-    "now": "2026-11-09T18:01:37Z"
+    "now": "2026-12-11T15:06:20Z"
   },
   "componentName": "BookingPanel",
   "scenarioType": "component",
-  "description": "Booking form after a visitor fills in name, email, phone and country and picks College and mentoring Yes, ready to open their email app.",
+  "description": "Booking form after a visitor fills in contact details, picks College and mentoring Yes, and answers the Before we meet questionnaire, ready to open their email app.",
   "interactions": [
     {
       "action": "fill",
@@ -40,6 +40,58 @@
     {
       "action": "click",
       "selector": "label.choice:has(input[value=Yes]) span"
+    },
+    {
+      "action": "fill",
+      "selector": "input[name=sport]",
+      "value": "Tennis"
+    },
+    {
+      "action": "fill",
+      "selector": "input[name=yearsPlaying]",
+      "value": "9"
+    },
+    {
+      "action": "fill",
+      "selector": "input[name=currentLevel]",
+      "value": "ITF 450"
+    },
+    {
+      "action": "fill",
+      "selector": "input[name=schoolYear]",
+      "value": "11th grade"
+    },
+    {
+      "action": "fill",
+      "selector": "input[name=graduationYear]",
+      "value": "2027"
+    },
+    {
+      "action": "fill",
+      "selector": "input[name=grades]",
+      "value": "3.6 GPA"
+    },
+    {
+      "action": "click",
+      "text": "College scholarship"
+    },
+    {
+      "action": "fill",
+      "selector": "input[name=timeline]",
+      "value": "Fall 2027"
+    },
+    {
+      "action": "click",
+      "text": "Through my goal and beyond"
+    },
+    {
+      "action": "click",
+      "text": "$10k–$30k"
+    },
+    {
+      "action": "fill",
+      "selector": "textarea[name=questions]",
+      "value": "How much scholarship could I realistically get?"
     }
   ]
 }

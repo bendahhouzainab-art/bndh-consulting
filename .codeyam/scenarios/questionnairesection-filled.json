@@ -1,0 +1,22 @@
+{
+  "name": "QuestionnaireSection - Filled",
+  "id": "029db49f-d87b-44c8-9dcf-702fc2a4ef8c",
+  "url": "/isolated-components/QuestionnaireSection?s=Filled",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-11T16:07:04Z"
+  },
+  "componentName": "QuestionnaireSection",
+  "scenarioType": "component",
+  "description": "Questionnaire filled for a tennis player aiming for a college scholarship, after picking Through my goal and beyond for mentoring length.",
+  "interactions": [
+    {
+      "action": "click",
+      "text": "Through my goal and beyond"
+    }
+  ]
+}

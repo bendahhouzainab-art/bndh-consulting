@@ -1,0 +1,21 @@
+{
+  "name": "ChoicePills - Budget Picked",
+  "id": "04afad14-2843-44e6-ba48-b30251e937b1",
+  "url": "/isolated-components/ChoicePills?s=Budget%20Picked",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-11T16:06:37Z"
+  },
+  "componentName": "ChoicePills",
+  "scenarioType": "component",
+  "description": "Yearly budget pills in a two-column grid after the visitor taps Over $30k.",
+  "interactions": [
+    {
+      "action": "click",
+      "text": "Over $30k"
+    }
+  ]
+}

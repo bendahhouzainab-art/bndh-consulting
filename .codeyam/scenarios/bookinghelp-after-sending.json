@@ -1,0 +1,15 @@
+{
+  "name": "BookingHelp - After Sending",
+  "id": "deff5f5b-d7d4-4a2c-a0aa-c14c46eca064",
+  "url": "/isolated-components/BookingHelp?s=After%20Sending",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-11T16:07:21Z"
+  },
+  "componentName": "BookingHelp",
+  "scenarioType": "component",
+  "description": "Help line after booking, with the inbox address as a fallback link."
+}

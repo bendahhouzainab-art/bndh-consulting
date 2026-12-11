@@ -98,6 +98,24 @@
       "pass|changed|2026-11-09T15:39:09.552Z"
     ]
   },
+  "booking choice options › has no duplicate choices in any group": {
+    "file": "app/components/home/booking.test.ts",
+    "lastRunAt": "2026-12-11T16:04:08.207Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-11T16:04:08.207Z"
+    ]
+  },
+  "booking choice options › offers the agreed choices": {
+    "file": "app/components/home/booking.test.ts",
+    "lastRunAt": "2026-12-11T16:04:08.207Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-11T16:04:08.207Z"
+    ]
+  },
   "buildBookingBody › lists every booking field": {
     "file": "app/components/home/booking.test.ts",
     "lastRunAt": "2026-11-09T18:47:50.404Z",
@@ -107,6 +125,15 @@
       "pass|full|2026-11-09T18:02:22.504Z"
     ]
   },
+  "buildBookingBody › lists the questionnaire answers under the athlete block": {
+    "file": "app/components/home/booking.test.ts",
+    "lastRunAt": "2026-12-11T16:04:08.207Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-11T16:04:08.207Z"
+    ]
+  },
   "buildBookingBody › marks a blank state as not provided and lists a filled one": {
     "file": "app/components/home/booking.test.ts",
     "lastRunAt": "2026-11-09T18:47:50.404Z",
@@ -114,6 +141,33 @@
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-09T18:19:34.139Z"
+    ]
+  },
+  "buildBookingBody › marks blank optional athlete answers as not provided": {
+    "file": "app/components/home/booking.test.ts",
+    "lastRunAt": "2026-12-11T16:04:08.207Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-11T16:04:08.207Z"
+    ]
+  },
+  "buildBookingBody › orders the athlete topics after the contact details": {
+    "file": "app/components/home/booking.test.ts",
+    "lastRunAt": "2026-12-11T16:04:08.207Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-11T16:04:08.207Z"
+    ]
+  },
+  "buildBookingBody › trims the free-text question under its heading": {
+    "file": "app/components/home/booking.test.ts",
+    "lastRunAt": "2026-12-11T16:04:08.207Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-11T16:04:08.207Z"
     ]
   },
   "buildBookingMailto › addresses the booking inbox with an encoded subject and body": {
@@ -168,6 +222,24 @@
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-12-11T14:57:32.108Z"
+    ]
+  },
+  "emptyBookingRequest › returns a fresh object each call": {
+    "file": "app/components/home/booking.test.ts",
+    "lastRunAt": "2026-12-11T16:04:08.207Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-11T16:04:08.207Z"
+    ]
+  },
+  "emptyBookingRequest › starts every field blank": {
+    "file": "app/components/home/booking.test.ts",
+    "lastRunAt": "2026-12-11T16:04:08.207Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-11T16:04:08.207Z"
     ]
   },
   "isIconName › accepts a defined icon": {
@@ -303,6 +375,33 @@
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-12-11T14:56:41.844Z"
+    ]
+  },
+  "orNotProvided › returns not provided for an empty string": {
+    "file": "app/components/home/booking.test.ts",
+    "lastRunAt": "2026-12-11T16:04:08.207Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-11T16:04:08.207Z"
+    ]
+  },
+  "orNotProvided › returns not provided for whitespace only": {
+    "file": "app/components/home/booking.test.ts",
+    "lastRunAt": "2026-12-11T16:04:08.207Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-11T16:04:08.207Z"
+    ]
+  },
+  "orNotProvided › trims and keeps a real answer": {
+    "file": "app/components/home/booking.test.ts",
+    "lastRunAt": "2026-12-11T16:04:08.207Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-11T16:04:08.207Z"
     ]
   },
   "site metadata › describes the consulting service": {

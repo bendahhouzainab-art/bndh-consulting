@@ -35,26 +35,75 @@
       ],
       "name": "__file_root__"
     },
+    "app/components/home/BookingHelp.tsx::BookingHelp": {
+      "filePath": "app/components/home/BookingHelp.tsx",
+      "importedBy": [
+        "app/components/home/BookingPanel.tsx::BookingPanel"
+      ],
+      "imports": [
+        "app/components/home/booking.ts::__file_root__"
+      ],
+      "name": "BookingHelp"
+    },
+    "app/components/home/BookingIntro.tsx::BookingIntro": {
+      "filePath": "app/components/home/BookingIntro.tsx",
+      "importedBy": [
+        "app/components/home/BookingPanel.tsx::BookingPanel"
+      ],
+      "imports": [
+        "app/components/home/Icon.tsx::Icon"
+      ],
+      "name": "BookingIntro"
+    },
     "app/components/home/BookingPanel.tsx::BookingPanel": {
       "filePath": "app/components/home/BookingPanel.tsx",
       "importedBy": [
         "app/components/home/HeroSplit.tsx::HeroSplit"
       ],
       "imports": [
-        "app/components/home/Icon.tsx::Icon",
+        "app/components/home/BookingHelp.tsx::BookingHelp",
+        "app/components/home/BookingIntro.tsx::BookingIntro",
+        "app/components/home/ContactFields.tsx::ContactFields",
+        "app/components/home/QuestionnaireSection.tsx::QuestionnaireSection",
+        "app/components/home/booking.ts::BookingFieldSetter",
         "app/components/home/booking.ts::BookingRequest",
-        "app/components/home/booking.ts::__file_root__",
-        "app/components/home/booking.ts::buildBookingMailto"
+        "app/components/home/booking.ts::buildBookingMailto",
+        "app/components/home/booking.ts::emptyBookingRequest"
       ],
       "name": "BookingPanel"
     },
-    "app/components/home/BookingPanel.tsx::__file_root__": {
-      "filePath": "app/components/home/BookingPanel.tsx",
-      "importedBy": [],
-      "imports": [
-        "app/components/home/booking.ts::BookingRequest"
+    "app/components/home/ChoicePills.tsx::ChoicePills": {
+      "filePath": "app/components/home/ChoicePills.tsx",
+      "importedBy": [
+        "app/components/home/ContactFields.tsx::ContactFields",
+        "app/components/home/QuestionnaireSection.tsx::QuestionnaireSection"
       ],
-      "name": "__file_root__"
+      "imports": [
+        "app/components/home/ChoicePills.tsx::ChoicePillsProps"
+      ],
+      "name": "ChoicePills"
+    },
+    "app/components/home/ChoicePills.tsx::ChoicePillsProps": {
+      "filePath": "app/components/home/ChoicePills.tsx",
+      "importedBy": [
+        "app/components/home/ChoicePills.tsx::ChoicePills"
+      ],
+      "imports": [],
+      "name": "ChoicePillsProps"
+    },
+    "app/components/home/ContactFields.tsx::ContactFields": {
+      "filePath": "app/components/home/ContactFields.tsx",
+      "importedBy": [
+        "app/components/home/BookingPanel.tsx::BookingPanel"
+      ],
+      "imports": [
+        "app/components/home/ChoicePills.tsx::ChoicePills",
+        "app/components/home/TextField.tsx::TextField",
+        "app/components/home/booking.ts::BookingFieldSetter",
+        "app/components/home/booking.ts::BookingRequest",
+        "app/components/home/booking.ts::__file_root__"
+      ],
+      "name": "ContactFields"
     },
     "app/components/home/CtaBand.tsx::CtaBand": {
       "filePath": "app/components/home/CtaBand.tsx",
@@ -125,7 +174,7 @@
     "app/components/home/Icon.tsx::Icon": {
       "filePath": "app/components/home/Icon.tsx",
       "importedBy": [
-        "app/components/home/BookingPanel.tsx::BookingPanel",
+        "app/components/home/BookingIntro.tsx::BookingIntro",
         "app/components/home/MobileMenu.tsx::MobileMenu",
         "app/components/home/PathCard.tsx::PathCard",
         "app/components/home/SportTile.tsx::SportTile"
@@ -302,6 +351,21 @@
       ],
       "name": "__file_root__"
     },
+    "app/components/home/QuestionnaireSection.tsx::QuestionnaireSection": {
+      "filePath": "app/components/home/QuestionnaireSection.tsx",
+      "importedBy": [
+        "app/components/home/BookingPanel.tsx::BookingPanel"
+      ],
+      "imports": [
+        "app/components/home/ChoicePills.tsx::ChoicePills",
+        "app/components/home/TextAreaField.tsx::TextAreaField",
+        "app/components/home/TextField.tsx::TextField",
+        "app/components/home/booking.ts::BookingFieldSetter",
+        "app/components/home/booking.ts::BookingRequest",
+        "app/components/home/booking.ts::__file_root__"
+      ],
+      "name": "QuestionnaireSection"
+    },
     "app/components/home/SectionHeading.tsx::SectionHeading": {
       "filePath": "app/components/home/SectionHeading.tsx",
       "importedBy": [
@@ -396,6 +460,43 @@
       ],
       "name": "__file_root__"
     },
+    "app/components/home/TextAreaField.tsx::TextAreaField": {
+      "filePath": "app/components/home/TextAreaField.tsx",
+      "importedBy": [
+        "app/components/home/QuestionnaireSection.tsx::QuestionnaireSection"
+      ],
+      "imports": [
+        "app/components/home/TextAreaField.tsx::TextAreaFieldProps"
+      ],
+      "name": "TextAreaField"
+    },
+    "app/components/home/TextAreaField.tsx::TextAreaFieldProps": {
+      "filePath": "app/components/home/TextAreaField.tsx",
+      "importedBy": [
+        "app/components/home/TextAreaField.tsx::TextAreaField"
+      ],
+      "imports": [],
+      "name": "TextAreaFieldProps"
+    },
+    "app/components/home/TextField.tsx::TextField": {
+      "filePath": "app/components/home/TextField.tsx",
+      "importedBy": [
+        "app/components/home/ContactFields.tsx::ContactFields",
+        "app/components/home/QuestionnaireSection.tsx::QuestionnaireSection"
+      ],
+      "imports": [
+        "app/components/home/TextField.tsx::TextFieldProps"
+      ],
+      "name": "TextField"
+    },
+    "app/components/home/TextField.tsx::TextFieldProps": {
+      "filePath": "app/components/home/TextField.tsx",
+      "importedBy": [
+        "app/components/home/TextField.tsx::TextField"
+      ],
+      "imports": [],
+      "name": "TextFieldProps"
+    },
     "app/components/home/booking.test.ts::__file_root__": {
       "filePath": "app/components/home/booking.test.ts",
       "importedBy": [],
@@ -403,18 +504,35 @@
         "app/components/home/booking.ts::BookingRequest",
         "app/components/home/booking.ts::__file_root__",
         "app/components/home/booking.ts::buildBookingBody",
-        "app/components/home/booking.ts::buildBookingMailto"
+        "app/components/home/booking.ts::buildBookingMailto",
+        "app/components/home/booking.ts::emptyBookingRequest",
+        "app/components/home/booking.ts::orNotProvided"
       ],
       "name": "__file_root__"
+    },
+    "app/components/home/booking.ts::BookingFieldSetter": {
+      "filePath": "app/components/home/booking.ts",
+      "importedBy": [
+        "app/components/home/BookingPanel.tsx::BookingPanel",
+        "app/components/home/ContactFields.tsx::ContactFields",
+        "app/components/home/QuestionnaireSection.tsx::QuestionnaireSection"
+      ],
+      "imports": [
+        "app/components/home/booking.ts::BookingRequest"
+      ],
+      "name": "BookingFieldSetter"
     },
     "app/components/home/booking.ts::BookingRequest": {
       "filePath": "app/components/home/booking.ts",
       "importedBy": [
+        "app/components/home/BookingPanel.tsx::BookingPanel",
+        "app/components/home/ContactFields.tsx::ContactFields",
+        "app/components/home/QuestionnaireSection.tsx::QuestionnaireSection",
+        "app/components/home/booking.test.ts::__file_root__",
+        "app/components/home/booking.ts::BookingFieldSetter",
         "app/components/home/booking.ts::buildBookingBody",
         "app/components/home/booking.ts::buildBookingMailto",
-        "app/components/home/BookingPanel.tsx::BookingPanel",
-        "app/components/home/BookingPanel.tsx::__file_root__",
-        "app/components/home/booking.test.ts::__file_root__"
+        "app/components/home/booking.ts::emptyBookingRequest"
       ],
       "imports": [],
       "name": "BookingRequest"
@@ -422,7 +540,9 @@
     "app/components/home/booking.ts::__file_root__": {
       "filePath": "app/components/home/booking.ts",
       "importedBy": [
-        "app/components/home/BookingPanel.tsx::BookingPanel",
+        "app/components/home/BookingHelp.tsx::BookingHelp",
+        "app/components/home/ContactFields.tsx::ContactFields",
+        "app/components/home/QuestionnaireSection.tsx::QuestionnaireSection",
         "app/components/home/booking.test.ts::__file_root__"
       ],
       "imports": [],
@@ -431,11 +551,12 @@
     "app/components/home/booking.ts::buildBookingBody": {
       "filePath": "app/components/home/booking.ts",
       "importedBy": [
-        "app/components/home/booking.ts::buildBookingMailto",
-        "app/components/home/booking.test.ts::__file_root__"
+        "app/components/home/booking.test.ts::__file_root__",
+        "app/components/home/booking.ts::buildBookingMailto"
       ],
       "imports": [
-        "app/components/home/booking.ts::BookingRequest"
+        "app/components/home/booking.ts::BookingRequest",
+        "app/components/home/booking.ts::orNotProvided"
       ],
       "name": "buildBookingBody"
     },
@@ -450,6 +571,26 @@
         "app/components/home/booking.ts::buildBookingBody"
       ],
       "name": "buildBookingMailto"
+    },
+    "app/components/home/booking.ts::emptyBookingRequest": {
+      "filePath": "app/components/home/booking.ts",
+      "importedBy": [
+        "app/components/home/BookingPanel.tsx::BookingPanel",
+        "app/components/home/booking.test.ts::__file_root__"
+      ],
+      "imports": [
+        "app/components/home/booking.ts::BookingRequest"
+      ],
+      "name": "emptyBookingRequest"
+    },
+    "app/components/home/booking.ts::orNotProvided": {
+      "filePath": "app/components/home/booking.ts",
+      "importedBy": [
+        "app/components/home/booking.test.ts::__file_root__",
+        "app/components/home/booking.ts::buildBookingBody"
+      ],
+      "imports": [],
+      "name": "orNotProvided"
     },
     "app/components/home/content.test.ts::__file_root__": {
       "filePath": "app/components/home/content.test.ts",
@@ -635,12 +776,48 @@
         "app/components/home/content.ts"
       ]
     },
+    "app/components/home/BookingHelp.tsx": {
+      "importedBy": [
+        "app/components/home/BookingPanel.tsx"
+      ],
+      "imports": [
+        "app/components/home/booking.ts"
+      ]
+    },
+    "app/components/home/BookingIntro.tsx": {
+      "importedBy": [
+        "app/components/home/BookingPanel.tsx"
+      ],
+      "imports": [
+        "app/components/home/Icon.tsx"
+      ]
+    },
     "app/components/home/BookingPanel.tsx": {
       "importedBy": [
         "app/components/home/HeroSplit.tsx"
       ],
       "imports": [
-        "app/components/home/Icon.tsx",
+        "app/components/home/BookingHelp.tsx",
+        "app/components/home/BookingIntro.tsx",
+        "app/components/home/ContactFields.tsx",
+        "app/components/home/QuestionnaireSection.tsx",
+        "app/components/home/booking.ts"
+      ]
+    },
+    "app/components/home/ChoicePills.tsx": {
+      "importedBy": [
+        "app/components/home/ContactFields.tsx",
+        "app/components/home/QuestionnaireSection.tsx"
+      ],
+      "imports": []
+    },
+    "app/components/home/ContactFields.tsx": {
+      "importedBy": [
+        "app/components/home/BookingPanel.tsx"
+      ],
+      "imports": [
+        "app/components/home/ChoicePills.tsx",
+        "app/components/home/TextField.tsx",
         "app/components/home/booking.ts"
       ]
     },
@@ -692,7 +869,7 @@
     },
     "app/components/home/Icon.tsx": {
       "importedBy": [
-        "app/components/home/BookingPanel.tsx",
+        "app/components/home/BookingIntro.tsx",
         "app/components/home/MobileMenu.tsx",
         "app/components/home/PathCard.tsx",
         "app/components/home/SportTile.tsx"
@@ -816,6 +993,17 @@
         "app/components/home/content.ts"
       ]
     },
+    "app/components/home/QuestionnaireSection.tsx": {
+      "importedBy": [
+        "app/components/home/BookingPanel.tsx"
+      ],
+      "imports": [
+        "app/components/home/ChoicePills.tsx",
+        "app/components/home/TextAreaField.tsx",
+        "app/components/home/TextField.tsx",
+        "app/components/home/booking.ts"
+      ]
+    },
     "app/components/home/SectionHeading.tsx": {
       "importedBy": [
         "app/components/home/AudienceSection.tsx",
@@ -883,6 +1071,19 @@
         "app/components/home/content.ts"
       ]
     },
+    "app/components/home/TextAreaField.tsx": {
+      "importedBy": [
+        "app/components/home/QuestionnaireSection.tsx"
+      ],
+      "imports": []
+    },
+    "app/components/home/TextField.tsx": {
+      "importedBy": [
+        "app/components/home/ContactFields.tsx",
+        "app/components/home/QuestionnaireSection.tsx"
+      ],
+      "imports": []
+    },
     "app/components/home/booking.test.ts": {
       "importedBy": [],
       "imports": [
@@ -891,7 +1092,10 @@
     },
     "app/components/home/booking.ts": {
       "importedBy": [
+        "app/components/home/BookingHelp.tsx",
         "app/components/home/BookingPanel.tsx",
+        "app/components/home/ContactFields.tsx",
+        "app/components/home/QuestionnaireSection.tsx",
         "app/components/home/booking.test.ts"
       ],
       "imports": []

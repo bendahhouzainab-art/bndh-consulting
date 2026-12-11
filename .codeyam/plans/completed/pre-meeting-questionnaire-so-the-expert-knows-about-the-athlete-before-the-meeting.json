@@ -1,0 +1,35 @@
+{
+  "claimStartedAt": "2026-12-11T15:52:04Z",
+  "completedAt": "2026-12-11T16:32:34Z",
+  "completedBy": {
+    "agentProvider": "claude",
+    "codeyamEditorVersion": "0.1.27",
+    "currentStep": "ui-step22",
+    "machine": "codespaces-6a6022",
+    "originId": "72531364-eecf-4458-9a4e-c2d1c5e5d315",
+    "pid": 121780,
+    "priority": 0,
+    "selectedPlan": "pre-meeting-questionnaire-so-the-expert-knows-about-the-athlete-before-the-meeting",
+    "sessionId": "1d0d2499-5bc4-46e8-ba86-9529ddf945d5",
+    "startedAt": "2026-12-11T15:52:04Z"
+  },
+  "createdAt": "2026-12-11T15:51:26Z",
+  "deliverables": [
+    "app/components/home/BookingHelp.tsx",
+    "app/components/home/BookingIntro.tsx",
+    "app/components/home/BookingPanel.tsx",
+    "app/components/home/ChoicePills.tsx",
+    "app/components/home/ContactFields.tsx",
+    "app/components/home/QuestionnaireSection.tsx",
+    "app/components/home/TextAreaField.tsx",
+    "app/components/home/TextField.tsx",
+    "app/components/home/booking.test.ts",
+    "app/components/home/booking.ts",
+    "app/home.css"
+  ],
+  "journalTimestamp": "2026-12-11T16:32:34Z",
+  "mode": "ui",
+  "planFile": "completed/pre-meeting-questionnaire-so-the-expert-knows-about-the-athlete-before-the-meeting.md",
+  "slug": "pre-meeting-questionnaire-so-the-expert-knows-about-the-athlete-before-the-meeting",
+  "title": "Pre-meeting questionnaire so the expert knows about the athlete before the meeting"
+}

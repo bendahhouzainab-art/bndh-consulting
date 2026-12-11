@@ -1,0 +1,15 @@
+{
+  "name": "ChoicePills - Stacked",
+  "id": "411218b6-7d39-4cea-9613-cad8c94f9179",
+  "url": "/isolated-components/ChoicePills?s=Stacked",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-11T16:06:34Z"
+  },
+  "componentName": "ChoicePills",
+  "scenarioType": "component",
+  "description": "Goal pills stacked one per row, left-aligned, nothing picked yet."
+}

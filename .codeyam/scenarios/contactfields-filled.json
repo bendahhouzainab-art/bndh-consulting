@@ -1,0 +1,22 @@
+{
+  "name": "ContactFields - Filled",
+  "id": "edaebaea-b406-414b-baf8-4fbe6b104a1f",
+  "url": "/isolated-components/ContactFields?s=Filled",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-11T16:06:54Z"
+  },
+  "componentName": "ContactFields",
+  "scenarioType": "component",
+  "description": "Contact details filled for a Moroccan athlete going to College with mentoring, after typing an optional region.",
+  "interactions": [
+    {
+      "action": "fill",
+      "selector": "input[name=state]",
+      "value": "Casablanca-Settat"
+    }
+  ]
+}

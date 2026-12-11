@@ -1,0 +1,22 @@
+{
+  "name": "TextField - Optional",
+  "id": "931ea2d4-af5d-4fb0-825b-703d5d20d0cd",
+  "url": "/isolated-components/TextField?s=Optional",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-11T16:06:26Z"
+  },
+  "componentName": "TextField",
+  "scenarioType": "component",
+  "description": "Recent results field with its grey (optional) marker after the visitor types a result.",
+  "interactions": [
+    {
+      "action": "fill",
+      "selector": "input[name=recentResults]",
+      "value": "Semi-final, national U18"
+    }
+  ]
+}

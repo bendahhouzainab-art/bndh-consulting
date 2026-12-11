@@ -1,0 +1,48 @@
+{
+  "name": "Home - Booking Questionnaire",
+  "id": "6a061c4a-c9e2-4c59-a470-ecef956831b9",
+  "url": "/",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-11T16:11:20Z"
+  },
+  "seed": {},
+  "scenarioType": "application",
+  "pageFilePath": "app/page.tsx",
+  "description": "The landing page scrolled to the booking form's Before we meet questionnaire, partly answered by a tennis player: sport, years playing, level, school year and graduation year filled, College scholarship picked. The page reads no database data, so the seed is empty.",
+  "interactions": [
+    {
+      "action": "fill",
+      "selector": "input[name=sport]",
+      "value": "Tennis"
+    },
+    {
+      "action": "fill",
+      "selector": "input[name=yearsPlaying]",
+      "value": "9"
+    },
+    {
+      "action": "fill",
+      "selector": "input[name=currentLevel]",
+      "value": "ITF 450"
+    },
+    {
+      "action": "fill",
+      "selector": "input[name=schoolYear]",
+      "value": "11th grade"
+    },
+    {
+      "action": "fill",
+      "selector": "input[name=graduationYear]",
+      "value": "2027"
+    },
+    {
+      "action": "click",
+      "text": "College scholarship"
+    }
+  ]
+}

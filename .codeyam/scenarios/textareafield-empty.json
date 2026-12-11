@@ -1,0 +1,15 @@
+{
+  "name": "TextAreaField - Empty",
+  "id": "22403f78-e04f-4d7d-b412-be3b11fa435c",
+  "url": "/isolated-components/TextAreaField?s=Empty",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-11T16:06:42Z"
+  },
+  "componentName": "TextAreaField",
+  "scenarioType": "component",
+  "description": "What do you most want to ask box, empty with its example placeholder."
+}

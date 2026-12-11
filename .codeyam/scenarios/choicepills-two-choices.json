@@ -1,0 +1,15 @@
+{
+  "name": "ChoicePills - Two Choices",
+  "id": "5de4a3cc-a73d-4ad1-ae2f-ed35857a3413",
+  "url": "/isolated-components/ChoicePills?s=Two%20Choices",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-11T16:06:30Z"
+  },
+  "componentName": "ChoicePills",
+  "scenarioType": "component",
+  "description": "Going to pills, High school and College side by side, College selected in navy."
+}

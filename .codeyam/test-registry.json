@@ -100,12 +100,39 @@
       "runner": "tests"
     },
     {
+      "description": "No group repeats a choice, since each choice is a radio value.",
+      "file": "app/components/home/booking.test.ts",
+      "format": "vitest",
+      "key": "booking choice options › has no duplicate choices in any group",
+      "line": 143,
+      "registeredAt": "2026-12-11T16:04:06Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The pill groups offer the choices agreed for the form, each ending in an undecided option where relevant.",
+      "file": "app/components/home/booking.test.ts",
+      "format": "vitest",
+      "key": "booking choice options › offers the agreed choices",
+      "line": 134,
+      "registeredAt": "2026-12-11T16:04:06Z",
+      "runner": "tests"
+    },
+    {
       "description": "Every field the visitor fills in must appear in the email template.",
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingBody › lists every booking field",
-      "line": 16,
+      "line": 41,
       "registeredAt": "2026-11-09T18:02:22.504306431+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "The questionnaire answers appear under an \"About the athlete\" block, grouped by topic.",
+      "file": "app/components/home/booking.test.ts",
+      "format": "vitest",
+      "key": "buildBookingBody › lists the questionnaire answers under the athlete block",
+      "line": 58,
+      "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
     {
@@ -113,8 +140,35 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingBody › marks a blank state as not provided and lists a filled one",
-      "line": 27,
+      "line": 52,
       "registeredAt": "2026-11-09T18:19:34.139483966+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Optional results and test scores read as \"Not provided\" when blank, and as typed when filled.",
+      "file": "app/components/home/booking.test.ts",
+      "format": "vitest",
+      "key": "buildBookingBody › marks blank optional athlete answers as not provided",
+      "line": 83,
+      "registeredAt": "2026-12-11T16:04:06Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The athlete block comes after the contact details, and topics appear in form order.",
+      "file": "app/components/home/booking.test.ts",
+      "format": "vitest",
+      "key": "buildBookingBody › orders the athlete topics after the contact details",
+      "line": 74,
+      "registeredAt": "2026-12-11T16:04:06Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The free-text question is trimmed and placed under its own heading.",
+      "file": "app/components/home/booking.test.ts",
+      "format": "vitest",
+      "key": "buildBookingBody › trims the free-text question under its heading",
+      "line": 93,
+      "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
     {
@@ -122,7 +176,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingMailto › addresses the booking inbox with an encoded subject and body",
-      "line": 35,
+      "line": 152,
       "registeredAt": "2026-11-09T18:02:22.504306431+00:00",
       "runner": "tests"
     },
@@ -169,6 +223,24 @@
       "key": "dismissReason › returns outside for a pointer press outside the menu",
       "line": 21,
       "registeredAt": "2026-12-11T14:57:32.108295707+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Each call returns a new object so one form cannot change another.",
+      "file": "app/components/home/booking.test.ts",
+      "format": "vitest",
+      "key": "emptyBookingRequest › returns a fresh object each call",
+      "line": 125,
+      "registeredAt": "2026-12-11T16:04:06Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Every field of a fresh form starts blank, including all questionnaire fields.",
+      "file": "app/components/home/booking.test.ts",
+      "format": "vitest",
+      "key": "emptyBookingRequest › starts every field blank",
+      "line": 118,
+      "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
     {
@@ -304,6 +376,33 @@
       "key": "nextMenuOpen › opens a closed menu on toggle",
       "line": 38,
       "registeredAt": "2026-12-11T14:56:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A blank answer reads as \"Not provided\".",
+      "file": "app/components/home/booking.test.ts",
+      "format": "vitest",
+      "key": "orNotProvided › returns not provided for an empty string",
+      "line": 101,
+      "registeredAt": "2026-12-11T16:04:06Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Whitespace-only answers count as blank.",
+      "file": "app/components/home/booking.test.ts",
+      "format": "vitest",
+      "key": "orNotProvided › returns not provided for whitespace only",
+      "line": 106,
+      "registeredAt": "2026-12-11T16:04:06Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A real answer is kept, without surrounding whitespace.",
+      "file": "app/components/home/booking.test.ts",
+      "format": "vitest",
+      "key": "orNotProvided › trims and keeps a real answer",
+      "line": 111,
+      "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
     {

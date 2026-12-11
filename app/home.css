@@ -89,6 +89,18 @@
 .bndh .book-form .choice input:focus-visible + span { outline: 2px solid var(--mid-3); outline-offset: 2px; }
 .bndh .book-form .btn { margin-top: 8px; }
 .bndh .book-form .optional { font-style: normal; font-weight: 400; color: var(--muted); }
+.bndh .book-form textarea { width: 100%; min-height: 88px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: var(--r-ctl); background: var(--page); color: var(--ink); font: 400 15px var(--font); resize: vertical; }
+.bndh .book-form textarea:focus { outline: 2px solid var(--mid-3); outline-offset: 1px; border-color: var(--mid-3); }
+.bndh .book-form input::placeholder, .bndh .book-form textarea::placeholder { color: var(--muted); opacity: 0.7; }
+.bndh .questionnaire { display: grid; gap: 12px; margin-top: 8px; padding-top: 20px; border-top: 1px solid var(--rule); }
+.bndh .questionnaire h3 { font-size: 19px; }
+.bndh .questionnaire .q-sub { margin: -6px 0 0; font-size: 14px; color: var(--muted); }
+.bndh .questionnaire h4 { margin: 8px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mid-3); }
+.bndh .questionnaire .q-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.bndh .questionnaire .q-pair > * { min-width: 0; }
+.bndh .book-form .choices-stack { grid-template-columns: 1fr; }
+.bndh .book-form .choices-stack .choice span { justify-content: flex-start; padding-left: 14px; }
+@media (max-width: 380px) { .bndh .questionnaire .q-pair { grid-template-columns: 1fr; } }
 
 /* below the fold */
 .bndh .wrap { max-width: 1160px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }

@@ -22,11 +22,47 @@
     ]
   },
   {
+    "description": "Help line under the booking button; after sending it offers the booking inbox address as a fallback.",
+    "filePath": "app/components/home/BookingHelp.tsx",
+    "name": "BookingHelp",
+    "scenarios": [
+      "bookinghelp-before-sending",
+      "bookinghelp-after-sending"
+    ],
+    "tags": [
+      "landing-page"
+    ]
+  },
+  {
+    "description": "Booking panel heading, subtitle and checklist of what the consultation includes.",
+    "filePath": "app/components/home/BookingIntro.tsx",
+    "name": "BookingIntro",
+    "scenarios": [
+      "bookingintro-default"
+    ],
+    "tags": [
+      "landing-page"
+    ]
+  },
+  {
     "description": "Book a consultation panel: intro, checklist of topics, call-to-action button and helper note.",
     "filePath": "app/components/home/BookingPanel.tsx",
     "name": "BookingPanel",
     "scenarios": [
       "bookingpanel-default"
+    ],
+    "tags": [
+      "landing-page"
+    ]
+  },
+  {
+    "description": "Required radio group rendered as pill buttons in a two-column grid, or stacked one per row for long options.",
+    "filePath": "app/components/home/ChoicePills.tsx",
+    "name": "ChoicePills",
+    "scenarios": [
+      "choicepills-two-choices",
+      "choicepills-stacked",
+      "choicepills-budget-picked"
     ],
     "tags": [
       "landing-page"
@@ -40,6 +76,18 @@
       "justification": "Editor-shipped dev-only preview wrapper; renders children or a framework 404, nothing visual of its own.",
       "kind": "platform-glue"
     }
+  },
+  {
+    "description": "Booking form contact block: name, email, phone, country, optional state, Going to and Need mentoring pills.",
+    "filePath": "app/components/home/ContactFields.tsx",
+    "name": "ContactFields",
+    "scenarios": [
+      "contactfields-empty",
+      "contactfields-filled"
+    ],
+    "tags": [
+      "landing-page"
+    ]
   },
   {
     "description": "Closing call-to-action band linking to the booking panel.",
@@ -200,6 +248,18 @@
     ]
   },
   {
+    "description": "Before we meet pre-meeting questionnaire: sport and level, school and grades, goals, mentoring length, budget and a free-text question.",
+    "filePath": "app/components/home/QuestionnaireSection.tsx",
+    "name": "QuestionnaireSection",
+    "scenarios": [
+      "questionnairesection-empty",
+      "questionnairesection-filled"
+    ],
+    "tags": [
+      "landing-page"
+    ]
+  },
+  {
     "description": "Root HTML shell for every page: sets the language, global styles and the site title and description.",
     "filePath": "app/layout.tsx",
     "name": "RootLayout",
@@ -286,6 +346,31 @@
     ]
   },
   {
+    "description": "Labelled required multi-line answer box with a character cap, used for the visitor's main question.",
+    "filePath": "app/components/home/TextAreaField.tsx",
+    "name": "TextAreaField",
+    "scenarios": [
+      "textareafield-empty",
+      "textareafield-filled"
+    ],
+    "tags": [
+      "landing-page"
+    ]
+  },
+  {
+    "description": "Labelled single-line booking input, required unless marked optional (then shows a grey optional marker).",
+    "filePath": "app/components/home/TextField.tsx",
+    "name": "TextField",
+    "scenarios": [
+      "textfield-default",
+      "textfield-filled",
+      "textfield-optional"
+    ],
+    "tags": [
+      "landing-page"
+    ]
+  },
+  {
     "description": "Returns the section id an in-page '#id' href scrolls to, or null for a bare hash, path or external link. Used to check that landing page navigation only targets real sections.",
     "filePath": "app/components/home/content.ts",
     "name": "anchorTarget",
@@ -314,6 +399,15 @@
       "landing-page"
     ],
     "testFile": "app/components/home/menuState.test.ts"
+  },
+  {
+    "description": "Returns a fresh booking form object with every contact and questionnaire field blank.",
+    "filePath": "app/components/home/booking.ts",
+    "name": "emptyBookingRequest",
+    "tags": [
+      "landing-page"
+    ],
+    "testFile": "app/components/home/booking.test.ts"
   },
   {
     "description": "Type guard: true when a string names an icon defined in the landing page ICONS artwork map, rejecting unknown and inherited object keys.",
@@ -350,6 +444,15 @@
       "landing-page"
     ],
     "testFile": "app/components/home/menuState.test.ts"
+  },
+  {
+    "description": "Trims an optional answer for the booking email; blank or whitespace-only answers read as Not provided.",
+    "filePath": "app/components/home/booking.ts",
+    "name": "orNotProvided",
+    "tags": [
+      "landing-page"
+    ],
+    "testFile": "app/components/home/booking.test.ts"
   },
   {
     "description": "React hook: while open, listens for document keydown and pointerdown and calls onDismiss with the reason dismissReason returns; removes listeners when closed or unmounted.",

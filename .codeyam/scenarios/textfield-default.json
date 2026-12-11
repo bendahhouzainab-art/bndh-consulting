@@ -1,0 +1,15 @@
+{
+  "name": "TextField - Default",
+  "id": "6bd79f91-9e2b-4f5c-81df-70cd03beab27",
+  "url": "/isolated-components/TextField?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-11T16:06:19Z"
+  },
+  "componentName": "TextField",
+  "scenarioType": "component",
+  "description": "Required Main sport field, empty, showing its e.g. Tennis placeholder."
+}

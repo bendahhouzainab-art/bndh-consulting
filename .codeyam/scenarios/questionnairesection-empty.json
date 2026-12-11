@@ -1,0 +1,16 @@
+{
+  "name": "QuestionnaireSection - Empty",
+  "id": "eac89649-7a02-406d-a0bb-3c4a69a9f0c0",
+  "url": "/isolated-components/QuestionnaireSection?s=Empty",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-11T16:06:58Z"
+  },
+  "componentName": "QuestionnaireSection",
+  "scenarioType": "component",
+  "description": "Before we meet questionnaire, blank: sport and level, school and grades, goals pills, budget and question box."
+}
