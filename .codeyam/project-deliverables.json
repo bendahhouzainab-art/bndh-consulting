@@ -47,11 +47,11 @@
       "id": "pre-meeting-questionnaire-so-the-expert-knows",
       "text": "Pre-meeting questionnaire so the expert knows about the athlete before the meeting",
       "status": "deferred",
-      "resolvedAt": "2026-11-06T15:46:20.063894766+00:00",
-      "resolvedInFeature": "Simpler booking panel in design 6",
-      "planSlug": null,
+      "resolvedAt": "2026-12-11T15:51:26.622440164+00:00",
+      "resolvedInFeature": null,
+      "planSlug": "pre-meeting-questionnaire-so-the-expert-knows-about-the-athlete-before-the-meeting",
       "note": "Design-mockup-only cycle (simpler booking panel in design 6); no app code built yet. Not yet planned.",
-      "decidedBy": "agent"
+      "decidedBy": "user"
     },
     {
       "id": "multilingual-support-english-at-launch-with-a",

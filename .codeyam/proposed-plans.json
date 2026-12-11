@@ -28,10 +28,13 @@
       "severity": 3,
       "source": "deferred-deliverable",
       "deliverableId": "pre-meeting-questionnaire-so-the-expert-knows",
-      "status": "pending",
+      "status": "written",
+      "planSlug": "pre-meeting-questionnaire-so-the-expert-knows-about-the-athlete-before-the-meeting",
       "proposedAt": "2026-11-06T15:46:20.131987339+00:00",
       "kind": "feature",
       "sightings": 5,
+      "decidedAt": "2026-12-11T15:51:26Z",
+      "sightingsAtDecision": 5,
       "offeredCount": 1,
       "lastOfferedAt": "2026-12-11T15:07:14.384820786+00:00"
     }
