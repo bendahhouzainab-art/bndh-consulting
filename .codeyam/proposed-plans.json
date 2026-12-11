@@ -23,15 +23,17 @@
       "id": "pre-meeting-questionnaire-so-the-expert-knows-about-the-athlete-before-the-meeting",
       "title": "Pre-meeting questionnaire so the expert knows about the athlete before the meeting",
       "mode": "backend",
-      "body": "## Summary\n\nPre-meeting questionnaire so the expert knows about the athlete before the meeting\n\nThis was deferred from the project's deliverables in an earlier build cycle. Investigate the current code before planning the implementation.",
-      "reason": "Deferred from this project's deliverables.",
+      "body": "## Summary\n\nPre-meeting questionnaire so the expert knows about the athlete before the meeting\n\nWhy it was left open: Design-mockup-only cycle (simpler booking panel in design 6); no app code built yet. Not yet planned.\n\nThis was left undone by an earlier build cycle. Investigate the current code before planning the implementation.",
+      "reason": "Design-mockup-only cycle (simpler booking panel in design 6); no app code built yet. Not yet planned.",
       "severity": 3,
       "source": "deferred-deliverable",
       "deliverableId": "pre-meeting-questionnaire-so-the-expert-knows",
       "status": "pending",
       "proposedAt": "2026-11-06T15:46:20.131987339+00:00",
       "kind": "feature",
-      "sightings": 3
+      "sightings": 5,
+      "offeredCount": 1,
+      "lastOfferedAt": "2026-12-11T15:07:14.384820786+00:00"
     }
   ],
   "rounds": [
@@ -61,6 +63,22 @@
       "at": "2026-11-09T16:26:00.596241304+00:00",
       "feature": "BNDH Consulting landing page",
       "notes": "Landing page split into app/components/home (20 components, content.ts data, icons.tsx). Styles in app/home.css scoped under .bndh; isolation previews depend on .render.tsx sidecars in .codeyam/isolation-props. Booking is anchors only. Def…",
+      "proposedIds": [
+        "pre-meeting-questionnaire-so-the-expert-knows-about-the-athlete-before-the-meeting"
+      ]
+    },
+    {
+      "at": "2026-12-11T15:07:14.254683395+00:00",
+      "feature": "Responsive layout with a phone menu",
+      "notes": "Responsive layout shipped. The nav-to-menu switch uses a container query on .story (≤680px), so the ☰ menu also shows on 1024–1279px laptops (intentional). Menu tests cover the logic and hook through a stubbed document because there is no …",
+      "proposedIds": [
+        "pre-meeting-questionnaire-so-the-expert-knows-about-the-athlete-before-the-meeting"
+      ]
+    },
+    {
+      "at": "2026-12-11T15:07:23.245320618+00:00",
+      "feature": "Responsive layout with a phone menu",
+      "notes": "Responsive layout shipped. The nav-to-menu switch uses a container query on .story (≤680px), so the ☰ menu also shows on 1024–1279px laptops (intentional). Menu tests cover the logic and hook through a stubbed document because there is no …",
       "proposedIds": [
         "pre-meeting-questionnaire-so-the-expert-knows-about-the-athlete-before-the-meeting"
       ]

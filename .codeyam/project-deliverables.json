@@ -62,6 +62,90 @@
       "planSlug": "build-the-bndh-consulting-landing-page-in-the-chosen-design-direction",
       "note": "Design-mockup-only cycle (simpler booking panel in design 6); no app code built yet. Language switcher is in the mockup; built with the landing page.",
       "decidedBy": "agent"
+    },
+    {
+      "id": "plan-1-c9b8-responsive-tiers-and-fluid-sizing",
+      "text": "1. Responsive tiers and fluid sizing",
+      "status": "delivered",
+      "resolvedAt": "2026-12-11T15:07:21.092034093+00:00",
+      "resolvedInFeature": "Responsive Layout for Phones, Tablets, Laptops and Desktops",
+      "planSlug": null,
+      "note": "Fluid sizing across phone/tablet/laptop/desktop tiers in app/home.css",
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "responsive-layout-for-phones-tablets-laptops-and-desktops"
+      }
+    },
+    {
+      "id": "plan-2-c9b8-phone-menu-button",
+      "text": "2. Phone menu button",
+      "status": "delivered",
+      "resolvedAt": "2026-12-11T15:07:21.107372038+00:00",
+      "resolvedInFeature": "Responsive Layout for Phones, Tablets, Laptops and Desktops",
+      "planSlug": null,
+      "note": "MobileMenu with toggle, Escape and outside-press dismiss",
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "responsive-layout-for-phones-tablets-laptops-and-desktops"
+      }
+    },
+    {
+      "id": "plan-3-c9b8-scenario-coverage-at-all-four",
+      "text": "3. Scenario coverage at all four screen sizes",
+      "status": "delivered",
+      "resolvedAt": "2026-12-11T15:07:21.122548143+00:00",
+      "resolvedInFeature": "Responsive Layout for Phones, Tablets, Laptops and Desktops",
+      "planSlug": null,
+      "note": "Captures at mobile/tablet/laptop/desktop; 320px/1920px edge captures left as follow-up",
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "responsive-layout-for-phones-tablets-laptops-and-desktops"
+      }
+    },
+    {
+      "id": "plan-4-c9b8-tests",
+      "text": "4. Tests",
+      "status": "delivered",
+      "resolvedAt": "2026-12-11T15:07:21.137491387+00:00",
+      "resolvedInFeature": "Responsive Layout for Phones, Tablets, Laptops and Desktops",
+      "planSlug": null,
+      "note": "menuState, useDismiss, MobileMenu, NavLinkList tests; 42 passing",
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "responsive-layout-for-phones-tablets-laptops-and-desktops"
+      }
+    },
+    {
+      "id": "plan-file-c9b8-app-components-home-mobilemenu",
+      "text": "New file `app/components/home/MobileMenu.tsx` exists",
+      "status": "delivered",
+      "resolvedAt": "2026-12-11T15:07:21.152508833+00:00",
+      "resolvedInFeature": "Responsive Layout for Phones, Tablets, Laptops and Desktops",
+      "planSlug": null,
+      "note": "File committed in c596bee",
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "responsive-layout-for-phones-tablets-laptops-and-desktops"
+      }
+    },
+    {
+      "id": "plan-file-c9b8-app-components-home-mobilemenu-2",
+      "text": "New file `app/components/home/MobileMenu.test.tsx` exists",
+      "status": "delivered",
+      "resolvedAt": "2026-12-11T15:07:21.167994997+00:00",
+      "resolvedInFeature": "Responsive Layout for Phones, Tablets, Laptops and Desktops",
+      "planSlug": null,
+      "note": "File committed in c596bee",
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "responsive-layout-for-phones-tablets-laptops-and-desktops"
+      }
     }
   ]
 }
