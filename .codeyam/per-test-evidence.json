@@ -161,6 +161,24 @@
       "pass|full|2026-12-11T16:04:08.207Z"
     ]
   },
+  "buildBookingBody › states a video call whatever the visitor answered": {
+    "file": "app/components/home/booking.test.ts",
+    "lastRunAt": "2026-12-13T23:57:13.050Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-13T23:57:13.050Z"
+    ]
+  },
+  "buildBookingBody › states the meeting is a video call after the contact details": {
+    "file": "app/components/home/booking.test.ts",
+    "lastRunAt": "2026-12-13T23:57:13.050Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-13T23:57:13.050Z"
+    ]
+  },
   "buildBookingBody › trims the free-text question under its heading": {
     "file": "app/components/home/booking.test.ts",
     "lastRunAt": "2026-12-11T16:04:08.207Z",
@@ -260,6 +278,15 @@
       "pass|changed|2026-11-09T15:39:09.552Z"
     ]
   },
+  "landing page content › describes booking as a video call": {
+    "file": "app/components/home/content.test.ts",
+    "lastRunAt": "2026-12-13T23:57:13.050Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-13T23:57:13.050Z"
+    ]
+  },
   "landing page content › has unique keys in every list": {
     "file": "app/components/home/content.test.ts",
     "lastRunAt": "2026-11-09T18:47:50.404Z",
@@ -285,6 +312,15 @@
     "lastStatus": "pass",
     "statusRing": [
       "pass|changed|2026-11-09T15:39:09.552Z"
+    ]
+  },
+  "landing page content › never offers an in person meeting": {
+    "file": "app/components/home/content.test.ts",
+    "lastRunAt": "2026-12-13T23:57:13.050Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-13T23:57:13.050Z"
     ]
   },
   "landing page content › starts the steps with booking a consultation": {

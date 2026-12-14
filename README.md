@@ -2,7 +2,7 @@
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/bendahhouzainab-art/bndh-consulting?quickstart=1)
 
-A sports-consulting site for international athletes, parents, guardians and coaches: it explains college scholarships in the USA and professional tennis academies, and lets visitors book a consultation (including virtual) with a sports-abroad expert.
+A sports-consulting site for international athletes, parents, guardians and coaches: it explains college scholarships in the USA and professional tennis academies, and lets visitors book a video-call consultation with a sports-abroad expert.
 
 ## Work on this project in your browser
 

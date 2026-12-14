@@ -86,4 +86,16 @@ describe('landing page content', () => {
     expect(STEPS).toHaveLength(3);
     expect(STEPS[0].title).toBe('Book a consultation');
   });
+
+  // Consultations are video calls only, so the booking step names a video call.
+  it('describes booking as a video call', () => {
+    expect(STEPS[0].body.toLowerCase()).toContain('video call');
+  });
+
+  // No step may offer an in-person meeting, which the expert does not provide.
+  it('never offers an in person meeting', () => {
+    for (const step of STEPS) {
+      expect(step.body.toLowerCase()).not.toMatch(/in[ -]person/);
+    }
+  });
 });

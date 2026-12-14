@@ -48,6 +48,19 @@ describe('buildBookingBody', () => {
     expect(body).toContain('Need mentoring: Yes');
   });
 
+  // Consultations are video calls only, so every request states the meeting format right after the contact details.
+  it('states the meeting is a video call after the contact details', () => {
+    const body = buildBookingBody(REQ);
+    expect(body).toContain('Meeting: Video call');
+    expect(body.indexOf('Meeting: Video call')).toBeGreaterThan(body.indexOf('Need mentoring: Yes'));
+    expect(body.indexOf('Meeting: Video call')).toBeLessThan(body.indexOf('--- About the athlete ---'));
+  });
+
+  // The meeting format is fixed, so it does not change with the visitor's answers.
+  it('states a video call whatever the visitor answered', () => {
+    expect(buildBookingBody({ ...REQ, level: 'High school', mentoring: 'No' })).toContain('Meeting: Video call');
+  });
+
   // State is optional: a blank state reads as "Not provided", a filled one is listed as typed.
   it('marks a blank state as not provided and lists a filled one', () => {
     expect(buildBookingBody(REQ)).toContain('State: Not provided');

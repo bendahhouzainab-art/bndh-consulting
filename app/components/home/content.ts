@@ -68,7 +68,7 @@ export const MENTOR_OPTIONS: TextItem[] = [
 ];
 
 export const STEPS: TextItem[] = [
-  { title: 'Book a consultation', body: 'Pick a time for a video call or an in-person meeting.' },
+  { title: 'Book a consultation', body: "Send your request and we'll set up a time for a video call." },
   { title: 'Tell us about the athlete', body: 'A short form on sport, level, grades and budget, so your expert comes prepared.' },
   { title: 'Ask everything', body: 'Meet your expert and leave with a clear plan and real numbers.' },
 ];

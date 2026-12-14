@@ -1,0 +1,221 @@
+{
+  "timestamp": "2026-12-14T00:02:30Z",
+  "title": "Video-call-only consultation booking",
+  "feature": "Video-call-only consultation booking",
+  "type": "feature",
+  "userRequest": "## Summary\n\nBook a consultation (virtual option) with the sports-abroad expert — booking mechanism decision deferred by the user\n\nThis was deferred from the project's deliverables in an earlier build cycle. Investigate the current code before planning the implementation.\n## Decision\n\nThe user decided (2026-12-13): consultations are **video call only**. Booking stays an email request (the existing form opens the visitor's email app); the expert replies to confirm a time and sends the video link.\n\n## Implementation\n\n1. `app/components/home/BookingIntro.tsx` — subtitle: \"Meet one-on-one with a sports-abroad expert over a video call.\" (drop \"or in person\").\n2. `app/components/home/content.ts` — How it works step 1 body: \"Send your request and we'll set up a time for a video call.\" (drop \"in-person meeting\").\n3. `app/components/home/booking.ts` — `buildBookingBody` adds a `Meeting: Video call` line after the contact details.\n4. `app/components/home/BookingHelp.tsx` — after sending, say we'll reply to confirm a time and send the video call link.\n\n## Tests\n\n- `booking.test.ts`: email body contains `Meeting: Video call`.\n- `content.test.ts`: no step copy mentions \"in person\"/\"in-person\".\n- Re-capture BookingIntro, BookingHelp and BookingPanel scenarios.",
+  "description": "Consultations are now offered by video call only. The booking intro, the first how-it-works step and the after-sending help all say the meeting happens over a video call and that the expert replies with a time and a call link; the booking email now includes a \"Meeting: Video call\" line. Scope verdict: this cycle owns no deliverables and none are deferred; the earlier deferred booking-mechanism decision is settled as video call through the existing email request (no calendar or scheduling service), as the user chose.",
+  "modifiedFiles": [
+    {
+      "path": ".codeyam/per-test-evidence.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/plans/book-a-consultation-virtual-option-with-the-sports-abroad-expert-booking-mechanism-decision-deferred-by-the-user.md",
+      "status": "deleted"
+    },
+    {
+      "path": ".codeyam/plans/completed/book-a-consultation-virtual-option-with-the-sports-abroad-expert-booking-mechanism-decision-deferred-by-the-user.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/speed-history.jsonl",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/state/finalize-debt.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-cache.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-registry.json",
+      "status": "modified"
+    },
+    {
+      "path": "README.md",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/home/BookingHelp.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/home/BookingIntro.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/home/booking.test.ts",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/home/booking.ts",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/home/content.test.ts",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/home/content.ts",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/coverage-plan/bookinghelp.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/coverage-plan/bookingintro.json",
+      "status": "added"
+    }
+  ],
+  "generated": {
+    "screenshots": 47,
+    "testCache": 6,
+    "dependencyGraph": 2
+  },
+  "scenarioScreenshots": [
+    {
+      "name": "Home - Booking Questionnaire",
+      "screenshotPath": "home-booking-questionnaire--desktop.png"
+    },
+    {
+      "name": "Home - Landing Page",
+      "screenshotPath": "home-landing-page--desktop.png"
+    },
+    {
+      "name": "Home - Phone Menu Open",
+      "screenshotPath": "home-phone-menu-open--mobile.png"
+    },
+    {
+      "name": "AudienceCard - Parents",
+      "screenshotPath": "audiencecard-parents--desktop.png"
+    },
+    {
+      "name": "AudienceSection - Default",
+      "screenshotPath": "audiencesection-default--desktop.png"
+    },
+    {
+      "name": "BookingHelp - After Sending",
+      "screenshotPath": "bookinghelp-after-sending--desktop.png"
+    },
+    {
+      "name": "BookingHelp - Before Sending",
+      "screenshotPath": "bookinghelp-before-sending--desktop.png"
+    },
+    {
+      "name": "BookingIntro - Default",
+      "screenshotPath": "bookingintro-default--desktop.png"
+    },
+    {
+      "name": "BookingPanel - Default",
+      "screenshotPath": "bookingpanel-default--desktop.png"
+    },
+    {
+      "name": "BookingPanel - Filled Form",
+      "screenshotPath": "bookingpanel-filled-form--desktop.png"
+    },
+    {
+      "name": "ContactFields - Empty",
+      "screenshotPath": "contactfields-empty--desktop.png"
+    },
+    {
+      "name": "ContactFields - Filled",
+      "screenshotPath": "contactfields-filled--desktop.png"
+    },
+    {
+      "name": "HeroSplit - Default",
+      "screenshotPath": "herosplit-default--desktop.png"
+    },
+    {
+      "name": "HeroStory - Default",
+      "screenshotPath": "herostory-default--desktop.png"
+    },
+    {
+      "name": "HowItWorksSection - Default",
+      "screenshotPath": "howitworkssection-default--desktop.png"
+    },
+    {
+      "name": "LandingPage - Default",
+      "screenshotPath": "landingpage-default--desktop.png"
+    },
+    {
+      "name": "MentorOption - Athlete mentor",
+      "screenshotPath": "mentoroption-athlete-mentor--desktop.png"
+    },
+    {
+      "name": "MentoringSection - Default",
+      "screenshotPath": "mentoringsection-default--desktop.png"
+    },
+    {
+      "name": "MobileMenu - Closed",
+      "screenshotPath": "mobilemenu-closed--mobile.png"
+    },
+    {
+      "name": "MobileMenu - Open",
+      "screenshotPath": "mobilemenu-open--mobile.png"
+    },
+    {
+      "name": "NavLinkList - Default",
+      "screenshotPath": "navlinklist-default--desktop.png"
+    },
+    {
+      "name": "PathCard - College",
+      "screenshotPath": "pathcard-college--desktop.png"
+    },
+    {
+      "name": "PathCard - Mentoring",
+      "screenshotPath": "pathcard-mentoring--desktop.png"
+    },
+    {
+      "name": "PathChooser - Default",
+      "screenshotPath": "pathchooser-default--desktop.png"
+    },
+    {
+      "name": "PathChooser - Single path",
+      "screenshotPath": "pathchooser-single-path--desktop.png"
+    },
+    {
+      "name": "QuestionnaireSection - Empty",
+      "screenshotPath": "questionnairesection-empty--desktop.png"
+    },
+    {
+      "name": "QuestionnaireSection - Filled",
+      "screenshotPath": "questionnairesection-filled--desktop.png"
+    },
+    {
+      "name": "SiteHeader - Default",
+      "screenshotPath": "siteheader-default--desktop.png"
+    },
+    {
+      "name": "SportTile - Highlighted",
+      "screenshotPath": "sporttile-highlighted--desktop.png"
+    },
+    {
+      "name": "SportTile - Standard",
+      "screenshotPath": "sporttile-standard--desktop.png"
+    },
+    {
+      "name": "SportsSection - Default",
+      "screenshotPath": "sportssection-default--desktop.png"
+    },
+    {
+      "name": "StepCard - First step",
+      "screenshotPath": "stepcard-first-step--desktop.png"
+    }
+  ],
+  "testResults": {
+    "total": 36,
+    "passed": 36,
+    "failed": 0,
+    "runners": [
+      {
+        "name": "tests",
+        "total": 36,
+        "passed": 36
+      }
+    ]
+  }
+}

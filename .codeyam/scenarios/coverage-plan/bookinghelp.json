@@ -1,0 +1,18 @@
+{
+  "surface": "BookingHelp",
+  "surface_kind": "component",
+  "states": [
+    {
+      "dimension": "sent",
+      "value": "true",
+      "rationale": "source-derived state sent=true",
+      "status": "covered"
+    },
+    {
+      "dimension": "sent",
+      "value": "false",
+      "rationale": "source-derived state sent=false",
+      "status": "covered"
+    }
+  ]
+}

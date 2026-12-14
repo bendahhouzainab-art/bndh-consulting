@@ -5,7 +5,7 @@ export default function BookingIntro({ points }: { points: string[] }) {
   return (
     <>
       <h2>Book a consultation</h2>
-      <p className="sub">Meet one-on-one with a sports-abroad expert, virtually or in person.</p>
+      <p className="sub">Meet one-on-one with a sports-abroad expert over a video call.</p>
       <ul>
         {points.map((item) => (
           <li key={item}>

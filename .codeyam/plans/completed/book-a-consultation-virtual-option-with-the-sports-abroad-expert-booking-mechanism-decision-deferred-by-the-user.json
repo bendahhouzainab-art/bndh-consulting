@@ -1,0 +1,30 @@
+{
+  "claimStartedAt": "2026-12-13T23:48:00Z",
+  "completedAt": "2026-12-14T00:02:30Z",
+  "completedBy": {
+    "agentProvider": "claude",
+    "codeyamEditorVersion": "0.1.27",
+    "currentStep": "ui-step22",
+    "machine": "codespaces-decf38",
+    "pid": 6286,
+    "priority": 0,
+    "selectedPlan": "book-a-consultation-virtual-option-with-the-sports-abroad-expert-booking-mechanism-decision-deferred-by-the-user",
+    "sessionId": "03084990-f5c2-4df1-a4af-c59a0d8196ca",
+    "startedAt": "2026-12-13T23:48:00Z"
+  },
+  "createdAt": "2026-11-06T15:58:09Z",
+  "deliverables": [
+    "README.md",
+    "app/components/home/BookingHelp.tsx",
+    "app/components/home/BookingIntro.tsx",
+    "app/components/home/booking.test.ts",
+    "app/components/home/booking.ts",
+    "app/components/home/content.test.ts",
+    "app/components/home/content.ts"
+  ],
+  "journalTimestamp": "2026-12-14T00:02:30Z",
+  "mode": "backend",
+  "planFile": "completed/book-a-consultation-virtual-option-with-the-sports-abroad-expert-booking-mechanism-decision-deferred-by-the-user.md",
+  "slug": "book-a-consultation-virtual-option-with-the-sports-abroad-expert-booking-mechanism-decision-deferred-by-the-user",
+  "title": "Book a consultation (virtual option) with the sports-abroad expert — booking mechanism decision deferred by the user"
+}

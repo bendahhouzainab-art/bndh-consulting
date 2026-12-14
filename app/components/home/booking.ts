@@ -82,6 +82,7 @@ export function buildBookingBody(req: BookingRequest): string {
     `State: ${orNotProvided(req.state)}`,
     `Going to: ${req.level}`,
     `Need mentoring: ${req.mentoring}`,
+    'Meeting: Video call',
     '',
     '--- About the athlete ---',
     '',

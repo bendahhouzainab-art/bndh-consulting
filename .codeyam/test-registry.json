@@ -104,7 +104,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "booking choice options › has no duplicate choices in any group",
-      "line": 143,
+      "line": 156,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -113,7 +113,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "booking choice options › offers the agreed choices",
-      "line": 134,
+      "line": 147,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -131,7 +131,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingBody › lists the questionnaire answers under the athlete block",
-      "line": 58,
+      "line": 71,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -140,7 +140,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingBody › marks a blank state as not provided and lists a filled one",
-      "line": 52,
+      "line": 65,
       "registeredAt": "2026-11-09T18:19:34.139483966+00:00",
       "runner": "tests"
     },
@@ -149,7 +149,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingBody › marks blank optional athlete answers as not provided",
-      "line": 83,
+      "line": 96,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -158,8 +158,26 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingBody › orders the athlete topics after the contact details",
-      "line": 74,
+      "line": 87,
       "registeredAt": "2026-12-11T16:04:06Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The meeting format is fixed, so it does not change with the visitor's answers.",
+      "file": "app/components/home/booking.test.ts",
+      "format": "vitest",
+      "key": "buildBookingBody › states a video call whatever the visitor answered",
+      "line": 60,
+      "registeredAt": "2026-12-13T23:57:11Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Consultations are video calls only, so every request states the meeting format right after the contact details.",
+      "file": "app/components/home/booking.test.ts",
+      "format": "vitest",
+      "key": "buildBookingBody › states the meeting is a video call after the contact details",
+      "line": 52,
+      "registeredAt": "2026-12-13T23:57:11Z",
       "runner": "tests"
     },
     {
@@ -167,7 +185,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingBody › trims the free-text question under its heading",
-      "line": 93,
+      "line": 106,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -176,7 +194,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingMailto › addresses the booking inbox with an encoded subject and body",
-      "line": 152,
+      "line": 165,
       "registeredAt": "2026-11-09T18:02:22.504306431+00:00",
       "runner": "tests"
     },
@@ -230,7 +248,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "emptyBookingRequest › returns a fresh object each call",
-      "line": 125,
+      "line": 138,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -239,7 +257,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "emptyBookingRequest › starts every field blank",
-      "line": 118,
+      "line": 131,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -259,6 +277,15 @@
       "key": "isIconName › rejects unknown names",
       "line": 40,
       "registeredAt": "2026-11-09T15:38:50Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Consultations are video calls only, so the booking step names a video call.",
+      "file": "app/components/home/content.test.ts",
+      "format": "vitest",
+      "key": "landing page content › describes booking as a video call",
+      "line": 91,
+      "registeredAt": "2026-12-13T23:57:11Z",
       "runner": "tests"
     },
     {
@@ -286,6 +313,15 @@
       "key": "landing page content › links only to sections that exist",
       "line": 48,
       "registeredAt": "2026-11-09T15:38:50Z",
+      "runner": "tests"
+    },
+    {
+      "description": "No step may offer an in-person meeting, which the expert does not provide.",
+      "file": "app/components/home/content.test.ts",
+      "format": "vitest",
+      "key": "landing page content › never offers an in person meeting",
+      "line": 96,
+      "registeredAt": "2026-12-13T23:57:11Z",
       "runner": "tests"
     },
     {
@@ -383,7 +419,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "orNotProvided › returns not provided for an empty string",
-      "line": 101,
+      "line": 114,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -392,7 +428,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "orNotProvided › returns not provided for whitespace only",
-      "line": 106,
+      "line": 119,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -401,7 +437,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "orNotProvided › trims and keeps a real answer",
-      "line": 111,
+      "line": 124,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
