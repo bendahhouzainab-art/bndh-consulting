@@ -1,0 +1,15 @@
+{
+  "name": "QuestionnaireTag - Complete",
+  "id": "530947ea-9649-40e0-b5ec-3e9ba4bb53ea",
+  "url": "/isolated-components/QuestionnaireTag?s=Complete",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T00:36:18Z"
+  },
+  "componentName": "QuestionnaireTag",
+  "scenarioType": "component",
+  "description": "Yellow Complete check pill shown once every required answer is filled."
+}

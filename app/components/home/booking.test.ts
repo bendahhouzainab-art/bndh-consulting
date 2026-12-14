@@ -6,9 +6,12 @@ import {
   LEVEL_OPTIONS,
   MENTORING_OPTIONS,
   MENTOR_LENGTH_OPTIONS,
+  REQUIRED_QUESTIONNAIRE_FIELDS,
+  bindBookingField,
   buildBookingBody,
   buildBookingMailto,
   emptyBookingRequest,
+  isQuestionnaireComplete,
   orNotProvided,
   type BookingRequest,
 } from './booking';
@@ -45,14 +48,14 @@ describe('buildBookingBody', () => {
     expect(body).toContain('Phone number: +212 600 000 000');
     expect(body).toContain('Country: Morocco');
     expect(body).toContain('Going to: College');
-    expect(body).toContain('Need mentoring: Yes');
+    expect(body).toContain('Currently has a mentor: Yes');
   });
 
   // Consultations are video calls only, so every request states the meeting format right after the contact details.
   it('states the meeting is a video call after the contact details', () => {
     const body = buildBookingBody(REQ);
     expect(body).toContain('Meeting: Video call');
-    expect(body.indexOf('Meeting: Video call')).toBeGreaterThan(body.indexOf('Need mentoring: Yes'));
+    expect(body.indexOf('Meeting: Video call')).toBeGreaterThan(body.indexOf('Currently has a mentor: Yes'));
     expect(body.indexOf('Meeting: Video call')).toBeLessThan(body.indexOf('--- About the athlete ---'));
   });
 
@@ -86,7 +89,7 @@ describe('buildBookingBody', () => {
   // The athlete block comes after the contact details, and topics appear in form order.
   it('orders the athlete topics after the contact details', () => {
     const body = buildBookingBody(REQ);
-    const order = ['Need mentoring:', '--- About the athlete ---', 'Sport and level', 'School and grades', 'Goals', 'What I most want to ask'];
+    const order = ['Currently has a mentor:', '--- About the athlete ---', 'Sport and level', 'School and grades', 'Goals', 'What I most want to ask'];
     const positions = order.map((marker) => body.indexOf(marker));
     expect(positions.every((p) => p >= 0)).toBe(true);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
@@ -168,5 +171,80 @@ describe('buildBookingMailto', () => {
     const params = new URLSearchParams(url.split('?')[1]);
     expect(params.get('subject')).toBe('Consultation request — Amina & Co');
     expect(params.get('body')).toBe(buildBookingBody(REQ));
+  });
+});
+
+describe('isQuestionnaireComplete', () => {
+  // A blank form has not answered the athlete questionnaire.
+  it('is false for an empty form', () => {
+    expect(isQuestionnaireComplete(emptyBookingRequest())).toBe(false);
+  });
+
+  // A form with every required answer filled is ready to book.
+  it('is true when every required answer is filled', () => {
+    expect(isQuestionnaireComplete(REQ)).toBe(true);
+  });
+
+  // Recent results and test scores are optional, so leaving them blank still completes it.
+  it('does not require the optional answers', () => {
+    expect(isQuestionnaireComplete({ ...REQ, recentResults: '', testScores: '' })).toBe(true);
+  });
+
+  // Contact details are not part of the questionnaire, so they do not affect completion.
+  it('ignores the contact fields', () => {
+    expect(isQuestionnaireComplete({ ...REQ, fullName: '', email: '', phone: '' })).toBe(true);
+  });
+
+  // An answer of only spaces counts as missing.
+  it('treats whitespace-only answers as missing', () => {
+    expect(isQuestionnaireComplete({ ...REQ, sport: '   ' })).toBe(false);
+  });
+
+  // Leaving any single required answer blank blocks booking.
+  it('is false when any one required answer is blank', () => {
+    for (const field of REQUIRED_QUESTIONNAIRE_FIELDS) {
+      expect(isQuestionnaireComplete({ ...REQ, [field]: '' })).toBe(false);
+    }
+  });
+});
+
+describe('REQUIRED_QUESTIONNAIRE_FIELDS', () => {
+  // The required list is every questionnaire answer except the two optional ones.
+  it('lists the required athlete answers', () => {
+    expect(REQUIRED_QUESTIONNAIRE_FIELDS).toEqual([
+      'sport',
+      'yearsPlaying',
+      'currentLevel',
+      'schoolYear',
+      'graduationYear',
+      'grades',
+      'goal',
+      'timeline',
+      'mentorLength',
+      'budget',
+      'questions',
+    ]);
+  });
+});
+
+describe('bindBookingField', () => {
+  // The bound props carry the field name and its current value from the form.
+  it('reads the name and current value', () => {
+    const props = bindBookingField(REQ, () => {}, 'sport');
+    expect(props.name).toBe('sport');
+    expect(props.value).toBe('Tennis');
+  });
+
+  // Typing into the field reports the change for that same field.
+  it('routes changes to the bound field', () => {
+    const calls: [string, string][] = [];
+    const props = bindBookingField(REQ, (field, value) => calls.push([field, value]), 'grades');
+    props.onChange('3.9 GPA');
+    expect(calls).toEqual([['grades', '3.9 GPA']]);
+  });
+
+  // A blank field binds to an empty string, not undefined.
+  it('binds an empty field to an empty string', () => {
+    expect(bindBookingField(emptyBookingRequest(), () => {}, 'budget').value).toBe('');
   });
 });

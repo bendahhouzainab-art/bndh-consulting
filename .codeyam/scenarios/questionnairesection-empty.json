@@ -12,5 +12,6 @@
   },
   "componentName": "QuestionnaireSection",
   "scenarioType": "component",
-  "description": "Before we meet questionnaire, blank: sport and level, school and grades, goals pills, budget and question box."
+  "demonstratesState": {"open": "true"},
+  "description": "Get to Know the Athlete questionnaire opened and blank, tagged Required: sport and level, school and grades, goals pills, budget and question box."
 }

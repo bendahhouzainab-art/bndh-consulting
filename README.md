@@ -103,22 +103,28 @@ codeyam-editor start
 ```
 <!-- codeyam:run-and-edit:end -->
 
-<!-- codeyam:scenario-gallery:start d=5e653e7aebc9 -->
+<!-- codeyam:scenario-gallery:start d=4c020a2e2a6a -->
 ## Scenario gallery
 
 States captured as runnable scenarios with codeyam-editor:
 
-### Home - Booking Questionnaire
+### Home - Booking Gate Nudge
 
-<img src=".codeyam/scenarios/screenshots/home-booking-questionnaire--desktop.png" alt="Home - Booking Questionnaire" width="280">
+<img src=".codeyam/scenarios/screenshots/home-booking-gate-nudge--desktop.png" alt="Home - Booking Gate Nudge" width="280">
 
-The landing page scrolled to the booking form's Before we meet questionnaire, partly answered by a tennis player: sport, years playing, level, school year and graduation year filled, College scholarship picked. The page reads no database data, so the seed is empty.
+On the landing page a visitor fills in contact details and clicks Book without the questionnaire: instead of opening email, Get to Know the Athlete opens with the please-complete alert. The page reads no database data, so the seed is empty.
 
 ### Home - Phone Menu Open
 
 <img src=".codeyam/scenarios/screenshots/home-phone-menu-open--mobile.png" alt="Home - Phone Menu Open" width="280">
 
 The landing page on a phone after tapping the menu button: the drop-down panel lists the four in-page links over the navy hero. The page reads no database data, so the seed is empty.
+
+### Home - Booking Questionnaire
+
+<img src=".codeyam/scenarios/screenshots/home-booking-questionnaire--desktop.png" alt="Home - Booking Questionnaire" width="280">
+
+The landing page with the booking form's Get to Know the Athlete questionnaire opened and partly answered by a tennis player: sport, years playing, level, school year and graduation year filled, College scholarship picked. The page reads no database data, so the seed is empty.
 
 ### Home - Landing Page
 

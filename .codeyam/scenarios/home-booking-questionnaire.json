@@ -13,8 +13,12 @@
   "seed": {},
   "scenarioType": "application",
   "pageFilePath": "app/page.tsx",
-  "description": "The landing page scrolled to the booking form's Before we meet questionnaire, partly answered by a tennis player: sport, years playing, level, school year and graduation year filled, College scholarship picked. The page reads no database data, so the seed is empty.",
+  "description": "The landing page with the booking form's Get to Know the Athlete questionnaire opened and partly answered by a tennis player: sport, years playing, level, school year and graduation year filled, College scholarship picked. The page reads no database data, so the seed is empty.",
   "interactions": [
+    {
+      "action": "click",
+      "text": "Get to Know the Athlete"
+    },
     {
       "action": "fill",
       "selector": "input[name=sport]",

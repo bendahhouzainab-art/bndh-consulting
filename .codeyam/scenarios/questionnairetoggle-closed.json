@@ -1,0 +1,16 @@
+{
+  "name": "QuestionnaireToggle - Closed",
+  "id": "eb6751da-6f90-4d8c-9ae9-ca5e3d60953f",
+  "url": "/isolated-components/QuestionnaireToggle?s=Closed",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T00:36:18Z"
+  },
+  "componentName": "QuestionnaireToggle",
+  "scenarioType": "component",
+  "description": "Collapsed Get to Know the Athlete button with the Required pill, subtitle and plus icon."
+}

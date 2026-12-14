@@ -1,0 +1,15 @@
+{
+  "name": "BookButton - Locked",
+  "id": "a9b4c4c9-7712-466c-a4f4-3204ca038bc2",
+  "url": "/isolated-components/BookButton?s=Locked",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T00:36:18Z"
+  },
+  "componentName": "BookButton",
+  "scenarioType": "component",
+  "description": "Faded Book a consultation button while the athlete questionnaire is unfinished."
+}

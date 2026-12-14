@@ -1,0 +1,15 @@
+{
+  "name": "QuestionnaireTag - Required",
+  "id": "7dc30a1e-7be1-4757-b4bd-15e6da3d824d",
+  "url": "/isolated-components/QuestionnaireTag?s=Required",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T00:36:18Z"
+  },
+  "componentName": "QuestionnaireTag",
+  "scenarioType": "component",
+  "description": "Navy Required pill shown beside the questionnaire title while answers are missing."
+}

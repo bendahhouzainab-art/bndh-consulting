@@ -1,0 +1,15 @@
+{
+  "name": "SportLevelQuestions - Empty",
+  "id": "6d191e54-8452-4719-a439-f0081824f16e",
+  "url": "/isolated-components/SportLevelQuestions?s=Empty",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T00:37:42Z"
+  },
+  "componentName": "SportLevelQuestions",
+  "scenarioType": "component",
+  "description": "Blank Sport and level questions: main sport, years playing, level or ranking, optional recent results."
+}

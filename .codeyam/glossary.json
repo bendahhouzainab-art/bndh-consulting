@@ -22,6 +22,18 @@
     ]
   },
   {
+    "description": "Book a consultation submit button, faded and aria-disabled while the athlete questionnaire is unfinished.",
+    "filePath": "app/components/home/BookButton.tsx",
+    "name": "BookButton",
+    "scenarios": [
+      "bookbutton-locked",
+      "bookbutton-ready"
+    ],
+    "tags": [
+      "landing-page"
+    ]
+  },
+  {
     "description": "Help line under the booking button; after sending it offers the booking inbox address as a fallback.",
     "filePath": "app/components/home/BookingHelp.tsx",
     "name": "BookingHelp",
@@ -95,6 +107,18 @@
     "name": "CtaBand",
     "scenarios": [
       "ctaband-default"
+    ],
+    "tags": [
+      "landing-page"
+    ]
+  },
+  {
+    "description": "Goals question group: aim, start date, mentor length, yearly budget pills and the free-text question box.",
+    "filePath": "app/components/home/GoalQuestions.tsx",
+    "name": "GoalQuestions",
+    "scenarios": [
+      "goalquestions-empty",
+      "goalquestions-filled"
     ],
     "tags": [
       "landing-page"
@@ -248,12 +272,49 @@
     ]
   },
   {
+    "description": "Alert asking the visitor to complete Get to Know the Athlete before booking, shown after an early Book click.",
+    "filePath": "app/components/home/QuestionnaireNudge.tsx",
+    "name": "QuestionnaireNudge",
+    "scenarios": [
+      "questionnairenudge-default"
+    ],
+    "tags": [
+      "landing-page"
+    ]
+  },
+  {
     "description": "Before we meet pre-meeting questionnaire: sport and level, school and grades, goals, mentoring length, budget and a free-text question.",
     "filePath": "app/components/home/QuestionnaireSection.tsx",
     "name": "QuestionnaireSection",
     "scenarios": [
       "questionnairesection-empty",
       "questionnairesection-filled"
+    ],
+    "tags": [
+      "landing-page"
+    ]
+  },
+  {
+    "description": "Small pill beside the questionnaire title: navy Required until done, yellow Complete check once every required answer is in.",
+    "filePath": "app/components/home/QuestionnaireTag.tsx",
+    "name": "QuestionnaireTag",
+    "scenarios": [
+      "questionnairetag-required",
+      "questionnairetag-complete"
+    ],
+    "tags": [
+      "landing-page"
+    ]
+  },
+  {
+    "description": "The single outlined button that opens and closes the Get to Know the Athlete questions, with title, status pill, subtitle, plus or minus icon and a highlighted nudge outline.",
+    "filePath": "app/components/home/QuestionnaireToggle.tsx",
+    "name": "QuestionnaireToggle",
+    "scenarios": [
+      "questionnairetoggle-closed",
+      "questionnairetoggle-clicked-open",
+      "questionnairetoggle-complete",
+      "questionnairetoggle-nudge"
     ],
     "tags": [
       "landing-page"
@@ -276,6 +337,18 @@
       "justification": "Editor-shipped dev-only redirect with no rendered output of its own.",
       "kind": "platform-glue"
     }
+  },
+  {
+    "description": "School and grades question group: school year, graduation year, grades, optional TOEFL or SAT scores.",
+    "filePath": "app/components/home/SchoolQuestions.tsx",
+    "name": "SchoolQuestions",
+    "scenarios": [
+      "schoolquestions-empty",
+      "schoolquestions-filled"
+    ],
+    "tags": [
+      "landing-page"
+    ]
   },
   {
     "description": "Section h2 title with an optional lede paragraph.",
@@ -306,6 +379,18 @@
     "name": "SiteHeader",
     "scenarios": [
       "siteheader-default"
+    ],
+    "tags": [
+      "landing-page"
+    ]
+  },
+  {
+    "description": "Sport and level question group: main sport, years playing, level or ranking, optional recent results.",
+    "filePath": "app/components/home/SportLevelQuestions.tsx",
+    "name": "SportLevelQuestions",
+    "scenarios": [
+      "sportlevelquestions-empty",
+      "sportlevelquestions-filled"
     ],
     "tags": [
       "landing-page"
@@ -380,6 +465,15 @@
     "testFile": "app/components/home/content.test.ts"
   },
   {
+    "description": "Returns the name, value and onChange props that wire one booking form field to the shared form state.",
+    "filePath": "app/components/home/booking.ts",
+    "name": "bindBookingField",
+    "tags": [
+      "landing-page"
+    ],
+    "testFile": "app/components/home/booking.test.ts"
+  },
+  {
     "description": "Builds the plain-text consultation request email body listing every booking form field (name, email, phone, location, school level, mentoring need).",
     "filePath": "app/components/home/booking.ts",
     "name": "buildBookingBody",
@@ -417,6 +511,15 @@
       "landing-page"
     ],
     "testFile": "app/components/home/content.test.ts"
+  },
+  {
+    "description": "True once every required Get to Know the Athlete answer is filled in; whitespace-only answers count as missing and optional answers are ignored.",
+    "filePath": "app/components/home/booking.ts",
+    "name": "isQuestionnaireComplete",
+    "tags": [
+      "landing-page"
+    ],
+    "testFile": "app/components/home/booking.test.ts"
   },
   {
     "description": "Database seed entry point; currently a placeholder that logs that there are no models to seed yet.",
@@ -467,5 +570,14 @@
       "useDismiss › dismisses with outside on a pointer press outside the menu",
       "useDismiss › removes its listeners on cleanup"
     ]
+  },
+  {
+    "description": "Hook holding the questionnaire open and nudge state; its guard lets booking through only when the questionnaire is complete, otherwise opens it, shows the nudge and focuses the toggle.",
+    "filePath": "app/components/home/useQuestionnaireGate.ts",
+    "name": "useQuestionnaireGate",
+    "tags": [
+      "landing-page"
+    ],
+    "testFile": "app/components/home/useQuestionnaireGate.test.ts"
   }
 ]

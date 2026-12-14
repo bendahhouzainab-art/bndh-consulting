@@ -64,6 +64,35 @@ export const MENTOR_LENGTH_OPTIONS = [
 export const BUDGET_OPTIONS = ['Under $10k', '$10k–$30k', 'Over $30k', 'Not sure'];
 export const QUESTIONS_MAX_LENGTH = 500;
 
+/** The athlete questionnaire answers that must be filled before booking. */
+export const REQUIRED_QUESTIONNAIRE_FIELDS: (keyof BookingRequest)[] = [
+  'sport',
+  'yearsPlaying',
+  'currentLevel',
+  'schoolYear',
+  'graduationYear',
+  'grades',
+  'goal',
+  'timeline',
+  'mentorLength',
+  'budget',
+  'questions',
+];
+
+/** True once every required athlete questionnaire answer is filled in. */
+export function isQuestionnaireComplete(req: BookingRequest): boolean {
+  return REQUIRED_QUESTIONNAIRE_FIELDS.every((field) => req[field].trim() !== '');
+}
+
+/** The name/value/onChange props that wire one form field to the booking state. */
+export function bindBookingField(form: BookingRequest, onField: BookingFieldSetter, field: keyof BookingRequest) {
+  return {
+    name: field,
+    value: form[field],
+    onChange: (value: string) => onField(field, value),
+  };
+}
+
 /** Trims an optional answer; a blank one reads as "Not provided". */
 export function orNotProvided(value: string): string {
   return value.trim() || 'Not provided';
@@ -81,7 +110,7 @@ export function buildBookingBody(req: BookingRequest): string {
     `Country: ${req.country}`,
     `State: ${orNotProvided(req.state)}`,
     `Going to: ${req.level}`,
-    `Need mentoring: ${req.mentoring}`,
+    `Currently has a mentor: ${req.mentoring}`,
     'Meeting: Video call',
     '',
     '--- About the athlete ---',

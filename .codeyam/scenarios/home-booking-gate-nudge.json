@@ -1,0 +1,52 @@
+{
+  "name": "Home - Booking Gate Nudge",
+  "id": "be890c57-8245-42f6-9cbc-91e2fdbc1258",
+  "url": "/",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T00:43:21Z"
+  },
+  "seed": {},
+  "scenarioType": "application",
+  "pageFilePath": "app/page.tsx",
+  "description": "On the landing page a visitor fills in contact details and clicks Book without the questionnaire: instead of opening email, Get to Know the Athlete opens with the please-complete alert. The page reads no database data, so the seed is empty.",
+  "interactions": [
+    {
+      "action": "fill",
+      "selector": "input[name=fullName]",
+      "value": "Amina Benali"
+    },
+    {
+      "action": "fill",
+      "selector": "input[name=email]",
+      "value": "amina@example.com"
+    },
+    {
+      "action": "fill",
+      "selector": "input[name=phone]",
+      "value": "+212 600 000 000"
+    },
+    {
+      "action": "fill",
+      "selector": "input[name=country]",
+      "value": "Morocco"
+    },
+    {
+      "action": "click",
+      "selector": "label.choice:has(input[value=College]) span"
+    },
+    {
+      "action": "click",
+      "selector": "label.choice:has(input[value=Yes]) span"
+    },
+    {
+      "action": "press",
+      "selector": "input[name=country]",
+      "value": "Enter"
+    }
+  ]
+}

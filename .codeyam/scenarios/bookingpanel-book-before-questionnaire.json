@@ -1,0 +1,50 @@
+{
+  "name": "BookingPanel - Book Before Questionnaire",
+  "id": "37391388-6cba-49da-9d04-44491441889b",
+  "url": "/isolated-components/BookingPanel?s=Book%20Before%20Questionnaire",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T00:38:12Z"
+  },
+  "componentName": "BookingPanel",
+  "scenarioType": "component",
+  "description": "Visitor fills contact details, skips the questionnaire and clicks Book: the questionnaire opens with the nudge instead of opening email.",
+  "interactions": [
+    {
+      "action": "fill",
+      "selector": "input[name=fullName]",
+      "value": "Amina Benali"
+    },
+    {
+      "action": "fill",
+      "selector": "input[name=email]",
+      "value": "amina@example.com"
+    },
+    {
+      "action": "fill",
+      "selector": "input[name=phone]",
+      "value": "+212 600 000 000"
+    },
+    {
+      "action": "fill",
+      "selector": "input[name=country]",
+      "value": "Morocco"
+    },
+    {
+      "action": "click",
+      "text": "College"
+    },
+    {
+      "action": "click",
+      "selector": "label.choice:has(input[value=Yes]) span"
+    },
+    {
+      "action": "press",
+      "selector": "input[name=country]",
+      "value": "Enter"
+    }
+  ]
+}

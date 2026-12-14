@@ -1,0 +1,21 @@
+{
+  "name": "QuestionnaireToggle - Clicked Open",
+  "id": "0a88b668-b88b-4b7c-975e-0b3958c444bc",
+  "url": "/isolated-components/QuestionnaireToggle?s=Clicked%20Open",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T00:37:42Z"
+  },
+  "componentName": "QuestionnaireToggle",
+  "scenarioType": "component",
+  "description": "After clicking the Get to Know the Athlete button its icon flips from plus to minus.",
+  "interactions": [
+    {
+      "action": "click",
+      "text": "Get to Know the Athlete"
+    }
+  ]
+}

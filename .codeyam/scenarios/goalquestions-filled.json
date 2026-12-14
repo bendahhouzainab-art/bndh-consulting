@@ -1,0 +1,21 @@
+{
+  "name": "GoalQuestions - Filled",
+  "id": "e4db159d-5511-48e1-835a-1e2743e397fe",
+  "url": "/isolated-components/GoalQuestions?s=Filled",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T00:37:42Z"
+  },
+  "componentName": "GoalQuestions",
+  "scenarioType": "component",
+  "description": "Goals answered for a college scholarship, after clicking Through my goal and beyond for mentor length.",
+  "interactions": [
+    {
+      "action": "click",
+      "text": "Through my goal and beyond"
+    }
+  ]
+}

@@ -8,6 +8,8 @@ type Props = ComponentProps<typeof Component>;
 export const scenarios: Record<string, Props> = {
   Default: { points: BOOKING_POINTS },
   "Filled Form": { points: BOOKING_POINTS },
+  // Contact details filled, questionnaire skipped, then Book clicked: the gate opens it and nudges.
+  "Book Before Questionnaire": { points: BOOKING_POINTS },
 };
 
 // Width is set by the render sidecar's frame, which mirrors the component's real container.

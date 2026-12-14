@@ -55,6 +55,15 @@
       "runner": "tests"
     },
     {
+      "description": "The required list is every questionnaire answer except the two optional ones.",
+      "file": "app/components/home/booking.test.ts",
+      "format": "vitest",
+      "key": "REQUIRED_QUESTIONNAIRE_FIELDS › lists the required athlete answers",
+      "line": 213,
+      "registeredAt": "2026-12-14T00:34:16Z",
+      "runner": "tests"
+    },
+    {
       "description": "Surrounding whitespace in authored data should not break the lookup.",
       "file": "app/components/home/content.test.ts",
       "format": "vitest",
@@ -100,11 +109,38 @@
       "runner": "tests"
     },
     {
+      "description": "A blank field binds to an empty string, not undefined.",
+      "file": "app/components/home/booking.test.ts",
+      "format": "vitest",
+      "key": "bindBookingField › binds an empty field to an empty string",
+      "line": 247,
+      "registeredAt": "2026-12-14T00:34:16Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The bound props carry the field name and its current value from the form.",
+      "file": "app/components/home/booking.test.ts",
+      "format": "vitest",
+      "key": "bindBookingField › reads the name and current value",
+      "line": 232,
+      "registeredAt": "2026-12-14T00:34:16Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Typing into the field reports the change for that same field.",
+      "file": "app/components/home/booking.test.ts",
+      "format": "vitest",
+      "key": "bindBookingField › routes changes to the bound field",
+      "line": 239,
+      "registeredAt": "2026-12-14T00:34:16Z",
+      "runner": "tests"
+    },
+    {
       "description": "No group repeats a choice, since each choice is a radio value.",
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "booking choice options › has no duplicate choices in any group",
-      "line": 156,
+      "line": 159,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -113,7 +149,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "booking choice options › offers the agreed choices",
-      "line": 147,
+      "line": 150,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -122,7 +158,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingBody › lists every booking field",
-      "line": 41,
+      "line": 44,
       "registeredAt": "2026-11-09T18:02:22.504306431+00:00",
       "runner": "tests"
     },
@@ -131,7 +167,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingBody › lists the questionnaire answers under the athlete block",
-      "line": 71,
+      "line": 74,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -140,7 +176,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingBody › marks a blank state as not provided and lists a filled one",
-      "line": 65,
+      "line": 68,
       "registeredAt": "2026-11-09T18:19:34.139483966+00:00",
       "runner": "tests"
     },
@@ -149,7 +185,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingBody › marks blank optional athlete answers as not provided",
-      "line": 96,
+      "line": 99,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -158,7 +194,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingBody › orders the athlete topics after the contact details",
-      "line": 87,
+      "line": 90,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -167,7 +203,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingBody › states a video call whatever the visitor answered",
-      "line": 60,
+      "line": 63,
       "registeredAt": "2026-12-13T23:57:11Z",
       "runner": "tests"
     },
@@ -176,7 +212,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingBody › states the meeting is a video call after the contact details",
-      "line": 52,
+      "line": 55,
       "registeredAt": "2026-12-13T23:57:11Z",
       "runner": "tests"
     },
@@ -185,7 +221,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingBody › trims the free-text question under its heading",
-      "line": 106,
+      "line": 109,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -194,7 +230,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingMailto › addresses the booking inbox with an encoded subject and body",
-      "line": 165,
+      "line": 168,
       "registeredAt": "2026-11-09T18:02:22.504306431+00:00",
       "runner": "tests"
     },
@@ -248,7 +284,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "emptyBookingRequest › returns a fresh object each call",
-      "line": 138,
+      "line": 141,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -257,7 +293,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "emptyBookingRequest › starts every field blank",
-      "line": 131,
+      "line": 134,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -277,6 +313,60 @@
       "key": "isIconName › rejects unknown names",
       "line": 40,
       "registeredAt": "2026-11-09T15:38:50Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Recent results and test scores are optional, so leaving them blank still completes it.",
+      "file": "app/components/home/booking.test.ts",
+      "format": "vitest",
+      "key": "isQuestionnaireComplete › does not require the optional answers",
+      "line": 189,
+      "registeredAt": "2026-12-14T00:34:16Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Contact details are not part of the questionnaire, so they do not affect completion.",
+      "file": "app/components/home/booking.test.ts",
+      "format": "vitest",
+      "key": "isQuestionnaireComplete › ignores the contact fields",
+      "line": 194,
+      "registeredAt": "2026-12-14T00:34:16Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A blank form has not answered the athlete questionnaire.",
+      "file": "app/components/home/booking.test.ts",
+      "format": "vitest",
+      "key": "isQuestionnaireComplete › is false for an empty form",
+      "line": 179,
+      "registeredAt": "2026-12-14T00:34:16Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Leaving any single required answer blank blocks booking.",
+      "file": "app/components/home/booking.test.ts",
+      "format": "vitest",
+      "key": "isQuestionnaireComplete › is false when any one required answer is blank",
+      "line": 204,
+      "registeredAt": "2026-12-14T00:34:16Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A form with every required answer filled is ready to book.",
+      "file": "app/components/home/booking.test.ts",
+      "format": "vitest",
+      "key": "isQuestionnaireComplete › is true when every required answer is filled",
+      "line": 184,
+      "registeredAt": "2026-12-14T00:34:16Z",
+      "runner": "tests"
+    },
+    {
+      "description": "An answer of only spaces counts as missing.",
+      "file": "app/components/home/booking.test.ts",
+      "format": "vitest",
+      "key": "isQuestionnaireComplete › treats whitespace-only answers as missing",
+      "line": 199,
+      "registeredAt": "2026-12-14T00:34:16Z",
       "runner": "tests"
     },
     {
@@ -419,7 +509,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "orNotProvided › returns not provided for an empty string",
-      "line": 114,
+      "line": 117,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -428,7 +518,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "orNotProvided › returns not provided for whitespace only",
-      "line": 119,
+      "line": 122,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -437,7 +527,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "orNotProvided › trims and keeps a real answer",
-      "line": 124,
+      "line": 127,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -511,6 +601,51 @@
       "key": "useDismiss › removes its listeners on cleanup",
       "line": 77,
       "registeredAt": "2026-12-11T15:02:53.447134626+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "A complete questionnaire lets booking through without touching any state.",
+      "file": "app/components/home/useQuestionnaireGate.test.ts",
+      "format": "vitest",
+      "key": "useQuestionnaireGate › allows booking when complete",
+      "line": 65,
+      "registeredAt": "2026-12-14T00:34:16Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Booking an incomplete form is refused and the questionnaire is opened with the nudge.",
+      "file": "app/components/home/useQuestionnaireGate.test.ts",
+      "format": "vitest",
+      "key": "useQuestionnaireGate › blocks booking and opens the questionnaire when incomplete",
+      "line": 50,
+      "registeredAt": "2026-12-14T00:34:16Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Completion is reported from the form answers.",
+      "file": "app/components/home/useQuestionnaireGate.test.ts",
+      "format": "vitest",
+      "key": "useQuestionnaireGate › reports completion from the form",
+      "line": 43,
+      "registeredAt": "2026-12-14T00:34:16Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The visitor is taken to the questionnaire toggle so they see what is missing.",
+      "file": "app/components/home/useQuestionnaireGate.test.ts",
+      "format": "vitest",
+      "key": "useQuestionnaireGate › scrolls to and focuses the toggle when incomplete",
+      "line": 58,
+      "registeredAt": "2026-12-14T00:34:16Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The questionnaire starts closed with no nudge showing.",
+      "file": "app/components/home/useQuestionnaireGate.test.ts",
+      "format": "vitest",
+      "key": "useQuestionnaireGate › starts closed without a nudge",
+      "line": 36,
+      "registeredAt": "2026-12-14T00:34:16Z",
       "runner": "tests"
     }
   ],

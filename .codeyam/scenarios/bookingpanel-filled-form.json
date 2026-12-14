@@ -11,7 +11,7 @@
   },
   "componentName": "BookingPanel",
   "scenarioType": "component",
-  "description": "Booking form after a visitor fills in contact details, picks College and mentoring Yes, and answers the Before we meet questionnaire, ready to open their email app.",
+  "description": "Booking form after a visitor fills in contact details, picks College and currently has a mentor Yes, opens Get to Know the Athlete and answers every question: the tag reads Complete and the Book button is active.",
   "interactions": [
     {
       "action": "fill",
@@ -40,6 +40,10 @@
     {
       "action": "click",
       "selector": "label.choice:has(input[value=Yes]) span"
+    },
+    {
+      "action": "click",
+      "text": "Get to Know the Athlete"
     },
     {
       "action": "fill",

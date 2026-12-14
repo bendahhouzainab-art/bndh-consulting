@@ -64,7 +64,7 @@ export default function ContactFields({
       />
       <ChoicePills
         name="mentoring"
-        legend="Need mentoring?"
+        legend="Do you currently have a mentor?"
         options={MENTORING_OPTIONS}
         value={form.mentoring}
         onChange={(v) => onField('mentoring', v)}

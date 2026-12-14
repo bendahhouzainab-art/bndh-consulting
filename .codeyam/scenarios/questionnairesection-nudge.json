@@ -1,0 +1,15 @@
+{
+  "name": "QuestionnaireSection - Nudge",
+  "id": "263cf7b6-6b50-4649-a5ea-b33e0a167296",
+  "url": "/isolated-components/QuestionnaireSection?s=Nudge",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T00:36:18Z"
+  },
+  "componentName": "QuestionnaireSection",
+  "scenarioType": "component",
+  "description": "Questionnaire opened by the booking gate with the please-complete alert above the blank questions."
+}

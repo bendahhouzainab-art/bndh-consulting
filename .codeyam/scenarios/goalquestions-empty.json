@@ -1,0 +1,15 @@
+{
+  "name": "GoalQuestions - Empty",
+  "id": "9b49685a-b67a-4bd4-80fd-d465d2cdf2ae",
+  "url": "/isolated-components/GoalQuestions?s=Empty",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T00:37:42Z"
+  },
+  "componentName": "GoalQuestions",
+  "scenarioType": "component",
+  "description": "Blank Goals questions: aim, start date, mentor length, yearly budget and the question box."
+}

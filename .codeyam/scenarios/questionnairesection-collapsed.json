@@ -1,0 +1,17 @@
+{
+  "name": "QuestionnaireSection - Collapsed",
+  "id": "14066a77-c541-45af-b461-b98fe08d247e",
+  "url": "/isolated-components/QuestionnaireSection?s=Collapsed",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T00:36:18Z"
+  },
+  "componentName": "QuestionnaireSection",
+  "scenarioType": "component",
+  "demonstratesState": {"open": "false"},
+  "description": "Default state: the questionnaire folded into one Get to Know the Athlete button marked Required."
+}

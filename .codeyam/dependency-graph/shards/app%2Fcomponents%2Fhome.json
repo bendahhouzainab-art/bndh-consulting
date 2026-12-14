@@ -35,6 +35,14 @@
       ],
       "name": "__file_root__"
     },
+    "app/components/home/BookButton.tsx::BookButton": {
+      "filePath": "app/components/home/BookButton.tsx",
+      "importedBy": [
+        "app/components/home/BookingPanel.tsx::BookingPanel"
+      ],
+      "imports": [],
+      "name": "BookButton"
+    },
     "app/components/home/BookingHelp.tsx::BookingHelp": {
       "filePath": "app/components/home/BookingHelp.tsx",
       "importedBy": [
@@ -61,6 +69,7 @@
         "app/components/home/HeroSplit.tsx::HeroSplit"
       ],
       "imports": [
+        "app/components/home/BookButton.tsx::BookButton",
         "app/components/home/BookingHelp.tsx::BookingHelp",
         "app/components/home/BookingIntro.tsx::BookingIntro",
         "app/components/home/ContactFields.tsx::ContactFields",
@@ -68,7 +77,8 @@
         "app/components/home/booking.ts::BookingFieldSetter",
         "app/components/home/booking.ts::BookingRequest",
         "app/components/home/booking.ts::buildBookingMailto",
-        "app/components/home/booking.ts::emptyBookingRequest"
+        "app/components/home/booking.ts::emptyBookingRequest",
+        "app/components/home/useQuestionnaireGate.ts::useQuestionnaireGate"
       ],
       "name": "BookingPanel"
     },
@@ -76,7 +86,7 @@
       "filePath": "app/components/home/ChoicePills.tsx",
       "importedBy": [
         "app/components/home/ContactFields.tsx::ContactFields",
-        "app/components/home/QuestionnaireSection.tsx::QuestionnaireSection"
+        "app/components/home/GoalQuestions.tsx::GoalQuestions"
       ],
       "imports": [
         "app/components/home/ChoicePills.tsx::ChoicePillsProps"
@@ -112,6 +122,22 @@
       ],
       "imports": [],
       "name": "CtaBand"
+    },
+    "app/components/home/GoalQuestions.tsx::GoalQuestions": {
+      "filePath": "app/components/home/GoalQuestions.tsx",
+      "importedBy": [
+        "app/components/home/QuestionnaireSection.tsx::QuestionnaireSection"
+      ],
+      "imports": [
+        "app/components/home/ChoicePills.tsx::ChoicePills",
+        "app/components/home/TextAreaField.tsx::TextAreaField",
+        "app/components/home/TextField.tsx::TextField",
+        "app/components/home/booking.ts::BookingFieldSetter",
+        "app/components/home/booking.ts::BookingRequest",
+        "app/components/home/booking.ts::__file_root__",
+        "app/components/home/booking.ts::bindBookingField"
+      ],
+      "name": "GoalQuestions"
     },
     "app/components/home/HeroSplit.tsx::HeroSplit": {
       "filePath": "app/components/home/HeroSplit.tsx",
@@ -351,20 +377,66 @@
       ],
       "name": "__file_root__"
     },
+    "app/components/home/QuestionnaireNudge.tsx::QuestionnaireNudge": {
+      "filePath": "app/components/home/QuestionnaireNudge.tsx",
+      "importedBy": [
+        "app/components/home/QuestionnaireSection.tsx::QuestionnaireSection"
+      ],
+      "imports": [],
+      "name": "QuestionnaireNudge"
+    },
     "app/components/home/QuestionnaireSection.tsx::QuestionnaireSection": {
       "filePath": "app/components/home/QuestionnaireSection.tsx",
       "importedBy": [
         "app/components/home/BookingPanel.tsx::BookingPanel"
       ],
       "imports": [
-        "app/components/home/ChoicePills.tsx::ChoicePills",
-        "app/components/home/TextAreaField.tsx::TextAreaField",
+        "app/components/home/GoalQuestions.tsx::GoalQuestions",
+        "app/components/home/QuestionnaireNudge.tsx::QuestionnaireNudge",
+        "app/components/home/QuestionnaireToggle.tsx::QuestionnaireToggle",
+        "app/components/home/SchoolQuestions.tsx::SchoolQuestions",
+        "app/components/home/SportLevelQuestions.tsx::SportLevelQuestions"
+      ],
+      "name": "QuestionnaireSection"
+    },
+    "app/components/home/QuestionnaireSection.tsx::__file_root__": {
+      "filePath": "app/components/home/QuestionnaireSection.tsx",
+      "importedBy": [],
+      "imports": [
+        "app/components/home/booking.ts::__file_root__"
+      ],
+      "name": "__file_root__"
+    },
+    "app/components/home/QuestionnaireTag.tsx::QuestionnaireTag": {
+      "filePath": "app/components/home/QuestionnaireTag.tsx",
+      "importedBy": [
+        "app/components/home/QuestionnaireToggle.tsx::QuestionnaireToggle"
+      ],
+      "imports": [],
+      "name": "QuestionnaireTag"
+    },
+    "app/components/home/QuestionnaireToggle.tsx::QuestionnaireToggle": {
+      "filePath": "app/components/home/QuestionnaireToggle.tsx",
+      "importedBy": [
+        "app/components/home/QuestionnaireSection.tsx::QuestionnaireSection"
+      ],
+      "imports": [
+        "app/components/home/QuestionnaireTag.tsx::QuestionnaireTag"
+      ],
+      "name": "QuestionnaireToggle"
+    },
+    "app/components/home/SchoolQuestions.tsx::SchoolQuestions": {
+      "filePath": "app/components/home/SchoolQuestions.tsx",
+      "importedBy": [
+        "app/components/home/QuestionnaireSection.tsx::QuestionnaireSection"
+      ],
+      "imports": [
         "app/components/home/TextField.tsx::TextField",
         "app/components/home/booking.ts::BookingFieldSetter",
         "app/components/home/booking.ts::BookingRequest",
-        "app/components/home/booking.ts::__file_root__"
+        "app/components/home/booking.ts::bindBookingField"
       ],
-      "name": "QuestionnaireSection"
+      "name": "SchoolQuestions"
     },
     "app/components/home/SectionHeading.tsx::SectionHeading": {
       "filePath": "app/components/home/SectionHeading.tsx",
@@ -406,6 +478,19 @@
         "app/components/home/content.ts::__file_root__"
       ],
       "name": "__file_root__"
+    },
+    "app/components/home/SportLevelQuestions.tsx::SportLevelQuestions": {
+      "filePath": "app/components/home/SportLevelQuestions.tsx",
+      "importedBy": [
+        "app/components/home/QuestionnaireSection.tsx::QuestionnaireSection"
+      ],
+      "imports": [
+        "app/components/home/TextField.tsx::TextField",
+        "app/components/home/booking.ts::BookingFieldSetter",
+        "app/components/home/booking.ts::BookingRequest",
+        "app/components/home/booking.ts::bindBookingField"
+      ],
+      "name": "SportLevelQuestions"
     },
     "app/components/home/SportTile.tsx::SportTile": {
       "filePath": "app/components/home/SportTile.tsx",
@@ -463,7 +548,7 @@
     "app/components/home/TextAreaField.tsx::TextAreaField": {
       "filePath": "app/components/home/TextAreaField.tsx",
       "importedBy": [
-        "app/components/home/QuestionnaireSection.tsx::QuestionnaireSection"
+        "app/components/home/GoalQuestions.tsx::GoalQuestions"
       ],
       "imports": [
         "app/components/home/TextAreaField.tsx::TextAreaFieldProps"
@@ -482,7 +567,9 @@
       "filePath": "app/components/home/TextField.tsx",
       "importedBy": [
         "app/components/home/ContactFields.tsx::ContactFields",
-        "app/components/home/QuestionnaireSection.tsx::QuestionnaireSection"
+        "app/components/home/GoalQuestions.tsx::GoalQuestions",
+        "app/components/home/SchoolQuestions.tsx::SchoolQuestions",
+        "app/components/home/SportLevelQuestions.tsx::SportLevelQuestions"
       ],
       "imports": [
         "app/components/home/TextField.tsx::TextFieldProps"
@@ -503,9 +590,11 @@
       "imports": [
         "app/components/home/booking.ts::BookingRequest",
         "app/components/home/booking.ts::__file_root__",
+        "app/components/home/booking.ts::bindBookingField",
         "app/components/home/booking.ts::buildBookingBody",
         "app/components/home/booking.ts::buildBookingMailto",
         "app/components/home/booking.ts::emptyBookingRequest",
+        "app/components/home/booking.ts::isQuestionnaireComplete",
         "app/components/home/booking.ts::orNotProvided"
       ],
       "name": "__file_root__"
@@ -515,7 +604,10 @@
       "importedBy": [
         "app/components/home/BookingPanel.tsx::BookingPanel",
         "app/components/home/ContactFields.tsx::ContactFields",
-        "app/components/home/QuestionnaireSection.tsx::QuestionnaireSection"
+        "app/components/home/GoalQuestions.tsx::GoalQuestions",
+        "app/components/home/SchoolQuestions.tsx::SchoolQuestions",
+        "app/components/home/SportLevelQuestions.tsx::SportLevelQuestions",
+        "app/components/home/booking.ts::bindBookingField"
       ],
       "imports": [
         "app/components/home/booking.ts::BookingRequest"
@@ -527,12 +619,18 @@
       "importedBy": [
         "app/components/home/BookingPanel.tsx::BookingPanel",
         "app/components/home/ContactFields.tsx::ContactFields",
-        "app/components/home/QuestionnaireSection.tsx::QuestionnaireSection",
+        "app/components/home/GoalQuestions.tsx::GoalQuestions",
+        "app/components/home/SchoolQuestions.tsx::SchoolQuestions",
+        "app/components/home/SportLevelQuestions.tsx::SportLevelQuestions",
         "app/components/home/booking.test.ts::__file_root__",
         "app/components/home/booking.ts::BookingFieldSetter",
+        "app/components/home/booking.ts::bindBookingField",
         "app/components/home/booking.ts::buildBookingBody",
         "app/components/home/booking.ts::buildBookingMailto",
-        "app/components/home/booking.ts::emptyBookingRequest"
+        "app/components/home/booking.ts::emptyBookingRequest",
+        "app/components/home/booking.ts::isQuestionnaireComplete",
+        "app/components/home/useQuestionnaireGate.test.ts::__file_root__",
+        "app/components/home/useQuestionnaireGate.ts::useQuestionnaireGate"
       ],
       "imports": [],
       "name": "BookingRequest"
@@ -542,11 +640,27 @@
       "importedBy": [
         "app/components/home/BookingHelp.tsx::BookingHelp",
         "app/components/home/ContactFields.tsx::ContactFields",
-        "app/components/home/QuestionnaireSection.tsx::QuestionnaireSection",
-        "app/components/home/booking.test.ts::__file_root__"
+        "app/components/home/GoalQuestions.tsx::GoalQuestions",
+        "app/components/home/QuestionnaireSection.tsx::__file_root__",
+        "app/components/home/booking.test.ts::__file_root__",
+        "app/components/home/useQuestionnaireGate.test.ts::__file_root__"
       ],
       "imports": [],
       "name": "__file_root__"
+    },
+    "app/components/home/booking.ts::bindBookingField": {
+      "filePath": "app/components/home/booking.ts",
+      "importedBy": [
+        "app/components/home/GoalQuestions.tsx::GoalQuestions",
+        "app/components/home/SchoolQuestions.tsx::SchoolQuestions",
+        "app/components/home/SportLevelQuestions.tsx::SportLevelQuestions",
+        "app/components/home/booking.test.ts::__file_root__"
+      ],
+      "imports": [
+        "app/components/home/booking.ts::BookingFieldSetter",
+        "app/components/home/booking.ts::BookingRequest"
+      ],
+      "name": "bindBookingField"
     },
     "app/components/home/booking.ts::buildBookingBody": {
       "filePath": "app/components/home/booking.ts",
@@ -576,12 +690,24 @@
       "filePath": "app/components/home/booking.ts",
       "importedBy": [
         "app/components/home/BookingPanel.tsx::BookingPanel",
-        "app/components/home/booking.test.ts::__file_root__"
+        "app/components/home/booking.test.ts::__file_root__",
+        "app/components/home/useQuestionnaireGate.test.ts::__file_root__"
       ],
       "imports": [
         "app/components/home/booking.ts::BookingRequest"
       ],
       "name": "emptyBookingRequest"
+    },
+    "app/components/home/booking.ts::isQuestionnaireComplete": {
+      "filePath": "app/components/home/booking.ts",
+      "importedBy": [
+        "app/components/home/booking.test.ts::__file_root__",
+        "app/components/home/useQuestionnaireGate.ts::useQuestionnaireGate"
+      ],
+      "imports": [
+        "app/components/home/booking.ts::BookingRequest"
+      ],
+      "name": "isQuestionnaireComplete"
     },
     "app/components/home/booking.ts::orNotProvided": {
       "filePath": "app/components/home/booking.ts",
@@ -641,8 +767,8 @@
     "app/components/home/icons.tsx::IconName": {
       "filePath": "app/components/home/icons.tsx",
       "importedBy": [
-        "app/components/home/Icon.tsx::Icon",
-        "app/components/home/icons.tsx::isIconName"
+        "app/components/home/icons.tsx::isIconName",
+        "app/components/home/Icon.tsx::Icon"
       ],
       "imports": [],
       "name": "IconName"
@@ -687,8 +813,8 @@
     "app/components/home/menuState.ts::MenuEvent": {
       "filePath": "app/components/home/menuState.ts",
       "importedBy": [
-        "app/components/home/MobileMenu.tsx::MobileMenu",
-        "app/components/home/menuState.ts::nextMenuOpen"
+        "app/components/home/menuState.ts::nextMenuOpen",
+        "app/components/home/MobileMenu.tsx::MobileMenu"
       ],
       "imports": [],
       "name": "MenuEvent"
@@ -749,6 +875,36 @@
         "app/components/home/menuState.ts::dismissReason"
       ],
       "name": "useDismiss"
+    },
+    "app/components/home/useQuestionnaireGate.test.ts::__file_root__": {
+      "filePath": "app/components/home/useQuestionnaireGate.test.ts",
+      "importedBy": [],
+      "imports": [
+        "app/components/home/booking.ts::BookingRequest",
+        "app/components/home/booking.ts::__file_root__",
+        "app/components/home/booking.ts::emptyBookingRequest",
+        "app/components/home/useQuestionnaireGate.ts::__file_root__"
+      ],
+      "name": "__file_root__"
+    },
+    "app/components/home/useQuestionnaireGate.ts::__file_root__": {
+      "filePath": "app/components/home/useQuestionnaireGate.ts",
+      "importedBy": [
+        "app/components/home/useQuestionnaireGate.test.ts::__file_root__"
+      ],
+      "imports": [],
+      "name": "__file_root__"
+    },
+    "app/components/home/useQuestionnaireGate.ts::useQuestionnaireGate": {
+      "filePath": "app/components/home/useQuestionnaireGate.ts",
+      "importedBy": [
+        "app/components/home/BookingPanel.tsx::BookingPanel"
+      ],
+      "imports": [
+        "app/components/home/booking.ts::BookingRequest",
+        "app/components/home/booking.ts::isQuestionnaireComplete"
+      ],
+      "name": "useQuestionnaireGate"
     }
   },
   "files": {
@@ -776,6 +932,12 @@
         "app/components/home/content.ts"
       ]
     },
+    "app/components/home/BookButton.tsx": {
+      "importedBy": [
+        "app/components/home/BookingPanel.tsx"
+      ],
+      "imports": []
+    },
     "app/components/home/BookingHelp.tsx": {
       "importedBy": [
         "app/components/home/BookingPanel.tsx"
@@ -797,17 +959,19 @@
         "app/components/home/HeroSplit.tsx"
       ],
       "imports": [
+        "app/components/home/BookButton.tsx",
         "app/components/home/BookingHelp.tsx",
         "app/components/home/BookingIntro.tsx",
         "app/components/home/ContactFields.tsx",
         "app/components/home/QuestionnaireSection.tsx",
-        "app/components/home/booking.ts"
+        "app/components/home/booking.ts",
+        "app/components/home/useQuestionnaireGate.ts"
       ]
     },
     "app/components/home/ChoicePills.tsx": {
       "importedBy": [
         "app/components/home/ContactFields.tsx",
-        "app/components/home/QuestionnaireSection.tsx"
+        "app/components/home/GoalQuestions.tsx"
       ],
       "imports": []
     },
@@ -826,6 +990,17 @@
         "app/components/home/LandingPage.tsx"
       ],
       "imports": []
+    },
+    "app/components/home/GoalQuestions.tsx": {
+      "importedBy": [
+        "app/components/home/QuestionnaireSection.tsx"
+      ],
+      "imports": [
+        "app/components/home/ChoicePills.tsx",
+        "app/components/home/TextAreaField.tsx",
+        "app/components/home/TextField.tsx",
+        "app/components/home/booking.ts"
+      ]
     },
     "app/components/home/HeroSplit.tsx": {
       "importedBy": [
@@ -993,13 +1168,47 @@
         "app/components/home/content.ts"
       ]
     },
+    "app/components/home/QuestionnaireNudge.tsx": {
+      "importedBy": [
+        "app/components/home/QuestionnaireSection.tsx"
+      ],
+      "imports": []
+    },
     "app/components/home/QuestionnaireSection.tsx": {
       "importedBy": [
         "app/components/home/BookingPanel.tsx"
       ],
       "imports": [
-        "app/components/home/ChoicePills.tsx",
-        "app/components/home/TextAreaField.tsx",
+        "app/components/home/GoalQuestions.tsx",
+        "app/components/home/QuestionnaireNudge.tsx",
+        "app/components/home/QuestionnaireToggle.tsx",
+        "app/components/home/SchoolQuestions.tsx",
+        "app/components/home/SportLevelQuestions.tsx",
+        "app/components/home/booking.ts"
+      ],
+      "typeOnlyImports": [
+        "app/components/home/booking.ts"
+      ]
+    },
+    "app/components/home/QuestionnaireTag.tsx": {
+      "importedBy": [
+        "app/components/home/QuestionnaireToggle.tsx"
+      ],
+      "imports": []
+    },
+    "app/components/home/QuestionnaireToggle.tsx": {
+      "importedBy": [
+        "app/components/home/QuestionnaireSection.tsx"
+      ],
+      "imports": [
+        "app/components/home/QuestionnaireTag.tsx"
+      ]
+    },
+    "app/components/home/SchoolQuestions.tsx": {
+      "importedBy": [
+        "app/components/home/QuestionnaireSection.tsx"
+      ],
+      "imports": [
         "app/components/home/TextField.tsx",
         "app/components/home/booking.ts"
       ]
@@ -1033,6 +1242,15 @@
       ],
       "typeOnlyImports": [
         "app/components/home/content.ts"
+      ]
+    },
+    "app/components/home/SportLevelQuestions.tsx": {
+      "importedBy": [
+        "app/components/home/QuestionnaireSection.tsx"
+      ],
+      "imports": [
+        "app/components/home/TextField.tsx",
+        "app/components/home/booking.ts"
       ]
     },
     "app/components/home/SportTile.tsx": {
@@ -1073,14 +1291,16 @@
     },
     "app/components/home/TextAreaField.tsx": {
       "importedBy": [
-        "app/components/home/QuestionnaireSection.tsx"
+        "app/components/home/GoalQuestions.tsx"
       ],
       "imports": []
     },
     "app/components/home/TextField.tsx": {
       "importedBy": [
         "app/components/home/ContactFields.tsx",
-        "app/components/home/QuestionnaireSection.tsx"
+        "app/components/home/GoalQuestions.tsx",
+        "app/components/home/SchoolQuestions.tsx",
+        "app/components/home/SportLevelQuestions.tsx"
       ],
       "imports": []
     },
@@ -1095,8 +1315,13 @@
         "app/components/home/BookingHelp.tsx",
         "app/components/home/BookingPanel.tsx",
         "app/components/home/ContactFields.tsx",
+        "app/components/home/GoalQuestions.tsx",
         "app/components/home/QuestionnaireSection.tsx",
-        "app/components/home/booking.test.ts"
+        "app/components/home/SchoolQuestions.tsx",
+        "app/components/home/SportLevelQuestions.tsx",
+        "app/components/home/booking.test.ts",
+        "app/components/home/useQuestionnaireGate.test.ts",
+        "app/components/home/useQuestionnaireGate.ts"
       ],
       "imports": []
     },
@@ -1171,6 +1396,22 @@
       ],
       "imports": [
         "app/components/home/menuState.ts"
+      ]
+    },
+    "app/components/home/useQuestionnaireGate.test.ts": {
+      "importedBy": [],
+      "imports": [
+        "app/components/home/booking.ts",
+        "app/components/home/useQuestionnaireGate.ts"
+      ]
+    },
+    "app/components/home/useQuestionnaireGate.ts": {
+      "importedBy": [
+        "app/components/home/BookingPanel.tsx",
+        "app/components/home/useQuestionnaireGate.test.ts"
+      ],
+      "imports": [
+        "app/components/home/booking.ts"
       ]
     }
   }

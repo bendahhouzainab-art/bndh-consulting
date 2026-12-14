@@ -1,0 +1,39 @@
+{
+  "claimStartedAt": "2026-12-14T00:32:01Z",
+  "completedAt": "2026-12-14T00:55:24Z",
+  "completedBy": {
+    "agentProvider": "claude",
+    "codeyamEditorVersion": "0.1.27",
+    "currentStep": "ui-step22",
+    "machine": "codespaces-decf38",
+    "originId": "8268d68c-e4fc-45a3-8ded-3437abf4e4ac",
+    "pid": 6286,
+    "priority": 0,
+    "selectedPlan": "required-get-to-know-the-athlete-questionnaire",
+    "sessionId": "03084990-f5c2-4df1-a4af-c59a0d8196ca",
+    "startedAt": "2026-12-14T00:32:01Z"
+  },
+  "createdAt": "2026-12-14T00:31:57Z",
+  "deliverables": [
+    "app/components/home/BookButton.tsx",
+    "app/components/home/BookingPanel.tsx",
+    "app/components/home/ContactFields.tsx",
+    "app/components/home/GoalQuestions.tsx",
+    "app/components/home/QuestionnaireNudge.tsx",
+    "app/components/home/QuestionnaireSection.tsx",
+    "app/components/home/QuestionnaireTag.tsx",
+    "app/components/home/QuestionnaireToggle.tsx",
+    "app/components/home/SchoolQuestions.tsx",
+    "app/components/home/SportLevelQuestions.tsx",
+    "app/components/home/booking.test.ts",
+    "app/components/home/booking.ts",
+    "app/components/home/useQuestionnaireGate.test.ts",
+    "app/components/home/useQuestionnaireGate.ts",
+    "app/home.css"
+  ],
+  "journalTimestamp": "2026-12-14T00:55:24Z",
+  "mode": "ui",
+  "planFile": "completed/required-get-to-know-the-athlete-questionnaire.md",
+  "slug": "required-get-to-know-the-athlete-questionnaire",
+  "title": "Required Get to Know the Athlete questionnaire"
+}

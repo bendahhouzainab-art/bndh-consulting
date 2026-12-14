@@ -1,0 +1,22 @@
+{
+  "name": "SchoolQuestions - Filled",
+  "id": "916316ce-c998-47c1-800a-94fa9e94e430",
+  "url": "/isolated-components/SchoolQuestions?s=Filled",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T00:37:58Z"
+  },
+  "componentName": "SchoolQuestions",
+  "scenarioType": "component",
+  "description": "School and grades answered: 11th grade, graduating 2027, 3.6 GPA, after typing TOEFL 95.",
+  "interactions": [
+    {
+      "action": "fill",
+      "selector": "input[name=testScores]",
+      "value": "TOEFL 95"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "BookButton - Ready",
+  "id": "ceac6334-59a9-40f2-9a6a-1bfdfde7ee57",
+  "url": "/isolated-components/BookButton?s=Ready",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T00:36:18Z"
+  },
+  "componentName": "BookButton",
+  "scenarioType": "component",
+  "description": "Full yellow Book a consultation button once the questionnaire is complete."
+}

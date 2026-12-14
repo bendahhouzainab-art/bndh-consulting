@@ -1,0 +1,15 @@
+{
+  "name": "SchoolQuestions - Empty",
+  "id": "92488062-e95f-4b4c-9077-03b65f92c661",
+  "url": "/isolated-components/SchoolQuestions?s=Empty",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T00:37:42Z"
+  },
+  "componentName": "SchoolQuestions",
+  "scenarioType": "component",
+  "description": "Blank School and grades questions: school year, graduation year, grades, optional test scores."
+}

@@ -12,7 +12,8 @@
   },
   "componentName": "QuestionnaireSection",
   "scenarioType": "component",
-  "description": "Questionnaire filled for a tennis player aiming for a college scholarship, after picking Through my goal and beyond for mentoring length.",
+  "demonstratesState": {"nudge": "false"},
+  "description": "Questionnaire filled for a tennis player aiming for a college scholarship, after picking Through my goal and beyond for mentor length: the last required answer flips the tag to Complete.",
   "interactions": [
     {
       "action": "click",

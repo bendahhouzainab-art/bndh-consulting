@@ -1,11 +1,15 @@
 import { emptyBookingRequest, type BookingRequest } from "../../app/components/home/booking";
 
-// onField is supplied by the render sidecar, which holds the form in state.
-export type Props = { form: BookingRequest };
+// onField is supplied by the render sidecar, which holds the form in state and
+// derives `complete` from it live, so filling the last answer flips the tag.
+export type Props = { form: BookingRequest; defaultOpen?: boolean; nudge?: boolean };
 
 export const scenarios: Record<string, Props> = {
-  Empty: { form: emptyBookingRequest() },
+  Collapsed: { form: emptyBookingRequest() },
+  Empty: { form: emptyBookingRequest(), defaultOpen: true },
+  Nudge: { form: emptyBookingRequest(), defaultOpen: true, nudge: true },
   Filled: {
+    defaultOpen: true,
     form: {
       ...emptyBookingRequest(),
       sport: "Tennis",

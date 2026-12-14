@@ -53,6 +53,15 @@
       "pass|full|2026-12-11T14:56:41.844Z"
     ]
   },
+  "REQUIRED_QUESTIONNAIRE_FIELDS › lists the required athlete answers": {
+    "file": "app/components/home/booking.test.ts",
+    "lastRunAt": "2026-12-14T00:34:18.334Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-14T00:34:18.334Z"
+    ]
+  },
   "anchorTarget › ignores surrounding whitespace": {
     "file": "app/components/home/content.test.ts",
     "lastRunAt": "2026-11-09T18:47:50.404Z",
@@ -96,6 +105,33 @@
     "lastStatus": "pass",
     "statusRing": [
       "pass|changed|2026-11-09T15:39:09.552Z"
+    ]
+  },
+  "bindBookingField › binds an empty field to an empty string": {
+    "file": "app/components/home/booking.test.ts",
+    "lastRunAt": "2026-12-14T00:34:18.334Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-14T00:34:18.334Z"
+    ]
+  },
+  "bindBookingField › reads the name and current value": {
+    "file": "app/components/home/booking.test.ts",
+    "lastRunAt": "2026-12-14T00:34:18.334Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-14T00:34:18.334Z"
+    ]
+  },
+  "bindBookingField › routes changes to the bound field": {
+    "file": "app/components/home/booking.test.ts",
+    "lastRunAt": "2026-12-14T00:34:18.334Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-14T00:34:18.334Z"
     ]
   },
   "booking choice options › has no duplicate choices in any group": {
@@ -276,6 +312,60 @@
     "lastStatus": "pass",
     "statusRing": [
       "pass|changed|2026-11-09T15:39:09.552Z"
+    ]
+  },
+  "isQuestionnaireComplete › does not require the optional answers": {
+    "file": "app/components/home/booking.test.ts",
+    "lastRunAt": "2026-12-14T00:34:18.334Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-14T00:34:18.334Z"
+    ]
+  },
+  "isQuestionnaireComplete › ignores the contact fields": {
+    "file": "app/components/home/booking.test.ts",
+    "lastRunAt": "2026-12-14T00:34:18.334Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-14T00:34:18.334Z"
+    ]
+  },
+  "isQuestionnaireComplete › is false for an empty form": {
+    "file": "app/components/home/booking.test.ts",
+    "lastRunAt": "2026-12-14T00:34:18.334Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-14T00:34:18.334Z"
+    ]
+  },
+  "isQuestionnaireComplete › is false when any one required answer is blank": {
+    "file": "app/components/home/booking.test.ts",
+    "lastRunAt": "2026-12-14T00:34:18.334Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-14T00:34:18.334Z"
+    ]
+  },
+  "isQuestionnaireComplete › is true when every required answer is filled": {
+    "file": "app/components/home/booking.test.ts",
+    "lastRunAt": "2026-12-14T00:34:18.334Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-14T00:34:18.334Z"
+    ]
+  },
+  "isQuestionnaireComplete › treats whitespace-only answers as missing": {
+    "file": "app/components/home/booking.test.ts",
+    "lastRunAt": "2026-12-14T00:34:18.334Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-14T00:34:18.334Z"
     ]
   },
   "landing page content › describes booking as a video call": {
@@ -510,6 +600,51 @@
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-12-11T15:02:53.447Z"
+    ]
+  },
+  "useQuestionnaireGate › allows booking when complete": {
+    "file": "app/components/home/useQuestionnaireGate.test.ts",
+    "lastRunAt": "2026-12-14T00:34:18.334Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-14T00:34:18.334Z"
+    ]
+  },
+  "useQuestionnaireGate › blocks booking and opens the questionnaire when incomplete": {
+    "file": "app/components/home/useQuestionnaireGate.test.ts",
+    "lastRunAt": "2026-12-14T00:34:18.334Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-14T00:34:18.334Z"
+    ]
+  },
+  "useQuestionnaireGate › reports completion from the form": {
+    "file": "app/components/home/useQuestionnaireGate.test.ts",
+    "lastRunAt": "2026-12-14T00:34:18.334Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-14T00:34:18.334Z"
+    ]
+  },
+  "useQuestionnaireGate › scrolls to and focuses the toggle when incomplete": {
+    "file": "app/components/home/useQuestionnaireGate.test.ts",
+    "lastRunAt": "2026-12-14T00:34:18.334Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-14T00:34:18.334Z"
+    ]
+  },
+  "useQuestionnaireGate › starts closed without a nudge": {
+    "file": "app/components/home/useQuestionnaireGate.test.ts",
+    "lastRunAt": "2026-12-14T00:34:18.334Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-14T00:34:18.334Z"
     ]
   }
 }

@@ -1,0 +1,15 @@
+{
+  "name": "QuestionnaireToggle - Complete",
+  "id": "fd73310a-8ce8-456b-89b1-032cd7279af7",
+  "url": "/isolated-components/QuestionnaireToggle?s=Complete",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T00:36:18Z"
+  },
+  "componentName": "QuestionnaireToggle",
+  "scenarioType": "component",
+  "description": "Toggle for a finished questionnaire, showing the yellow Complete check pill."
+}

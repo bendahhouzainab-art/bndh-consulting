@@ -1,0 +1,22 @@
+{
+  "name": "SportLevelQuestions - Filled",
+  "id": "82c614be-3efa-4c1e-8ea8-cad07d491507",
+  "url": "/isolated-components/SportLevelQuestions?s=Filled",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T00:37:52Z"
+  },
+  "componentName": "SportLevelQuestions",
+  "scenarioType": "component",
+  "description": "Sport and level answered for a tennis player with nine years playing at ITF 450, after typing a recent result.",
+  "interactions": [
+    {
+      "action": "fill",
+      "selector": "input[name=recentResults]",
+      "value": "Semi-final, national U18"
+    }
+  ]
+}

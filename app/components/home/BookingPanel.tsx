@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
+import BookButton from './BookButton';
 import BookingHelp from './BookingHelp';
 import BookingIntro from './BookingIntro';
 import ContactFields from './ContactFields';
@@ -11,16 +12,20 @@ import {
   type BookingFieldSetter,
   type BookingRequest,
 } from './booking';
+import useQuestionnaireGate from './useQuestionnaireGate';
 
 export default function BookingPanel({ points }: { points: string[] }) {
   const [form, setForm] = useState<BookingRequest>(emptyBookingRequest);
   const [sent, setSent] = useState(false);
+  const gate = useQuestionnaireGate(form);
 
   const onField: BookingFieldSetter = (field, value) =>
     setForm((prev) => ({ ...prev, [field]: value }));
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    // Not ready to book yet: the gate sends them to the questionnaire instead.
+    if (!gate.guard()) return;
     window.location.href = buildBookingMailto(form);
     setSent(true);
   };
@@ -32,11 +37,17 @@ export default function BookingPanel({ points }: { points: string[] }) {
 
         <form className="book-form" onSubmit={onSubmit}>
           <ContactFields form={form} onField={onField} />
-          <QuestionnaireSection form={form} onField={onField} />
+          <QuestionnaireSection
+            form={form}
+            onField={onField}
+            open={gate.open}
+            onToggle={gate.setOpen}
+            complete={gate.complete}
+            nudge={gate.nudge}
+            toggleRef={gate.toggleRef}
+          />
 
-          <button type="submit" className="btn btn-ball">
-            Book a consultation
-          </button>
+          <BookButton locked={!gate.complete} />
         </form>
 
         <BookingHelp sent={sent} />

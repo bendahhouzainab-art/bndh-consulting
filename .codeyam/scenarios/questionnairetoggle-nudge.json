@@ -1,0 +1,15 @@
+{
+  "name": "QuestionnaireToggle - Nudge",
+  "id": "4e36d256-e7d9-490b-8cfc-e88ccce540ff",
+  "url": "/isolated-components/QuestionnaireToggle?s=Nudge",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T00:36:18Z"
+  },
+  "componentName": "QuestionnaireToggle",
+  "scenarioType": "component",
+  "description": "Open toggle with the highlighted nudge outline shown after trying to book too early."
+}

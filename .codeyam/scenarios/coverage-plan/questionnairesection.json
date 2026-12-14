@@ -1,0 +1,30 @@
+{
+  "surface": "QuestionnaireSection",
+  "surface_kind": "component",
+  "states": [
+    {
+      "dimension": "open",
+      "value": "true",
+      "rationale": "source-derived state open=true",
+      "status": "planned"
+    },
+    {
+      "dimension": "open",
+      "value": "false",
+      "rationale": "source-derived state open=false",
+      "status": "planned"
+    },
+    {
+      "dimension": "nudge",
+      "value": "true",
+      "rationale": "source-derived state nudge=true",
+      "status": "covered"
+    },
+    {
+      "dimension": "nudge",
+      "value": "false",
+      "rationale": "source-derived state nudge=false",
+      "status": "planned"
+    }
+  ]
+}

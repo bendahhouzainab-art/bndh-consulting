@@ -1,0 +1,15 @@
+{
+  "name": "QuestionnaireNudge - Default",
+  "id": "620426bb-795a-4417-a583-8cf83b1a756c",
+  "url": "/isolated-components/QuestionnaireNudge?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T00:36:18Z"
+  },
+  "componentName": "QuestionnaireNudge",
+  "scenarioType": "component",
+  "description": "Alert asking the visitor to complete Get to Know the Athlete before booking."
+}
