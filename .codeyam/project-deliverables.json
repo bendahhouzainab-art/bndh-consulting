@@ -146,6 +146,62 @@
       "fromPlan": {
         "slug": "responsive-layout-for-phones-tablets-laptops-and-desktops"
       }
+    },
+    {
+      "id": "plan-1-1d5c-nav-entry",
+      "text": "1. Nav entry",
+      "status": "delivered",
+      "resolvedAt": "2026-12-14T01:11:38.089527796+00:00",
+      "resolvedInFeature": "Athletic Resources Tab in Design 6",
+      "planSlug": null,
+      "note": "Nav link to #resources present in Design 6 mockup",
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "athletic-resources-tab-in-design-6"
+      }
+    },
+    {
+      "id": "plan-2-1d5c-resources-section-markup",
+      "text": "2. Resources section markup",
+      "status": "delivered",
+      "resolvedAt": "2026-12-14T01:11:38.103936419+00:00",
+      "resolvedInFeature": "Athletic Resources Tab in Design 6",
+      "planSlug": null,
+      "note": "ARIA tablist with four tab buttons and tabpanels",
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "athletic-resources-tab-in-design-6"
+      }
+    },
+    {
+      "id": "plan-3-1d5c-styles",
+      "text": "3. Styles",
+      "status": "delivered",
+      "resolvedAt": "2026-12-14T01:11:38.120192366+00:00",
+      "resolvedInFeature": "Athletic Resources Tab in Design 6",
+      "planSlug": null,
+      "note": "Tab styles incl. phone tab row scroll",
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "athletic-resources-tab-in-design-6"
+      }
+    },
+    {
+      "id": "plan-4-1d5c-tab-behaviour",
+      "text": "4. Tab behaviour",
+      "status": "delivered",
+      "resolvedAt": "2026-12-14T01:11:38.136875185+00:00",
+      "resolvedInFeature": "Athletic Resources Tab in Design 6",
+      "planSlug": null,
+      "note": "Click, Arrow/Home/End roving tabindex, deep links, scrollIntoView; verified via Playwright run",
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "athletic-resources-tab-in-design-6"
+      }
     }
   ]
 }

@@ -100,6 +100,16 @@
       "at": "2026-12-14T00:56:59.941831611+00:00",
       "feature": "Required Get to Know the Athlete questionnaire",
       "notes": "Resumed at Reconcile after a context reset. Only drift was a stale test partition (refreshed, 72/72 green) and one screenshot that recaptured pixel-identical. Finalize, commit and push were clean; the user explicitly approved the push. The…"
+    },
+    {
+      "at": "2026-12-14T01:11:31.952484061+00:00",
+      "feature": "Athletic Resources tabs in Design 6",
+      "notes": "Mockup-only cycle: only 06-offcatalog-mockup.html changed. The demo step was skipped because the app does not serve the mockup; we checked it with a one-off Playwright run instead. Audit was clean and the push went through with no queue wa…"
+    },
+    {
+      "at": "2026-12-14T01:11:39.950856832+00:00",
+      "feature": "Athletic Resources tabs in Design 6",
+      "notes": "Mockup-only cycle: only 06-offcatalog-mockup.html changed. The demo step was skipped because the app does not serve the mockup; we checked it with a one-off Playwright run instead. Audit was clean and the push went through with no queue wa…"
     }
   ]
 }
