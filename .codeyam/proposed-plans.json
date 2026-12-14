@@ -95,6 +95,11 @@
       "at": "2026-12-14T00:04:39.438478092+00:00",
       "feature": "Video-call-only consultation booking",
       "notes": "Resumed at reconcile after a context reset. Audit passed clean, sync was a no-op, full finalize ran 57/57 green in ~24s, commit and push went through with no queue wait. Presentability scan flagged FEATURE_PATTERNS.md and two script consol…"
+    },
+    {
+      "at": "2026-12-14T00:56:59.941831611+00:00",
+      "feature": "Required Get to Know the Athlete questionnaire",
+      "notes": "Resumed at Reconcile after a context reset. Only drift was a stale test partition (refreshed, 72/72 green) and one screenshot that recaptured pixel-identical. Finalize, commit and push were clean; the user explicitly approved the push. The…"
     }
   ]
 }
