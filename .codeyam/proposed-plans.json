@@ -90,6 +90,11 @@
       "at": "2026-12-11T16:34:11.614145778+00:00",
       "feature": "Pre-meeting questionnaire in the booking form",
       "notes": "Resumed at Reconcile after a context reset; audit, finalize (53/53 green), commit and push all went through first time with no drift. The booking panel is now a small composer over seven single-purpose components with isolation scenarios. …"
+    },
+    {
+      "at": "2026-12-14T00:04:39.438478092+00:00",
+      "feature": "Video-call-only consultation booking",
+      "notes": "Resumed at reconcile after a context reset. Audit passed clean, sync was a no-op, full finalize ran 57/57 green in ~24s, commit and push went through with no queue wait. Presentability scan flagged FEATURE_PATTERNS.md and two script consol…"
     }
   ]
 }
