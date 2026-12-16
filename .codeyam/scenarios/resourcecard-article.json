@@ -1,0 +1,15 @@
+{
+  "name": "ResourceCard - Article",
+  "id": "95dea6c7-1d34-43ed-8fab-bf12afaeabea",
+  "url": "/isolated-components/ResourceCard?s=Article",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T01:49:02Z"
+  },
+  "componentName": "ResourceCard",
+  "scenarioType": "component",
+  "description": "An article card with its read time and Scholarships tag."
+}

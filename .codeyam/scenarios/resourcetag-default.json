@@ -1,0 +1,15 @@
+{
+  "name": "ResourceTag - Default",
+  "id": "dba03bc2-7b1a-4686-828f-c91496ca2a6c",
+  "url": "/isolated-components/ResourceTag?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T01:49:02Z"
+  },
+  "componentName": "ResourceTag",
+  "scenarioType": "component",
+  "description": "The Recruiting topic pill at the foot of a resource card."
+}

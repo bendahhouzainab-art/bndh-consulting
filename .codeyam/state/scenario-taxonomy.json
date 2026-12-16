@@ -31,6 +31,37 @@
       "key-interaction": {
         "status": "added"
       }
+    },
+    "ResourcesSection": {
+      "empty": {
+        "status": "n-a",
+        "reason": "Content is a fixed list in content.ts with items in every tab; there is no data source that can be empty."
+      },
+      "single": {
+        "status": "n-a",
+        "reason": "Fixed content list: every tab ships with three to five items; a one-item tab cannot occur without a code change."
+      },
+      "typical": {
+        "status": "covered"
+      },
+      "many": {
+        "status": "n-a",
+        "reason": "Fixed content list of at most five cards per tab; the grid wraps to new rows, covered by the Articles tab scenario with five cards."
+      },
+      "loading": {
+        "status": "n-a",
+        "reason": "Static content bundled with the page; nothing is fetched, so there is no loading state."
+      },
+      "edge": {
+        "status": "covered"
+      },
+      "error": {
+        "status": "n-a",
+        "reason": "Static content bundled with the page; nothing is fetched or submitted, so no failure state exists."
+      },
+      "key-interaction": {
+        "status": "added"
+      }
     }
   }
 }

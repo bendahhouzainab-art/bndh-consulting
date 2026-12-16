@@ -1,0 +1,21 @@
+{
+  "name": "ResourcesSection - Success Stories Tab",
+  "id": "ed4bd5db-1bbb-48dd-9dba-502ae500e9ea",
+  "url": "/isolated-components/ResourcesSection?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T01:49:02Z"
+  },
+  "componentName": "ResourcesSection",
+  "scenarioType": "component",
+  "description": "After clicking Success stories: athlete cards with a sport avatar, route and quote.",
+  "interactions": [
+    {
+      "action": "click",
+      "text": "Success stories"
+    }
+  ]
+}

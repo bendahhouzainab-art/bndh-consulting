@@ -24,12 +24,13 @@ export interface NavLink {
 }
 
 /** In-page section ids the navigation and path cards link to. */
-export const SECTION_IDS = ['book', 'college', 'academies', 'mentoring', 'how-it-works'] as const;
+export const SECTION_IDS = ['book', 'college', 'academies', 'mentoring', 'resources', 'how-it-works'] as const;
 
 export const NAV_LINKS: NavLink[] = [
   { href: '#college', label: 'College sports' },
   { href: '#academies', label: 'Academies' },
   { href: '#mentoring', label: 'Athlete mentoring' },
+  { href: '#resources', label: 'Resources' },
   { href: '#how-it-works', label: 'How it works' },
 ];
 
@@ -71,6 +72,77 @@ export const STEPS: TextItem[] = [
   { title: 'Book a consultation', body: "Send your request and we'll set up a time for a video call." },
   { title: 'Tell us about the athlete', body: 'A short form on sport, level, grades and budget, so your expert comes prepared.' },
   { title: 'Ask everything', body: 'Meet your expert and leave with a clear plan and real numbers.' },
+];
+
+/** One card in the Athletic resources section. `href` is empty until a real link exists. */
+export interface ResourceItem {
+  title: string;
+  meta: string;
+  tag: string;
+  href: string;
+  /** Short description (books, articles). */
+  body?: string;
+  /** Quote from the athlete (success stories). */
+  quote?: string;
+  /** Sport icon shown in the avatar (success stories). */
+  avatar?: IconName;
+  /** Running time shown on the thumbnail (videos), e.g. "12:40". */
+  duration?: string;
+}
+
+export type ResourceKind = 'books' | 'articles' | 'stories' | 'videos';
+
+export interface ResourceTab {
+  kind: ResourceKind;
+  label: string;
+  icon: IconName;
+  items: ResourceItem[];
+}
+
+export const RESOURCE_TABS: ResourceTab[] = [
+  {
+    kind: 'books',
+    label: 'Books',
+    icon: 'book',
+    items: [
+      { title: 'The Inner Game of Tennis', meta: 'W. Timothy Gallwey', body: 'Quiet the self-critic and play with focus under match pressure.', tag: 'Mindset', href: '' },
+      { title: 'Mindset', meta: 'Carol S. Dweck', body: 'Why athletes who treat setbacks as practice keep improving.', tag: 'Mindset', href: '' },
+      { title: 'Open', meta: 'Andre Agassi', body: 'An honest look at life inside a tennis academy as a teenager.', tag: 'Academies', href: '' },
+      { title: "The Champion's Mind", meta: 'Jim Afremow', body: 'Routines for confidence, recovery and staying calm before big games.', tag: 'Performance', href: '' },
+    ],
+  },
+  {
+    kind: 'articles',
+    label: 'Articles',
+    icon: 'pencil',
+    items: [
+      { title: 'How athletic scholarships are split across a team', meta: 'BNDH guide · 6 min read', body: 'Why most offers are partial, and how to stack them with academic awards.', tag: 'Scholarships', href: '' },
+      { title: 'NCAA, NAIA or junior college: which fits your level?', meta: 'BNDH guide · 8 min read', body: 'Divisions, eligibility rules and what each means for playing time.', tag: 'Recruiting', href: '' },
+      { title: 'Your first email to a college coach', meta: 'BNDH guide · 4 min read', body: 'What to include, when to send it and how to follow up.', tag: 'Recruiting', href: '' },
+      { title: 'SAT, TOEFL and transcripts from abroad', meta: 'BNDH guide · 7 min read', body: 'The paperwork international athletes need, and the deadlines.', tag: 'Admissions', href: '' },
+      { title: 'Choosing a tennis academy: costs and red flags', meta: 'BNDH guide · 9 min read', body: 'What a year really costs, and the questions to ask on a visit.', tag: 'Academies', href: '' },
+    ],
+  },
+  {
+    kind: 'stories',
+    label: 'Success stories',
+    icon: 'cap',
+    items: [
+      { title: 'Léa', meta: 'France → Division II tennis', avatar: 'tennis', quote: 'We compared four offers line by line and found the one my family could afford.', tag: 'Example story', href: '' },
+      { title: 'Omar', meta: 'Morocco → NAIA soccer', avatar: 'soccer', quote: "An academic award covered the part my athletic scholarship didn't.", tag: 'Example story', href: '' },
+      { title: 'Jonas', meta: 'Germany → Division I swimming', avatar: 'swim', quote: 'Having a mentor in my first semester made being far from home much easier.', tag: 'Example story', href: '' },
+    ],
+  },
+  {
+    kind: 'videos',
+    label: 'Educational videos',
+    icon: 'video',
+    items: [
+      { title: 'US college sport, explained in 12 minutes', meta: 'BNDH explainer', duration: '12:40', tag: 'Getting started', href: '' },
+      { title: 'Filming a recruiting video coaches will watch', meta: 'BNDH how-to', duration: '08:15', tag: 'Recruiting', href: '' },
+      { title: 'A day at a tennis academy', meta: 'BNDH explainer', duration: '15:02', tag: 'Academies', href: '' },
+    ],
+  },
 ];
 
 /** Returns the section id an in-page href points to, or null for anything that is not a `#id` anchor. */

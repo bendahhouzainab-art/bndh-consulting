@@ -1,0 +1,15 @@
+{
+  "name": "ResourceTabList - Videos Selected",
+  "id": "5fa0d317-b58b-4ae0-bba1-1a917e96371f",
+  "url": "/isolated-components/ResourceTabList?s=Videos%20selected",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T01:49:02Z"
+  },
+  "componentName": "ResourceTabList",
+  "scenarioType": "component",
+  "description": "The tab row with Educational videos selected."
+}

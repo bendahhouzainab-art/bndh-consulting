@@ -1,0 +1,15 @@
+{
+  "name": "ResourceHeading - Default",
+  "id": "05d4ea44-fcc5-4f8d-a432-a0e566d0958f",
+  "url": "/isolated-components/ResourceHeading?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T01:49:02Z"
+  },
+  "componentName": "ResourceHeading",
+  "scenarioType": "component",
+  "description": "A card title with its author line underneath."
+}

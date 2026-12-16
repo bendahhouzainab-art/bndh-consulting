@@ -1,0 +1,15 @@
+{
+  "name": "VideoThumb - Default",
+  "id": "f5d3d224-c94f-4715-a4e9-50671a3f0a0f",
+  "url": "/isolated-components/VideoThumb?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T01:49:02Z"
+  },
+  "componentName": "VideoThumb",
+  "scenarioType": "component",
+  "description": "Video thumbnail placeholder with a play icon and the 12:40 running time."
+}

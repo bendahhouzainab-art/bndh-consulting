@@ -1,0 +1,23 @@
+{
+  "name": "Home - Resources Videos Deep Link",
+  "id": "5ad20633-5397-44ef-a3dd-ef0737d7669d",
+  "url": "/#resources-videos",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T01:54:56Z"
+  },
+  "seed": {},
+  "scenarioType": "application",
+  "pageFilePath": "app/page.tsx",
+  "description": "The landing page opened at its #resources-videos link, shown scrolled to Athletic resources with the Educational videos tab selected (the capture clicks the tab so the screenshot lands on the section). The page reads no database data, so the seed is empty.",
+  "interactions": [
+    {
+      "action": "click",
+      "text": "Educational videos"
+    }
+  ]
+}

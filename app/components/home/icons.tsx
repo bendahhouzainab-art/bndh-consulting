@@ -75,6 +75,24 @@ export const ICONS = {
       <path d="M12 13.5V9.5M10 3h4M12 3v3M18 7.5l1.4-1.4" />
     </g>
   ),
+  book: (
+    <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
+      <path d="M12 6.5C10 5 7 4.6 3.5 5v13c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.5V5C17 4.6 14 5 12 6.5z" />
+      <path d="M12 6.5v13" />
+    </g>
+  ),
+  pencil: (
+    <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
+      <path d="M4 20l1-4.6L16 4.4a2 2 0 012.8 0l.8.8a2 2 0 010 2.8L8.6 19z" />
+      <path d="M14 6.4l3.6 3.6" />
+    </g>
+  ),
+  video: (
+    <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
+      <rect x="3" y="6.5" width="12.5" height="11" rx="2" />
+      <path d="M15.5 10.5l5.5-3v9l-5.5-3z" />
+    </g>
+  ),
   menu: <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />,
   close: <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />,
 } satisfies Record<string, ReactNode>;

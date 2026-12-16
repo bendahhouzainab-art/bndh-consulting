@@ -1,0 +1,505 @@
+{
+  "timestamp": "2026-12-16T02:14:47Z",
+  "title": "Athletic Resources section on the website",
+  "feature": "Athletic Resources section on the website",
+  "type": "feature",
+  "userRequest": "## Summary\n\nBring the **Athletic resources** section from the Design 6 mockup (`.codeyam/design/project_mockups/06-offcatalog-mockup.html`) onto the real home page, between Athlete mentoring and How it works.\n\n## What the visitor gets\n\n- A heading \"Athletic resources\" with a short intro line.\n- Four tabs: **Books**, **Articles**, **Success stories**, **Educational videos**. Click a tab, or use the arrow keys / Home / End, to switch. Screen readers announce them as tabs.\n- Deep links: `#resources-books`, `#resources-articles`, `#resources-stories`, `#resources-videos` open the page on that tab. On phones the selected tab scrolls into view in the tab row.\n- Cards match the mockup: books and articles show a title, meta line, description and tag; stories show an avatar, name, journey and quote; videos show a thumbnail with duration.\n- **Each card opens its link in a new tab.** A card without a real link yet renders as plain information, with no dead link.\n- A **Resources** link is added to the top menu on desktop and phone.\n\n## Content\n\nA fixed list in the page content file, copied from the mockup. Real links are left empty until the user supplies them. There are no database changes.\n\n## Files\n\n- `app/components/home/content.ts`: resource types and data; `#resources` nav link and section id.\n- `app/components/home/icons.tsx`: book, pencil and video icons.\n- New `ResourcesSection` (+ small card component) under `app/components/home/`.\n- `app/components/home/LandingPage.tsx`: render the section.\n- `app/home.css`: section, tab and card styles from the mockup.\n\n## Scenarios\n\nThe content is static, so the database stays empty. The scenarios are: the Books tab selected by default, each other tab opened via its deep link, the phone layout, and a card with no link yet.",
+  "description": "The landing page now has an Athletic resources section, between Mentoring and How it works, with four tabs (Books, Articles, Success stories, Educational videos), and a Resources link in the desktop and phone menus. Tabs work by click and by keyboard (arrows, Home, End), and a link such as #resources-videos opens the page on that tab. Cards open their link in a new tab once they have one; the content is a fixed list in app/components/home/content.ts, as the user chose, not editable through the site.\n\nScope verdict: no tracked deliverable was owned by this cycle, and none were deferred. Within the plan, real card links remain open until the user supplies them.\n\nKnown limits: every card link is empty, so all cards are plain information for now; the clickable-card look is shown only in a scenario using a made-up example.com link. The articles, videos (including their running times) and success stories are placeholder copy; only the stories are labelled as examples on the page. The deep-link screenshot also clicks the Videos tab because the capture does not keep the link's scroll position, so it does not prove the deep link by itself; the hook tests and an earlier one-off browser run do. The hook tests mock React, so they do not exercise real re-rendering.\n\nTests: 96 of 96 passing, audit clean, no existing test expectation changed.",
+  "modifiedFiles": [
+    {
+      "path": ".codeyam/glossary.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/per-test-evidence.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/plans/completed/athletic-resources-section-on-the-website.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/speed-history.jsonl",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/state/finalize-debt.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/state/scenario-taxonomy.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-cache.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-registry.json",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/home/LandingPage.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/home/content.ts",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/home/icons.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "app/home.css",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/isolation-props/ResourceCard.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ResourceCard.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ResourceHeading.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ResourceHeading.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ResourcePanel.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ResourcePanel.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ResourceTabButton.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ResourceTabButton.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ResourceTabList.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ResourceTabList.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ResourceTag.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ResourceTag.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ResourcesSection.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ResourcesSection.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/VideoThumb.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/VideoThumb.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/coverage-plan/resourcessection.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/home-resources-videos-deep-link.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/resourcecard-article.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/resourcecard-book.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/resourcecard-success-story.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/resourcecard-video.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/resourcecard-with-link-hover.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/resourcecard-with-link.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/resourceheading-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/resourceheading-with-avatar.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/resourcepanel-articles.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/resourcepanel-books.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/resourcepanel-success-stories.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/resourcepanel-videos.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/resourcessection-articles-tab.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/resourcessection-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/resourcessection-success-stories-tab.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/resourcessection-videos-tab.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/resourcetabbutton-selected.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/resourcetabbutton-unselected.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/resourcetablist-clicked-articles.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/resourcetablist-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/resourcetablist-videos-selected.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/resourcetag-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/videothumb-default.json",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/ResourceCard.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/ResourceHeading.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/ResourcePanel.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/ResourceTabButton.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/ResourceTabList.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/ResourceTag.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/ResourcesSection.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/VideoThumb.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/resourceTabs.test.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/resourceTabs.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/useResourceTabs.test.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/useResourceTabs.ts",
+      "status": "added"
+    }
+  ],
+  "generated": {
+    "screenshots": 99,
+    "testCache": 5,
+    "dependencyGraph": 2
+  },
+  "scenarioScreenshots": [
+    {
+      "name": "Home - Booking Gate Nudge",
+      "screenshotPath": "home-booking-gate-nudge--desktop.png"
+    },
+    {
+      "name": "Home - Booking Questionnaire",
+      "screenshotPath": "home-booking-questionnaire--desktop.png"
+    },
+    {
+      "name": "Home - Landing Page",
+      "screenshotPath": "home-landing-page--desktop.png"
+    },
+    {
+      "name": "Home - Phone Menu Open",
+      "screenshotPath": "home-phone-menu-open--mobile.png"
+    },
+    {
+      "name": "Home - Resources Videos Deep Link",
+      "screenshotPath": "home-resources-videos-deep-link--desktop.png"
+    },
+    {
+      "name": "AudienceCard - Parents",
+      "screenshotPath": "audiencecard-parents--desktop.png"
+    },
+    {
+      "name": "AudienceSection - Default",
+      "screenshotPath": "audiencesection-default--desktop.png"
+    },
+    {
+      "name": "BookingIntro - Default",
+      "screenshotPath": "bookingintro-default--desktop.png"
+    },
+    {
+      "name": "BookingPanel - Book Before Questionnaire",
+      "screenshotPath": "bookingpanel-book-before-questionnaire--desktop.png"
+    },
+    {
+      "name": "BookingPanel - Default",
+      "screenshotPath": "bookingpanel-default--desktop.png"
+    },
+    {
+      "name": "BookingPanel - Filled Form",
+      "screenshotPath": "bookingpanel-filled-form--desktop.png"
+    },
+    {
+      "name": "HeroSplit - Default",
+      "screenshotPath": "herosplit-default--desktop.png"
+    },
+    {
+      "name": "HeroStory - Default",
+      "screenshotPath": "herostory-default--desktop.png"
+    },
+    {
+      "name": "HowItWorksSection - Default",
+      "screenshotPath": "howitworkssection-default--desktop.png"
+    },
+    {
+      "name": "Icon - Check",
+      "screenshotPath": "icon-check--desktop.png"
+    },
+    {
+      "name": "Icon - Tennis",
+      "screenshotPath": "icon-tennis--desktop.png"
+    },
+    {
+      "name": "LandingPage - Default",
+      "screenshotPath": "landingpage-default--desktop.png"
+    },
+    {
+      "name": "MentorOption - Athlete mentor",
+      "screenshotPath": "mentoroption-athlete-mentor--desktop.png"
+    },
+    {
+      "name": "MentoringSection - Default",
+      "screenshotPath": "mentoringsection-default--desktop.png"
+    },
+    {
+      "name": "MobileMenu - Closed",
+      "screenshotPath": "mobilemenu-closed--mobile.png"
+    },
+    {
+      "name": "MobileMenu - Open",
+      "screenshotPath": "mobilemenu-open--mobile.png"
+    },
+    {
+      "name": "NavLinkList - Default",
+      "screenshotPath": "navlinklist-default--desktop.png"
+    },
+    {
+      "name": "PathCard - College",
+      "screenshotPath": "pathcard-college--desktop.png"
+    },
+    {
+      "name": "PathCard - Mentoring",
+      "screenshotPath": "pathcard-mentoring--desktop.png"
+    },
+    {
+      "name": "PathChooser - Default",
+      "screenshotPath": "pathchooser-default--desktop.png"
+    },
+    {
+      "name": "PathChooser - Single path",
+      "screenshotPath": "pathchooser-single-path--desktop.png"
+    },
+    {
+      "name": "ResourceCard - Article",
+      "screenshotPath": "resourcecard-article--desktop.png"
+    },
+    {
+      "name": "ResourceCard - Book",
+      "screenshotPath": "resourcecard-book--desktop.png"
+    },
+    {
+      "name": "ResourceCard - Success Story",
+      "screenshotPath": "resourcecard-success-story--desktop.png"
+    },
+    {
+      "name": "ResourceCard - Video",
+      "screenshotPath": "resourcecard-video--desktop.png"
+    },
+    {
+      "name": "ResourceCard - With Link",
+      "screenshotPath": "resourcecard-with-link--desktop.png"
+    },
+    {
+      "name": "ResourceCard - With Link Hover",
+      "screenshotPath": "resourcecard-with-link-hover--desktop.png"
+    },
+    {
+      "name": "ResourceHeading - Default",
+      "screenshotPath": "resourceheading-default--desktop.png"
+    },
+    {
+      "name": "ResourceHeading - With Avatar",
+      "screenshotPath": "resourceheading-with-avatar--desktop.png"
+    },
+    {
+      "name": "ResourcePanel - Articles",
+      "screenshotPath": "resourcepanel-articles--desktop.png"
+    },
+    {
+      "name": "ResourcePanel - Books",
+      "screenshotPath": "resourcepanel-books--desktop.png"
+    },
+    {
+      "name": "ResourcePanel - Success Stories",
+      "screenshotPath": "resourcepanel-success-stories--desktop.png"
+    },
+    {
+      "name": "ResourcePanel - Videos",
+      "screenshotPath": "resourcepanel-videos--desktop.png"
+    },
+    {
+      "name": "ResourceTabButton - Selected",
+      "screenshotPath": "resourcetabbutton-selected--desktop.png"
+    },
+    {
+      "name": "ResourceTabButton - Unselected",
+      "screenshotPath": "resourcetabbutton-unselected--desktop.png"
+    },
+    {
+      "name": "ResourceTabList - Clicked Articles",
+      "screenshotPath": "resourcetablist-clicked-articles--desktop.png"
+    },
+    {
+      "name": "ResourceTabList - Default",
+      "screenshotPath": "resourcetablist-default--desktop.png"
+    },
+    {
+      "name": "ResourceTabList - Videos Selected",
+      "screenshotPath": "resourcetablist-videos-selected--desktop.png"
+    },
+    {
+      "name": "ResourceTag - Default",
+      "screenshotPath": "resourcetag-default--desktop.png"
+    },
+    {
+      "name": "ResourcesSection - Articles Tab",
+      "screenshotPath": "resourcessection-articles-tab--desktop.png"
+    },
+    {
+      "name": "ResourcesSection - Default",
+      "screenshotPath": "resourcessection-default--desktop.png"
+    },
+    {
+      "name": "ResourcesSection - Success Stories Tab",
+      "screenshotPath": "resourcessection-success-stories-tab--desktop.png"
+    },
+    {
+      "name": "ResourcesSection - Videos Tab",
+      "screenshotPath": "resourcessection-videos-tab--desktop.png"
+    },
+    {
+      "name": "SiteHeader - Default",
+      "screenshotPath": "siteheader-default--desktop.png"
+    },
+    {
+      "name": "SportTile - Highlighted",
+      "screenshotPath": "sporttile-highlighted--desktop.png"
+    },
+    {
+      "name": "SportTile - Standard",
+      "screenshotPath": "sporttile-standard--desktop.png"
+    },
+    {
+      "name": "SportsSection - Default",
+      "screenshotPath": "sportssection-default--desktop.png"
+    },
+    {
+      "name": "StepCard - First step",
+      "screenshotPath": "stepcard-first-step--desktop.png"
+    },
+    {
+      "name": "VideoThumb - Default",
+      "screenshotPath": "videothumb-default--desktop.png"
+    }
+  ],
+  "testResults": {
+    "total": 96,
+    "passed": 96,
+    "failed": 0,
+    "runners": [
+      {
+        "name": "tests",
+        "total": 96,
+        "passed": 96
+      }
+    ]
+  }
+}

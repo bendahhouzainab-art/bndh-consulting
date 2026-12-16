@@ -1,0 +1,16 @@
+{
+  "name": "ResourcesSection - Default",
+  "id": "21a83871-b0c7-4fad-b430-55aaef00b9fd",
+  "url": "/isolated-components/ResourcesSection?s=Default",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T01:49:02Z"
+  },
+  "componentName": "ResourcesSection",
+  "scenarioType": "component",
+  "description": "Athletic resources section with the Books tab selected: four book cards under the Books / Articles / Success stories / Educational videos tab row."
+}

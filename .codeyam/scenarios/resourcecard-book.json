@@ -1,0 +1,15 @@
+{
+  "name": "ResourceCard - Book",
+  "id": "4fa44cb9-7af7-4b84-83b4-a2d2ed89387e",
+  "url": "/isolated-components/ResourceCard?s=Book",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T01:49:02Z"
+  },
+  "componentName": "ResourceCard",
+  "scenarioType": "component",
+  "description": "A book card: title, author, one-line description and Mindset tag. No link yet, so not clickable."
+}

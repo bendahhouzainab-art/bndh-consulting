@@ -1,0 +1,22 @@
+{
+  "name": "ResourcesSection - Videos Tab",
+  "id": "f3319afa-0a47-4f09-9235-5da755b65157",
+  "url": "/isolated-components/ResourcesSection?s=Default",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T01:49:02Z"
+  },
+  "componentName": "ResourcesSection",
+  "scenarioType": "component",
+  "description": "After clicking Educational videos: the tab turns yellow and the grid shows video cards with thumbnails and running times.",
+  "interactions": [
+    {
+      "action": "click",
+      "text": "Educational videos"
+    }
+  ]
+}

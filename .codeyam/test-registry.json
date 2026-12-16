@@ -505,6 +505,78 @@
       "runner": "tests"
     },
     {
+      "description": "Home and End jump to the ends of the row.",
+      "file": "app/components/home/resourceTabs.test.ts",
+      "format": "vitest",
+      "key": "nextTabIndex › jumps to the first and last tab on Home and End",
+      "line": 75,
+      "registeredAt": "2026-12-14T01:46:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "ArrowLeft steps to the previous tab.",
+      "file": "app/components/home/resourceTabs.test.ts",
+      "format": "vitest",
+      "key": "nextTabIndex › moves left by one",
+      "line": 65,
+      "registeredAt": "2026-12-14T01:46:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "ArrowRight steps to the next tab.",
+      "file": "app/components/home/resourceTabs.test.ts",
+      "format": "vitest",
+      "key": "nextTabIndex › moves right by one",
+      "line": 55,
+      "registeredAt": "2026-12-14T01:46:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "With no tabs there is nowhere to move.",
+      "file": "app/components/home/resourceTabs.test.ts",
+      "format": "vitest",
+      "key": "nextTabIndex › returns null for an empty row",
+      "line": 93,
+      "registeredAt": "2026-12-14T01:46:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Keys that are not tab navigation are left alone.",
+      "file": "app/components/home/resourceTabs.test.ts",
+      "format": "vitest",
+      "key": "nextTabIndex › returns null for other keys",
+      "line": 81,
+      "registeredAt": "2026-12-14T01:46:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A single tab wraps onto itself.",
+      "file": "app/components/home/resourceTabs.test.ts",
+      "format": "vitest",
+      "key": "nextTabIndex › stays on the only tab in a row of one",
+      "line": 87,
+      "registeredAt": "2026-12-14T01:46:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "ArrowLeft on the first tab wraps to the last.",
+      "file": "app/components/home/resourceTabs.test.ts",
+      "format": "vitest",
+      "key": "nextTabIndex › wraps left from the first tab to the last",
+      "line": 70,
+      "registeredAt": "2026-12-14T01:46:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "ArrowRight on the last tab wraps to the first.",
+      "file": "app/components/home/resourceTabs.test.ts",
+      "format": "vitest",
+      "key": "nextTabIndex › wraps right from the last tab to the first",
+      "line": 60,
+      "registeredAt": "2026-12-14T01:46:40Z",
+      "runner": "tests"
+    },
+    {
       "description": "A blank answer reads as \"Not provided\".",
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
@@ -529,6 +601,69 @@
       "key": "orNotProvided › trims and keeps a real answer",
       "line": 127,
       "registeredAt": "2026-12-11T16:04:06Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Each kind gets its own resources-prefixed anchor.",
+      "file": "app/components/home/resourceTabs.test.ts",
+      "format": "vitest",
+      "key": "resourceHash › builds the deep-link hash for a kind",
+      "line": 12,
+      "registeredAt": "2026-12-14T01:46:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Every real tab round-trips through its hash.",
+      "file": "app/components/home/resourceTabs.test.ts",
+      "format": "vitest",
+      "key": "resourceHash › round-trips every site tab through resourceKindFromHash",
+      "line": 18,
+      "registeredAt": "2026-12-14T01:46:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A kind that exists in the type but not in the given tabs is ignored.",
+      "file": "app/components/home/resourceTabs.test.ts",
+      "format": "vitest",
+      "key": "resourceKindFromHash › returns null for a kind that is not one of the tabs",
+      "line": 32,
+      "registeredAt": "2026-12-14T01:46:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "No hash at all selects nothing.",
+      "file": "app/components/home/resourceTabs.test.ts",
+      "format": "vitest",
+      "key": "resourceKindFromHash › returns null for an empty hash",
+      "line": 43,
+      "registeredAt": "2026-12-14T01:46:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Other section anchors are not resource deep links.",
+      "file": "app/components/home/resourceTabs.test.ts",
+      "format": "vitest",
+      "key": "resourceKindFromHash › returns null for an unrelated anchor",
+      "line": 37,
+      "registeredAt": "2026-12-14T01:46:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The prefix alone, with no kind after it, selects nothing.",
+      "file": "app/components/home/resourceTabs.test.ts",
+      "format": "vitest",
+      "key": "resourceKindFromHash › returns null for the bare prefix",
+      "line": 48,
+      "registeredAt": "2026-12-14T01:46:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A hash naming a known tab returns that tab kind.",
+      "file": "app/components/home/resourceTabs.test.ts",
+      "format": "vitest",
+      "key": "resourceKindFromHash › returns the kind a resources hash names",
+      "line": 27,
+      "registeredAt": "2026-12-14T01:46:40Z",
       "runner": "tests"
     },
     {
@@ -646,6 +781,87 @@
       "key": "useQuestionnaireGate › starts closed without a nudge",
       "line": 36,
       "registeredAt": "2026-12-14T00:34:16Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Keyboard selection moves focus to the newly selected tab.",
+      "file": "app/components/home/useResourceTabs.test.ts",
+      "format": "vitest",
+      "key": "useResourceTabs › focuses the tab only when asked",
+      "line": 96,
+      "registeredAt": "2026-12-14T01:46:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Changing the hash later switches tabs too.",
+      "file": "app/components/home/useResourceTabs.test.ts",
+      "format": "vitest",
+      "key": "useResourceTabs › follows a hashchange to another tab",
+      "line": 64,
+      "registeredAt": "2026-12-14T01:46:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Unrelated anchors leave the selection alone.",
+      "file": "app/components/home/useResourceTabs.test.ts",
+      "format": "vitest",
+      "key": "useResourceTabs › ignores a hash that is not a resources link",
+      "line": 72,
+      "registeredAt": "2026-12-14T01:46:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Keys that do not navigate tabs keep their default behaviour.",
+      "file": "app/components/home/useResourceTabs.test.ts",
+      "format": "vitest",
+      "key": "useResourceTabs › ignores non-navigation keys",
+      "line": 117,
+      "registeredAt": "2026-12-14T01:46:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "ArrowLeft from the first tab wraps to the last and prevents page scrolling.",
+      "file": "app/components/home/useResourceTabs.test.ts",
+      "format": "vitest",
+      "key": "useResourceTabs › moves with arrow keys and wraps",
+      "line": 108,
+      "registeredAt": "2026-12-14T01:46:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A deep link on load opens that tab and scrolls the section into view.",
+      "file": "app/components/home/useResourceTabs.test.ts",
+      "format": "vitest",
+      "key": "useResourceTabs › opens the tab a deep link names on load",
+      "line": 57,
+      "registeredAt": "2026-12-14T01:46:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Picking a tab selects it and records the deep link without adding history.",
+      "file": "app/components/home/useResourceTabs.test.ts",
+      "format": "vitest",
+      "key": "useResourceTabs › selects a tab and writes its hash",
+      "line": 88,
+      "registeredAt": "2026-12-14T01:46:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "With no deep link the first tab is selected.",
+      "file": "app/components/home/useResourceTabs.test.ts",
+      "format": "vitest",
+      "key": "useResourceTabs › selects the first tab by default",
+      "line": 52,
+      "registeredAt": "2026-12-14T01:46:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "After cleanup the hashchange listener is gone.",
+      "file": "app/components/home/useResourceTabs.test.ts",
+      "format": "vitest",
+      "key": "useResourceTabs › stops listening for hashchange on cleanup",
+      "line": 79,
+      "registeredAt": "2026-12-14T01:46:40Z",
       "runner": "tests"
     }
   ],

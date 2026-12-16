@@ -503,6 +503,78 @@
       "pass|full|2026-12-11T14:56:41.844Z"
     ]
   },
+  "nextTabIndex › jumps to the first and last tab on Home and End": {
+    "file": "app/components/home/resourceTabs.test.ts",
+    "lastRunAt": "2026-12-14T01:46:57.070Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-14T01:46:57.070Z"
+    ]
+  },
+  "nextTabIndex › moves left by one": {
+    "file": "app/components/home/resourceTabs.test.ts",
+    "lastRunAt": "2026-12-14T01:46:57.070Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-14T01:46:57.070Z"
+    ]
+  },
+  "nextTabIndex › moves right by one": {
+    "file": "app/components/home/resourceTabs.test.ts",
+    "lastRunAt": "2026-12-14T01:46:57.070Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-14T01:46:57.070Z"
+    ]
+  },
+  "nextTabIndex › returns null for an empty row": {
+    "file": "app/components/home/resourceTabs.test.ts",
+    "lastRunAt": "2026-12-14T01:46:57.070Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-14T01:46:57.070Z"
+    ]
+  },
+  "nextTabIndex › returns null for other keys": {
+    "file": "app/components/home/resourceTabs.test.ts",
+    "lastRunAt": "2026-12-14T01:46:57.070Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-14T01:46:57.070Z"
+    ]
+  },
+  "nextTabIndex › stays on the only tab in a row of one": {
+    "file": "app/components/home/resourceTabs.test.ts",
+    "lastRunAt": "2026-12-14T01:46:57.070Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-14T01:46:57.070Z"
+    ]
+  },
+  "nextTabIndex › wraps left from the first tab to the last": {
+    "file": "app/components/home/resourceTabs.test.ts",
+    "lastRunAt": "2026-12-14T01:46:57.070Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-14T01:46:57.070Z"
+    ]
+  },
+  "nextTabIndex › wraps right from the last tab to the first": {
+    "file": "app/components/home/resourceTabs.test.ts",
+    "lastRunAt": "2026-12-14T01:46:57.070Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-14T01:46:57.070Z"
+    ]
+  },
   "orNotProvided › returns not provided for an empty string": {
     "file": "app/components/home/booking.test.ts",
     "lastRunAt": "2026-12-11T16:04:08.207Z",
@@ -528,6 +600,69 @@
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-12-11T16:04:08.207Z"
+    ]
+  },
+  "resourceHash › builds the deep-link hash for a kind": {
+    "file": "app/components/home/resourceTabs.test.ts",
+    "lastRunAt": "2026-12-14T01:46:57.070Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-14T01:46:57.070Z"
+    ]
+  },
+  "resourceHash › round-trips every site tab through resourceKindFromHash": {
+    "file": "app/components/home/resourceTabs.test.ts",
+    "lastRunAt": "2026-12-14T01:46:57.070Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-14T01:46:57.070Z"
+    ]
+  },
+  "resourceKindFromHash › returns null for a kind that is not one of the tabs": {
+    "file": "app/components/home/resourceTabs.test.ts",
+    "lastRunAt": "2026-12-14T01:46:57.070Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-14T01:46:57.070Z"
+    ]
+  },
+  "resourceKindFromHash › returns null for an empty hash": {
+    "file": "app/components/home/resourceTabs.test.ts",
+    "lastRunAt": "2026-12-14T01:46:57.070Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-14T01:46:57.070Z"
+    ]
+  },
+  "resourceKindFromHash › returns null for an unrelated anchor": {
+    "file": "app/components/home/resourceTabs.test.ts",
+    "lastRunAt": "2026-12-14T01:46:57.070Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-14T01:46:57.070Z"
+    ]
+  },
+  "resourceKindFromHash › returns null for the bare prefix": {
+    "file": "app/components/home/resourceTabs.test.ts",
+    "lastRunAt": "2026-12-14T01:46:57.070Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-14T01:46:57.070Z"
+    ]
+  },
+  "resourceKindFromHash › returns the kind a resources hash names": {
+    "file": "app/components/home/resourceTabs.test.ts",
+    "lastRunAt": "2026-12-14T01:46:57.070Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-14T01:46:57.070Z"
     ]
   },
   "site metadata › describes the consulting service": {
@@ -645,6 +780,87 @@
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-12-14T00:34:18.334Z"
+    ]
+  },
+  "useResourceTabs › focuses the tab only when asked": {
+    "file": "app/components/home/useResourceTabs.test.ts",
+    "lastRunAt": "2026-12-14T01:46:57.070Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-14T01:46:57.070Z"
+    ]
+  },
+  "useResourceTabs › follows a hashchange to another tab": {
+    "file": "app/components/home/useResourceTabs.test.ts",
+    "lastRunAt": "2026-12-14T01:46:57.070Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-14T01:46:57.070Z"
+    ]
+  },
+  "useResourceTabs › ignores a hash that is not a resources link": {
+    "file": "app/components/home/useResourceTabs.test.ts",
+    "lastRunAt": "2026-12-14T01:46:57.070Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-14T01:46:57.070Z"
+    ]
+  },
+  "useResourceTabs › ignores non-navigation keys": {
+    "file": "app/components/home/useResourceTabs.test.ts",
+    "lastRunAt": "2026-12-14T01:46:57.070Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-14T01:46:57.070Z"
+    ]
+  },
+  "useResourceTabs › moves with arrow keys and wraps": {
+    "file": "app/components/home/useResourceTabs.test.ts",
+    "lastRunAt": "2026-12-14T01:46:57.070Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-14T01:46:57.070Z"
+    ]
+  },
+  "useResourceTabs › opens the tab a deep link names on load": {
+    "file": "app/components/home/useResourceTabs.test.ts",
+    "lastRunAt": "2026-12-14T01:46:57.070Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-14T01:46:57.070Z"
+    ]
+  },
+  "useResourceTabs › selects a tab and writes its hash": {
+    "file": "app/components/home/useResourceTabs.test.ts",
+    "lastRunAt": "2026-12-14T01:46:57.070Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-14T01:46:57.070Z"
+    ]
+  },
+  "useResourceTabs › selects the first tab by default": {
+    "file": "app/components/home/useResourceTabs.test.ts",
+    "lastRunAt": "2026-12-14T01:46:57.070Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-14T01:46:57.070Z"
+    ]
+  },
+  "useResourceTabs › stops listening for hashchange on cleanup": {
+    "file": "app/components/home/useResourceTabs.test.ts",
+    "lastRunAt": "2026-12-14T01:46:57.070Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-14T01:46:57.070Z"
     ]
   }
 }

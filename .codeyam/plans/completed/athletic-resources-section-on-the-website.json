@@ -1,0 +1,40 @@
+{
+  "claimStartedAt": "2026-12-14T01:14:12Z",
+  "completedAt": "2026-12-16T02:14:47Z",
+  "completedBy": {
+    "agentProvider": "claude",
+    "codeyamEditorVersion": "0.1.27",
+    "currentStep": "ui-step20",
+    "machine": "codespaces-decf38",
+    "originId": "8268d68c-e4fc-45a3-8ded-3437abf4e4ac",
+    "pid": 147120,
+    "priority": 0,
+    "selectedPlan": "athletic-resources-section-on-the-website",
+    "sessionId": "90e2b53c-e03d-468e-af44-32491c92ab13",
+    "startedAt": "2026-12-14T01:14:12Z"
+  },
+  "createdAt": "2026-12-14T01:14:07Z",
+  "deliverables": [
+    "app/components/home/LandingPage.tsx",
+    "app/components/home/ResourceCard.tsx",
+    "app/components/home/ResourceHeading.tsx",
+    "app/components/home/ResourcePanel.tsx",
+    "app/components/home/ResourceTabButton.tsx",
+    "app/components/home/ResourceTabList.tsx",
+    "app/components/home/ResourceTag.tsx",
+    "app/components/home/ResourcesSection.tsx",
+    "app/components/home/VideoThumb.tsx",
+    "app/components/home/content.ts",
+    "app/components/home/icons.tsx",
+    "app/components/home/resourceTabs.test.ts",
+    "app/components/home/resourceTabs.ts",
+    "app/components/home/useResourceTabs.test.ts",
+    "app/components/home/useResourceTabs.ts",
+    "app/home.css"
+  ],
+  "journalTimestamp": "2026-12-16T02:14:47Z",
+  "mode": "ui",
+  "planFile": "completed/athletic-resources-section-on-the-website.md",
+  "slug": "athletic-resources-section-on-the-website",
+  "title": "Athletic Resources section on the website"
+}

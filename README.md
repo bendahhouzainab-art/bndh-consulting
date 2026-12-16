@@ -103,7 +103,7 @@ codeyam-editor start
 ```
 <!-- codeyam:run-and-edit:end -->
 
-<!-- codeyam:scenario-gallery:start d=4c020a2e2a6a -->
+<!-- codeyam:scenario-gallery:start d=fe3b573b33d7 -->
 ## Scenario gallery
 
 States captured as runnable scenarios with codeyam-editor:
@@ -131,4 +131,10 @@ The landing page with the booking form's Get to Know the Athlete questionnaire o
 <img src=".codeyam/scenarios/screenshots/home-landing-page--desktop.png" alt="Home - Landing Page" width="280">
 
 The BNDH Consulting landing page at /, in the design 6 split-screen layout with booking up front. The page reads no database data, so the seed is empty.
+
+### Home - Resources Videos Deep Link
+
+<img src=".codeyam/scenarios/screenshots/home-resources-videos-deep-link--desktop.png" alt="Home - Resources Videos Deep Link" width="280">
+
+The landing page opened at its #resources-videos link, shown scrolled to Athletic resources with the Educational videos tab selected (the capture clicks the tab so the screenshot lands on the section). The page reads no database data, so the seed is empty.
 <!-- codeyam:scenario-gallery:end -->

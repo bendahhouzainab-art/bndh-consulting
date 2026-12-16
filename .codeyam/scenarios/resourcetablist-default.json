@@ -1,0 +1,16 @@
+{
+  "name": "ResourceTabList - Default",
+  "id": "a0d0a070-e1ba-4473-bdf4-dd6bb0993a40",
+  "url": "/isolated-components/ResourceTabList?s=Default",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T01:49:02Z"
+  },
+  "componentName": "ResourceTabList",
+  "scenarioType": "component",
+  "description": "The resource type tab row with Books selected; on a phone the row scrolls sideways."
+}

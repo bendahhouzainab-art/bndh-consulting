@@ -1,0 +1,15 @@
+{
+  "name": "ResourceTabButton - Unselected",
+  "id": "8fdacdbc-0aeb-489d-a451-87507db7acf4",
+  "url": "/isolated-components/ResourceTabButton?s=Unselected",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T01:49:02Z"
+  },
+  "componentName": "ResourceTabButton",
+  "scenarioType": "component",
+  "description": "The Educational videos tab, not selected: outlined pill with the video icon."
+}

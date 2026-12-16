@@ -1,0 +1,21 @@
+{
+  "name": "ResourcesSection - Articles Tab",
+  "id": "b23b52c7-6807-4e33-a78c-f3bf47288deb",
+  "url": "/isolated-components/ResourcesSection?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T01:49:02Z"
+  },
+  "componentName": "ResourcesSection",
+  "scenarioType": "component",
+  "description": "After clicking Articles: five BNDH guide cards with read times and topic tags.",
+  "interactions": [
+    {
+      "action": "click",
+      "text": "Articles"
+    }
+  ]
+}

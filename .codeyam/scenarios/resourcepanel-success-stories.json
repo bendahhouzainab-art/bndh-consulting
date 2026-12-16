@@ -1,0 +1,15 @@
+{
+  "name": "ResourcePanel - Success Stories",
+  "id": "35c47053-6ea4-468a-8b56-e4c1f74d647d",
+  "url": "/isolated-components/ResourcePanel?s=Success%20stories",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T01:49:02Z"
+  },
+  "componentName": "ResourcePanel",
+  "scenarioType": "component",
+  "description": "Grid of the three example success stories with sport avatars and quotes."
+}

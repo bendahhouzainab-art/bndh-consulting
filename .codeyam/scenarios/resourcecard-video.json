@@ -1,0 +1,15 @@
+{
+  "name": "ResourceCard - Video",
+  "id": "04ac6073-6d7b-4a87-8571-36300e24724c",
+  "url": "/isolated-components/ResourceCard?s=Video",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T01:49:02Z"
+  },
+  "componentName": "ResourceCard",
+  "scenarioType": "component",
+  "description": "A video card with a thumbnail showing the 12:40 running time."
+}

@@ -321,6 +321,105 @@
     ]
   },
   {
+    "description": "One resource card - book, article, success story or video. With an href it is a link opening in a new tab, otherwise a plain article.",
+    "filePath": "app/components/home/ResourceCard.tsx",
+    "name": "ResourceCard",
+    "scenarios": [
+      "resourcecard-book",
+      "resourcecard-article",
+      "resourcecard-success-story",
+      "resourcecard-video",
+      "resourcecard-with-link",
+      "resourcecard-with-link-hover"
+    ],
+    "tags": [
+      "landing-page",
+      "athletic-resources"
+    ]
+  },
+  {
+    "description": "A resource card's title and meta line; success stories show them beside a sport avatar.",
+    "filePath": "app/components/home/ResourceHeading.tsx",
+    "name": "ResourceHeading",
+    "scenarios": [
+      "resourceheading-default",
+      "resourceheading-with-avatar"
+    ],
+    "tags": [
+      "landing-page",
+      "athletic-resources"
+    ]
+  },
+  {
+    "description": "Tabpanel grid of resource cards for one tab; hidden unless that tab is selected.",
+    "filePath": "app/components/home/ResourcePanel.tsx",
+    "name": "ResourcePanel",
+    "scenarios": [
+      "resourcepanel-books",
+      "resourcepanel-articles",
+      "resourcepanel-success-stories",
+      "resourcepanel-videos"
+    ],
+    "tags": [
+      "landing-page",
+      "athletic-resources"
+    ]
+  },
+  {
+    "description": "One resource tab pill with icon and label; selected tab is yellow and the only one in the Tab order.",
+    "filePath": "app/components/home/ResourceTabButton.tsx",
+    "name": "ResourceTabButton",
+    "scenarios": [
+      "resourcetabbutton-selected",
+      "resourcetabbutton-unselected"
+    ],
+    "tags": [
+      "landing-page",
+      "athletic-resources"
+    ]
+  },
+  {
+    "description": "ARIA tablist row of resource-type tabs; forwards key presses for arrow navigation and reports the picked tab.",
+    "filePath": "app/components/home/ResourceTabList.tsx",
+    "name": "ResourceTabList",
+    "scenarios": [
+      "resourcetablist-default",
+      "resourcetablist-videos-selected",
+      "resourcetablist-clicked-articles"
+    ],
+    "tags": [
+      "landing-page",
+      "athletic-resources"
+    ]
+  },
+  {
+    "description": "Topic pill at the foot of a resource card.",
+    "filePath": "app/components/home/ResourceTag.tsx",
+    "name": "ResourceTag",
+    "scenarios": [
+      "resourcetag-default"
+    ],
+    "tags": [
+      "landing-page",
+      "athletic-resources"
+    ]
+  },
+  {
+    "description": "Athletic resources landing-page section: heading, a Books / Articles / Success stories / Educational videos tab row and one card panel per tab, driven by useResourceTabs (deep links, keyboard).",
+    "filePath": "app/components/home/ResourcesSection.tsx",
+    "name": "ResourcesSection",
+    "scenarios": [
+      "resourcessection-default",
+      "resourcessection-videos-tab",
+      "resourcessection-success-stories-tab",
+      "resourcessection-articles-tab"
+    ],
+    "tags": [
+      "landing-page",
+      "athletic-resources"
+    ]
+  },
+  {
     "description": "Root HTML shell for every page: sets the language, global styles and the site title and description.",
     "filePath": "app/layout.tsx",
     "name": "RootLayout",
@@ -456,6 +555,18 @@
     ]
   },
   {
+    "description": "Video card thumbnail placeholder with a video icon and the running time.",
+    "filePath": "app/components/home/VideoThumb.tsx",
+    "name": "VideoThumb",
+    "scenarios": [
+      "videothumb-default"
+    ],
+    "tags": [
+      "landing-page",
+      "athletic-resources"
+    ]
+  },
+  {
     "description": "Returns the section id an in-page '#id' href scrolls to, or null for a bare hash, path or external link. Used to check that landing page navigation only targets real sections.",
     "filePath": "app/components/home/content.ts",
     "name": "anchorTarget",
@@ -549,6 +660,16 @@
     "testFile": "app/components/home/menuState.test.ts"
   },
   {
+    "description": "Keyboard tab navigation: ArrowRight/ArrowLeft step and wrap, Home/End jump to the ends; null for other keys or an empty row.",
+    "filePath": "app/components/home/resourceTabs.ts",
+    "name": "nextTabIndex",
+    "tags": [
+      "landing-page",
+      "athletic-resources"
+    ],
+    "testFile": "app/components/home/resourceTabs.test.ts"
+  },
+  {
     "description": "Trims an optional answer for the booking email; blank or whitespace-only answers read as Not provided.",
     "filePath": "app/components/home/booking.ts",
     "name": "orNotProvided",
@@ -556,6 +677,26 @@
       "landing-page"
     ],
     "testFile": "app/components/home/booking.test.ts"
+  },
+  {
+    "description": "Builds the deep-link hash that opens one Athletic resources tab, e.g. #resources-videos.",
+    "filePath": "app/components/home/resourceTabs.ts",
+    "name": "resourceHash",
+    "tags": [
+      "landing-page",
+      "athletic-resources"
+    ],
+    "testFile": "app/components/home/resourceTabs.test.ts"
+  },
+  {
+    "description": "Parses a #resources-<kind> hash into the resource tab it names, or null when it is not a link to one of the given tabs.",
+    "filePath": "app/components/home/resourceTabs.ts",
+    "name": "resourceKindFromHash",
+    "tags": [
+      "landing-page",
+      "athletic-resources"
+    ],
+    "testFile": "app/components/home/resourceTabs.test.ts"
   },
   {
     "description": "React hook: while open, listens for document keydown and pointerdown and calls onDismiss with the reason dismissReason returns; removes listeners when closed or unmounted.",
@@ -579,5 +720,15 @@
       "landing-page"
     ],
     "testFile": "app/components/home/useQuestionnaireGate.test.ts"
+  },
+  {
+    "description": "Selection state for the Athletic resources tabs: follows #resources-<kind> deep links on load and hashchange, writes the hash on select, focuses and reveals tabs, and handles Arrow/Home/End keys.",
+    "filePath": "app/components/home/useResourceTabs.ts",
+    "name": "useResourceTabs",
+    "tags": [
+      "landing-page",
+      "athletic-resources"
+    ],
+    "testFile": "app/components/home/useResourceTabs.test.ts"
   }
 ]

@@ -1,0 +1,15 @@
+{
+  "name": "ResourceHeading - With Avatar",
+  "id": "8e71f91d-2d6f-408a-815c-2d93271ca8ff",
+  "url": "/isolated-components/ResourceHeading?s=With%20avatar",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T01:49:02Z"
+  },
+  "componentName": "ResourceHeading",
+  "scenarioType": "component",
+  "description": "A success story heading: soccer avatar beside the athlete name and route."
+}

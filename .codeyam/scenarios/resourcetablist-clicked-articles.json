@@ -1,0 +1,21 @@
+{
+  "name": "ResourceTabList - Clicked Articles",
+  "id": "f868843a-867a-483c-8ac8-cf2ccf6d558a",
+  "url": "/isolated-components/ResourceTabList?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-14T01:49:02Z"
+  },
+  "componentName": "ResourceTabList",
+  "scenarioType": "component",
+  "description": "After clicking Articles the selection moves from Books to Articles.",
+  "interactions": [
+    {
+      "action": "click",
+      "text": "Articles"
+    }
+  ]
+}
