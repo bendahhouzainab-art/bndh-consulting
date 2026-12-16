@@ -110,6 +110,11 @@
       "at": "2026-12-14T01:11:39.950856832+00:00",
       "feature": "Athletic Resources tabs in Design 6",
       "notes": "Mockup-only cycle: only 06-offcatalog-mockup.html changed. The demo step was skipped because the app does not serve the mockup; we checked it with a one-off Playwright run instead. Audit was clean and the push went through with no queue wa…"
+    },
+    {
+      "at": "2026-12-16T02:16:48.891775153+00:00",
+      "feature": "Athletic Resources section on the website",
+      "notes": "Content is a fixed list in app/components/home/content.ts; the user rejected an editable version. Every href is empty until the user supplies links. Pushing to main deploys the public GitHub Pages site, so say so when asking to push. home-…"
     }
   ]
 }
