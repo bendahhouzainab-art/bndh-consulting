@@ -5,9 +5,10 @@ import { RESOURCE_TABS } from "../../app/components/home/content";
 type Props = ComponentProps<typeof Component>;
 
 const book = RESOURCE_TABS[0].items[0];
-const story = RESOURCE_TABS[2].items[1];
+// Made-up example: the site has no success stories yet.
+const story = { title: 'Example athlete', meta: 'Country → College team', avatar: 'tennis' as const };
 
-// Real landing page content: the plain title + meta, and the success-story variant with a sport avatar.
+// The plain title + meta (real landing page content), and the success-story variant with a sport avatar.
 export const scenarios: Record<string, Props> = {
   Default: { title: book.title, meta: book.meta },
   "With avatar": { title: story.title, meta: story.meta, avatar: story.avatar },

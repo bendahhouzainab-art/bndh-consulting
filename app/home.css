@@ -153,6 +153,7 @@
 .bndh .tabs [role='tab'][aria-selected='true'] { background: var(--ball); border-color: var(--ball); color: var(--on-ball); }
 .bndh .res-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .bndh .res-grid[hidden] { display: none; }
+.bndh .res-empty { grid-column: 1 / -1; margin: 0; padding: 36px 22px; border-radius: var(--r-panel); background: var(--tint); color: var(--muted); font-size: 15px; text-align: center; }
 .bndh .res { display: flex; flex-direction: column; gap: 6px; min-width: 0; overflow-wrap: anywhere; padding: 22px; border-radius: var(--r-panel); background: var(--tint); font-size: 15px; }
 .bndh .res p { margin: 0; }
 .bndh .res b { display: block; color: var(--ink); font-size: 17.5px; line-height: 1.3; }

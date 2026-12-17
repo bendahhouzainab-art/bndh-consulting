@@ -151,7 +151,8 @@
     "filePath": "app/page.tsx",
     "name": "Home",
     "scenarios": [
-      "home-landing-page"
+      "home-landing-page",
+      "home-resources-book-link"
     ]
   },
   {
@@ -329,8 +330,19 @@
       "resourcecard-article",
       "resourcecard-success-story",
       "resourcecard-video",
-      "resourcecard-with-link",
       "resourcecard-with-link-hover"
+    ],
+    "tags": [
+      "landing-page",
+      "athletic-resources"
+    ]
+  },
+  {
+    "description": "Coming soon message a resource tab shows while it has no cards yet.",
+    "filePath": "app/components/home/ResourceEmpty.tsx",
+    "name": "ResourceEmpty",
+    "scenarios": [
+      "resourceempty-default"
     ],
     "tags": [
       "landing-page",
@@ -351,19 +363,19 @@
     ]
   },
   {
-    "description": "Tabpanel grid of resource cards for one tab; hidden unless that tab is selected.",
+    "description": "Tabpanel grid of resource cards for one tab, or the ResourceEmpty message when the tab has no cards; hidden unless that tab is selected.",
     "filePath": "app/components/home/ResourcePanel.tsx",
     "name": "ResourcePanel",
     "scenarios": [
       "resourcepanel-books",
-      "resourcepanel-articles",
-      "resourcepanel-success-stories",
-      "resourcepanel-videos"
+      "resourcepanel-coming-soon",
+      "resourcepanel-several-cards"
     ],
     "tags": [
       "landing-page",
       "athletic-resources"
-    ]
+    ],
+    "testFile": "app/components/home/ResourcePanel.test.tsx"
   },
   {
     "description": "One resource tab pill with icon and label; selected tab is yellow and the only one in the Tab order.",
@@ -405,7 +417,7 @@
     ]
   },
   {
-    "description": "Athletic resources landing-page section: heading, a Books / Articles / Success stories / Educational videos tab row and one card panel per tab, driven by useResourceTabs (deep links, keyboard).",
+    "description": "Athletic resources landing-page section: heading, a Books / Articles / Success stories / Educational videos tab row and one panel per tab, driven by useResourceTabs (deep links, keyboard). Tabs without content yet stay visible and show Coming soon.",
     "filePath": "app/components/home/ResourcesSection.tsx",
     "name": "ResourcesSection",
     "scenarios": [

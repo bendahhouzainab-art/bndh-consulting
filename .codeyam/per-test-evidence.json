@@ -62,6 +62,33 @@
       "pass|full|2026-12-14T00:34:18.334Z"
     ]
   },
+  "ResourcePanel › opens a linked card in a new tab": {
+    "file": "app/components/home/ResourcePanel.test.tsx",
+    "lastRunAt": "2026-12-16T02:50:00.268Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-16T02:50:00.268Z"
+    ]
+  },
+  "ResourcePanel › shows Coming soon when the tab has no cards": {
+    "file": "app/components/home/ResourcePanel.test.tsx",
+    "lastRunAt": "2026-12-16T02:50:00.268Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-16T02:50:00.268Z"
+    ]
+  },
+  "ResourcePanel › shows the cards and no message when the tab has cards": {
+    "file": "app/components/home/ResourcePanel.test.tsx",
+    "lastRunAt": "2026-12-16T02:50:00.268Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-16T02:50:00.268Z"
+    ]
+  },
   "anchorTarget › ignores surrounding whitespace": {
     "file": "app/components/home/content.test.ts",
     "lastRunAt": "2026-11-09T18:47:50.404Z",
@@ -375,6 +402,15 @@
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-12-13T23:57:13.050Z"
+    ]
+  },
+  "landing page content › gives every resource a real https link": {
+    "file": "app/components/home/content.test.ts",
+    "lastRunAt": "2026-12-16T02:50:00.268Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-16T02:50:00.268Z"
     ]
   },
   "landing page content › has unique keys in every list": {

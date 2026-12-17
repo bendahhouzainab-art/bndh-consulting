@@ -12,7 +12,7 @@
   },
   "componentName": "ResourcesSection",
   "scenarioType": "component",
-  "description": "After clicking Educational videos: the tab turns yellow and the grid shows video cards with thumbnails and running times.",
+  "description": "After clicking Educational videos: the tab turns yellow and the panel says Coming soon.",
   "interactions": [
     {
       "action": "click",

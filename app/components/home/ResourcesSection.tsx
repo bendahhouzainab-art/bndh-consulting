@@ -15,7 +15,7 @@ export default function ResourcesSection({ tabs }: { tabs: ResourceTab[] }) {
       <SectionHeading
         id="resources-title"
         title="Athletic resources"
-        lede="Reading, watching and real stories to prepare for college sport abroad."
+        lede="Hand-picked resources for athletes planning to play abroad."
       />
       <ResourceTabList
         tabs={tabs}

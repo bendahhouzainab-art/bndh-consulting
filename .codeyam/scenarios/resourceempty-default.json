@@ -1,0 +1,15 @@
+{
+  "name": "ResourceEmpty - Default",
+  "id": "5f36e4e2-6eb4-434e-902c-98277a84c2e3",
+  "url": "/isolated-components/ResourceEmpty?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-16T02:50:38Z"
+  },
+  "componentName": "ResourceEmpty",
+  "scenarioType": "component",
+  "description": "The Coming soon message a resource tab shows while it has nothing in it yet."
+}

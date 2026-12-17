@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AUDIENCE, BOOKING_POINTS, MENTOR_OPTIONS, NAV_LINKS, PATHS, SECTION_IDS, SPORTS, STEPS, anchorTarget } from './content';
+import { AUDIENCE, BOOKING_POINTS, MENTOR_OPTIONS, NAV_LINKS, PATHS, RESOURCE_TABS, SECTION_IDS, SPORTS, STEPS, anchorTarget } from './content';
 import { isIconName } from './icons';
 
 describe('anchorTarget', () => {
@@ -78,6 +78,17 @@ describe('landing page content', () => {
     ];
     for (const list of lists) {
       expect(new Set(list).size).toBe(list.length);
+    }
+  });
+
+  // Every published resource must lead somewhere real: a secure link, never a blank or a placeholder.
+  it('gives every resource a real https link', () => {
+    const items = RESOURCE_TABS.flatMap((t) => t.items);
+    expect(items.length).toBeGreaterThan(0);
+    for (const item of items) {
+      const url = new URL(item.href);
+      expect(url.protocol).toBe('https:');
+      expect(url.hostname).not.toMatch(/(^|\.)example\.(com|org|net)$/);
     }
   });
 

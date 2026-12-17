@@ -1,0 +1,15 @@
+{
+  "name": "ResourcePanel - Coming Soon",
+  "id": "3ac5a421-e0e5-47ae-ab7b-be3cad137d61",
+  "url": "/isolated-components/ResourcePanel?s=Coming%20soon",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-16T02:50:38Z"
+  },
+  "componentName": "ResourcePanel",
+  "scenarioType": "component",
+  "description": "An empty tab: the Coming soon message in place of the card grid."
+}

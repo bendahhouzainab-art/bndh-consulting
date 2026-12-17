@@ -11,5 +11,5 @@
   },
   "componentName": "ResourcePanel",
   "scenarioType": "component",
-  "description": "Grid of the four book cards: title, author, description and topic tag."
+  "description": "The Books tab's grid with its one real book card, Open by Andre Agassi."
 }

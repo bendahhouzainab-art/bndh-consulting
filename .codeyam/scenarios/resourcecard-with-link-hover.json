@@ -1,7 +1,7 @@
 {
   "name": "ResourceCard - With Link Hover",
   "id": "1431f7a3-24e0-49f4-813e-e4f419db0e36",
-  "url": "/isolated-components/ResourceCard?s=With%20link",
+  "url": "/isolated-components/ResourceCard?s=Book",
   "dimensions": [
     "Desktop"
   ],
@@ -11,11 +11,11 @@
   },
   "componentName": "ResourceCard",
   "scenarioType": "component",
-  "description": "Hovering a linked card outlines it and underlines its title.",
+  "description": "Hovering the real book card, which links to the book's page, outlines it and underlines its title.",
   "interactions": [
     {
       "action": "hover",
-      "text": "Your first email to a college coach"
+      "selector": "a.res-link"
     }
   ]
 }

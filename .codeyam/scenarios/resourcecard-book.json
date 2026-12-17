@@ -11,5 +11,5 @@
   },
   "componentName": "ResourceCard",
   "scenarioType": "component",
-  "description": "A book card: title, author, one-line description and Mindset tag. No link yet, so not clickable."
+  "description": "The site's real book card, Open by Andre Agassi: title, author, one-line description and Academies tag. Clicking it opens the book's page in a new tab."
 }

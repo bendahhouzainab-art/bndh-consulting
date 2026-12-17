@@ -13,7 +13,7 @@
   "seed": {},
   "scenarioType": "application",
   "pageFilePath": "app/page.tsx",
-  "description": "The landing page opened at its #resources-videos link, shown scrolled to Athletic resources with the Educational videos tab selected (the capture clicks the tab so the screenshot lands on the section). The page reads no database data, so the seed is empty.",
+  "description": "The landing page opened at its #resources-videos link, shown scrolled to Athletic resources with the Educational videos tab selected and its Coming soon message showing (the capture clicks the tab so the screenshot lands on the section). The page reads no database data, so the seed is empty.",
   "interactions": [
     {
       "action": "click",

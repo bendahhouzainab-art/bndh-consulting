@@ -1,0 +1,43 @@
+{
+  "provenAt": "2026-12-16T02:49:40Z",
+  "paths": [
+    "app/components/home/content.ts"
+  ],
+  "runScope": [
+    "app/components/home/content.ts",
+    "app/components/home/ResourcePanel.tsx",
+    "app/components/home/ResourcePanel.test.tsx",
+    "app/components/home/content.test.ts"
+  ],
+  "neuters": [
+    {
+      "file": "app/components/home/ResourcePanel.tsx",
+      "find": "<ResourceEmpty />",
+      "replace": "null"
+    }
+  ],
+  "withFixSource": "re-run",
+  "tests": {
+    "gives every resource a real https link": {
+      "withoutFix": "fail",
+      "withFix": "pass",
+      "established": {
+        "kind": "measured"
+      }
+    },
+    "shows Coming soon when the tab has no cards": {
+      "withoutFix": "fail",
+      "withFix": "pass",
+      "established": {
+        "kind": "measured"
+      }
+    }
+  },
+  "proof": {
+    "verdict": "proven",
+    "flipped": [
+      "shows Coming soon when the tab has no cards",
+      "gives every resource a real https link"
+    ]
+  }
+}

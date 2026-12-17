@@ -11,7 +11,7 @@
   },
   "componentName": "ResourcesSection",
   "scenarioType": "component",
-  "description": "After clicking Articles: five BNDH guide cards with read times and topic tags.",
+  "description": "After clicking Articles: the tab turns yellow and the panel says Coming soon.",
   "interactions": [
     {
       "action": "click",

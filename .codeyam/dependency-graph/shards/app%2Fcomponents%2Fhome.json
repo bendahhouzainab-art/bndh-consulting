@@ -449,6 +449,14 @@
       ],
       "name": "__file_root__"
     },
+    "app/components/home/ResourceEmpty.tsx::ResourceEmpty": {
+      "filePath": "app/components/home/ResourceEmpty.tsx",
+      "importedBy": [
+        "app/components/home/ResourcePanel.tsx::ResourcePanel"
+      ],
+      "imports": [],
+      "name": "ResourceEmpty"
+    },
     "app/components/home/ResourceHeading.tsx::ResourceHeading": {
       "filePath": "app/components/home/ResourceHeading.tsx",
       "importedBy": [
@@ -467,13 +475,24 @@
       ],
       "name": "__file_root__"
     },
+    "app/components/home/ResourcePanel.test.tsx::__file_root__": {
+      "filePath": "app/components/home/ResourcePanel.test.tsx",
+      "importedBy": [],
+      "imports": [
+        "app/components/home/ResourcePanel.tsx::ResourcePanel",
+        "app/components/home/content.ts::__file_root__"
+      ],
+      "name": "__file_root__"
+    },
     "app/components/home/ResourcePanel.tsx::ResourcePanel": {
       "filePath": "app/components/home/ResourcePanel.tsx",
       "importedBy": [
+        "app/components/home/ResourcePanel.test.tsx::__file_root__",
         "app/components/home/ResourcesSection.tsx::ResourcesSection"
       ],
       "imports": [
-        "app/components/home/ResourceCard.tsx::ResourceCard"
+        "app/components/home/ResourceCard.tsx::ResourceCard",
+        "app/components/home/ResourceEmpty.tsx::ResourceEmpty"
       ],
       "name": "ResourcePanel"
     },
@@ -738,12 +757,12 @@
     "app/components/home/booking.ts::BookingFieldSetter": {
       "filePath": "app/components/home/booking.ts",
       "importedBy": [
-        "app/components/home/booking.ts::bindBookingField",
         "app/components/home/BookingPanel.tsx::BookingPanel",
         "app/components/home/ContactFields.tsx::ContactFields",
         "app/components/home/GoalQuestions.tsx::GoalQuestions",
         "app/components/home/SchoolQuestions.tsx::SchoolQuestions",
-        "app/components/home/SportLevelQuestions.tsx::SportLevelQuestions"
+        "app/components/home/SportLevelQuestions.tsx::SportLevelQuestions",
+        "app/components/home/booking.ts::bindBookingField"
       ],
       "imports": [
         "app/components/home/booking.ts::BookingRequest"
@@ -753,18 +772,18 @@
     "app/components/home/booking.ts::BookingRequest": {
       "filePath": "app/components/home/booking.ts",
       "importedBy": [
-        "app/components/home/booking.ts::BookingFieldSetter",
-        "app/components/home/booking.ts::bindBookingField",
-        "app/components/home/booking.ts::buildBookingBody",
-        "app/components/home/booking.ts::buildBookingMailto",
-        "app/components/home/booking.ts::emptyBookingRequest",
-        "app/components/home/booking.ts::isQuestionnaireComplete",
         "app/components/home/BookingPanel.tsx::BookingPanel",
         "app/components/home/ContactFields.tsx::ContactFields",
         "app/components/home/GoalQuestions.tsx::GoalQuestions",
         "app/components/home/SchoolQuestions.tsx::SchoolQuestions",
         "app/components/home/SportLevelQuestions.tsx::SportLevelQuestions",
         "app/components/home/booking.test.ts::__file_root__",
+        "app/components/home/booking.ts::BookingFieldSetter",
+        "app/components/home/booking.ts::bindBookingField",
+        "app/components/home/booking.ts::buildBookingBody",
+        "app/components/home/booking.ts::buildBookingMailto",
+        "app/components/home/booking.ts::emptyBookingRequest",
+        "app/components/home/booking.ts::isQuestionnaireComplete",
         "app/components/home/useQuestionnaireGate.test.ts::__file_root__",
         "app/components/home/useQuestionnaireGate.ts::useQuestionnaireGate"
       ],
@@ -801,8 +820,8 @@
     "app/components/home/booking.ts::buildBookingBody": {
       "filePath": "app/components/home/booking.ts",
       "importedBy": [
-        "app/components/home/booking.ts::buildBookingMailto",
-        "app/components/home/booking.test.ts::__file_root__"
+        "app/components/home/booking.test.ts::__file_root__",
+        "app/components/home/booking.ts::buildBookingMailto"
       ],
       "imports": [
         "app/components/home/booking.ts::BookingRequest",
@@ -848,8 +867,8 @@
     "app/components/home/booking.ts::orNotProvided": {
       "filePath": "app/components/home/booking.ts",
       "importedBy": [
-        "app/components/home/booking.ts::buildBookingBody",
-        "app/components/home/booking.test.ts::__file_root__"
+        "app/components/home/booking.test.ts::__file_root__",
+        "app/components/home/booking.ts::buildBookingBody"
       ],
       "imports": [],
       "name": "orNotProvided"
@@ -909,6 +928,7 @@
         "app/components/home/PathCard.tsx::__file_root__",
         "app/components/home/PathChooser.tsx::__file_root__",
         "app/components/home/ResourceCard.tsx::__file_root__",
+        "app/components/home/ResourcePanel.test.tsx::__file_root__",
         "app/components/home/ResourcePanel.tsx::__file_root__",
         "app/components/home/ResourceTabButton.tsx::__file_root__",
         "app/components/home/ResourceTabList.tsx::__file_root__",
@@ -986,8 +1006,8 @@
     "app/components/home/menuState.ts::MenuEvent": {
       "filePath": "app/components/home/menuState.ts",
       "importedBy": [
-        "app/components/home/menuState.ts::nextMenuOpen",
-        "app/components/home/MobileMenu.tsx::MobileMenu"
+        "app/components/home/MobileMenu.tsx::MobileMenu",
+        "app/components/home/menuState.ts::nextMenuOpen"
       ],
       "imports": [],
       "name": "MenuEvent"
@@ -1473,6 +1493,12 @@
         "app/components/home/content.ts"
       ]
     },
+    "app/components/home/ResourceEmpty.tsx": {
+      "importedBy": [
+        "app/components/home/ResourcePanel.tsx"
+      ],
+      "imports": []
+    },
     "app/components/home/ResourceHeading.tsx": {
       "importedBy": [
         "app/components/home/ResourceCard.tsx"
@@ -1485,12 +1511,24 @@
         "app/components/home/icons.tsx"
       ]
     },
+    "app/components/home/ResourcePanel.test.tsx": {
+      "importedBy": [],
+      "imports": [
+        "app/components/home/ResourcePanel.tsx",
+        "app/components/home/content.ts"
+      ],
+      "typeOnlyImports": [
+        "app/components/home/content.ts"
+      ]
+    },
     "app/components/home/ResourcePanel.tsx": {
       "importedBy": [
+        "app/components/home/ResourcePanel.test.tsx",
         "app/components/home/ResourcesSection.tsx"
       ],
       "imports": [
         "app/components/home/ResourceCard.tsx",
+        "app/components/home/ResourceEmpty.tsx",
         "app/components/home/content.ts"
       ],
       "typeOnlyImports": [
@@ -1696,6 +1734,7 @@
         "app/components/home/PathCard.tsx",
         "app/components/home/PathChooser.tsx",
         "app/components/home/ResourceCard.tsx",
+        "app/components/home/ResourcePanel.test.tsx",
         "app/components/home/ResourcePanel.tsx",
         "app/components/home/ResourceTabButton.tsx",
         "app/components/home/ResourceTabList.tsx",

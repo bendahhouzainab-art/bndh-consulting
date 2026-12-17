@@ -103,7 +103,7 @@ codeyam-editor start
 ```
 <!-- codeyam:run-and-edit:end -->
 
-<!-- codeyam:scenario-gallery:start d=fe3b573b33d7 -->
+<!-- codeyam:scenario-gallery:start d=38cd43fdcebf -->
 ## Scenario gallery
 
 States captured as runnable scenarios with codeyam-editor:
@@ -132,9 +132,15 @@ The landing page with the booking form's Get to Know the Athlete questionnaire o
 
 The BNDH Consulting landing page at /, in the design 6 split-screen layout with booking up front. The page reads no database data, so the seed is empty.
 
+### Home - Resources Book Link
+
+<img src=".codeyam/scenarios/screenshots/home-resources-book-link--desktop.png" alt="Home - Resources Book Link" width="280">
+
+The landing page opened at its #resources-books link: the Books tab with its one real book, Open by Andre Agassi, shown with the pointer over the card, which opens the book's page in a new tab. The page reads no database data, so the seed is empty.
+
 ### Home - Resources Videos Deep Link
 
 <img src=".codeyam/scenarios/screenshots/home-resources-videos-deep-link--desktop.png" alt="Home - Resources Videos Deep Link" width="280">
 
-The landing page opened at its #resources-videos link, shown scrolled to Athletic resources with the Educational videos tab selected (the capture clicks the tab so the screenshot lands on the section). The page reads no database data, so the seed is empty.
+The landing page opened at its #resources-videos link, shown scrolled to Athletic resources with the Educational videos tab selected and its Coming soon message showing (the capture clicks the tab so the screenshot lands on the section). The page reads no database data, so the seed is empty.
 <!-- codeyam:scenario-gallery:end -->

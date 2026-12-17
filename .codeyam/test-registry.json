@@ -64,6 +64,33 @@
       "runner": "tests"
     },
     {
+      "description": "A card with a link leaves the site open behind it and does not hand the new page a window reference.",
+      "file": "app/components/home/ResourcePanel.test.tsx",
+      "format": "vitest",
+      "key": "ResourcePanel › opens a linked card in a new tab",
+      "line": 24,
+      "registeredAt": "2026-12-16T02:49:45Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A tab with nothing in it yet says so instead of rendering a blank area.",
+      "file": "app/components/home/ResourcePanel.test.tsx",
+      "format": "vitest",
+      "key": "ResourcePanel › shows Coming soon when the tab has no cards",
+      "line": 11,
+      "registeredAt": "2026-12-16T02:49:45Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The message goes away as soon as the tab has a card to show.",
+      "file": "app/components/home/ResourcePanel.test.tsx",
+      "format": "vitest",
+      "key": "ResourcePanel › shows the cards and no message when the tab has cards",
+      "line": 17,
+      "registeredAt": "2026-12-16T02:49:45Z",
+      "runner": "tests"
+    },
+    {
       "description": "Surrounding whitespace in authored data should not break the lookup.",
       "file": "app/components/home/content.test.ts",
       "format": "vitest",
@@ -374,8 +401,17 @@
       "file": "app/components/home/content.test.ts",
       "format": "vitest",
       "key": "landing page content › describes booking as a video call",
-      "line": 91,
+      "line": 102,
       "registeredAt": "2026-12-13T23:57:11Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Every published resource must lead somewhere real: a secure link, never a blank or a placeholder.",
+      "file": "app/components/home/content.test.ts",
+      "format": "vitest",
+      "key": "landing page content › gives every resource a real https link",
+      "line": 85,
+      "registeredAt": "2026-12-16T02:49:45Z",
       "runner": "tests"
     },
     {
@@ -410,7 +446,7 @@
       "file": "app/components/home/content.test.ts",
       "format": "vitest",
       "key": "landing page content › never offers an in person meeting",
-      "line": 96,
+      "line": 107,
       "registeredAt": "2026-12-13T23:57:11Z",
       "runner": "tests"
     },
@@ -419,7 +455,7 @@
       "file": "app/components/home/content.test.ts",
       "format": "vitest",
       "key": "landing page content › starts the steps with booking a consultation",
-      "line": 85,
+      "line": 96,
       "registeredAt": "2026-11-09T15:38:50Z",
       "runner": "tests"
     },

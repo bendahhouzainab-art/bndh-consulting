@@ -11,7 +11,7 @@
   },
   "componentName": "ResourcesSection",
   "scenarioType": "component",
-  "description": "After clicking Success stories: athlete cards with a sport avatar, route and quote.",
+  "description": "After clicking Success stories: the tab turns yellow and the panel says Coming soon.",
   "interactions": [
     {
       "action": "click",

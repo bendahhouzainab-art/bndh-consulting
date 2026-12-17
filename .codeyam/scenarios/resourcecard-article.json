@@ -11,5 +11,5 @@
   },
   "componentName": "ResourceCard",
   "scenarioType": "component",
-  "description": "An article card with its read time and Scholarships tag."
+  "description": "An article card with its read time and topic tag. Made-up example; the site has no articles yet."
 }

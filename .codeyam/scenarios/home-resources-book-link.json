@@ -1,0 +1,23 @@
+{
+  "name": "Home - Resources Book Link",
+  "id": "a527955b-729a-4159-ae26-ebd526f62edc",
+  "url": "/#resources-books",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-16T02:57:15Z"
+  },
+  "seed": {},
+  "scenarioType": "application",
+  "pageFilePath": "app/page.tsx",
+  "description": "The landing page opened at its #resources-books link: the Books tab with its one real book, Open by Andre Agassi, shown with the pointer over the card, which opens the book's page in a new tab. The page reads no database data, so the seed is empty.",
+  "interactions": [
+    {
+      "action": "hover",
+      "selector": "#panel-books a.res-link"
+    }
+  ]
+}

@@ -32,21 +32,49 @@
         "status": "added"
       }
     },
-    "ResourcesSection": {
+    "ResourcePanel": {
       "empty": {
-        "status": "n-a",
-        "reason": "Content is a fixed list in content.ts with items in every tab; there is no data source that can be empty."
+        "status": "covered"
       },
       "single": {
+        "status": "covered"
+      },
+      "typical": {
+        "status": "covered"
+      },
+      "many": {
+        "status": "added"
+      },
+      "loading": {
         "status": "n-a",
-        "reason": "Fixed content list: every tab ships with three to five items; a one-item tab cannot occur without a code change."
+        "reason": "Content is bundled with the page; nothing is fetched."
+      },
+      "edge": {
+        "status": "n-a",
+        "reason": "The panel only lays out cards; card text variations are shown by the ResourceCard scenarios."
+      },
+      "error": {
+        "status": "n-a",
+        "reason": "Content is bundled with the page; no request can fail."
+      },
+      "key-interaction": {
+        "status": "n-a",
+        "reason": "The panel has no controls of its own; hovering a linked card is shown by ResourceCard With Link Hover and Home Resources Book Link."
+      }
+    },
+    "ResourcesSection": {
+      "empty": {
+        "status": "covered"
+      },
+      "single": {
+        "status": "covered"
       },
       "typical": {
         "status": "covered"
       },
       "many": {
         "status": "n-a",
-        "reason": "Fixed content list of at most five cards per tab; the grid wraps to new rows, covered by the Articles tab scenario with five cards."
+        "reason": "Content is fixed in code and no tab has more than one card today; the several-cards grid is shown by the ResourcePanel Several Cards scenario."
       },
       "loading": {
         "status": "n-a",

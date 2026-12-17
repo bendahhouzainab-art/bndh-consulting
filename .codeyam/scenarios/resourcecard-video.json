@@ -11,5 +11,5 @@
   },
   "componentName": "ResourceCard",
   "scenarioType": "component",
-  "description": "A video card with a thumbnail showing the 12:40 running time."
+  "description": "A video card with a thumbnail showing the 12:40 running time. Made-up example; the site has no videos yet."
 }

@@ -1,0 +1,16 @@
+{
+  "name": "ResourcePanel - Several Cards",
+  "id": "22080c59-02c9-4551-bfc7-c467d6d6d7c6",
+  "url": "/isolated-components/ResourcePanel?s=Several%20cards",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-16T02:50:38Z"
+  },
+  "componentName": "ResourcePanel",
+  "scenarioType": "component",
+  "demonstratesState": { "items": "many" },
+  "description": "The card grid once a tab fills up, shown with three made-up example articles that are not on the site."
+}
