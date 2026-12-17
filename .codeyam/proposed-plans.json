@@ -115,6 +115,49 @@
       "at": "2026-12-16T02:16:48.891775153+00:00",
       "feature": "Athletic Resources section on the website",
       "notes": "Content is a fixed list in app/components/home/content.ts; the user rejected an editable version. Every href is empty until the user supplies links. Pushing to main deploys the public GitHub Pages site, so say so when asking to push. home-…"
+    },
+    {
+      "at": "2026-12-17T20:51:56.254969629+00:00",
+      "feature": "Real resources with working links",
+      "notes": "Resources update published to the live site with the user's explicit yes. Next is the redesign the user already asked for and scoped; see .codeyam/state/context-carry.md."
+    }
+  ],
+  "syntheses": [
+    {
+      "at": "2026-12-17T20:51:56.254969629+00:00",
+      "consumedIds": [
+        "obs-417c882f7ee0",
+        "obs-a4b14eccf632",
+        "obs-f680aaa9fe0d",
+        "obs-3d5e8d758d6a",
+        "obs-4422dabb2491",
+        "obs-21f468ce3710"
+      ],
+      "notes": "No cluster clears the bar: the resource observations concern content the user wants to pick, and the booking ones are already built. The user has already chosen a redesign as the next work."
+    },
+    {
+      "at": "2026-12-17T20:51:56.254969629+00:00",
+      "lane": "app",
+      "consumedIds": [
+        "fnd-108b0c7c0ee6"
+      ],
+      "notes": "One finding (hook tests mock React) was worked around and covered by scenario captures; not worth a theme from one sighting.",
+      "cycle": "Real resources with working links"
+    },
+    {
+      "at": "2026-12-17T20:51:56.254969629+00:00",
+      "lane": "codeyam-improvement",
+      "consumedIds": [
+        "fnd-43d1966dbb87",
+        "fnd-d6994d79089d",
+        "fnd-992542816f48",
+        "fnd-d63af37790cf",
+        "fnd-2e81150623b3",
+        "fnd-979ec4479349",
+        "fnd-5e55d67380c1"
+      ],
+      "notes": "Editor source is not in this repo, so no theme could name a verified fix here. The push-confirmation mechanism has now been seen in two sessions.",
+      "cycle": "Real resources with working links"
     }
   ]
 }
