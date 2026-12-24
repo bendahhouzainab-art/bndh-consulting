@@ -146,6 +146,7 @@ where a command takes it.
 | Which partitions re-run, and how fresh are they? | `codeyam-editor editor test-status --format json` and `codeyam-editor editor test-cache-query --format json` |
 | What would editing one file owe? | `codeyam-editor editor edit-reach <file>... --format json` |
 | What does the current change owe? | `codeyam-editor editor refresh-tests --owed --dry-run` |
+| How does a change become owed tests, and which layout rules make it cheaper? | `codeyam-editor editor explain-test-selection --project` (the selection rules, the config behind them, and this repo's unowned recently changed files) |
 | Duplicate or redundant scenarios? | `codeyam-editor editor scenario-review --format json` (slow: run it once) |
 
 Rank time by **p95 × how often it runs**, not p95 alone. A 40-second command
@@ -276,7 +277,10 @@ For each chosen recommendation:
    evidence and the before → after numbers into the plan's Summary.
 2. `codeyam-editor editor plan-create --title "<title>" --prefix perf --source codeyam-audit-speed --body-file <path>`
 3. Commit and push the plans the way `/codeyam-plan` Step 7 does (a
-   plan-only commit, then `codeyam-editor editor push`).
+   plan-only commit, then `codeyam-editor editor push`). Report the push's
+   one-line outcome. After an audit finalized this branch, the push ships the
+   plans to the primary branch instead; that is expected, so do not re-commit
+   them anywhere by hand.
 
 Finish by telling the user how many plans were written and their titles.
 On a client project, remind them that the CodeYam improvements section is
@@ -298,4 +302,5 @@ codeyam-editor editor push
 ```
 
 Append ` [skip ci]` to the message only when committing directly on the
-primary branch.
+primary branch. As in Phase 7, after an audit finalized this branch the
+record ships to the primary branch, merged with the records already there.

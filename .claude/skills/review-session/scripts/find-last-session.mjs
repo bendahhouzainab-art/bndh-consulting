@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 // Finds session transcripts for review.
 //
-// Sources both Claude Code (~/.claude/projects/<hash>/<uuid>.jsonl) and
-// Gemini CLI (~/.gemini/tmp/<project>/chats/session-*.jsonl) sessions.
+// Sources Claude Code (~/.claude/projects/<hash>/<uuid>.jsonl), Gemini CLI
+// (~/.gemini/tmp/<project>/chats/session-*.jsonl) and Antigravity CLI
+// (~/.gemini/antigravity-cli/brain/<uuid>/.system_generated/logs/transcript_full.jsonl,
+// grouped by the workspace its history.jsonl records) sessions.
 //
 // A session the codeyam editor drove unattended is labelled [build] rather
 // than [claude]. Those runs are ordinary transcripts in the same place; what
@@ -18,6 +20,7 @@
 //   node find-last-session.mjs --project-dir=/full/path # Exact Claude project directory path
 //   node find-last-session.mjs --source=claude          # Restrict to Claude sessions
 //   node find-last-session.mjs --source=gemini          # Restrict to Gemini sessions
+//   node find-last-session.mjs --source=antigravity     # Restrict to Antigravity sessions
 //   node find-last-session.mjs --nth=2                  # 2nd most recent session
 //   node find-last-session.mjs --exclude=<uuid>         # Skip a specific session
 //   node find-last-session.mjs --exclude-current        # Skip the currently-running session
@@ -35,9 +38,11 @@ import {
   readBuildSessionIds,
   sessionSourceLabel,
 } from './find-last-session-helpers.mjs';
+import { listAntigravityProjects } from './antigravity-sessions.mjs';
 
 const claudeRoot = join(homedir(), '.claude', 'projects');
 const geminiRoot = join(homedir(), '.gemini', 'tmp');
+const antigravityCliDir = join(homedir(), '.gemini', 'antigravity-cli');
 
 const MAX_AGE_DAYS = 30;
 const maxAgeMs = MAX_AGE_DAYS * 24 * 60 * 60 * 1000;
@@ -52,7 +57,7 @@ const args = {
   listSessions: false,
   projectFilter: null,
   projectDirOverride: null,
-  source: null, // 'claude' | 'gemini' | null (both)
+  source: null, // 'claude' | 'gemini' | 'antigravity' | null (all)
   contains: null,
 };
 for (const arg of process.argv.slice(2)) {
@@ -66,8 +71,9 @@ for (const arg of process.argv.slice(2)) {
   else if (arg.startsWith('--source=')) args.source = arg.slice('--source='.length);
   else if (arg.startsWith('--contains=')) args.contains = arg.slice('--contains='.length);
 }
-const wantClaude = args.source !== 'gemini';
-const wantGemini = args.source !== 'claude';
+const wantClaude = args.source === null || args.source === 'claude';
+const wantGemini = args.source === null || args.source === 'gemini';
+const wantAntigravity = args.source === null || args.source === 'antigravity';
 
 // ── Helpers ──────────────────────────────────────────────────────────────
 
@@ -197,6 +203,15 @@ async function listGeminiProjects() {
   return out;
 }
 
+/** Every project of the sources `--source` selects (all three when unset). */
+async function listWantedProjects() {
+  const projects = [];
+  if (wantClaude) projects.push(...(await listClaudeProjects()));
+  if (wantGemini) projects.push(...(await listGeminiProjects()));
+  if (wantAntigravity) projects.push(...(await listAntigravityProjects(antigravityCliDir)));
+  return projects;
+}
+
 async function sessionContains(filePath, needle) {
   const lc = needle.toLowerCase();
   const stream = createReadStream(filePath, { encoding: 'utf8' });
@@ -213,9 +228,7 @@ async function sessionContains(filePath, needle) {
 
 // ── --list-projects ──────────────────────────────────────────────────────
 if (args.listProjects) {
-  const projects = [];
-  if (wantClaude) projects.push(...(await listClaudeProjects()));
-  if (wantGemini) projects.push(...(await listGeminiProjects()));
+  const projects = await listWantedProjects();
   if (projects.length === 0) {
     process.stderr.write('No projects with recent sessions found.\n');
     process.exit(1);
@@ -251,9 +264,7 @@ if (args.projectDirOverride) {
   }
 } else if (args.projectFilter) {
   const filter = args.projectFilter.toLowerCase();
-  const projects = [];
-  if (wantClaude) projects.push(...(await listClaudeProjects()));
-  if (wantGemini) projects.push(...(await listGeminiProjects()));
+  const projects = await listWantedProjects();
   const matches = projects.filter(
     (p) =>
       p.readablePath.toLowerCase().includes(filter) ||
@@ -270,7 +281,7 @@ if (args.projectDirOverride) {
     for (const m of matches) {
       process.stderr.write(`  [${m.source}] ${m.readablePath}\n    Dir: ${m.dirName}\n    Sessions: ${m.sessions.length}\n\n`);
     }
-    process.stderr.write(`Narrow with --source=claude|gemini, a more specific --project=<substring>, or --project-dir=<path>.\n`);
+    process.stderr.write(`Narrow with --source=claude|gemini|antigravity, a more specific --project=<substring>, or --project-dir=<path>.\n`);
     process.exit(1);
   }
   for (const m of matches) candidateSessions.push(...m.sessions);
@@ -288,6 +299,12 @@ if (args.projectDirOverride) {
     // No --project filter and explicit --source=gemini — search all Gemini projects
     const projects = await listGeminiProjects();
     for (const p of projects) candidateSessions.push(...p.sessions);
+  }
+  if (args.source === 'antigravity') {
+    // Same for Antigravity: every conversation, newest first.
+    const projects = await listAntigravityProjects(antigravityCliDir);
+    for (const p of projects) candidateSessions.push(...p.sessions);
+    candidateSessions.sort((a, b) => b.mtimeMs - a.mtimeMs);
   }
 }
 

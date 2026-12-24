@@ -1,8 +1,11 @@
 #!/usr/bin/env node
-// Extracts a compressed, readable summary from a Claude Code OR Gemini CLI session .jsonl file.
+// Extracts a compressed, readable summary from a Claude Code, Gemini CLI, or Antigravity
+// CLI session .jsonl file.
 //
-// The two formats differ on disk but produce the same internal message shape, so all
+// The formats differ on disk but produce the same internal message shape, so all
 // sections (full / user-only / decisions / errors) work identically across sources.
+// Antigravity (`brain/<uuid>/.system_generated/logs/transcript_full.jsonl`, one step per
+// line) is parsed by extract-session-antigravity.mjs.
 //
 // Format detection: prefers the file path (`.gemini/` or `/chats/session-`), then falls
 // back to a content scan over a window of the first parseable records — picking `claude`
@@ -50,6 +53,7 @@ import {
   formatTs,
   queuedLabel,
 } from './extract-session-helpers.mjs';
+import { appendAntigravityStep, isAntigravityTranscript } from './extract-session-antigravity.mjs';
 import { profileSession } from './session-tokens.mjs';
 import { renderTokensMarkdown } from './session-tokens-report.mjs';
 import { readSubagentLines } from './session-tokens-subagents.mjs';
@@ -106,6 +110,16 @@ try {
 // the compressed message list every other section builds, so it branches here.
 if (section === 'tokens') {
   const lines = (await readFile(inputFile, 'utf8')).split('\n');
+  // The token profiler reads Claude usage blocks. Antigravity's PLANNER_RESPONSE
+  // rows carry counts of a different shape; report the section as unsupported
+  // rather than emit an all-zero profile that reads as a free session.
+  if (isAntigravityTranscript(inputFile, lines)) {
+    process.stderr.write(
+      '--section=tokens is not supported for Antigravity CLI transcripts yet ' +
+        '(only Claude transcripts carry the usage blocks it profiles).\n'
+    );
+    process.exit(1);
+  }
   const subagentLines = await readSubagentLines(inputFile);
   const profile = profileSession(lines, { attribution, subagentLines });
   process.stdout.write(
@@ -139,6 +153,8 @@ const pending = [];
 function processRecord(obj) {
   if (detectedFormat === 'claude') {
     appendClaudeMessage(obj, messages);
+  } else if (detectedFormat === 'antigravity') {
+    appendAntigravityStep(obj, messages);
   } else {
     if (obj.kind || obj.$set) return; // session metadata / metadata-update lines
     if (!obj.type) return;

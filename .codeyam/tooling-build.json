@@ -1,6 +1,7 @@
 {
-  "commit": "79c7679df20c0e2640e1aa65b70d3e00844ab2d1",
-  "commitTime": 1796914292,
+  "commit": "2cd6f9e5bb833b6462622f5f8d273d83f2611ae2",
+  "commitTime": 1797899283,
   "branch": "codeyam.com",
-  "version": "0.1.27"
+  "version": "0.1.30",
+  "toolingDigest": "662114d4b19fcc5e0a91e6430944d7a7dc8d5a8691a12cb63ee16ee45cbb9345"
 }

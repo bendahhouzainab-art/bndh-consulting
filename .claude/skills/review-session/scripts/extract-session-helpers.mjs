@@ -1,15 +1,23 @@
 // Pure helpers extracted from extract-session.mjs so they're importable
 // in tests without auto-running the script's top-level CLI dispatch.
 
+import { isAntigravityRecord } from './antigravity-sessions.mjs';
+
 /**
  * Decide the transcript format from the file path alone.
  *
- * Returns `'gemini'` for Gemini CLI paths (`/.gemini/` or `/chats/session-`),
+ * Returns `'antigravity'` for Antigravity CLI paths (`/antigravity-cli/brain/`,
+ * or the `/.antigravity/` segment a VM fetch writes) — checked first, because
+ * Antigravity lives under `~/.gemini/` and would otherwise read as Gemini —
+ * then `'gemini'` for Gemini CLI paths (`/.gemini/` or `/chats/session-`),
  * `'claude'` for `/.claude/` paths, and `null` when the path is inconclusive
  * (e.g. a transcript fetched to `/tmp` during a fleet review). The caller
  * then falls back to a content scan via `detectFormatFromRecords`.
  */
 export function detectFormatFromPath(inputFile) {
+  if (inputFile.includes('/antigravity-cli/brain/') || inputFile.includes('/.antigravity/')) {
+    return 'antigravity';
+  }
   if (inputFile.includes('/.gemini/') || /\/chats\/session-/.test(inputFile)) return 'gemini';
   if (inputFile.includes('/.claude/')) return 'claude';
   return null;
@@ -28,6 +36,9 @@ export function detectFormatFromPath(inputFile) {
 export function detectFormatFromRecords(records) {
   for (const obj of records) {
     if (!obj || typeof obj !== 'object') continue;
+    // Antigravity step rows (`step_index` + `source` + `type`). Without this a
+    // window of them matches no shape below and falls back to `'gemini'`.
+    if (isAntigravityRecord(obj)) return 'antigravity';
     // Unambiguous Claude message/summary shapes.
     if ((obj.type === 'user' || obj.type === 'assistant') && obj.message) return 'claude';
     if (obj.type === 'summary' && 'summary' in obj) return 'claude';
