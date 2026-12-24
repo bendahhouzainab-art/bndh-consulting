@@ -120,6 +120,11 @@
       "at": "2026-12-17T20:51:56.254969629+00:00",
       "feature": "Real resources with working links",
       "notes": "Resources update published to the live site with the user's explicit yes. Next is the redesign the user already asked for and scoped; see .codeyam/state/context-carry.md."
+    },
+    {
+      "at": "2026-12-24T23:36:24.453440236+00:00",
+      "feature": "Booking requests sent straight to the inbox",
+      "notes": "Booking form sends through Web3Forms when a key is set at publish time, otherwise falls back to the email app. No real delivery tested yet. The user already approved updating Next.js to the latest 16.x as a separate change; do that next, w…"
     }
   ],
   "syntheses": [
