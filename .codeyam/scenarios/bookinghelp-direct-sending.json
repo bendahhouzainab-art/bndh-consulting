@@ -1,0 +1,15 @@
+{
+  "name": "BookingHelp - Direct Sending",
+  "id": "dec7b761-ac5d-44c7-b9a4-960b98530d0f",
+  "url": "/isolated-components/BookingHelp?s=Direct%20Sending",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-24T17:04:03Z"
+  },
+  "componentName": "BookingHelp",
+  "scenarioType": "component",
+  "description": "Help line when requests are sent from the page: it says where the answers go."
+}

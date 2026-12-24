@@ -1,0 +1,525 @@
+{
+  "timestamp": "2026-12-24T23:32:16Z",
+  "title": "Booking requests sent straight to the inbox",
+  "feature": "Booking requests sent straight to the inbox",
+  "type": "feature",
+  "userRequest": "Help me figure out what to do next.",
+  "description": "The booking form can now send a request directly to the inbox through Web3Forms, with a sending state, an on-page confirmation, and an error message that keeps the visitor's answers when sending fails. Direct sending only switches on when a Web3Forms key is supplied at publish time; without one the button keeps opening the visitor's email app. Scope verdict: this cycle owned no listed deliverables and deferred none. Still open: no real request has been delivered to the inbox yet, because the owner has to add the key first.",
+  "modifiedFiles": [
+    {
+      "path": ".codeyam/capture.js",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/glossary.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/isolation-props/BookButton.ts",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/isolation-props/BookingHelp.ts",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/isolation-props/BookingPanel.ts",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/per-test-evidence.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/preview-liveness.js",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenario-capture-clock.js",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenario-issues.js",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenario-launch.js",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenario-mocks.js",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenario-page-state.js",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenario-request-inventory.js",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/coverage-plan/bookinghelp.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/coverage-plan/bookingpanel.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/speed-history.jsonl",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/state/finalize-debt.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/state/scenario-taxonomy.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-cache.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-registry.json",
+      "status": "modified"
+    },
+    {
+      "path": ".github/workflows/deploy-pages.yml",
+      "status": "modified"
+    },
+    {
+      "path": ".gitignore",
+      "status": "modified"
+    },
+    {
+      "path": "README.md",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/home/BookButton.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/home/BookingHelp.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/home/BookingPanel.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/home/booking.test.ts",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/home/booking.ts",
+      "status": "modified"
+    },
+    {
+      "path": "app/home.css",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/isolation-props/BookingError.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/BookingError.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/BookingForm.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/BookingForm.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/BookingSent.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/BookingSent.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenario-warm-context.js",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/bookbutton-sending.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/bookingerror-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/bookingform-failed.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/bookingform-last-answer-unlocks.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/bookingform-sending.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/bookinghelp-direct-sending.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/bookingpanel-request-sent.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/bookingpanel-sending-failed.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/bookingsent-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/bookingsent-long-email.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/coverage-plan/bookbutton.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/coverage-plan/bookingerror.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/coverage-plan/bookingform.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/coverage-plan/bookingsent.json",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/BookingError.test.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/BookingError.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/BookingForm.test.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/BookingForm.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/BookingSent.test.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/BookingSent.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/sendBooking.test.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/sendBooking.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/useBookingSubmit.test.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/useBookingSubmit.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/useRevealOnMount.test.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/useRevealOnMount.ts",
+      "status": "added"
+    }
+  ],
+  "generated": {
+    "screenshots": 74,
+    "testCache": 5,
+    "dependencyGraph": 6
+  },
+  "scenarioScreenshots": [
+    {
+      "name": "Home - Booking Gate Nudge",
+      "screenshotPath": "home-booking-gate-nudge--desktop.png"
+    },
+    {
+      "name": "Home - Booking Questionnaire",
+      "screenshotPath": "home-booking-questionnaire--desktop.png"
+    },
+    {
+      "name": "Home - Landing Page",
+      "screenshotPath": "home-landing-page--desktop.png"
+    },
+    {
+      "name": "Home - Phone Menu Open",
+      "screenshotPath": "home-phone-menu-open--mobile.png"
+    },
+    {
+      "name": "Home - Resources Book Link",
+      "screenshotPath": "home-resources-book-link--desktop.png"
+    },
+    {
+      "name": "Home - Resources Videos Deep Link",
+      "screenshotPath": "home-resources-videos-deep-link--desktop.png"
+    },
+    {
+      "name": "AudienceCard - Parents",
+      "screenshotPath": "audiencecard-parents--desktop.png"
+    },
+    {
+      "name": "AudienceSection - Default",
+      "screenshotPath": "audiencesection-default--desktop.png"
+    },
+    {
+      "name": "BookButton - Locked",
+      "screenshotPath": "bookbutton-locked--desktop.png"
+    },
+    {
+      "name": "BookButton - Ready",
+      "screenshotPath": "bookbutton-ready--desktop.png"
+    },
+    {
+      "name": "BookButton - Sending",
+      "screenshotPath": "bookbutton-sending--desktop.png"
+    },
+    {
+      "name": "BookingError - Default",
+      "screenshotPath": "bookingerror-default--desktop.png"
+    },
+    {
+      "name": "BookingForm - Failed",
+      "screenshotPath": "bookingform-failed--desktop.png"
+    },
+    {
+      "name": "BookingForm - Last Answer Unlocks",
+      "screenshotPath": "bookingform-last-answer-unlocks--desktop.png"
+    },
+    {
+      "name": "BookingForm - Sending",
+      "screenshotPath": "bookingform-sending--desktop.png"
+    },
+    {
+      "name": "BookingHelp - After Sending",
+      "screenshotPath": "bookinghelp-after-sending--desktop.png"
+    },
+    {
+      "name": "BookingHelp - Before Sending",
+      "screenshotPath": "bookinghelp-before-sending--desktop.png"
+    },
+    {
+      "name": "BookingHelp - Direct Sending",
+      "screenshotPath": "bookinghelp-direct-sending--desktop.png"
+    },
+    {
+      "name": "BookingPanel - Book Before Questionnaire",
+      "screenshotPath": "bookingpanel-book-before-questionnaire--desktop.png"
+    },
+    {
+      "name": "BookingPanel - Default",
+      "screenshotPath": "bookingpanel-default--desktop.png"
+    },
+    {
+      "name": "BookingPanel - Filled Form",
+      "screenshotPath": "bookingpanel-filled-form--desktop.png"
+    },
+    {
+      "name": "BookingPanel - Request Sent",
+      "screenshotPath": "bookingpanel-request-sent--desktop.png"
+    },
+    {
+      "name": "BookingPanel - Sending Failed",
+      "screenshotPath": "bookingpanel-sending-failed--desktop.png"
+    },
+    {
+      "name": "BookingSent - Default",
+      "screenshotPath": "bookingsent-default--desktop.png"
+    },
+    {
+      "name": "BookingSent - Long Email",
+      "screenshotPath": "bookingsent-long-email--desktop.png"
+    },
+    {
+      "name": "ContactFields - Empty",
+      "screenshotPath": "contactfields-empty--desktop.png"
+    },
+    {
+      "name": "ContactFields - Filled",
+      "screenshotPath": "contactfields-filled--desktop.png"
+    },
+    {
+      "name": "GoalQuestions - Empty",
+      "screenshotPath": "goalquestions-empty--desktop.png"
+    },
+    {
+      "name": "GoalQuestions - Filled",
+      "screenshotPath": "goalquestions-filled--desktop.png"
+    },
+    {
+      "name": "HeroSplit - Default",
+      "screenshotPath": "herosplit-default--desktop.png"
+    },
+    {
+      "name": "HeroStory - Default",
+      "screenshotPath": "herostory-default--desktop.png"
+    },
+    {
+      "name": "HowItWorksSection - Default",
+      "screenshotPath": "howitworkssection-default--desktop.png"
+    },
+    {
+      "name": "LandingPage - Default",
+      "screenshotPath": "landingpage-default--desktop.png"
+    },
+    {
+      "name": "MentorOption - Athlete mentor",
+      "screenshotPath": "mentoroption-athlete-mentor--desktop.png"
+    },
+    {
+      "name": "MentoringSection - Default",
+      "screenshotPath": "mentoringsection-default--desktop.png"
+    },
+    {
+      "name": "MobileMenu - Closed",
+      "screenshotPath": "mobilemenu-closed--mobile.png"
+    },
+    {
+      "name": "MobileMenu - Open",
+      "screenshotPath": "mobilemenu-open--mobile.png"
+    },
+    {
+      "name": "NavLinkList - Default",
+      "screenshotPath": "navlinklist-default--desktop.png"
+    },
+    {
+      "name": "PathCard - College",
+      "screenshotPath": "pathcard-college--desktop.png"
+    },
+    {
+      "name": "PathCard - Mentoring",
+      "screenshotPath": "pathcard-mentoring--desktop.png"
+    },
+    {
+      "name": "PathChooser - Default",
+      "screenshotPath": "pathchooser-default--desktop.png"
+    },
+    {
+      "name": "PathChooser - Single path",
+      "screenshotPath": "pathchooser-single-path--desktop.png"
+    },
+    {
+      "name": "QuestionnaireSection - Collapsed",
+      "screenshotPath": "questionnairesection-collapsed--desktop.png"
+    },
+    {
+      "name": "QuestionnaireSection - Empty",
+      "screenshotPath": "questionnairesection-empty--desktop.png"
+    },
+    {
+      "name": "QuestionnaireSection - Filled",
+      "screenshotPath": "questionnairesection-filled--desktop.png"
+    },
+    {
+      "name": "QuestionnaireSection - Nudge",
+      "screenshotPath": "questionnairesection-nudge--desktop.png"
+    },
+    {
+      "name": "ResourceHeading - Default",
+      "screenshotPath": "resourceheading-default--desktop.png"
+    },
+    {
+      "name": "ResourceHeading - With Avatar",
+      "screenshotPath": "resourceheading-with-avatar--desktop.png"
+    },
+    {
+      "name": "ResourceTabButton - Selected",
+      "screenshotPath": "resourcetabbutton-selected--desktop.png"
+    },
+    {
+      "name": "ResourceTabButton - Unselected",
+      "screenshotPath": "resourcetabbutton-unselected--desktop.png"
+    },
+    {
+      "name": "ResourceTabList - Clicked Articles",
+      "screenshotPath": "resourcetablist-clicked-articles--desktop.png"
+    },
+    {
+      "name": "ResourceTabList - Default",
+      "screenshotPath": "resourcetablist-default--desktop.png"
+    },
+    {
+      "name": "ResourceTabList - Videos Selected",
+      "screenshotPath": "resourcetablist-videos-selected--desktop.png"
+    },
+    {
+      "name": "SchoolQuestions - Empty",
+      "screenshotPath": "schoolquestions-empty--desktop.png"
+    },
+    {
+      "name": "SchoolQuestions - Filled",
+      "screenshotPath": "schoolquestions-filled--desktop.png"
+    },
+    {
+      "name": "SiteHeader - Default",
+      "screenshotPath": "siteheader-default--desktop.png"
+    },
+    {
+      "name": "SportLevelQuestions - Empty",
+      "screenshotPath": "sportlevelquestions-empty--desktop.png"
+    },
+    {
+      "name": "SportLevelQuestions - Filled",
+      "screenshotPath": "sportlevelquestions-filled--desktop.png"
+    },
+    {
+      "name": "SportTile - Highlighted",
+      "screenshotPath": "sporttile-highlighted--desktop.png"
+    },
+    {
+      "name": "SportTile - Standard",
+      "screenshotPath": "sporttile-standard--desktop.png"
+    },
+    {
+      "name": "SportsSection - Default",
+      "screenshotPath": "sportssection-default--desktop.png"
+    },
+    {
+      "name": "StepCard - First step",
+      "screenshotPath": "stepcard-first-step--desktop.png"
+    }
+  ],
+  "testResults": {
+    "total": 128,
+    "passed": 128,
+    "failed": 0,
+    "runners": [
+      {
+        "name": "tests",
+        "total": 128,
+        "passed": 128
+      }
+    ]
+  }
+}

@@ -44,6 +44,14 @@
       ],
       "name": "load_step_metadata"
     },
+    ".claude/hooks/_step_metadata.py::mode_display_prefix": {
+      "filePath": ".claude/hooks/_step_metadata.py",
+      "importedBy": [
+        ".claude/hooks/_step_metadata.py::step_header_lines"
+      ],
+      "imports": [],
+      "name": "mode_display_prefix"
+    },
     ".claude/hooks/_step_metadata.py::resolve_mode_table": {
       "filePath": ".claude/hooks/_step_metadata.py",
       "importedBy": [],
@@ -51,6 +59,14 @@
         ".claude/hooks/_step_metadata.py::_empty_mode_table"
       ],
       "name": "resolve_mode_table"
+    },
+    ".claude/hooks/_step_metadata.py::step_header_lines": {
+      "filePath": ".claude/hooks/_step_metadata.py",
+      "importedBy": [],
+      "imports": [
+        ".claude/hooks/_step_metadata.py::mode_display_prefix"
+      ],
+      "name": "step_header_lines"
     },
     ".claude/hooks/editor-pretool-hook.py::_acceptance_change_approved": {
       "filePath": ".claude/hooks/editor-pretool-hook.py",
@@ -339,16 +355,6 @@
       ],
       "name": "_configured_test_scripts"
     },
-    ".claude/hooks/editor-pretool-hook.py::_declares_test_module": {
-      "filePath": ".claude/hooks/editor-pretool-hook.py",
-      "importedBy": [
-        ".claude/hooks/editor-pretool-hook.py::included_as_test_module"
-      ],
-      "imports": [
-        ".claude/hooks/editor-pretool-hook.py::_is_parent_module_file"
-      ],
-      "name": "_declares_test_module"
-    },
     ".claude/hooks/editor-pretool-hook.py::_deletes_build_output": {
       "filePath": ".claude/hooks/editor-pretool-hook.py",
       "importedBy": [
@@ -465,6 +471,14 @@
       ],
       "name": "_gating_subcommand"
     },
+    ".claude/hooks/editor-pretool-hook.py::_git_common_dir": {
+      "filePath": ".claude/hooks/editor-pretool-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-pretool-hook.py::_shares_project_repository"
+      ],
+      "imports": [],
+      "name": "_git_common_dir"
+    },
     ".claude/hooks/editor-pretool-hook.py::_git_ignored_paths": {
       "filePath": ".claude/hooks/editor-pretool-hook.py",
       "importedBy": [
@@ -508,7 +522,7 @@
       "filePath": ".claude/hooks/editor-pretool-hook.py",
       "importedBy": [
         ".claude/hooks/editor-pretool-hook.py::git_invocation_directories",
-        ".claude/hooks/editor-pretool-hook.py::invokes_git_subcommand"
+        ".claude/hooks/editor-pretool-hook.py::git_subcommand_verdict"
       ],
       "imports": [],
       "name": "_git_subcommand"
@@ -589,6 +603,7 @@
         ".claude/hooks/editor-pretool-hook.py::write_targets"
       ],
       "imports": [
+        ".claude/hooks/editor-pretool-hook.py::_segment_token_lists",
         ".claude/hooks/editor-pretool-hook.py::_split_commands",
         ".claude/hooks/editor-pretool-hook.py::_tokens_have_inplace_editor",
         ".claude/hooks/editor-pretool-hook.py::_untokenizable_has_inplace_editor",
@@ -665,9 +680,9 @@
         ".claude/hooks/editor-pretool-hook.py::_test_runner_index",
         ".claude/hooks/editor-pretool-hook.py::_tokens_have_inplace_editor",
         ".claude/hooks/editor-pretool-hook.py::_uses_pcre_grep",
+        ".claude/hooks/editor-pretool-hook.py::git_subcommand_verdict",
         ".claude/hooks/editor-pretool-hook.py::inplace_edit_targets",
         ".claude/hooks/editor-pretool-hook.py::invokes_codeyam_editor",
-        ".claude/hooks/editor-pretool-hook.py::invokes_git_subcommand",
         ".claude/hooks/editor-pretool-hook.py::recursive_rm_operands",
         ".claude/hooks/editor-pretool-hook.py::tee_write_targets"
       ],
@@ -682,14 +697,6 @@
       "imports": [],
       "name": "_in_spans"
     },
-    ".claude/hooks/editor-pretool-hook.py::_includer_candidates": {
-      "filePath": ".claude/hooks/editor-pretool-hook.py",
-      "importedBy": [
-        ".claude/hooks/editor-pretool-hook.py::included_as_test_module"
-      ],
-      "imports": [],
-      "name": "_includer_candidates"
-    },
     ".claude/hooks/editor-pretool-hook.py::_inferred_target_refusal": {
       "filePath": ".claude/hooks/editor-pretool-hook.py",
       "importedBy": [
@@ -698,7 +705,6 @@
       "imports": [
         ".claude/hooks/editor-pretool-hook.py::_prefix_trap_lead",
         ".claude/hooks/editor-pretool-hook.py::block",
-        ".claude/hooks/editor-pretool-hook.py::edit_vocab",
         ".claude/hooks/editor-pretool-hook.py::prefix_assigned_interpreter_operand"
       ],
       "name": "_inferred_target_refusal"
@@ -796,16 +802,6 @@
       ],
       "name": "_is_non_executing_runner_call"
     },
-    ".claude/hooks/editor-pretool-hook.py::_is_parent_module_file": {
-      "filePath": ".claude/hooks/editor-pretool-hook.py",
-      "importedBy": [
-        ".claude/hooks/editor-pretool-hook.py::_declares_test_module"
-      ],
-      "imports": [
-        ".claude/hooks/editor-pretool-hook.py::main"
-      ],
-      "name": "_is_parent_module_file"
-    },
     ".claude/hooks/editor-pretool-hook.py::_is_pcre_flag": {
       "filePath": ".claude/hooks/editor-pretool-hook.py",
       "importedBy": [
@@ -826,8 +822,7 @@
     ".claude/hooks/editor-pretool-hook.py::_is_refresh_tests": {
       "filePath": ".claude/hooks/editor-pretool-hook.py",
       "importedBy": [
-        ".claude/hooks/editor-pretool-hook.py::is_narrowed_refresh_only",
-        ".claude/hooks/editor-pretool-hook.py::refresh_file_args"
+        ".claude/hooks/editor-pretool-hook.py::is_narrowed_refresh_only"
       ],
       "imports": [
         ".claude/hooks/editor-pretool-hook.py::_codeyam_verb",
@@ -906,6 +901,27 @@
         ".claude/hooks/editor-pretool-hook.py::_split_commands"
       ],
       "name": "_lex_shell_words"
+    },
+    ".claude/hooks/editor-pretool-hook.py::_lift_command_substitutions": {
+      "filePath": ".claude/hooks/editor-pretool-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-pretool-hook.py::_lifted_token_lists"
+      ],
+      "imports": [
+        ".claude/hooks/editor-pretool-hook.py::_substitution_end"
+      ],
+      "name": "_lift_command_substitutions"
+    },
+    ".claude/hooks/editor-pretool-hook.py::_lifted_token_lists": {
+      "filePath": ".claude/hooks/editor-pretool-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-pretool-hook.py::_segment_token_lists"
+      ],
+      "imports": [
+        ".claude/hooks/editor-pretool-hook.py::_lift_command_substitutions",
+        ".claude/hooks/editor-pretool-hook.py::_split_commands"
+      ],
+      "name": "_lifted_token_lists"
     },
     ".claude/hooks/editor-pretool-hook.py::_literal_value": {
       "filePath": ".claude/hooks/editor-pretool-hook.py",
@@ -1261,8 +1277,8 @@
         ".claude/hooks/editor-pretool-hook.py::_test_runner_index",
         ".claude/hooks/editor-pretool-hook.py::_unnamed_interpreter_operand",
         ".claude/hooks/editor-pretool-hook.py::git_invocation_directories",
+        ".claude/hooks/editor-pretool-hook.py::git_subcommand_verdict",
         ".claude/hooks/editor-pretool-hook.py::invokes_codeyam_editor",
-        ".claude/hooks/editor-pretool-hook.py::invokes_git_subcommand",
         ".claude/hooks/editor-pretool-hook.py::prefix_assigned_interpreter_operand",
         ".claude/hooks/editor-pretool-hook.py::recursive_rm_operands",
         ".claude/hooks/editor-pretool-hook.py::write_construct_data_spans"
@@ -1427,7 +1443,6 @@
         ".claude/hooks/editor-pretool-hook.py::_read_run_script",
         ".claude/hooks/editor-pretool-hook.py::_template_skeleton",
         ".claude/hooks/editor-pretool-hook.py::classify_write_target",
-        ".claude/hooks/editor-pretool-hook.py::file_narrowed_run_is_test_code",
         ".claude/hooks/editor-pretool-hook.py::line_budget_violation",
         ".claude/hooks/editor-pretool-hook.py::tracked_file_count",
         ".claude/hooks/editor-pretool-hook.py::write_after_scripted_refusal_target"
@@ -1458,6 +1473,17 @@
         ".claude/hooks/editor-pretool-hook.py::resolve_identifier"
       ],
       "name": "_resolved_expression"
+    },
+    ".claude/hooks/editor-pretool-hook.py::_resolved_git_directories": {
+      "filePath": ".claude/hooks/editor-pretool-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-pretool-hook.py::project_worktree_directory",
+        ".claude/hooks/editor-pretool-hook.py::runs_git_outside_project"
+      ],
+      "imports": [
+        ".claude/hooks/editor-pretool-hook.py::git_invocation_directories"
+      ],
+      "name": "_resolved_git_directories"
     },
     ".claude/hooks/editor-pretool-hook.py::_rewrite_sources": {
       "filePath": ".claude/hooks/editor-pretool-hook.py",
@@ -1611,11 +1637,32 @@
       "imports": [],
       "name": "_sed_operands"
     },
+    ".claude/hooks/editor-pretool-hook.py::_segment_token_lists": {
+      "filePath": ".claude/hooks/editor-pretool-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-pretool-hook.py::_has_inplace_editor",
+        ".claude/hooks/editor-pretool-hook.py::inplace_edit_targets"
+      ],
+      "imports": [
+        ".claude/hooks/editor-pretool-hook.py::_lifted_token_lists"
+      ],
+      "name": "_segment_token_lists"
+    },
+    ".claude/hooks/editor-pretool-hook.py::_shares_project_repository": {
+      "filePath": ".claude/hooks/editor-pretool-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-pretool-hook.py::project_worktree_directory"
+      ],
+      "imports": [
+        ".claude/hooks/editor-pretool-hook.py::_git_common_dir"
+      ],
+      "name": "_shares_project_repository"
+    },
     ".claude/hooks/editor-pretool-hook.py::_shell_c_payload": {
       "filePath": ".claude/hooks/editor-pretool-hook.py",
       "importedBy": [
         ".claude/hooks/editor-pretool-hook.py::git_invocation_directories",
-        ".claude/hooks/editor-pretool-hook.py::invokes_git_subcommand",
+        ".claude/hooks/editor-pretool-hook.py::git_subcommand_verdict",
         ".claude/hooks/editor-pretool-hook.py::is_narrowed_refresh_only",
         ".claude/hooks/editor-pretool-hook.py::is_test_run_command",
         ".claude/hooks/editor-pretool-hook.py::tracked_recursive_rm"
@@ -1686,6 +1733,7 @@
         ".claude/hooks/editor-pretool-hook.py::_heredoc_consumer",
         ".claude/hooks/editor-pretool-hook.py::_interpreter_invocations",
         ".claude/hooks/editor-pretool-hook.py::_lex_shell_words",
+        ".claude/hooks/editor-pretool-hook.py::_lifted_token_lists",
         ".claude/hooks/editor-pretool-hook.py::_offending_stage",
         ".claude/hooks/editor-pretool-hook.py::_pgrep_calls",
         ".claude/hooks/editor-pretool-hook.py::_shell_variable_values",
@@ -1694,12 +1742,11 @@
         ".claude/hooks/editor-pretool-hook.py::_top_level_segment_spans",
         ".claude/hooks/editor-pretool-hook.py::_uses_pcre_grep",
         ".claude/hooks/editor-pretool-hook.py::build_output_deletion_nudge",
+        ".claude/hooks/editor-pretool-hook.py::git_subcommand_verdict",
         ".claude/hooks/editor-pretool-hook.py::inplace_edit_targets",
         ".claude/hooks/editor-pretool-hook.py::invokes_codeyam_editor",
-        ".claude/hooks/editor-pretool-hook.py::invokes_git_subcommand",
         ".claude/hooks/editor-pretool-hook.py::is_narrowed_refresh_only",
         ".claude/hooks/editor-pretool-hook.py::is_test_run_command",
-        ".claude/hooks/editor-pretool-hook.py::refresh_file_args",
         ".claude/hooks/editor-pretool-hook.py::scripted_rewrite_details",
         ".claude/hooks/editor-pretool-hook.py::tee_write_targets",
         ".claude/hooks/editor-pretool-hook.py::tracked_recursive_rm",
@@ -1748,6 +1795,14 @@
       ],
       "imports": [],
       "name": "_strip_shell_comments"
+    },
+    ".claude/hooks/editor-pretool-hook.py::_substitution_end": {
+      "filePath": ".claude/hooks/editor-pretool-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-pretool-hook.py::_lift_command_substitutions"
+      ],
+      "imports": [],
+      "name": "_substitution_end"
     },
     ".claude/hooks/editor-pretool-hook.py::_substitutions": {
       "filePath": ".claude/hooks/editor-pretool-hook.py",
@@ -2077,7 +2132,6 @@
         ".claude/hooks/editor-pretool-hook.py::notice",
         ".claude/hooks/editor-pretool-hook.py::rewrite_bash_command",
         ".claude/hooks/editor-pretool-hook.py::shell_write_step_target",
-        ".claude/hooks/editor-pretool-hook.py::test_edit_refusal_suffix",
         ".claude/hooks/editor-pretool-hook.py::windowed_handoff_read_tool"
       ],
       "imports": [
@@ -2266,8 +2320,7 @@
       "imports": [
         ".claude/hooks/editor-pretool-hook.py::_slug_label",
         ".claude/hooks/editor-pretool-hook.py::allow",
-        ".claude/hooks/editor-pretool-hook.py::block",
-        ".claude/hooks/editor-pretool-hook.py::test_edit_refusal_suffix"
+        ".claude/hooks/editor-pretool-hook.py::block"
       ],
       "name": "code_change_refusal"
     },
@@ -2381,19 +2434,6 @@
       ],
       "name": "discover_lean_contract"
     },
-    ".claude/hooks/editor-pretool-hook.py::edit_vocab": {
-      "filePath": ".claude/hooks/editor-pretool-hook.py",
-      "importedBy": [
-        ".claude/hooks/editor-pretool-hook.py::_inferred_target_refusal",
-        ".claude/hooks/editor-pretool-hook.py::editor_config_parse_refusal",
-        ".claude/hooks/editor-pretool-hook.py::scripted_rewrite_refusal",
-        ".claude/hooks/editor-pretool-hook.py::textual_json_rewrite_refusal",
-        ".claude/hooks/editor-pretool-hook.py::untracked_source_append_refusal",
-        ".claude/hooks/editor-pretool-hook.py::write_after_scripted_refusal_notice"
-      ],
-      "imports": [],
-      "name": "edit_vocab"
-    },
     ".claude/hooks/editor-pretool-hook.py::edited_text": {
       "filePath": ".claude/hooks/editor-pretool-hook.py",
       "importedBy": [
@@ -2422,8 +2462,7 @@
         ".claude/hooks/editor-pretool-hook.py::main"
       ],
       "imports": [
-        ".claude/hooks/editor-pretool-hook.py::describe_json_error",
-        ".claude/hooks/editor-pretool-hook.py::edit_vocab"
+        ".claude/hooks/editor-pretool-hook.py::describe_json_error"
       ],
       "name": "editor_config_parse_refusal"
     },
@@ -2435,16 +2474,6 @@
       ],
       "imports": [],
       "name": "editor_config_rel"
-    },
-    ".claude/hooks/editor-pretool-hook.py::edits_only_inline_tests": {
-      "filePath": ".claude/hooks/editor-pretool-hook.py",
-      "importedBy": [
-        ".claude/hooks/editor-pretool-hook.py::is_test_edit"
-      ],
-      "imports": [
-        ".claude/hooks/editor-pretool-hook.py::inline_test_module_span"
-      ],
-      "name": "edits_only_inline_tests"
     },
     ".claude/hooks/editor-pretool-hook.py::elide_heredoc_bodies": {
       "filePath": ".claude/hooks/editor-pretool-hook.py",
@@ -2512,18 +2541,6 @@
       ],
       "imports": [],
       "name": "explain_requested"
-    },
-    ".claude/hooks/editor-pretool-hook.py::file_narrowed_run_is_test_code": {
-      "filePath": ".claude/hooks/editor-pretool-hook.py",
-      "importedBy": [
-        ".claude/hooks/editor-pretool-hook.py::main"
-      ],
-      "imports": [
-        ".claude/hooks/editor-pretool-hook.py::_repo_relative",
-        ".claude/hooks/editor-pretool-hook.py::is_test_file",
-        ".claude/hooks/editor-pretool-hook.py::refresh_file_args"
-      ],
-      "name": "file_narrowed_run_is_test_code"
     },
     ".claude/hooks/editor-pretool-hook.py::finish_run": {
       "filePath": ".claude/hooks/editor-pretool-hook.py",
@@ -2600,7 +2617,7 @@
     ".claude/hooks/editor-pretool-hook.py::git_invocation_directories": {
       "filePath": ".claude/hooks/editor-pretool-hook.py",
       "importedBy": [
-        ".claude/hooks/editor-pretool-hook.py::runs_git_outside_project"
+        ".claude/hooks/editor-pretool-hook.py::_resolved_git_directories"
       ],
       "imports": [
         ".claude/hooks/editor-pretool-hook.py::_cd_directory",
@@ -2613,6 +2630,34 @@
         ".claude/hooks/editor-pretool-hook.py::invokes_git_subcommand"
       ],
       "name": "git_invocation_directories"
+    },
+    ".claude/hooks/editor-pretool-hook.py::git_subcommand_verdict": {
+      "filePath": ".claude/hooks/editor-pretool-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-pretool-hook.py::git_verb_evidence",
+        ".claude/hooks/editor-pretool-hook.py::invokes_git_subcommand",
+        ".claude/hooks/editor-pretool-hook.py::raw_pull_refusal"
+      ],
+      "imports": [
+        ".claude/hooks/editor-pretool-hook.py::_git_subcommand",
+        ".claude/hooks/editor-pretool-hook.py::_in_command_position",
+        ".claude/hooks/editor-pretool-hook.py::_program_name",
+        ".claude/hooks/editor-pretool-hook.py::_shell_c_payload",
+        ".claude/hooks/editor-pretool-hook.py::_split_commands",
+        ".claude/hooks/editor-pretool-hook.py::invokes_git_subcommand"
+      ],
+      "name": "git_subcommand_verdict"
+    },
+    ".claude/hooks/editor-pretool-hook.py::git_verb_evidence": {
+      "filePath": ".claude/hooks/editor-pretool-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-pretool-hook.py::main",
+        ".claude/hooks/editor-pretool-hook.py::prototype_git_refusal"
+      ],
+      "imports": [
+        ".claude/hooks/editor-pretool-hook.py::git_subcommand_verdict"
+      ],
+      "name": "git_verb_evidence"
     },
     ".claude/hooks/editor-pretool-hook.py::glossary_skip_hand_edit": {
       "filePath": ".claude/hooks/editor-pretool-hook.py",
@@ -2670,26 +2715,6 @@
       "imports": [],
       "name": "harness_applies_updated_input"
     },
-    ".claude/hooks/editor-pretool-hook.py::included_as_test_module": {
-      "filePath": ".claude/hooks/editor-pretool-hook.py",
-      "importedBy": [
-        ".claude/hooks/editor-pretool-hook.py::is_test_file"
-      ],
-      "imports": [
-        ".claude/hooks/editor-pretool-hook.py::_declares_test_module",
-        ".claude/hooks/editor-pretool-hook.py::_includer_candidates",
-        ".claude/hooks/editor-pretool-hook.py::main"
-      ],
-      "name": "included_as_test_module"
-    },
-    ".claude/hooks/editor-pretool-hook.py::inline_test_module_span": {
-      "filePath": ".claude/hooks/editor-pretool-hook.py",
-      "importedBy": [
-        ".claude/hooks/editor-pretool-hook.py::edits_only_inline_tests"
-      ],
-      "imports": [],
-      "name": "inline_test_module_span"
-    },
     ".claude/hooks/editor-pretool-hook.py::inplace_edit_targets": {
       "filePath": ".claude/hooks/editor-pretool-hook.py",
       "importedBy": [
@@ -2701,6 +2726,7 @@
         ".claude/hooks/editor-pretool-hook.py::_in_command_position",
         ".claude/hooks/editor-pretool-hook.py::_perl_operands",
         ".claude/hooks/editor-pretool-hook.py::_sed_operands",
+        ".claude/hooks/editor-pretool-hook.py::_segment_token_lists",
         ".claude/hooks/editor-pretool-hook.py::_split_commands",
         ".claude/hooks/editor-pretool-hook.py::_untokenizable_has_inplace_editor"
       ],
@@ -2755,18 +2781,14 @@
       "filePath": ".claude/hooks/editor-pretool-hook.py",
       "importedBy": [
         ".claude/hooks/editor-pretool-hook.py::git_invocation_directories",
+        ".claude/hooks/editor-pretool-hook.py::git_subcommand_verdict",
         ".claude/hooks/editor-pretool-hook.py::invokes_codeyam_editor",
         ".claude/hooks/editor-pretool-hook.py::main",
-        ".claude/hooks/editor-pretool-hook.py::prototype_git_refusal",
-        ".claude/hooks/editor-pretool-hook.py::raw_pull_refusal"
+        ".claude/hooks/editor-pretool-hook.py::prototype_git_refusal"
       ],
       "imports": [
-        ".claude/hooks/editor-pretool-hook.py::_git_subcommand",
-        ".claude/hooks/editor-pretool-hook.py::_in_command_position",
-        ".claude/hooks/editor-pretool-hook.py::_program_name",
-        ".claude/hooks/editor-pretool-hook.py::_shell_c_payload",
-        ".claude/hooks/editor-pretool-hook.py::_split_commands",
-        ".claude/hooks/editor-pretool-hook.py::_uses_pcre_grep"
+        ".claude/hooks/editor-pretool-hook.py::_uses_pcre_grep",
+        ".claude/hooks/editor-pretool-hook.py::git_subcommand_verdict"
       ],
       "name": "invokes_git_subcommand"
     },
@@ -2827,39 +2849,6 @@
       ],
       "imports": [],
       "name": "is_split_destination"
-    },
-    ".claude/hooks/editor-pretool-hook.py::is_test_edit": {
-      "filePath": ".claude/hooks/editor-pretool-hook.py",
-      "importedBy": [
-        ".claude/hooks/editor-pretool-hook.py::is_test_file",
-        ".claude/hooks/editor-pretool-hook.py::test_edit_allowed"
-      ],
-      "imports": [
-        ".claude/hooks/editor-pretool-hook.py::edits_only_inline_tests",
-        ".claude/hooks/editor-pretool-hook.py::is_test_file"
-      ],
-      "name": "is_test_edit"
-    },
-    ".claude/hooks/editor-pretool-hook.py::is_test_file": {
-      "filePath": ".claude/hooks/editor-pretool-hook.py",
-      "importedBy": [
-        ".claude/hooks/editor-pretool-hook.py::file_narrowed_run_is_test_code",
-        ".claude/hooks/editor-pretool-hook.py::is_test_edit"
-      ],
-      "imports": [
-        ".claude/hooks/editor-pretool-hook.py::included_as_test_module",
-        ".claude/hooks/editor-pretool-hook.py::is_test_edit",
-        ".claude/hooks/editor-pretool-hook.py::is_test_path"
-      ],
-      "name": "is_test_file"
-    },
-    ".claude/hooks/editor-pretool-hook.py::is_test_path": {
-      "filePath": ".claude/hooks/editor-pretool-hook.py",
-      "importedBy": [
-        ".claude/hooks/editor-pretool-hook.py::is_test_file"
-      ],
-      "imports": [],
-      "name": "is_test_path"
     },
     ".claude/hooks/editor-pretool-hook.py::is_test_run_command": {
       "filePath": ".claude/hooks/editor-pretool-hook.py",
@@ -2944,13 +2933,21 @@
       "imports": [],
       "name": "line_range_split_refusal"
     },
+    ".claude/hooks/editor-pretool-hook.py::linked_worktree_evidence": {
+      "filePath": ".claude/hooks/editor-pretool-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-pretool-hook.py::main"
+      ],
+      "imports": [
+        ".claude/hooks/editor-pretool-hook.py::project_worktree_directory"
+      ],
+      "name": "linked_worktree_evidence"
+    },
     ".claude/hooks/editor-pretool-hook.py::main": {
       "filePath": ".claude/hooks/editor-pretool-hook.py",
       "importedBy": [
-        ".claude/hooks/editor-pretool-hook.py::_is_parent_module_file",
         ".claude/hooks/editor-pretool-hook.py::_question_copy_keyed_findings",
         ".claude/hooks/editor-pretool-hook.py::allow",
-        ".claude/hooks/editor-pretool-hook.py::included_as_test_module",
         ".claude/hooks/editor-pretool-hook.py::windowed_handoff_read_tool"
       ],
       "imports": [
@@ -2981,12 +2978,12 @@
         ".claude/hooks/editor-pretool-hook.py::editor_config_edit_parse_error",
         ".claude/hooks/editor-pretool-hook.py::editor_config_parse_refusal",
         ".claude/hooks/editor-pretool-hook.py::explain_requested",
-        ".claude/hooks/editor-pretool-hook.py::file_narrowed_run_is_test_code",
         ".claude/hooks/editor-pretool-hook.py::forged_approval",
         ".claude/hooks/editor-pretool-hook.py::gate_question_copy",
         ".claude/hooks/editor-pretool-hook.py::gate_shell_write_step",
         ".claude/hooks/editor-pretool-hook.py::gate_waived_check_in_question",
         ".claude/hooks/editor-pretool-hook.py::git_add_paths_are_plans_only",
+        ".claude/hooks/editor-pretool-hook.py::git_verb_evidence",
         ".claude/hooks/editor-pretool-hook.py::glossary_skip_hand_edit",
         ".claude/hooks/editor-pretool-hook.py::glossary_skip_hand_edit_refusal",
         ".claude/hooks/editor-pretool-hook.py::handoff_refusal_collateral",
@@ -3001,6 +2998,7 @@
         ".claude/hooks/editor-pretool-hook.py::line_budget_violation",
         ".claude/hooks/editor-pretool-hook.py::line_range_split",
         ".claude/hooks/editor-pretool-hook.py::line_range_split_refusal",
+        ".claude/hooks/editor-pretool-hook.py::linked_worktree_evidence",
         ".claude/hooks/editor-pretool-hook.py::merge_in_progress",
         ".claude/hooks/editor-pretool-hook.py::notice",
         ".claude/hooks/editor-pretool-hook.py::piped_gating_command",
@@ -3037,7 +3035,6 @@
         ".claude/hooks/editor-pretool-hook.py::split_by_script_target",
         ".claude/hooks/editor-pretool-hook.py::staged_paths_are_plans_only",
         ".claude/hooks/editor-pretool-hook.py::summarize_paths",
-        ".claude/hooks/editor-pretool-hook.py::test_edit_allowed",
         ".claude/hooks/editor-pretool-hook.py::tracked_recursive_rm",
         ".claude/hooks/editor-pretool-hook.py::unpushed_range_is_plan_only",
         ".claude/hooks/editor-pretool-hook.py::untracked_source_append_refusal",
@@ -3251,6 +3248,18 @@
       "imports": [],
       "name": "probed_state_path"
     },
+    ".claude/hooks/editor-pretool-hook.py::project_worktree_directory": {
+      "filePath": ".claude/hooks/editor-pretool-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-pretool-hook.py::linked_worktree_evidence",
+        ".claude/hooks/editor-pretool-hook.py::runs_git_outside_project"
+      ],
+      "imports": [
+        ".claude/hooks/editor-pretool-hook.py::_resolved_git_directories",
+        ".claude/hooks/editor-pretool-hook.py::_shares_project_repository"
+      ],
+      "name": "project_worktree_directory"
+    },
     ".claude/hooks/editor-pretool-hook.py::projected_line_count": {
       "filePath": ".claude/hooks/editor-pretool-hook.py",
       "importedBy": [
@@ -3274,6 +3283,7 @@
       ],
       "imports": [
         ".claude/hooks/editor-pretool-hook.py::_workflow_slug",
+        ".claude/hooks/editor-pretool-hook.py::git_verb_evidence",
         ".claude/hooks/editor-pretool-hook.py::invokes_git_subcommand",
         ".claude/hooks/editor-pretool-hook.py::prototype_activity_in_progress",
         ".claude/hooks/editor-pretool-hook.py::runs_git_outside_project",
@@ -3359,7 +3369,7 @@
       ],
       "imports": [
         ".claude/hooks/editor-pretool-hook.py::dirty_codeyam_paths",
-        ".claude/hooks/editor-pretool-hook.py::invokes_git_subcommand",
+        ".claude/hooks/editor-pretool-hook.py::git_subcommand_verdict",
         ".claude/hooks/editor-pretool-hook.py::runs_git_outside_project"
       ],
       "name": "raw_pull_refusal"
@@ -3463,17 +3473,6 @@
       ],
       "imports": [],
       "name": "recursive_rm_refusal"
-    },
-    ".claude/hooks/editor-pretool-hook.py::refresh_file_args": {
-      "filePath": ".claude/hooks/editor-pretool-hook.py",
-      "importedBy": [
-        ".claude/hooks/editor-pretool-hook.py::file_narrowed_run_is_test_code"
-      ],
-      "imports": [
-        ".claude/hooks/editor-pretool-hook.py::_is_refresh_tests",
-        ".claude/hooks/editor-pretool-hook.py::_split_commands"
-      ],
-      "name": "refresh_file_args"
     },
     ".claude/hooks/editor-pretool-hook.py::refusal_text": {
       "filePath": ".claude/hooks/editor-pretool-hook.py",
@@ -3641,7 +3640,8 @@
         ".claude/hooks/editor-pretool-hook.py::raw_pull_refusal"
       ],
       "imports": [
-        ".claude/hooks/editor-pretool-hook.py::git_invocation_directories"
+        ".claude/hooks/editor-pretool-hook.py::_resolved_git_directories",
+        ".claude/hooks/editor-pretool-hook.py::project_worktree_directory"
       ],
       "name": "runs_git_outside_project"
     },
@@ -3712,7 +3712,6 @@
         ".claude/hooks/editor-pretool-hook.py::_inferred_target_refusal",
         ".claude/hooks/editor-pretool-hook.py::_script_run_refusal",
         ".claude/hooks/editor-pretool-hook.py::block",
-        ".claude/hooks/editor-pretool-hook.py::edit_vocab",
         ".claude/hooks/editor-pretool-hook.py::textual_json_rewrite_refusal",
         ".claude/hooks/editor-pretool-hook.py::textual_json_rewrite_targets"
       ],
@@ -3862,8 +3861,7 @@
         ".claude/hooks/editor-pretool-hook.py::allow",
         ".claude/hooks/editor-pretool-hook.py::classify_write_target",
         ".claude/hooks/editor-pretool-hook.py::eligible_pathspecs",
-        ".claude/hooks/editor-pretool-hook.py::session_start_directory",
-        ".claude/hooks/editor-pretool-hook.py::test_edit_allowed"
+        ".claude/hooks/editor-pretool-hook.py::session_start_directory"
       ],
       "name": "shell_write_step_target"
     },
@@ -3958,35 +3956,12 @@
       ],
       "name": "terminal_only_paths"
     },
-    ".claude/hooks/editor-pretool-hook.py::test_edit_allowed": {
-      "filePath": ".claude/hooks/editor-pretool-hook.py",
-      "importedBy": [
-        ".claude/hooks/editor-pretool-hook.py::main",
-        ".claude/hooks/editor-pretool-hook.py::shell_write_step_target"
-      ],
-      "imports": [
-        ".claude/hooks/editor-pretool-hook.py::is_test_edit"
-      ],
-      "name": "test_edit_allowed"
-    },
-    ".claude/hooks/editor-pretool-hook.py::test_edit_refusal_suffix": {
-      "filePath": ".claude/hooks/editor-pretool-hook.py",
-      "importedBy": [
-        ".claude/hooks/editor-pretool-hook.py::code_change_refusal"
-      ],
-      "imports": [
-        ".claude/hooks/editor-pretool-hook.py::allow"
-      ],
-      "name": "test_edit_refusal_suffix"
-    },
     ".claude/hooks/editor-pretool-hook.py::textual_json_rewrite_refusal": {
       "filePath": ".claude/hooks/editor-pretool-hook.py",
       "importedBy": [
         ".claude/hooks/editor-pretool-hook.py::scripted_rewrite_refusal"
       ],
-      "imports": [
-        ".claude/hooks/editor-pretool-hook.py::edit_vocab"
-      ],
+      "imports": [],
       "name": "textual_json_rewrite_refusal"
     },
     ".claude/hooks/editor-pretool-hook.py::textual_json_rewrite_targets": {
@@ -4129,7 +4104,6 @@
         ".claude/hooks/editor-pretool-hook.py::main"
       ],
       "imports": [
-        ".claude/hooks/editor-pretool-hook.py::edit_vocab",
         ".claude/hooks/editor-pretool-hook.py::untracked_source_append_target"
       ],
       "name": "untracked_source_append_refusal"
@@ -4243,7 +4217,6 @@
       ],
       "imports": [
         ".claude/hooks/editor-pretool-hook.py::block",
-        ".claude/hooks/editor-pretool-hook.py::edit_vocab",
         ".claude/hooks/editor-pretool-hook.py::notice"
       ],
       "name": "write_after_scripted_refusal_notice"
@@ -4592,6 +4565,14 @@
       ],
       "imports": [],
       "name": "_is_wakeup_template_only"
+    },
+    ".claude/hooks/editor-step-hook.py::_load_live_step_state": {
+      "filePath": ".claude/hooks/editor-step-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-step-hook.py::main"
+      ],
+      "imports": [],
+      "name": "_load_live_step_state"
     },
     ".claude/hooks/editor-step-hook.py::_load_parse_record": {
       "filePath": ".claude/hooks/editor-step-hook.py",
@@ -4985,10 +4966,20 @@
       "imports": [],
       "name": "_scripted_rewrite_refusal_count"
     },
-    ".claude/hooks/editor-step-hook.py::_session_start_tool_preload": {
+    ".claude/hooks/editor-step-hook.py::_session_start_text": {
       "filePath": ".claude/hooks/editor-step-hook.py",
       "importedBy": [
         ".claude/hooks/editor-step-hook.py::main"
+      ],
+      "imports": [
+        ".claude/hooks/editor-step-hook.py::_session_start_tool_preload"
+      ],
+      "name": "_session_start_text"
+    },
+    ".claude/hooks/editor-step-hook.py::_session_start_tool_preload": {
+      "filePath": ".claude/hooks/editor-step-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-step-hook.py::_session_start_text"
       ],
       "imports": [
         ".claude/hooks/editor-step-hook.py::_machine_task_tools_absent"
@@ -5381,6 +5372,7 @@
         ".claude/hooks/editor-step-hook.py::_editor_context_lines",
         ".claude/hooks/editor-step-hook.py::_foreign_prompt_lines",
         ".claude/hooks/editor-step-hook.py::_injected_answer_output",
+        ".claude/hooks/editor-step-hook.py::_load_live_step_state",
         ".claude/hooks/editor-step-hook.py::_mark_tool_loading_injected",
         ".claude/hooks/editor-step-hook.py::_observe_frame_view",
         ".claude/hooks/editor-step-hook.py::_observe_question_answer",
@@ -5393,7 +5385,7 @@
         ".claude/hooks/editor-step-hook.py::_reset_task_tool_marker",
         ".claude/hooks/editor-step-hook.py::_scripted_edit_reminder_text",
         ".claude/hooks/editor-step-hook.py::_scripted_rewrite_refusal_count",
-        ".claude/hooks/editor-step-hook.py::_session_start_tool_preload",
+        ".claude/hooks/editor-step-hook.py::_session_start_text",
         ".claude/hooks/editor-step-hook.py::_should_inject_tool_loading_protocol",
         ".claude/hooks/editor-step-hook.py::_sign_in_step_task",
         ".claude/hooks/editor-step-hook.py::_stale_wakeup_lines",
@@ -5458,6 +5450,10 @@
     }
   },
   "files": {
+    ".claude/hooks/_harness_vocab.py": {
+      "importedBy": [],
+      "imports": []
+    },
     ".claude/hooks/_step_metadata.py": {
       "importedBy": [],
       "imports": []

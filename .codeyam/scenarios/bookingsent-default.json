@@ -1,0 +1,15 @@
+{
+  "name": "BookingSent - Default",
+  "id": "c31eb367-e438-4006-9c09-94658c151086",
+  "url": "/isolated-components/BookingSent?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-24T17:03:53Z"
+  },
+  "componentName": "BookingSent",
+  "scenarioType": "component",
+  "description": "Confirmation that replaces the form, naming the address the reply will go to."
+}

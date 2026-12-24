@@ -44,6 +44,9 @@ jobs:
         env:
           GITHUB_PAGES: 'true'
           PAGES_BASE_PATH: /${{ github.event.repository.name }}
+          # Repository variable, not a secret: the key ships in the public page.
+          # While unset, booking opens the visitor's email app instead.
+          NEXT_PUBLIC_WEB3FORMS_KEY: ${{ vars.NEXT_PUBLIC_WEB3FORMS_KEY }}
         run: npm run build
 
       - name: Disable Jekyll processing

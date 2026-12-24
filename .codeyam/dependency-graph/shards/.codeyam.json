@@ -158,16 +158,16 @@
     ".codeyam/capture.js": {
       "importedBy": [],
       "imports": [
-        ".codeyam/scenario-launch.js",
-        ".codeyam/scenario-check-run.js",
-        ".codeyam/scenario-metrics.js",
-        ".codeyam/scenario-issues.js",
-        ".codeyam/scenario-mocks.js",
         ".codeyam/scenario-check-attribution.js",
-        ".codeyam/scenario-playwright.js",
-        ".codeyam/scenario-targeting.js",
+        ".codeyam/scenario-check-run.js",
         ".codeyam/scenario-handlers.js",
-        ".codeyam/scenario-interactivity.js"
+        ".codeyam/scenario-interactivity.js",
+        ".codeyam/scenario-issues.js",
+        ".codeyam/scenario-launch.js",
+        ".codeyam/scenario-metrics.js",
+        ".codeyam/scenario-mocks.js",
+        ".codeyam/scenario-playwright.js",
+        ".codeyam/scenario-targeting.js"
       ]
     },
     ".codeyam/scenario-check-attribution.js": {

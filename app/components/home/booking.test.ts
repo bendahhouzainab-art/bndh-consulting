@@ -8,6 +8,7 @@ import {
   MENTOR_LENGTH_OPTIONS,
   REQUIRED_QUESTIONNAIRE_FIELDS,
   bindBookingField,
+  bookingSubject,
   buildBookingBody,
   buildBookingMailto,
   emptyBookingRequest,
@@ -160,6 +161,20 @@ describe('booking choice options', () => {
     for (const group of [LEVEL_OPTIONS, MENTORING_OPTIONS, GOAL_OPTIONS, MENTOR_LENGTH_OPTIONS, BUDGET_OPTIONS]) {
       expect(new Set(group).size).toBe(group.length);
     }
+  });
+});
+
+describe('bookingSubject', () => {
+  // The visitor's name in the subject tells requests apart in the inbox.
+  it('names the visitor', () => {
+    expect(bookingSubject(REQ)).toBe('Consultation request — Amina & Co');
+  });
+
+  // The name is kept exactly as typed, with no encoding of its own.
+  it('keeps accents and symbols as typed', () => {
+    expect(bookingSubject({ ...REQ, fullName: 'Zoë O’Neil / 100%' })).toBe(
+      'Consultation request — Zoë O’Neil / 100%',
+    );
   });
 });
 

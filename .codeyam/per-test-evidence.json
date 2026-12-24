@@ -1,4 +1,76 @@
 {
+  "BookingError › announces the failure and links to the email app": {
+    "file": "app/components/home/BookingError.test.tsx",
+    "lastRunAt": "2026-12-24T17:02:29.608Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-24T17:02:29.608Z"
+    ]
+  },
+  "BookingForm › hides the spam trap from people": {
+    "file": "app/components/home/BookingForm.test.tsx",
+    "lastRunAt": "2026-12-24T17:02:29.608Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-24T17:02:29.608Z"
+    ]
+  },
+  "BookingForm › keeps the answers and allows a retry after a failure": {
+    "file": "app/components/home/BookingForm.test.tsx",
+    "lastRunAt": "2026-12-24T17:02:29.608Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-24T17:02:29.608Z"
+    ]
+  },
+  "BookingForm › marks the button inactive while sending": {
+    "file": "app/components/home/BookingForm.test.tsx",
+    "lastRunAt": "2026-12-24T17:02:29.608Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-24T17:02:29.608Z"
+    ]
+  },
+  "BookingForm › marks the button inactive while the questionnaire is unfinished": {
+    "file": "app/components/home/BookingForm.test.tsx",
+    "lastRunAt": "2026-12-24T17:02:29.608Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-24T17:02:29.608Z"
+    ]
+  },
+  "BookingForm › shows a ready button and no failure notice when idle": {
+    "file": "app/components/home/BookingForm.test.tsx",
+    "lastRunAt": "2026-12-24T17:02:29.608Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-24T17:02:29.608Z"
+    ]
+  },
+  "BookingSent › lets the heading take focus": {
+    "file": "app/components/home/BookingSent.test.tsx",
+    "lastRunAt": "2026-12-24T17:02:29.608Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-24T17:02:29.608Z"
+    ]
+  },
+  "BookingSent › shows the address the reply will go to": {
+    "file": "app/components/home/BookingSent.test.tsx",
+    "lastRunAt": "2026-12-24T17:02:29.608Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-24T17:02:29.608Z"
+    ]
+  },
   "MobileMenu › hides the panel initially": {
     "file": "app/components/home/MobileMenu.test.tsx",
     "lastRunAt": "2026-12-11T14:56:41.844Z",
@@ -179,6 +251,24 @@
       "pass|full|2026-12-11T16:04:08.207Z"
     ]
   },
+  "bookingSubject › keeps accents and symbols as typed": {
+    "file": "app/components/home/booking.test.ts",
+    "lastRunAt": "2026-12-24T17:02:29.608Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-24T17:02:29.608Z"
+    ]
+  },
+  "bookingSubject › names the visitor": {
+    "file": "app/components/home/booking.test.ts",
+    "lastRunAt": "2026-12-24T17:02:29.608Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-24T17:02:29.608Z"
+    ]
+  },
   "buildBookingBody › lists every booking field": {
     "file": "app/components/home/booking.test.ts",
     "lastRunAt": "2026-11-09T18:47:50.404Z",
@@ -258,6 +348,33 @@
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-11-09T18:02:22.504Z"
+    ]
+  },
+  "buildBookingPayload › carries the access key and the visitor contact details": {
+    "file": "app/components/home/sendBooking.test.ts",
+    "lastRunAt": "2026-12-24T17:02:29.608Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-24T17:02:29.608Z"
+    ]
+  },
+  "buildBookingPayload › passes the spam flag through and defaults it to false": {
+    "file": "app/components/home/sendBooking.test.ts",
+    "lastRunAt": "2026-12-24T17:02:29.608Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-24T17:02:29.608Z"
+    ]
+  },
+  "buildBookingPayload › uses the shared subject and message": {
+    "file": "app/components/home/sendBooking.test.ts",
+    "lastRunAt": "2026-12-24T17:02:29.608Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-24T17:02:29.608Z"
     ]
   },
   "dismissReason › ignores a pointer press inside the menu": {
@@ -701,6 +818,51 @@
       "pass|changed|2026-12-14T01:46:57.070Z"
     ]
   },
+  "sendBooking › posts the payload and returns true when the service accepts it": {
+    "file": "app/components/home/sendBooking.test.ts",
+    "lastRunAt": "2026-12-24T17:02:29.608Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-24T17:02:29.608Z"
+    ]
+  },
+  "sendBooking › returns false on an error status": {
+    "file": "app/components/home/sendBooking.test.ts",
+    "lastRunAt": "2026-12-24T17:02:29.608Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-24T17:02:29.608Z"
+    ]
+  },
+  "sendBooking › returns false when the network request fails": {
+    "file": "app/components/home/sendBooking.test.ts",
+    "lastRunAt": "2026-12-24T17:02:29.608Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-24T17:02:29.608Z"
+    ]
+  },
+  "sendBooking › returns false when the reply does not confirm success": {
+    "file": "app/components/home/sendBooking.test.ts",
+    "lastRunAt": "2026-12-24T17:02:29.608Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-24T17:02:29.608Z"
+    ]
+  },
+  "sendBooking › returns false when the reply is unreadable": {
+    "file": "app/components/home/sendBooking.test.ts",
+    "lastRunAt": "2026-12-24T17:02:29.608Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-24T17:02:29.608Z"
+    ]
+  },
   "site metadata › describes the consulting service": {
     "file": "app/layout.test.ts",
     "lastRunAt": "2026-11-09T18:47:50.404Z",
@@ -717,6 +879,69 @@
     "lastStatus": "pass",
     "statusRing": [
       "pass|changed|2026-11-06T15:37:34.689Z"
+    ]
+  },
+  "useBookingSubmit › ignores a second press while sending": {
+    "file": "app/components/home/useBookingSubmit.test.ts",
+    "lastRunAt": "2026-12-24T17:02:29.608Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-24T17:02:29.608Z"
+    ]
+  },
+  "useBookingSubmit › opens the email app when there is no access key": {
+    "file": "app/components/home/useBookingSubmit.test.ts",
+    "lastRunAt": "2026-12-24T17:02:29.608Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-24T17:02:29.608Z"
+    ]
+  },
+  "useBookingSubmit › passes on a ticked spam trap": {
+    "file": "app/components/home/useBookingSubmit.test.ts",
+    "lastRunAt": "2026-12-24T17:02:29.608Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-24T17:02:29.608Z"
+    ]
+  },
+  "useBookingSubmit › reports failure and allows a retry": {
+    "file": "app/components/home/useBookingSubmit.test.ts",
+    "lastRunAt": "2026-12-24T17:02:29.608Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-24T17:02:29.608Z"
+    ]
+  },
+  "useBookingSubmit › reports sending then sent when delivered": {
+    "file": "app/components/home/useBookingSubmit.test.ts",
+    "lastRunAt": "2026-12-24T17:02:29.608Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-24T17:02:29.608Z"
+    ]
+  },
+  "useBookingSubmit › sends nothing when the guard refuses": {
+    "file": "app/components/home/useBookingSubmit.test.ts",
+    "lastRunAt": "2026-12-24T17:02:29.608Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-24T17:02:29.608Z"
+    ]
+  },
+  "useBookingSubmit › starts idle and is direct only with an access key": {
+    "file": "app/components/home/useBookingSubmit.test.ts",
+    "lastRunAt": "2026-12-24T17:02:29.608Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-24T17:02:29.608Z"
     ]
   },
   "useDismiss › dismisses with escape on the Escape key while open": {
@@ -897,6 +1122,33 @@
     "lastStatus": "pass",
     "statusRing": [
       "pass|changed|2026-12-14T01:46:57.070Z"
+    ]
+  },
+  "useRevealOnMount › does nothing without an element": {
+    "file": "app/components/home/useRevealOnMount.test.ts",
+    "lastRunAt": "2026-12-24T17:02:29.608Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-24T17:02:29.608Z"
+    ]
+  },
+  "useRevealOnMount › focuses and centres the element": {
+    "file": "app/components/home/useRevealOnMount.test.ts",
+    "lastRunAt": "2026-12-24T17:02:29.608Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-24T17:02:29.608Z"
+    ]
+  },
+  "useRevealOnMount › runs only on mount": {
+    "file": "app/components/home/useRevealOnMount.test.ts",
+    "lastRunAt": "2026-12-24T17:02:29.608Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-24T17:02:29.608Z"
     ]
   }
 }

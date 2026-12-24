@@ -1,5 +1,64 @@
 {
   "entities": {
+    ".claude/skills/review-session/scripts/antigravity-sessions.mjs::isAntigravityRecord": {
+      "filePath": ".claude/skills/review-session/scripts/antigravity-sessions.mjs",
+      "importedBy": [
+        ".claude/skills/review-session/scripts/extract-session-antigravity.mjs::appendAntigravityStep",
+        ".claude/skills/review-session/scripts/extract-session-helpers.mjs::detectFormatFromRecords"
+      ],
+      "imports": [],
+      "name": "isAntigravityRecord"
+    },
+    ".claude/skills/review-session/scripts/antigravity-sessions.mjs::listAntigravityProjects": {
+      "filePath": ".claude/skills/review-session/scripts/antigravity-sessions.mjs",
+      "importedBy": [
+        ".claude/skills/review-session/scripts/find-last-session.mjs::date"
+      ],
+      "imports": [
+        ".claude/skills/review-session/scripts/antigravity-sessions.mjs::parseAntigravityHistory",
+        ".claude/skills/review-session/scripts/find-last-session-helpers.mjs::eligibleStat"
+      ],
+      "name": "listAntigravityProjects"
+    },
+    ".claude/skills/review-session/scripts/antigravity-sessions.mjs::parseAntigravityHistory": {
+      "filePath": ".claude/skills/review-session/scripts/antigravity-sessions.mjs",
+      "importedBy": [
+        ".claude/skills/review-session/scripts/antigravity-sessions.mjs::listAntigravityProjects"
+      ],
+      "imports": [],
+      "name": "parseAntigravityHistory"
+    },
+    ".claude/skills/review-session/scripts/extract-session-antigravity.mjs::antigravityUserText": {
+      "filePath": ".claude/skills/review-session/scripts/extract-session-antigravity.mjs",
+      "importedBy": [
+        ".claude/skills/review-session/scripts/extract-session-antigravity.mjs::appendAntigravityStep"
+      ],
+      "imports": [],
+      "name": "antigravityUserText"
+    },
+    ".claude/skills/review-session/scripts/extract-session-antigravity.mjs::appendAntigravityStep": {
+      "filePath": ".claude/skills/review-session/scripts/extract-session-antigravity.mjs",
+      "importedBy": [
+        ".claude/skills/review-session/scripts/extract-session.mjs::processRecord"
+      ],
+      "imports": [
+        ".claude/skills/review-session/scripts/antigravity-sessions.mjs::isAntigravityRecord",
+        ".claude/skills/review-session/scripts/extract-session-antigravity.mjs::antigravityUserText",
+        ".claude/skills/review-session/scripts/extract-session-helpers.mjs::truncate"
+      ],
+      "name": "appendAntigravityStep"
+    },
+    ".claude/skills/review-session/scripts/extract-session-antigravity.mjs::isAntigravityTranscript": {
+      "filePath": ".claude/skills/review-session/scripts/extract-session-antigravity.mjs",
+      "importedBy": [
+        ".claude/skills/review-session/scripts/extract-session.mjs::__file_root__"
+      ],
+      "imports": [
+        ".claude/skills/review-session/scripts/extract-session-helpers.mjs::detectFormatFromPath",
+        ".claude/skills/review-session/scripts/extract-session-helpers.mjs::detectFormatFromRecords"
+      ],
+      "name": "isAntigravityTranscript"
+    },
     ".claude/skills/review-session/scripts/extract-session-helpers.mjs::appendClaudeMessage": {
       "filePath": ".claude/skills/review-session/scripts/extract-session-helpers.mjs",
       "importedBy": [
@@ -52,6 +111,7 @@
     ".claude/skills/review-session/scripts/extract-session-helpers.mjs::detectFormatFromPath": {
       "filePath": ".claude/skills/review-session/scripts/extract-session-helpers.mjs",
       "importedBy": [
+        ".claude/skills/review-session/scripts/extract-session-antigravity.mjs::isAntigravityTranscript",
         ".claude/skills/review-session/scripts/extract-session-helpers.mjs::detectFormat",
         ".claude/skills/review-session/scripts/extract-session.mjs::detectedFormat"
       ],
@@ -61,9 +121,12 @@
     ".claude/skills/review-session/scripts/extract-session-helpers.mjs::detectFormatFromRecords": {
       "filePath": ".claude/skills/review-session/scripts/extract-session-helpers.mjs",
       "importedBy": [
+        ".claude/skills/review-session/scripts/extract-session-antigravity.mjs::isAntigravityTranscript",
         ".claude/skills/review-session/scripts/extract-session-helpers.mjs::detectFormat"
       ],
-      "imports": [],
+      "imports": [
+        ".claude/skills/review-session/scripts/antigravity-sessions.mjs::isAntigravityRecord"
+      ],
       "name": "detectFormatFromRecords"
     },
     ".claude/skills/review-session/scripts/extract-session-helpers.mjs::extractGeminiToolResult": {
@@ -95,6 +158,7 @@
     ".claude/skills/review-session/scripts/extract-session-helpers.mjs::truncate": {
       "filePath": ".claude/skills/review-session/scripts/extract-session-helpers.mjs",
       "importedBy": [
+        ".claude/skills/review-session/scripts/extract-session-antigravity.mjs::appendAntigravityStep",
         ".claude/skills/review-session/scripts/extract-session-helpers.mjs::appendGeminiMessage",
         ".claude/skills/review-session/scripts/extract-session-helpers.mjs::extractGeminiToolResult"
       ],
@@ -105,6 +169,7 @@
       "filePath": ".claude/skills/review-session/scripts/extract-session.mjs",
       "importedBy": [],
       "imports": [
+        ".claude/skills/review-session/scripts/extract-session-antigravity.mjs::isAntigravityTranscript",
         ".claude/skills/review-session/scripts/extract-session-helpers.mjs::appendGeminiMessage",
         ".claude/skills/review-session/scripts/extract-session-helpers.mjs::buildConversationTurns",
         ".claude/skills/review-session/scripts/extract-session-helpers.mjs::detectFormat",
@@ -138,6 +203,7 @@
       "filePath": ".claude/skills/review-session/scripts/extract-session.mjs",
       "importedBy": [],
       "imports": [
+        ".claude/skills/review-session/scripts/extract-session-antigravity.mjs::appendAntigravityStep",
         ".claude/skills/review-session/scripts/extract-session-helpers.mjs::appendClaudeMessage",
         ".claude/skills/review-session/scripts/extract-session-helpers.mjs::appendGeminiMessage",
         ".claude/skills/review-session/scripts/extract-session.mjs::detectedFormat",
@@ -178,6 +244,14 @@
       "imports": [],
       "name": "claudeProjectHashFromPath"
     },
+    ".claude/skills/review-session/scripts/find-last-session-helpers.mjs::eligibleStat": {
+      "filePath": ".claude/skills/review-session/scripts/find-last-session-helpers.mjs",
+      "importedBy": [
+        ".claude/skills/review-session/scripts/antigravity-sessions.mjs::listAntigravityProjects"
+      ],
+      "imports": [],
+      "name": "eligibleStat"
+    },
     ".claude/skills/review-session/scripts/find-last-session-helpers.mjs::readBuildSessionIds": {
       "filePath": ".claude/skills/review-session/scripts/find-last-session-helpers.mjs",
       "importedBy": [
@@ -206,6 +280,14 @@
       ],
       "name": "__file_root__"
     },
+    ".claude/skills/review-session/scripts/find-last-session.mjs::antigravityCliDir": {
+      "filePath": ".claude/skills/review-session/scripts/find-last-session.mjs",
+      "importedBy": [
+        ".claude/skills/review-session/scripts/find-last-session.mjs::date"
+      ],
+      "imports": [],
+      "name": "antigravityCliDir"
+    },
     ".claude/skills/review-session/scripts/find-last-session.mjs::claudeRoot": {
       "filePath": ".claude/skills/review-session/scripts/find-last-session.mjs",
       "importedBy": [
@@ -218,9 +300,11 @@
       "filePath": ".claude/skills/review-session/scripts/find-last-session.mjs",
       "importedBy": [],
       "imports": [
+        ".claude/skills/review-session/scripts/antigravity-sessions.mjs::listAntigravityProjects",
         ".claude/skills/review-session/scripts/find-last-session-helpers.mjs::claudeProjectHashFromPath",
         ".claude/skills/review-session/scripts/find-last-session-helpers.mjs::readBuildSessionIds",
         ".claude/skills/review-session/scripts/find-last-session-helpers.mjs::sessionSourceLabel",
+        ".claude/skills/review-session/scripts/find-last-session.mjs::antigravityCliDir",
         ".claude/skills/review-session/scripts/find-last-session.mjs::claudeRoot",
         ".claude/skills/review-session/scripts/find-last-session.mjs::readClaudeSessionRenameLabel"
       ],
@@ -494,23 +578,47 @@
     }
   },
   "files": {
-    ".claude/skills/review-session/scripts/extract-session-helpers.mjs": {
+    ".claude/skills/review-session/scripts/antigravity-sessions.mjs": {
+      "importedBy": [
+        ".claude/skills/review-session/scripts/extract-session-antigravity.mjs",
+        ".claude/skills/review-session/scripts/extract-session-helpers.mjs",
+        ".claude/skills/review-session/scripts/find-last-session.mjs"
+      ],
+      "imports": [
+        ".claude/skills/review-session/scripts/find-last-session-helpers.mjs"
+      ]
+    },
+    ".claude/skills/review-session/scripts/extract-session-antigravity.mjs": {
       "importedBy": [
         ".claude/skills/review-session/scripts/extract-session.mjs"
       ],
-      "imports": []
+      "imports": [
+        ".claude/skills/review-session/scripts/antigravity-sessions.mjs",
+        ".claude/skills/review-session/scripts/extract-session-helpers.mjs"
+      ]
+    },
+    ".claude/skills/review-session/scripts/extract-session-helpers.mjs": {
+      "importedBy": [
+        ".claude/skills/review-session/scripts/extract-session-antigravity.mjs",
+        ".claude/skills/review-session/scripts/extract-session.mjs"
+      ],
+      "imports": [
+        ".claude/skills/review-session/scripts/antigravity-sessions.mjs"
+      ]
     },
     ".claude/skills/review-session/scripts/extract-session.mjs": {
       "importedBy": [],
       "imports": [
+        ".claude/skills/review-session/scripts/extract-session-antigravity.mjs",
         ".claude/skills/review-session/scripts/extract-session-helpers.mjs",
-        ".claude/skills/review-session/scripts/session-tokens.mjs",
         ".claude/skills/review-session/scripts/session-tokens-report.mjs",
-        ".claude/skills/review-session/scripts/session-tokens-subagents.mjs"
+        ".claude/skills/review-session/scripts/session-tokens-subagents.mjs",
+        ".claude/skills/review-session/scripts/session-tokens.mjs"
       ]
     },
     ".claude/skills/review-session/scripts/find-last-session-helpers.mjs": {
       "importedBy": [
+        ".claude/skills/review-session/scripts/antigravity-sessions.mjs",
         ".claude/skills/review-session/scripts/find-last-session.mjs"
       ],
       "imports": []
@@ -518,6 +626,7 @@
     ".claude/skills/review-session/scripts/find-last-session.mjs": {
       "importedBy": [],
       "imports": [
+        ".claude/skills/review-session/scripts/antigravity-sessions.mjs",
         ".claude/skills/review-session/scripts/find-last-session-helpers.mjs"
       ]
     },

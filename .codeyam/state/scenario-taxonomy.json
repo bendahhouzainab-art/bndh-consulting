@@ -1,5 +1,35 @@
 {
   "views": {
+    "BookingPanel": {
+      "empty": {
+        "status": "covered"
+      },
+      "single": {
+        "status": "n-a",
+        "reason": "A booking form holds one request; there is no list of items to count."
+      },
+      "typical": {
+        "status": "covered"
+      },
+      "many": {
+        "status": "n-a",
+        "reason": "The form has a fixed set of questions, so nothing can overflow by count."
+      },
+      "loading": {
+        "status": "n-a",
+        "reason": "The panel holds this state only while a request is in flight; BookingForm Sending and BookButton Sending show it."
+      },
+      "edge": {
+        "status": "n-a",
+        "reason": "Long text in the panel only appears in the confirmation; BookingSent Long Email shows it wrapping."
+      },
+      "error": {
+        "status": "added"
+      },
+      "key-interaction": {
+        "status": "added"
+      }
+    },
     "Home": {
       "empty": {
         "status": "n-a",
@@ -18,7 +48,7 @@
       },
       "loading": {
         "status": "n-a",
-        "reason": "Page is rendered statically with no fetch or async state."
+        "reason": "The published page has no form-service key yet, so it sends nothing itself; BookingForm Sending shows the sending state."
       },
       "edge": {
         "status": "n-a",
@@ -26,7 +56,7 @@
       },
       "error": {
         "status": "n-a",
-        "reason": "Page performs no requests or validation, so there is no failure state to show."
+        "reason": "The published page has no form-service key yet, so it sends nothing itself; BookingPanel Sending Failed shows the failure."
       },
       "key-interaction": {
         "status": "added"

@@ -34,6 +34,34 @@
     ]
   },
   {
+    "description": "Notice that a booking request was not delivered, with the email app as a way out.",
+    "filePath": "app/components/home/BookingError.tsx",
+    "name": "BookingError",
+    "scenarios": [
+      "bookingerror-default"
+    ],
+    "tags": [
+      "landing-page",
+      "booking"
+    ],
+    "testFile": "app/components/home/BookingError.test.tsx"
+  },
+  {
+    "description": "The booking form: contact details, athlete questionnaire, any failure notice, and the submit button.",
+    "filePath": "app/components/home/BookingForm.tsx",
+    "name": "BookingForm",
+    "scenarios": [
+      "bookingform-last-answer-unlocks",
+      "bookingform-sending",
+      "bookingform-failed"
+    ],
+    "tags": [
+      "landing-page",
+      "booking"
+    ],
+    "testFile": "app/components/home/BookingForm.test.tsx"
+  },
+  {
     "description": "Help line under the booking button; after sending it offers the booking inbox address as a fallback.",
     "filePath": "app/components/home/BookingHelp.tsx",
     "name": "BookingHelp",
@@ -66,6 +94,20 @@
     "tags": [
       "landing-page"
     ]
+  },
+  {
+    "description": "Confirmation that replaces the booking form once the request has been delivered.",
+    "filePath": "app/components/home/BookingSent.tsx",
+    "name": "BookingSent",
+    "scenarios": [
+      "bookingsent-default",
+      "bookingsent-long-email"
+    ],
+    "tags": [
+      "landing-page",
+      "booking"
+    ],
+    "testFile": "app/components/home/BookingSent.test.tsx"
   },
   {
     "description": "Required radio group rendered as pill buttons in a two-column grid, or stacked one per row for long options.",
@@ -597,6 +639,16 @@
     "testFile": "app/components/home/booking.test.ts"
   },
   {
+    "description": "The email subject for a booking request, shared by the email-app link and the direct send.",
+    "filePath": "app/components/home/booking.ts",
+    "name": "bookingSubject",
+    "tags": [
+      "landing-page",
+      "booking"
+    ],
+    "testFile": "app/components/home/booking.test.ts"
+  },
+  {
     "description": "Builds the plain-text consultation request email body listing every booking form field (name, email, phone, location, school level, mentoring need).",
     "filePath": "app/components/home/booking.ts",
     "name": "buildBookingBody",
@@ -607,6 +659,16 @@
     "filePath": "app/components/home/booking.ts",
     "name": "buildBookingMailto",
     "testFile": "app/components/home/booking.test.ts"
+  },
+  {
+    "description": "Builds the JSON sent to the form service: access key, subject, reply-to email, message and spam flag.",
+    "filePath": "app/components/home/sendBooking.ts",
+    "name": "buildBookingPayload",
+    "tags": [
+      "landing-page",
+      "booking"
+    ],
+    "testFile": "app/components/home/sendBooking.test.ts"
   },
   {
     "description": "Decides whether a document event dismisses the open phone menu: Escape keydown gives escape, a pointerdown outside the menu gives outside, anything else null.",
@@ -711,6 +773,26 @@
     "testFile": "app/components/home/resourceTabs.test.ts"
   },
   {
+    "description": "Posts a booking request to the form service. True only when the service confirms it; every failure returns false.",
+    "filePath": "app/components/home/sendBooking.ts",
+    "name": "sendBooking",
+    "tags": [
+      "landing-page",
+      "booking"
+    ],
+    "testFile": "app/components/home/sendBooking.test.ts"
+  },
+  {
+    "description": "Hook that submits the booking form and tracks idle, sending, sent or failed. Ignores a second press while sending and uses the email app when there is no access key.",
+    "filePath": "app/components/home/useBookingSubmit.ts",
+    "name": "useBookingSubmit",
+    "tags": [
+      "landing-page",
+      "booking"
+    ],
+    "testFile": "app/components/home/useBookingSubmit.test.ts"
+  },
+  {
     "description": "React hook: while open, listens for document keydown and pointerdown and calls onDismiss with the reason dismissReason returns; removes listeners when closed or unmounted.",
     "filePath": "app/components/home/useDismiss.ts",
     "name": "useDismiss",
@@ -742,5 +824,15 @@
       "athletic-resources"
     ],
     "testFile": "app/components/home/useResourceTabs.test.ts"
+  },
+  {
+    "description": "Hook returning a ref whose element is focused and centred on screen once, when it first appears.",
+    "filePath": "app/components/home/useRevealOnMount.ts",
+    "name": "useRevealOnMount",
+    "tags": [
+      "landing-page",
+      "booking"
+    ],
+    "testFile": "app/components/home/useRevealOnMount.test.ts"
   }
 ]

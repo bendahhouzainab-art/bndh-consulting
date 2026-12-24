@@ -1,10 +1,16 @@
 import { BOOKING_EMAIL } from './booking';
 
-/** Help line under the booking button; after sending it offers the inbox address as a fallback. */
-export default function BookingHelp({ sent }: { sent: boolean }) {
+/**
+ * Help line under the booking button. With direct sending it says where the
+ * answers go; otherwise it explains the email app, and after sending offers
+ * the inbox address as a fallback.
+ */
+export default function BookingHelp({ sent, direct = false }: { sent: boolean; direct?: boolean }) {
   return (
     <p className="help" aria-live="polite">
-      {sent ? (
+      {direct ? (
+        <>Your answers go straight to BNDH Consulting.</>
+      ) : sent ? (
         <>
           Your email app should open with your details filled in — just press send. We&apos;ll
           reply to confirm a time and send you the video call link. If your email app

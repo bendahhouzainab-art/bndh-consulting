@@ -6,6 +6,7 @@ type Props = ComponentProps<typeof Component>;
 export const scenarios: Record<string, Props> = {
   "Before Sending": { sent: false },
   "After Sending": { sent: true },
+  "Direct Sending": { sent: false, direct: true },
 };
 
 // Width comes from the render sidecar's booking-panel frame.

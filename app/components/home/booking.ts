@@ -140,9 +140,13 @@ export function buildBookingBody(req: BookingRequest): string {
   ].join('\n');
 }
 
+/** The email subject, the same however the request is sent. */
+export function bookingSubject(req: BookingRequest): string {
+  return `Consultation request — ${req.fullName}`;
+}
+
 export function buildBookingMailto(req: BookingRequest): string {
-  const subject = `Consultation request — ${req.fullName}`;
-  return `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+  return `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent(bookingSubject(req))}&body=${encodeURIComponent(
     buildBookingBody(req),
   )}`;
 }

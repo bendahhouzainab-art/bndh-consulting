@@ -104,6 +104,16 @@
 .bndh .questionnaire .q-nudge { margin: 0; font-size: 14px; font-weight: 600; color: var(--mid-3); }
 .bndh .book-form .btn-locked { opacity: 0.55; }
 .bndh .book-form .btn-locked:hover { background: var(--ball); }
+.bndh .book-form .book-trap { display: none; }
+/* after booking: failure notice, and the confirmation that replaces the form */
+.bndh .book-error { margin: 4px 0 0; padding: 12px 14px; border: 1px solid #e3b5b0; border-radius: var(--r-ctl); background: #fdf3f2; color: #7a211a; font-size: 14px; line-height: 1.5; }
+.bndh .book-error a { text-decoration: underline; font-weight: 600; }
+.bndh .book-sent { text-align: center; padding: 24px 0; }
+.bndh .book-sent-mark { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; margin-bottom: 18px; border-radius: 50%; background: var(--ball); color: var(--on-ball); }
+.bndh .book-sent-mark svg { width: 28px; height: 28px; }
+.bndh .book-sent h2:focus { outline: none; }
+.bndh .book-sent p { margin: 10px 0 0; font-size: 15.5px; overflow-wrap: anywhere; }
+.bndh .book-sent strong { color: var(--ink); }
 .bndh .questionnaire .q-toggle-sub { font-size: 14px; color: var(--muted); }
 .bndh .questionnaire .q-toggle-icon { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--mid); color: var(--on-mid); font-size: 18px; font-weight: 700; line-height: 1; }
 .bndh .questionnaire .q-body { display: grid; gap: 12px; }

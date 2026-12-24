@@ -1,5 +1,5 @@
 // codeyam-generated — DO NOT EDIT.
-// codeyam-editor: 0.1.27  protocol: 1  build: 79c7679df20c0e2640e1aa65b70d3e00844ab2d1  source-sha256: bf54891e410dc4624019e49a7772d601fe2a7eb2821299ea2ada5abe5144e0ac
+// codeyam-editor: 0.1.30  protocol: 1  build: 2cd6f9e5bb833b6462622f5f8d273d83f2611ae2  source-sha256: 1e3fb8cc5d4a11f87f7bae9b17f11bb5adedc4bc45508a9fc4981bb72117424a
 // npm/scenario-capture-clock.js — deterministic time for a browser capture.
 //
 // A page that animates (a running simulation, a clock, a live chart) used to
@@ -97,8 +97,9 @@ async function installCaptureClock(target, plan) {
 }
 
 // Init script (page function): drive this frame's installed clock in lockstep,
-// `stepMs` of virtual time per `stepMs` of real time, from the first macrotask
-// after the clock installs until the freeze stops it.
+// `stepMs` of virtual time per `stepMs` of real time, from the document's
+// DOMContentLoaded (the first macrotask, for a document already parsed) until
+// the freeze stops it.
 //
 // Why not leave the clock on Playwright's real-time sync: that sync moves the
 // clock to the present BEFORE it fires the timers that fell due, so a late
@@ -126,7 +127,7 @@ function captureClockDriverInit(stepMs) {
     steps: 0,
   };
   globalThis.__codeyamClockDriver = driver;
-  realSetTimeout(async () => {
+  const start = async () => {
     const clock = globalThis.__pwClock && globalThis.__pwClock.controller;
     if (!clock || !driver.running) {
       driver.running = false;
@@ -144,7 +145,18 @@ function captureClockDriverInit(stepMs) {
       driver.steps += 1;
       await new Promise((resolve) => realSetTimeout(resolve, stepMs));
     }
-  }, 0);
+  };
+  // Hold virtual time until the document has parsed. Stepping from the first
+  // macrotask let a page's first script start a load-dependent number of steps
+  // in (16-26 ms measured on a loaded host), shifting its animation frames
+  // against the grid by one, so the same frozen instant showed a different
+  // frame count. Parsing waits on no timer, so nothing stalls on the hold.
+  const doc = globalThis.document;
+  if (doc && doc.readyState === "loading") {
+    doc.addEventListener("DOMContentLoaded", () => realSetTimeout(start, 0), { once: true });
+  } else {
+    realSetTimeout(start, 0);
+  }
 }
 
 // Page function: stop this frame's installed clock where it stands, then run
@@ -297,6 +309,17 @@ function differingRegion(a, b, decode) {
   return { x: minX, y: minY, width: maxX - minX + 1, height: maxY - minY + 1, differingPixels };
 }
 
+// The options every capture screenshot is taken with. A focused input,
+// textarea or contenteditable blinks its text caret on a timer the browser
+// owns: not a CSS animation, so `reducedMotion` does not stop it, and not a
+// page timer, so the capture clock does not drive it. Shot as-is, two
+// captures of one scenario differ by the caret alone and the frame never
+// settles. `caret: "hide"` is Playwright's default today; it is pinned here so
+// a scenario's determinism never rests on a library default. App-drawn
+// cursors (a canvas terminal's block cursor) are outside its reach; those
+// components must honour `prefers-reduced-motion` themselves.
+const CAPTURE_SCREENSHOT_OPTIONS = Object.freeze({ fullPage: false, caret: "hide" });
+
 // Decide which bytes this capture keeps. `shoot()` takes one screenshot and
 // returns its PNG buffer; `committed` is the frame on disk before the capture
 // (null for a first capture).
@@ -343,8 +366,10 @@ function nondeterministicWarning(region) {
   return (
     `nondeterministic: the frame kept changing with the capture clock stopped ` +
     `(region ${JSON.stringify(region)}); the committed screenshot was kept. ` +
-    `A CSS animation or a loop not driven by timers keeps moving — pause it ` +
-    `under capture, or set \`realClock\` if the scenario depends on real time.`
+    `A CSS animation, a loop not driven by timers, or a blinking cursor the app ` +
+    `draws itself (text carets are already hidden) keeps moving — pause it ` +
+    `under capture or honour prefers-reduced-motion, or set \`realClock\` if ` +
+    `the scenario shows a time-dependent value.`
   );
 }
 
@@ -409,6 +434,7 @@ module.exports = {
   CAPTURE_CLOCK_STEP_MS,
   POST_INTERACTION_BUDGET_MS,
   NONDETERMINISM_RESHOOT_DELAY_MS,
+  CAPTURE_SCREENSHOT_OPTIONS,
   readStackRealClock,
   resolveCaptureClock,
   installCaptureClock,

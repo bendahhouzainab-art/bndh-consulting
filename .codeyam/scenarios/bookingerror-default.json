@@ -1,0 +1,15 @@
+{
+  "name": "BookingError - Default",
+  "id": "3ef4a4a4-ff89-41e6-bbd7-6b372cce9835",
+  "url": "/isolated-components/BookingError?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-24T17:04:00Z"
+  },
+  "componentName": "BookingError",
+  "scenarioType": "component",
+  "description": "Notice that the request was not sent, with a link to use the email app instead."
+}

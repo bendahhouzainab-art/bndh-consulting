@@ -1,0 +1,15 @@
+{
+  "name": "BookingForm - Failed",
+  "id": "aae12e52-830a-4e0c-9e52-f022d67cdc04",
+  "url": "/isolated-components/BookingForm?s=Failed",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-24T17:03:50Z"
+  },
+  "componentName": "BookingForm",
+  "scenarioType": "component",
+  "description": "The request was not delivered: a notice sits above the button and the answers are still filled in."
+}

@@ -1,0 +1,25 @@
+{
+  "name": "BookingForm - Last Answer Unlocks",
+  "id": "37404869-2115-46ce-962c-b7ff33d09c55",
+  "url": "/isolated-components/BookingForm?s=Last%20Answer%20Unlocks",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-24T17:03:39Z"
+  },
+  "componentName": "BookingForm",
+  "scenarioType": "component",
+  "description": "Answering the last open question completes the questionnaire and the booking button becomes ready.",
+  "interactions": [
+    {
+      "action": "click",
+      "text": "Get to Know the Athlete"
+    },
+    {
+      "action": "click",
+      "text": "Until I reach my goal"
+    }
+  ]
+}

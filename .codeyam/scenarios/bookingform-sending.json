@@ -1,0 +1,15 @@
+{
+  "name": "BookingForm - Sending",
+  "id": "df55dc0a-b12e-4878-9fe7-30757c6c97b7",
+  "url": "/isolated-components/BookingForm?s=Sending",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-24T17:03:47Z"
+  },
+  "componentName": "BookingForm",
+  "scenarioType": "component",
+  "description": "The request is on its way: the button reads Sending and is faded."
+}

@@ -3,6 +3,18 @@
   "surface_kind": "component",
   "states": [
     {
+      "dimension": "direct",
+      "value": "true",
+      "rationale": "source-derived state direct=true",
+      "status": "covered"
+    },
+    {
+      "dimension": "direct",
+      "value": "false",
+      "rationale": "source-derived state direct=false",
+      "status": "planned"
+    },
+    {
       "dimension": "sent",
       "value": "true",
       "rationale": "source-derived state sent=true",

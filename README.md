@@ -54,6 +54,12 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
+### Booking requests
+
+The booking form can send requests straight to the owner's inbox through [Web3Forms](https://web3forms.com). Create an access key there for the inbox that should receive them, then add it on GitHub under **Settings → Secrets and variables → Actions → Variables** as `NEXT_PUBLIC_WEB3FORMS_KEY` and re-run the deploy. The key is public by design, so it is a variable and not a secret.
+
+Without a key, the form opens the visitor's email app instead. To try direct sending locally, put `NEXT_PUBLIC_WEB3FORMS_KEY=<your key>` in `.env.local` and restart the dev server; requests sent that way are real emails.
+
 ### Using CodeYam Editor
 
 This project was built with [CodeYam](https://codeyam.com). To launch the editor:

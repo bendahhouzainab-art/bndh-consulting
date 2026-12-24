@@ -64,3 +64,5 @@ crates/codeyam-editor/skills.lock merge=codeyam-generated-artifact
 .codeyam/scenario-text-target.js merge=codeyam-generated-artifact
 .codeyam/scenario-browser-state.js merge=codeyam-generated-artifact
 .codeyam/scenario-interaction-sequence.js merge=codeyam-generated-artifact
+.codeyam/inherited-client-errors.jsonl merge=union
+.codeyam/scenario-warm-context.js merge=codeyam-generated-artifact

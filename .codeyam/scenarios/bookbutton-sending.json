@@ -1,0 +1,15 @@
+{
+  "name": "BookButton - Sending",
+  "id": "0b6eb10f-c682-4f4a-bcc3-ed5f67142590",
+  "url": "/isolated-components/BookButton?s=Sending",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-24T16:53:28Z"
+  },
+  "componentName": "BookButton",
+  "scenarioType": "component",
+  "description": "Faded Sending… button while the booking request is on its way, so it cannot be pressed twice."
+}

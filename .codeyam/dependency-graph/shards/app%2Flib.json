@@ -3,8 +3,8 @@
     "app/lib/loadEnv.ts::__file_root__": {
       "filePath": "app/lib/loadEnv.ts",
       "importedBy": [
-        "prisma/seed.ts::__file_root__",
         "prisma.config.ts::__file_root__",
+        "prisma/seed.ts::__file_root__",
         "vitest.config.ts::__file_root__"
       ],
       "imports": [],
@@ -14,8 +14,8 @@
   "files": {
     "app/lib/loadEnv.ts": {
       "importedBy": [
-        "prisma/seed.ts",
         "prisma.config.ts",
+        "prisma/seed.ts",
         "vitest.config.ts"
       ],
       "imports": []

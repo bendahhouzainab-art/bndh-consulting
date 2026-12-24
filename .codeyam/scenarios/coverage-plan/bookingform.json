@@ -1,0 +1,18 @@
+{
+  "surface": "BookingForm",
+  "surface_kind": "component",
+  "states": [
+    {
+      "dimension": "status",
+      "value": "sending",
+      "rationale": "source-derived state status=sending",
+      "status": "covered"
+    },
+    {
+      "dimension": "status",
+      "value": "failed",
+      "rationale": "source-derived state status=failed",
+      "status": "covered"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "name": "BookingPanel - Sending Failed",
+  "id": "d06a80fd-0078-4d83-b264-9eb91ce348ef",
+  "url": "/isolated-components/BookingPanel?s=Sending%20Failed",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {
+    "http": {
+      "POST https://api.web3forms.com/submit": {
+        "status": 500,
+        "body": {
+          "message": "Server error",
+          "success": false
+        }
+      }
+    }
+  },
+  "clock": {
+    "now": "2026-12-11T15:06:20Z"
+  },
+  "componentName": "BookingPanel",
+  "scenarioType": "component",
+  "description": "A complete request is sent but the delivery service returns an error: a notice says it wasn't sent, the answers stay in the form, and an email-app link is offered.",
+  "interactions": [
+    {
+      "action": "fill",
+      "selector": "input[name=fullName]",
+      "value": "Amina Benali"
+    },
+    {
+      "action": "fill",
+      "selector": "input[name=email]",
+      "value": "amina@example.com"
+    },
+    {
+      "action": "fill",
+      "selector": "input[name=phone]",
+      "value": "+212 600 000 000"
+    },
+    {
+      "action": "fill",
+      "selector": "input[name=country]",
+      "value": "Morocco"
+    },
+    {
+      "action": "click",
+      "text": "College"
+    },
+    {
+      "action": "click",
+      "selector": "label.choice:has(input[value=Yes]) span"
+    },
+    {
+      "action": "click",
+      "text": "Get to Know the Athlete"
+    },
+    {
+      "action": "fill",
+      "selector": "input[name=sport]",
+      "value": "Tennis"
+    },
+    {
+      "action": "fill",
+      "selector": "input[name=yearsPlaying]",
+      "value": "9"
+    },
+    {
+      "action": "fill",
+      "selector": "input[name=currentLevel]",
+      "value": "ITF 450"
+    },
+    {
+      "action": "fill",
+      "selector": "input[name=schoolYear]",
+      "value": "11th grade"
+    },
+    {
+      "action": "fill",
+      "selector": "input[name=graduationYear]",
+      "value": "2027"
+    },
+    {
+      "action": "fill",
+      "selector": "input[name=grades]",
+      "value": "3.6 GPA"
+    },
+    {
+      "action": "click",
+      "text": "College scholarship"
+    },
+    {
+      "action": "fill",
+      "selector": "input[name=timeline]",
+      "value": "Fall 2027"
+    },
+    {
+      "action": "click",
+      "text": "Through my goal and beyond"
+    },
+    {
+      "action": "click",
+      "text": "$10k–$30k"
+    },
+    {
+      "action": "fill",
+      "selector": "textarea[name=questions]",
+      "value": "How much scholarship could I realistically get?"
+    },
+    {
+      "action": "click",
+      "selector": "button[type=submit]"
+    }
+  ],
+  "expectedConsoleErrors": true
+}

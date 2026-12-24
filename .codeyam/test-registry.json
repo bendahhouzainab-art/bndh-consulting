@@ -1,6 +1,78 @@
 {
   "tests": [
     {
+      "description": "The failure is announced to screen readers and links to the email app as a way out.",
+      "file": "app/components/home/BookingError.test.tsx",
+      "format": "vitest",
+      "key": "BookingError › announces the failure and links to the email app",
+      "line": 7,
+      "registeredAt": "2026-12-24T17:02:28Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The spam trap is present for bots but skipped by keyboards and screen readers.",
+      "file": "app/components/home/BookingForm.test.tsx",
+      "format": "vitest",
+      "key": "BookingForm › hides the spam trap from people",
+      "line": 44,
+      "registeredAt": "2026-12-24T17:02:28Z",
+      "runner": "tests"
+    },
+    {
+      "description": "After a failure the notice appears, the answers stay, and the button can be pressed again.",
+      "file": "app/components/home/BookingForm.test.tsx",
+      "format": "vitest",
+      "key": "BookingForm › keeps the answers and allows a retry after a failure",
+      "line": 36,
+      "registeredAt": "2026-12-24T17:02:28Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The button is marked inactive while the request is on its way.",
+      "file": "app/components/home/BookingForm.test.tsx",
+      "format": "vitest",
+      "key": "BookingForm › marks the button inactive while sending",
+      "line": 26,
+      "registeredAt": "2026-12-24T17:02:28Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The button is also marked inactive until the questionnaire is finished.",
+      "file": "app/components/home/BookingForm.test.tsx",
+      "format": "vitest",
+      "key": "BookingForm › marks the button inactive while the questionnaire is unfinished",
+      "line": 31,
+      "registeredAt": "2026-12-24T17:02:28Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Before anything is sent there is no failure notice and the button is ready.",
+      "file": "app/components/home/BookingForm.test.tsx",
+      "format": "vitest",
+      "key": "BookingForm › shows a ready button and no failure notice when idle",
+      "line": 19,
+      "registeredAt": "2026-12-24T17:02:28Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The heading can take focus from code without joining the tab order.",
+      "file": "app/components/home/BookingSent.test.tsx",
+      "format": "vitest",
+      "key": "BookingSent › lets the heading take focus",
+      "line": 13,
+      "registeredAt": "2026-12-24T17:02:28Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The visitor sees the address the reply will go to, so a typo is noticeable.",
+      "file": "app/components/home/BookingSent.test.tsx",
+      "format": "vitest",
+      "key": "BookingSent › shows the address the reply will go to",
+      "line": 7,
+      "registeredAt": "2026-12-24T17:02:28Z",
+      "runner": "tests"
+    },
+    {
       "description": "The drop-down panel is hidden until the button is tapped.",
       "file": "app/components/home/MobileMenu.test.tsx",
       "format": "vitest",
@@ -59,7 +131,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "REQUIRED_QUESTIONNAIRE_FIELDS › lists the required athlete answers",
-      "line": 213,
+      "line": 228,
       "registeredAt": "2026-12-14T00:34:16Z",
       "runner": "tests"
     },
@@ -140,7 +212,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "bindBookingField › binds an empty field to an empty string",
-      "line": 247,
+      "line": 262,
       "registeredAt": "2026-12-14T00:34:16Z",
       "runner": "tests"
     },
@@ -149,7 +221,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "bindBookingField › reads the name and current value",
-      "line": 232,
+      "line": 247,
       "registeredAt": "2026-12-14T00:34:16Z",
       "runner": "tests"
     },
@@ -158,7 +230,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "bindBookingField › routes changes to the bound field",
-      "line": 239,
+      "line": 254,
       "registeredAt": "2026-12-14T00:34:16Z",
       "runner": "tests"
     },
@@ -167,7 +239,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "booking choice options › has no duplicate choices in any group",
-      "line": 159,
+      "line": 160,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -176,8 +248,26 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "booking choice options › offers the agreed choices",
-      "line": 150,
+      "line": 151,
       "registeredAt": "2026-12-11T16:04:06Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The name is kept exactly as typed, with no encoding of its own.",
+      "file": "app/components/home/booking.test.ts",
+      "format": "vitest",
+      "key": "bookingSubject › keeps accents and symbols as typed",
+      "line": 174,
+      "registeredAt": "2026-12-24T17:02:28Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The visitor's name in the subject tells requests apart in the inbox.",
+      "file": "app/components/home/booking.test.ts",
+      "format": "vitest",
+      "key": "bookingSubject › names the visitor",
+      "line": 169,
+      "registeredAt": "2026-12-24T17:02:28Z",
       "runner": "tests"
     },
     {
@@ -185,7 +275,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingBody › lists every booking field",
-      "line": 44,
+      "line": 45,
       "registeredAt": "2026-11-09T18:02:22.504306431+00:00",
       "runner": "tests"
     },
@@ -194,7 +284,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingBody › lists the questionnaire answers under the athlete block",
-      "line": 74,
+      "line": 75,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -203,7 +293,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingBody › marks a blank state as not provided and lists a filled one",
-      "line": 68,
+      "line": 69,
       "registeredAt": "2026-11-09T18:19:34.139483966+00:00",
       "runner": "tests"
     },
@@ -212,7 +302,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingBody › marks blank optional athlete answers as not provided",
-      "line": 99,
+      "line": 100,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -221,7 +311,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingBody › orders the athlete topics after the contact details",
-      "line": 90,
+      "line": 91,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -230,7 +320,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingBody › states a video call whatever the visitor answered",
-      "line": 63,
+      "line": 64,
       "registeredAt": "2026-12-13T23:57:11Z",
       "runner": "tests"
     },
@@ -239,7 +329,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingBody › states the meeting is a video call after the contact details",
-      "line": 55,
+      "line": 56,
       "registeredAt": "2026-12-13T23:57:11Z",
       "runner": "tests"
     },
@@ -248,7 +338,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingBody › trims the free-text question under its heading",
-      "line": 109,
+      "line": 110,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -257,8 +347,35 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingMailto › addresses the booking inbox with an encoded subject and body",
-      "line": 168,
+      "line": 183,
       "registeredAt": "2026-11-09T18:02:22.504306431+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "The key routes the request to the inbox and the visitor's email becomes the reply-to.",
+      "file": "app/components/home/sendBooking.test.ts",
+      "format": "vitest",
+      "key": "buildBookingPayload › carries the access key and the visitor contact details",
+      "line": 19,
+      "registeredAt": "2026-12-24T17:02:28Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The spam flag is off for people and passed through when the trap was ticked.",
+      "file": "app/components/home/sendBooking.test.ts",
+      "format": "vitest",
+      "key": "buildBookingPayload › passes the spam flag through and defaults it to false",
+      "line": 34,
+      "registeredAt": "2026-12-24T17:02:28Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The inbox message reads the same as the one the email app would have sent.",
+      "file": "app/components/home/sendBooking.test.ts",
+      "format": "vitest",
+      "key": "buildBookingPayload › uses the shared subject and message",
+      "line": 27,
+      "registeredAt": "2026-12-24T17:02:28Z",
       "runner": "tests"
     },
     {
@@ -311,7 +428,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "emptyBookingRequest › returns a fresh object each call",
-      "line": 141,
+      "line": 142,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -320,7 +437,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "emptyBookingRequest › starts every field blank",
-      "line": 134,
+      "line": 135,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -347,7 +464,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "isQuestionnaireComplete › does not require the optional answers",
-      "line": 189,
+      "line": 204,
       "registeredAt": "2026-12-14T00:34:16Z",
       "runner": "tests"
     },
@@ -356,7 +473,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "isQuestionnaireComplete › ignores the contact fields",
-      "line": 194,
+      "line": 209,
       "registeredAt": "2026-12-14T00:34:16Z",
       "runner": "tests"
     },
@@ -365,7 +482,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "isQuestionnaireComplete › is false for an empty form",
-      "line": 179,
+      "line": 194,
       "registeredAt": "2026-12-14T00:34:16Z",
       "runner": "tests"
     },
@@ -374,7 +491,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "isQuestionnaireComplete › is false when any one required answer is blank",
-      "line": 204,
+      "line": 219,
       "registeredAt": "2026-12-14T00:34:16Z",
       "runner": "tests"
     },
@@ -383,7 +500,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "isQuestionnaireComplete › is true when every required answer is filled",
-      "line": 184,
+      "line": 199,
       "registeredAt": "2026-12-14T00:34:16Z",
       "runner": "tests"
     },
@@ -392,7 +509,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "isQuestionnaireComplete › treats whitespace-only answers as missing",
-      "line": 199,
+      "line": 214,
       "registeredAt": "2026-12-14T00:34:16Z",
       "runner": "tests"
     },
@@ -617,7 +734,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "orNotProvided › returns not provided for an empty string",
-      "line": 117,
+      "line": 118,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -626,7 +743,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "orNotProvided › returns not provided for whitespace only",
-      "line": 122,
+      "line": 123,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -635,7 +752,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "orNotProvided › trims and keeps a real answer",
-      "line": 127,
+      "line": 128,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -703,6 +820,51 @@
       "runner": "tests"
     },
     {
+      "description": "A confirmed request is reported as sent, and the payload goes to the form service as JSON.",
+      "file": "app/components/home/sendBooking.test.ts",
+      "format": "vitest",
+      "key": "sendBooking › posts the payload and returns true when the service accepts it",
+      "line": 50,
+      "registeredAt": "2026-12-24T17:02:28Z",
+      "runner": "tests"
+    },
+    {
+      "description": "An error status means not sent, whatever the body claims.",
+      "file": "app/components/home/sendBooking.test.ts",
+      "format": "vitest",
+      "key": "sendBooking › returns false on an error status",
+      "line": 70,
+      "registeredAt": "2026-12-24T17:02:28Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Being offline or timing out must not throw into the form.",
+      "file": "app/components/home/sendBooking.test.ts",
+      "format": "vitest",
+      "key": "sendBooking › returns false when the network request fails",
+      "line": 76,
+      "registeredAt": "2026-12-24T17:02:28Z",
+      "runner": "tests"
+    },
+    {
+      "description": "An OK status alone is not enough: the service must say it accepted the request.",
+      "file": "app/components/home/sendBooking.test.ts",
+      "format": "vitest",
+      "key": "sendBooking › returns false when the reply does not confirm success",
+      "line": 62,
+      "registeredAt": "2026-12-24T17:02:28Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A reply that is not JSON cannot confirm delivery.",
+      "file": "app/components/home/sendBooking.test.ts",
+      "format": "vitest",
+      "key": "sendBooking › returns false when the reply is unreadable",
+      "line": 82,
+      "registeredAt": "2026-12-24T17:02:28Z",
+      "runner": "tests"
+    },
+    {
       "description": "The site description used by search engines says the service is for international athletes.",
       "file": "app/layout.test.ts",
       "format": "vitest",
@@ -718,6 +880,69 @@
       "key": "site metadata › names the business in the browser tab",
       "line": 7,
       "registeredAt": "2026-10-20T14:29:02.385711252+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Pressing the button again while sending must not send the request twice.",
+      "file": "app/components/home/useBookingSubmit.test.ts",
+      "format": "vitest",
+      "key": "useBookingSubmit › ignores a second press while sending",
+      "line": 93,
+      "registeredAt": "2026-12-24T17:02:28Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Without a key the visitor's email app opens with the answers filled in.",
+      "file": "app/components/home/useBookingSubmit.test.ts",
+      "format": "vitest",
+      "key": "useBookingSubmit › opens the email app when there is no access key",
+      "line": 65,
+      "registeredAt": "2026-12-24T17:02:28Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A ticked spam trap is passed on so the service can drop the request.",
+      "file": "app/components/home/useBookingSubmit.test.ts",
+      "format": "vitest",
+      "key": "useBookingSubmit › passes on a ticked spam trap",
+      "line": 106,
+      "registeredAt": "2026-12-24T17:02:28Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A request that was not delivered is reported as failed, and can be tried again.",
+      "file": "app/components/home/useBookingSubmit.test.ts",
+      "format": "vitest",
+      "key": "useBookingSubmit › reports failure and allows a retry",
+      "line": 82,
+      "registeredAt": "2026-12-24T17:02:28Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A delivered request goes through sending to sent.",
+      "file": "app/components/home/useBookingSubmit.test.ts",
+      "format": "vitest",
+      "key": "useBookingSubmit › reports sending then sent when delivered",
+      "line": 73,
+      "registeredAt": "2026-12-24T17:02:28Z",
+      "runner": "tests"
+    },
+    {
+      "description": "An unfinished questionnaire stops the request, and the page never reloads.",
+      "file": "app/components/home/useBookingSubmit.test.ts",
+      "format": "vitest",
+      "key": "useBookingSubmit › sends nothing when the guard refuses",
+      "line": 55,
+      "registeredAt": "2026-12-24T17:02:28Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The form starts idle, and sends directly only when there is a key to send with.",
+      "file": "app/components/home/useBookingSubmit.test.ts",
+      "format": "vitest",
+      "key": "useBookingSubmit › starts idle and is direct only with an access key",
+      "line": 48,
+      "registeredAt": "2026-12-24T17:02:28Z",
       "runner": "tests"
     },
     {
@@ -898,6 +1123,33 @@
       "key": "useResourceTabs › stops listening for hashchange on cleanup",
       "line": 79,
       "registeredAt": "2026-12-14T01:46:40Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A ref that was never attached is ignored.",
+      "file": "app/components/home/useRevealOnMount.test.ts",
+      "format": "vitest",
+      "key": "useRevealOnMount › does nothing without an element",
+      "line": 42,
+      "registeredAt": "2026-12-24T17:02:28Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The element is focused for screen readers and centred for everyone else.",
+      "file": "app/components/home/useRevealOnMount.test.ts",
+      "format": "vitest",
+      "key": "useRevealOnMount › focuses and centres the element",
+      "line": 26,
+      "registeredAt": "2026-12-24T17:02:28Z",
+      "runner": "tests"
+    },
+    {
+      "description": "It runs once, so later re-renders never pull the page back.",
+      "file": "app/components/home/useRevealOnMount.test.ts",
+      "format": "vitest",
+      "key": "useRevealOnMount › runs only on mount",
+      "line": 35,
+      "registeredAt": "2026-12-24T17:02:28Z",
       "runner": "tests"
     }
   ],
