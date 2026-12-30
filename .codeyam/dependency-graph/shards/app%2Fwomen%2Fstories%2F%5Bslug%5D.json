@@ -1,0 +1,52 @@
+{
+  "entities": {
+    "app/women/stories/[slug]/page.tsx::Props": {
+      "filePath": "app/women/stories/[slug]/page.tsx",
+      "importedBy": [
+        "app/women/stories/[slug]/page.tsx::generateMetadata"
+      ],
+      "imports": [],
+      "name": "Props"
+    },
+    "app/women/stories/[slug]/page.tsx::__file_root__": {
+      "filePath": "app/women/stories/[slug]/page.tsx",
+      "importedBy": [
+        "app/women/pages.test.tsx::__file_root__"
+      ],
+      "imports": [
+        "app/components/women/StoryPage.tsx::StoryPage"
+      ],
+      "name": "__file_root__"
+    },
+    "app/women/stories/[slug]/page.tsx::generateMetadata": {
+      "filePath": "app/women/stories/[slug]/page.tsx",
+      "importedBy": [],
+      "imports": [
+        "app/components/women/brand.ts::__file_root__",
+        "app/components/women/stories.ts::findStory",
+        "app/women/stories/[slug]/page.tsx::Props"
+      ],
+      "name": "generateMetadata"
+    },
+    "app/women/stories/[slug]/page.tsx::generateStaticParams": {
+      "filePath": "app/women/stories/[slug]/page.tsx",
+      "importedBy": [],
+      "imports": [
+        "app/components/women/stories.ts::__file_root__"
+      ],
+      "name": "generateStaticParams"
+    }
+  },
+  "files": {
+    "app/women/stories/[slug]/page.tsx": {
+      "importedBy": [
+        "app/women/pages.test.tsx"
+      ],
+      "imports": [
+        "app/components/women/StoryPage.tsx",
+        "app/components/women/brand.ts",
+        "app/components/women/stories.ts"
+      ]
+    }
+  }
+}

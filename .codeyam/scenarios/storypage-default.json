@@ -1,0 +1,15 @@
+{
+  "name": "StoryPage - Default",
+  "id": "87ba60a8-4b83-4719-ab57-e85147e0d845",
+  "url": "/isolated-components/StoryPage?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-30T23:10:00Z"
+  },
+  "componentName": "StoryPage",
+  "scenarioType": "component",
+  "description": "Full story page for Nawal El Moutawakel."
+}

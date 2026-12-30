@@ -1,0 +1,17 @@
+{
+  "name": "Her Way - Athlete Guide",
+  "id": "245f52ff-8c5f-455c-9f5e-761d635f4624",
+  "url": "/women/guides/check-a-contract-first",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-30T23:12:25Z"
+  },
+  "seed": {},
+  "scenarioType": "application",
+  "pageFilePath": "app/women/guides/[slug]/page.tsx",
+  "description": "A guide for athletes about contracts. The page reads no database data, so the seed is empty."
+}

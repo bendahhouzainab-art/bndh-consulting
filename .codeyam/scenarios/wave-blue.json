@@ -1,0 +1,15 @@
+{
+  "name": "Wave - Blue",
+  "id": "485b83ef-6cb9-4cf3-a308-c4c60cb50186",
+  "url": "/isolated-components/Wave?s=Blue",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-30T23:10:00Z"
+  },
+  "componentName": "Wave",
+  "scenarioType": "component",
+  "description": "Blue wavy line between sections."
+}

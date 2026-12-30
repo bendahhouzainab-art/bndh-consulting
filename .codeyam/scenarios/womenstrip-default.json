@@ -1,0 +1,15 @@
+{
+  "name": "WomenStrip - Default",
+  "id": "50e90453-a685-484e-a2ae-b32fcba474ce",
+  "url": "/isolated-components/WomenStrip?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-30T23:10:00Z"
+  },
+  "componentName": "WomenStrip",
+  "scenarioType": "component",
+  "description": "Yellow bar on the consulting home page leading to Her Way."
+}

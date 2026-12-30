@@ -1,0 +1,15 @@
+{
+  "name": "GuideList - Parents",
+  "id": "863cc179-e85a-47cf-823f-74550812bdd5",
+  "url": "/isolated-components/GuideList?s=Parents",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-30T23:10:00Z"
+  },
+  "componentName": "GuideList",
+  "scenarioType": "component",
+  "description": "The four guides for parents."
+}

@@ -32,6 +32,13 @@
 .bndh .btn-ball:hover { background: #f4ff4d; }
 .bndh .btn:active { transform: translateY(1px); }
 
+.bndh .women-strip { display: block; padding: 11px 16px; background: var(--ball); color: var(--on-ball); text-align: center; font-size: 15px; }
+.bndh .women-strip { display: flex; align-items: center; justify-content: center; gap: 14px; padding-block: 8px; }
+/* the navy rim keeps the yellow ball visible on the yellow bar */
+.bndh .women-strip .wordmark { flex: none; width: 72px; border-radius: 50%; box-shadow: 0 0 0 2px var(--ink); }
+.bndh .women-strip:hover { text-decoration: underline; }
+.bndh .women-strip:focus-visible { outline-color: var(--ink); outline-offset: -3px; }
+
 /* split hero */
 .bndh .split { display: grid; grid-template-columns: 1fr 400px; min-height: 760px; }
 .bndh .story { --pad-x: clamp(16px, 4.5vw, 64px); background: var(--mid); color: var(--on-mid-soft); padding: 28px var(--pad-x) 56px; position: relative; overflow: hidden; min-width: 0; container: story / inline-size; background-image: radial-gradient(ellipse 70% 60% at 85% 100%, var(--mid-3), transparent 70%); }

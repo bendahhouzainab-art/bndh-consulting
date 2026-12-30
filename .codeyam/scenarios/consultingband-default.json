@@ -1,0 +1,15 @@
+{
+  "name": "ConsultingBand - Default",
+  "id": "6cefd222-5ecf-47bd-863a-d2744193202f",
+  "url": "/isolated-components/ConsultingBand?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-30T23:10:00Z"
+  },
+  "componentName": "ConsultingBand",
+  "scenarioType": "component",
+  "description": "Yellow band leading to the consulting booking form."
+}

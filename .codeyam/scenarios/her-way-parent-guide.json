@@ -1,0 +1,17 @@
+{
+  "name": "Her Way - Parent Guide",
+  "id": "01737b00-fbe7-49ff-9d75-b5bfb3b80fd1",
+  "url": "/women/guides/what-it-really-costs",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-30T23:12:25Z"
+  },
+  "seed": {},
+  "scenarioType": "application",
+  "pageFilePath": "app/women/guides/[slug]/page.tsx",
+  "description": "A guide for parents about costs. The page reads no database data, so the seed is empty."
+}

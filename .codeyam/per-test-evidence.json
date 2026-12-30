@@ -71,6 +71,24 @@
       "pass|full|2026-12-24T17:02:29.608Z"
     ]
   },
+  "CutoutHeadline › reads as plain words and hides the loose letters": {
+    "file": "app/components/women/CutoutLetters.test.tsx",
+    "lastRunAt": "2026-12-30T23:08:23.957Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-30T23:08:23.957Z"
+    ]
+  },
+  "CutoutLetters › makes one scrap per letter and a gap per space": {
+    "file": "app/components/women/CutoutLetters.test.tsx",
+    "lastRunAt": "2026-12-30T23:08:23.957Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-30T23:08:23.957Z"
+    ]
+  },
   "MobileMenu › hides the panel initially": {
     "file": "app/components/home/MobileMenu.test.tsx",
     "lastRunAt": "2026-12-11T14:56:41.844Z",
@@ -125,6 +143,24 @@
       "pass|full|2026-12-11T14:56:41.844Z"
     ]
   },
+  "PodcastSection › lists episodes once there are some": {
+    "file": "app/women/pages.test.tsx",
+    "lastRunAt": "2026-12-30T23:08:53.582Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-30T23:08:53.582Z"
+    ]
+  },
+  "PodcastSection › says coming soon while there are no episodes": {
+    "file": "app/women/pages.test.tsx",
+    "lastRunAt": "2026-12-30T23:08:53.582Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-30T23:08:53.582Z"
+    ]
+  },
   "REQUIRED_QUESTIONNAIRE_FIELDS › lists the required athlete answers": {
     "file": "app/components/home/booking.test.ts",
     "lastRunAt": "2026-12-14T00:34:18.334Z",
@@ -159,6 +195,33 @@
     "lastStatus": "pass",
     "statusRing": [
       "pass|changed|2026-12-16T02:50:00.268Z"
+    ]
+  },
+  "WomenHome › links to every story and guide": {
+    "file": "app/women/pages.test.tsx",
+    "lastRunAt": "2026-12-30T23:08:53.582Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-30T23:08:53.582Z"
+    ]
+  },
+  "WomenHome › links to the consulting booking form": {
+    "file": "app/women/pages.test.tsx",
+    "lastRunAt": "2026-12-30T23:08:53.582Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-30T23:08:53.582Z"
+    ]
+  },
+  "Wordmark › is an image named after the platform": {
+    "file": "app/components/women/CutoutLetters.test.tsx",
+    "lastRunAt": "2026-12-30T23:08:23.957Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-30T23:08:23.957Z"
     ]
   },
   "anchorTarget › ignores surrounding whitespace": {
@@ -377,6 +440,24 @@
       "pass|full|2026-12-24T17:02:29.608Z"
     ]
   },
+  "contactHref › puts the platform name and subject in the email": {
+    "file": "app/components/women/content.test.ts",
+    "lastRunAt": "2026-12-30T23:08:23.957Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-30T23:08:23.957Z"
+    ]
+  },
+  "contactHref › writes to the booking inbox": {
+    "file": "app/components/women/content.test.ts",
+    "lastRunAt": "2026-12-30T23:08:23.957Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-30T23:08:23.957Z"
+    ]
+  },
   "dismissReason › ignores a pointer press inside the menu": {
     "file": "app/components/home/menuState.test.ts",
     "lastRunAt": "2026-12-11T14:57:32.108Z",
@@ -438,6 +519,123 @@
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-12-11T16:04:08.207Z"
+    ]
+  },
+  "findGuide › finds a guide by its address": {
+    "file": "app/components/women/content.test.ts",
+    "lastRunAt": "2026-12-30T23:08:23.957Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-30T23:08:23.957Z"
+    ]
+  },
+  "findGuide › finds nothing for an unknown address": {
+    "file": "app/components/women/content.test.ts",
+    "lastRunAt": "2026-12-30T23:08:23.957Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-30T23:08:23.957Z"
+    ]
+  },
+  "findStory › finds a story by its address": {
+    "file": "app/components/women/content.test.ts",
+    "lastRunAt": "2026-12-30T23:08:23.957Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-30T23:08:23.957Z"
+    ]
+  },
+  "findStory › finds nothing for an unknown address": {
+    "file": "app/components/women/content.test.ts",
+    "lastRunAt": "2026-12-30T23:08:23.957Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-30T23:08:23.957Z"
+    ]
+  },
+  "guide route › publishes one page per guide": {
+    "file": "app/women/pages.test.tsx",
+    "lastRunAt": "2026-12-30T23:08:53.582Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-30T23:08:53.582Z"
+    ]
+  },
+  "guide route › shows every tip or not found": {
+    "file": "app/women/pages.test.tsx",
+    "lastRunAt": "2026-12-30T23:08:53.582Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-30T23:08:53.582Z"
+    ]
+  },
+  "guide route › titles the page with the guide name": {
+    "file": "app/women/pages.test.tsx",
+    "lastRunAt": "2026-12-30T23:08:53.582Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-30T23:08:53.582Z"
+    ]
+  },
+  "guidesFor › places every guide in one of the two lists": {
+    "file": "app/components/women/content.test.ts",
+    "lastRunAt": "2026-12-30T23:08:23.957Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-30T23:08:23.957Z"
+    ]
+  },
+  "guidesFor › returns only the guides for that reader": {
+    "file": "app/components/women/content.test.ts",
+    "lastRunAt": "2026-12-30T23:08:23.957Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-30T23:08:23.957Z"
+    ]
+  },
+  "initialsOf › ignores extra spaces and an empty name": {
+    "file": "app/components/women/stories.test.ts",
+    "lastRunAt": "2026-12-30T23:08:23.957Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-30T23:08:23.957Z"
+    ]
+  },
+  "initialsOf › keeps every part of Nawal El Moutawakel": {
+    "file": "app/components/women/stories.test.ts",
+    "lastRunAt": "2026-12-30T23:08:23.957Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-30T23:08:23.957Z"
+    ]
+  },
+  "initialsOf › leaves the dots out of P. V. Sindhu": {
+    "file": "app/components/women/stories.test.ts",
+    "lastRunAt": "2026-12-30T23:08:23.957Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-30T23:08:23.957Z"
+    ]
+  },
+  "initialsOf › takes the first letter of each name": {
+    "file": "app/components/women/stories.test.ts",
+    "lastRunAt": "2026-12-30T23:08:23.957Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-30T23:08:23.957Z"
     ]
   },
   "isIconName › accepts a defined icon": {
@@ -656,6 +854,33 @@
       "pass|full|2026-12-11T14:56:41.844Z"
     ]
   },
+  "nextStory › goes back to the first story after the last": {
+    "file": "app/components/women/stories.test.ts",
+    "lastRunAt": "2026-12-30T23:08:23.957Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-30T23:08:23.957Z"
+    ]
+  },
+  "nextStory › returns the story after this one": {
+    "file": "app/components/women/stories.test.ts",
+    "lastRunAt": "2026-12-30T23:08:23.957Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-30T23:08:23.957Z"
+    ]
+  },
+  "nextStory › starts at the first story for an unknown address": {
+    "file": "app/components/women/stories.test.ts",
+    "lastRunAt": "2026-12-30T23:08:23.957Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-30T23:08:23.957Z"
+    ]
+  },
   "nextTabIndex › jumps to the first and last tab on Home and End": {
     "file": "app/components/home/resourceTabs.test.ts",
     "lastRunAt": "2026-12-14T01:46:57.070Z",
@@ -755,6 +980,15 @@
       "pass|full|2026-12-11T16:04:08.207Z"
     ]
   },
+  "page addresses › gives every story and guide its own address": {
+    "file": "app/components/women/content.test.ts",
+    "lastRunAt": "2026-12-30T23:08:23.957Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-30T23:08:23.957Z"
+    ]
+  },
   "resourceHash › builds the deep-link hash for a kind": {
     "file": "app/components/home/resourceTabs.test.ts",
     "lastRunAt": "2026-12-14T01:46:57.070Z",
@@ -818,6 +1052,42 @@
       "pass|changed|2026-12-14T01:46:57.070Z"
     ]
   },
+  "scrapClass › never repeats a color on neighboring letters": {
+    "file": "app/components/women/scraps.test.ts",
+    "lastRunAt": "2026-12-30T23:08:23.957Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-30T23:08:23.957Z"
+    ]
+  },
+  "scrapClass › only uses the five colors that exist": {
+    "file": "app/components/women/scraps.test.ts",
+    "lastRunAt": "2026-12-30T23:08:23.957Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-30T23:08:23.957Z"
+    ]
+  },
+  "scrapClass › shifts the colors on the next line": {
+    "file": "app/components/women/scraps.test.ts",
+    "lastRunAt": "2026-12-30T23:08:23.957Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-30T23:08:23.957Z"
+    ]
+  },
+  "scrapClass › starts on the first color": {
+    "file": "app/components/women/scraps.test.ts",
+    "lastRunAt": "2026-12-30T23:08:23.957Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-12-30T23:08:23.957Z"
+    ]
+  },
   "sendBooking › posts the payload and returns true when the service accepts it": {
     "file": "app/components/home/sendBooking.test.ts",
     "lastRunAt": "2026-12-24T17:02:29.608Z",
@@ -879,6 +1149,33 @@
     "lastStatus": "pass",
     "statusRing": [
       "pass|changed|2026-11-06T15:37:34.689Z"
+    ]
+  },
+  "story route › publishes one page per story": {
+    "file": "app/women/pages.test.tsx",
+    "lastRunAt": "2026-12-30T23:08:53.582Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-30T23:08:53.582Z"
+    ]
+  },
+  "story route › shows the story or not found": {
+    "file": "app/women/pages.test.tsx",
+    "lastRunAt": "2026-12-30T23:08:53.582Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-30T23:08:53.582Z"
+    ]
+  },
+  "story route › titles the page with her name": {
+    "file": "app/women/pages.test.tsx",
+    "lastRunAt": "2026-12-30T23:08:53.582Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-30T23:08:53.582Z"
     ]
   },
   "useBookingSubmit › ignores a second press while sending": {

@@ -1,0 +1,15 @@
+{
+  "name": "GuidePoint - Default",
+  "id": "27c6afef-d33a-4e51-b0e4-13cd0a6e76b2",
+  "url": "/isolated-components/GuidePoint?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-30T23:10:00Z"
+  },
+  "componentName": "GuidePoint",
+  "scenarioType": "component",
+  "description": "One tip inside a guide."
+}

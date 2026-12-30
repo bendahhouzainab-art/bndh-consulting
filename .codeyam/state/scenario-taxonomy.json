@@ -120,6 +120,37 @@
       "key-interaction": {
         "status": "added"
       }
+    },
+    "WomenHome": {
+      "empty": {
+        "status": "n-a",
+        "reason": "Stories and guides are written into the page, so this state cannot occur"
+      },
+      "single": {
+        "status": "n-a",
+        "reason": "Stories and guides are written into the page, so this state cannot occur"
+      },
+      "typical": {
+        "status": "covered"
+      },
+      "many": {
+        "status": "covered"
+      },
+      "loading": {
+        "status": "n-a",
+        "reason": "Stories and guides are written into the page, so this state cannot occur"
+      },
+      "edge": {
+        "status": "covered"
+      },
+      "error": {
+        "status": "n-a",
+        "reason": "Stories and guides are written into the page, so this state cannot occur"
+      },
+      "key-interaction": {
+        "status": "n-a",
+        "reason": "The page only has plain links, nothing changes in place"
+      }
     }
   }
 }

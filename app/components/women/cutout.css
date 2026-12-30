@@ -1,0 +1,20 @@
+/* Cut-out paper letters: the Her Way title, and the logo on both sites. */
+.scrap-0 { background: #2c49b8; color: #edff00; transform: rotate(-3deg); clip-path: polygon(4% 3%, 100% 0, 96% 98%, 0 94%); }
+.scrap-1 { background: #edff00; color: #17234d; transform: rotate(2deg) translateY(.04em); clip-path: polygon(0 5%, 95% 0, 100% 95%, 5% 100%); }
+.scrap-2 { background: #17234d; color: #fff; transform: rotate(-1deg); }
+.scrap-3 { background: #ff5c4d; color: #17234d; transform: rotate(3deg) translateY(-.03em); clip-path: polygon(6% 0, 100% 6%, 94% 100%, 0 96%); }
+.scrap-4 { background: #c9d8ff; color: #17234d; transform: rotate(-2deg) translateY(.03em); clip-path: polygon(0 0, 97% 4%, 100% 100%, 3% 95%); }
+
+/* the BNDH ball; sizes inside it follow its width */
+.tball { position: relative; width: 100%; max-width: 620px; aspect-ratio: 1; display: grid; place-items: center; container-type: inline-size; }
+.tball > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tball .cut { position: relative; font: 400 30cqi/1.1 var(--anton), Impact, sans-serif; text-transform: uppercase; }
+.tball .cut > span { display: flex; gap: .033em; }
+.tball .cut > span + span { margin: -.033em 0 0 .3em; }
+.tball .cut b { font-weight: 400; padding: 0 .093em; }
+/* yellow scraps would vanish on the yellow ball */
+.tball .scrap-1 { background: #fff; }
+
+/* mini logo: smaller letters, so the ball and its seams show around them */
+.wordmark { display: inline-block; width: 92px; vertical-align: middle; }
+.wordmark .cut { font-size: 23cqi; }

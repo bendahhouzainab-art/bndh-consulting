@@ -1,0 +1,15 @@
+{
+  "name": "InitialsBall - Three Letters",
+  "id": "004a0035-c6d1-4475-8334-d8461d3f5df2",
+  "url": "/isolated-components/InitialsBall?s=ThreeLetters",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-30T23:10:00Z"
+  },
+  "componentName": "InitialsBall",
+  "scenarioType": "component",
+  "description": "Tennis ball with three initials."
+}

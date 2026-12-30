@@ -1,0 +1,15 @@
+{
+  "name": "Wave - Coral",
+  "id": "886857ce-d99b-4784-96dd-4d75f5f7b829",
+  "url": "/isolated-components/Wave?s=Coral",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-30T23:10:00Z"
+  },
+  "componentName": "Wave",
+  "scenarioType": "component",
+  "description": "Coral wavy line between sections."
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Her Way - Story",
+  "id": "bf4f8631-d0f0-42a8-a876-d770bcd5b5e9",
+  "url": "/women/stories/ons-jabeur",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-30T23:12:25Z"
+  },
+  "seed": {},
+  "scenarioType": "application",
+  "pageFilePath": "app/women/stories/[slug]/page.tsx",
+  "description": "One athlete's story, with the takeaway and a link to the next woman. The page reads no database data, so the seed is empty."
+}

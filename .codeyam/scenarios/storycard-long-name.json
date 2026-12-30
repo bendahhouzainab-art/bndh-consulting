@@ -1,0 +1,15 @@
+{
+  "name": "StoryCard - Long Name",
+  "id": "8a864d58-ea6d-44ea-b3e9-e359c5919a76",
+  "url": "/isolated-components/StoryCard?s=LongName",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-30T23:10:00Z"
+  },
+  "componentName": "StoryCard",
+  "scenarioType": "component",
+  "description": "Story card whose long name wraps onto two lines."
+}

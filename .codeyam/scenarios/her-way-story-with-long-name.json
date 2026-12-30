@@ -1,0 +1,17 @@
+{
+  "name": "Her Way - Story With Long Name",
+  "id": "0df458e0-661b-42bc-a936-450b7bad593b",
+  "url": "/women/stories/nawal-el-moutawakel",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-30T23:12:25Z"
+  },
+  "seed": {},
+  "scenarioType": "application",
+  "pageFilePath": "app/women/stories/[slug]/page.tsx",
+  "description": "The longest name and three initials still fit. The page reads no database data, so the seed is empty."
+}

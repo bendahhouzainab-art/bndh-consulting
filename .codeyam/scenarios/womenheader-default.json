@@ -1,0 +1,15 @@
+{
+  "name": "WomenHeader - Default",
+  "id": "9eb78caa-a70c-4d91-b86b-8192dfeafd80",
+  "url": "/isolated-components/WomenHeader?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-30T23:10:00Z"
+  },
+  "componentName": "WomenHeader",
+  "scenarioType": "component",
+  "description": "Women in sport header with the mini logo and page links."
+}

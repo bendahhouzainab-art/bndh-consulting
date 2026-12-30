@@ -132,6 +132,17 @@
     }
   },
   {
+    "description": "Yellow band leading to the consulting booking form.",
+    "filePath": "app/components/women/ConsultingBand.tsx",
+    "name": "ConsultingBand",
+    "scenarios": [
+      "consultingband-default"
+    ],
+    "tags": [
+      "her-way"
+    ]
+  },
+  {
     "description": "Booking form contact block: name, email, phone, country, optional state, Going to and Need mentoring pills.",
     "filePath": "app/components/home/ContactFields.tsx",
     "name": "ContactFields",
@@ -155,6 +166,42 @@
     ]
   },
   {
+    "description": "The Her Way title in cut-out letters.",
+    "filePath": "app/components/women/CutoutHeadline.tsx",
+    "name": "CutoutHeadline",
+    "scenarios": [
+      "cutoutheadline-default"
+    ],
+    "tags": [
+      "her-way"
+    ],
+    "testFile": "app/components/women/CutoutLetters.test.tsx"
+  },
+  {
+    "description": "One line of cut-out paper letters, starting on the first color.",
+    "filePath": "app/components/women/CutoutLetters.tsx",
+    "name": "CutoutLetters",
+    "scenarios": [
+      "cutoutletters-name",
+      "cutoutletters-second-row"
+    ],
+    "tags": [
+      "her-way"
+    ],
+    "testFile": "app/components/women/CutoutLetters.test.tsx"
+  },
+  {
+    "description": "List of example podcast episodes.",
+    "filePath": "app/components/women/EpisodeList.tsx",
+    "name": "EpisodeList",
+    "scenarios": [
+      "episodelist-default"
+    ],
+    "tags": [
+      "her-way"
+    ]
+  },
+  {
     "description": "Goals question group: aim, start date, mentor length, yearly budget pills and the free-text question box.",
     "filePath": "app/components/home/GoalQuestions.tsx",
     "name": "GoalQuestions",
@@ -164,6 +211,86 @@
     ],
     "tags": [
       "landing-page"
+    ]
+  },
+  {
+    "description": "Card leading to the Get seen by coaches guide.",
+    "filePath": "app/components/women/GuideCard.tsx",
+    "name": "GuideCard",
+    "scenarios": [
+      "guidecard-default"
+    ],
+    "tags": [
+      "her-way"
+    ]
+  },
+  {
+    "description": "The four guides for athletes.",
+    "filePath": "app/components/women/GuideList.tsx",
+    "name": "GuideList",
+    "scenarios": [
+      "guidelist-athletes",
+      "guidelist-parents"
+    ],
+    "tags": [
+      "her-way"
+    ]
+  },
+  {
+    "description": "Full guide page for What it really costs.",
+    "filePath": "app/components/women/GuidePage.tsx",
+    "name": "GuidePage",
+    "scenarios": [
+      "guidepage-default"
+    ],
+    "tags": [
+      "her-way"
+    ]
+  },
+  {
+    "description": "One tip inside a guide.",
+    "filePath": "app/components/women/GuidePoint.tsx",
+    "name": "GuidePoint",
+    "scenarios": [
+      "guidepoint-default"
+    ],
+    "tags": [
+      "her-way"
+    ]
+  },
+  {
+    "description": "Route for one guide, or not found.",
+    "filePath": "app/women/guides/[slug]/page.tsx",
+    "name": "GuideRoute",
+    "scenarios": [
+      "her-way-parent-guide",
+      "her-way-athlete-guide"
+    ],
+    "tags": [
+      "her-way"
+    ],
+    "testFile": "app/women/pages.test.tsx"
+  },
+  {
+    "description": "The motto in marker pen, underlined and circled.",
+    "filePath": "app/components/women/Handwritten.tsx",
+    "name": "Handwritten",
+    "scenarios": [
+      "handwritten-default"
+    ],
+    "tags": [
+      "her-way"
+    ]
+  },
+  {
+    "description": "Handwritten motto, tagline and the two main buttons.",
+    "filePath": "app/components/women/HeroIntro.tsx",
+    "name": "HeroIntro",
+    "scenarios": [
+      "herointro-default"
+    ],
+    "tags": [
+      "her-way"
     ]
   },
   {
@@ -218,6 +345,18 @@
     ],
     "tags": [
       "landing-page"
+    ]
+  },
+  {
+    "description": "Tennis ball with two initials.",
+    "filePath": "app/components/women/InitialsBall.tsx",
+    "name": "InitialsBall",
+    "scenarios": [
+      "initialsball-two-letters",
+      "initialsball-three-letters"
+    ],
+    "tags": [
+      "her-way"
     ]
   },
   {
@@ -312,6 +451,30 @@
     ],
     "tags": [
       "landing-page"
+    ]
+  },
+  {
+    "description": "Podcast band before the first episode.",
+    "filePath": "app/components/women/PodcastSection.tsx",
+    "name": "PodcastSection",
+    "scenarios": [
+      "podcastsection-coming-soon",
+      "podcastsection-with-episodes"
+    ],
+    "tags": [
+      "her-way"
+    ],
+    "testFile": "app/women/pages.test.tsx"
+  },
+  {
+    "description": "Buttons to hear about the podcast or suggest a guest.",
+    "filePath": "app/components/women/PodcastSoon.tsx",
+    "name": "PodcastSoon",
+    "scenarios": [
+      "podcastsoon-default"
+    ],
+    "tags": [
+      "her-way"
     ]
   },
   {
@@ -584,6 +747,75 @@
     ]
   },
   {
+    "description": "All story cards under the Women who made it title.",
+    "filePath": "app/components/women/StoriesSection.tsx",
+    "name": "StoriesSection",
+    "scenarios": [
+      "storiessection-default"
+    ],
+    "tags": [
+      "her-way"
+    ]
+  },
+  {
+    "description": "Story card for Ons Jabeur.",
+    "filePath": "app/components/women/StoryCard.tsx",
+    "name": "StoryCard",
+    "scenarios": [
+      "storycard-short-name",
+      "storycard-long-name"
+    ],
+    "tags": [
+      "her-way"
+    ]
+  },
+  {
+    "description": "Full story page for Nawal El Moutawakel.",
+    "filePath": "app/components/women/StoryPage.tsx",
+    "name": "StoryPage",
+    "scenarios": [
+      "storypage-default"
+    ],
+    "tags": [
+      "her-way"
+    ]
+  },
+  {
+    "description": "Route for one athlete story, or not found.",
+    "filePath": "app/women/stories/[slug]/page.tsx",
+    "name": "StoryRoute",
+    "scenarios": [
+      "her-way-story",
+      "her-way-story-with-long-name"
+    ],
+    "tags": [
+      "her-way"
+    ],
+    "testFile": "app/women/pages.test.tsx"
+  },
+  {
+    "description": "The written story of Ons Jabeur with its takeaway and next link.",
+    "filePath": "app/components/women/StoryText.tsx",
+    "name": "StoryText",
+    "scenarios": [
+      "storytext-default"
+    ],
+    "tags": [
+      "her-way"
+    ]
+  },
+  {
+    "description": "The empty tennis ball behind the title and logo.",
+    "filePath": "app/components/women/TennisBall.tsx",
+    "name": "TennisBall",
+    "scenarios": [
+      "tennisball-plain"
+    ],
+    "tags": [
+      "her-way"
+    ]
+  },
+  {
     "description": "Labelled required multi-line answer box with a character cap, used for the visitor's main question.",
     "filePath": "app/components/home/TextAreaField.tsx",
     "name": "TextAreaField",
@@ -619,6 +851,109 @@
       "landing-page",
       "athletic-resources"
     ]
+  },
+  {
+    "description": "Blue wavy line between sections.",
+    "filePath": "app/components/women/Wave.tsx",
+    "name": "Wave",
+    "scenarios": [
+      "wave-blue",
+      "wave-coral"
+    ],
+    "tags": [
+      "her-way"
+    ]
+  },
+  {
+    "description": "Women in sport footer with the mini logo and the link to BNDH Consulting.",
+    "filePath": "app/components/women/WomenFooter.tsx",
+    "name": "WomenFooter",
+    "scenarios": [
+      "womenfooter-default"
+    ],
+    "tags": [
+      "her-way"
+    ]
+  },
+  {
+    "description": "Women in sport header with the mini logo and page links.",
+    "filePath": "app/components/women/WomenHeader.tsx",
+    "name": "WomenHeader",
+    "scenarios": [
+      "womenheader-default"
+    ],
+    "tags": [
+      "her-way"
+    ]
+  },
+  {
+    "description": "Top of the Her Way page: big ball title beside the handwritten motto.",
+    "filePath": "app/components/women/WomenHero.tsx",
+    "name": "WomenHero",
+    "scenarios": [
+      "womenhero-default"
+    ],
+    "tags": [
+      "her-way"
+    ]
+  },
+  {
+    "description": "The whole Her Way page.",
+    "filePath": "app/components/women/WomenHome.tsx",
+    "name": "WomenHome",
+    "scenarios": [
+      "womenhome-default"
+    ],
+    "tags": [
+      "her-way"
+    ],
+    "testFile": "app/women/pages.test.tsx"
+  },
+  {
+    "description": "Route /women : the Her Way women in sport page.",
+    "filePath": "app/women/page.tsx",
+    "name": "WomenPage",
+    "scenarios": [
+      "her-way-main-page"
+    ],
+    "tags": [
+      "her-way"
+    ],
+    "testFile": "app/women/pages.test.tsx"
+  },
+  {
+    "description": "Header and footer around an empty page.",
+    "filePath": "app/components/women/WomenShell.tsx",
+    "name": "WomenShell",
+    "scenarios": [
+      "womenshell-default"
+    ],
+    "tags": [
+      "her-way"
+    ]
+  },
+  {
+    "description": "Yellow bar on the consulting home page leading to Her Way.",
+    "filePath": "app/components/home/WomenStrip.tsx",
+    "name": "WomenStrip",
+    "scenarios": [
+      "womenstrip-default"
+    ],
+    "tags": [
+      "her-way"
+    ]
+  },
+  {
+    "description": "The Her Way mini logo.",
+    "filePath": "app/components/women/Wordmark.tsx",
+    "name": "Wordmark",
+    "scenarios": [
+      "wordmark-default"
+    ],
+    "tags": [
+      "her-way"
+    ],
+    "testFile": "app/components/women/CutoutLetters.test.tsx"
   },
   {
     "description": "Returns the section id an in-page '#id' href scrolls to, or null for a bare hash, path or external link. Used to check that landing page navigation only targets real sections.",
@@ -671,6 +1006,15 @@
     "testFile": "app/components/home/sendBooking.test.ts"
   },
   {
+    "description": "Email link to the booking inbox with the platform name in the subject.",
+    "filePath": "app/components/women/brand.ts",
+    "name": "contactHref",
+    "tags": [
+      "her-way"
+    ],
+    "testFile": "app/components/women/content.test.ts"
+  },
+  {
     "description": "Decides whether a document event dismisses the open phone menu: Escape keydown gives escape, a pointerdown outside the menu gives outside, anything else null.",
     "filePath": "app/components/home/menuState.ts",
     "name": "dismissReason",
@@ -687,6 +1031,78 @@
       "landing-page"
     ],
     "testFile": "app/components/home/booking.test.ts"
+  },
+  {
+    "description": "Finds a guide by its page address.",
+    "filePath": "app/components/women/guides.ts",
+    "name": "findGuide",
+    "tags": [
+      "her-way"
+    ],
+    "testFile": "app/components/women/content.test.ts"
+  },
+  {
+    "description": "Finds a story by its page address.",
+    "filePath": "app/components/women/stories.ts",
+    "name": "findStory",
+    "tags": [
+      "her-way"
+    ],
+    "testFile": "app/components/women/content.test.ts"
+  },
+  {
+    "description": "Browser tab title and description for one of the guides.",
+    "filePath": "app/women/guides/[slug]/page.tsx",
+    "name": "generateMetadata",
+    "tags": [
+      "her-way"
+    ],
+    "testFile": "app/women/pages.test.tsx"
+  },
+  {
+    "description": "Browser tab title and description for one of the stories.",
+    "filePath": "app/women/stories/[slug]/page.tsx",
+    "name": "generateMetadata",
+    "tags": [
+      "her-way"
+    ],
+    "testFile": "app/women/pages.test.tsx"
+  },
+  {
+    "description": "Addresses of all the guides the site publishes.",
+    "filePath": "app/women/guides/[slug]/page.tsx",
+    "name": "generateStaticParams",
+    "tags": [
+      "her-way"
+    ],
+    "testFile": "app/women/pages.test.tsx"
+  },
+  {
+    "description": "Addresses of all the stories the site publishes.",
+    "filePath": "app/women/stories/[slug]/page.tsx",
+    "name": "generateStaticParams",
+    "tags": [
+      "her-way"
+    ],
+    "testFile": "app/women/pages.test.tsx"
+  },
+  {
+    "description": "Guides written for athletes or for parents.",
+    "filePath": "app/components/women/guides.ts",
+    "name": "guidesFor",
+    "tags": [
+      "her-way"
+    ],
+    "testFile": "app/components/women/content.test.ts"
+  },
+  {
+    "description": "Turns a name into its initials for the ball on a story page.",
+    "filePath": "app/components/women/stories.ts",
+    "name": "initialsOf",
+    "tags": [
+      "her-way"
+    ],
+    "testFile": "app/components/women/stories.test.ts"
   },
   {
     "description": "Type guard: true when a string names an icon defined in the landing page ICONS artwork map, rejecting unknown and inherited object keys.",
@@ -734,6 +1150,15 @@
     "testFile": "app/components/home/menuState.test.ts"
   },
   {
+    "description": "The story after this one, looping back to the first.",
+    "filePath": "app/components/women/stories.ts",
+    "name": "nextStory",
+    "tags": [
+      "her-way"
+    ],
+    "testFile": "app/components/women/stories.test.ts"
+  },
+  {
     "description": "Keyboard tab navigation: ArrowRight/ArrowLeft step and wrap, Home/End jump to the ends; null for other keys or an empty row.",
     "filePath": "app/components/home/resourceTabs.ts",
     "name": "nextTabIndex",
@@ -771,6 +1196,15 @@
       "athletic-resources"
     ],
     "testFile": "app/components/home/resourceTabs.test.ts"
+  },
+  {
+    "description": "Paper color class for one cut-out letter.",
+    "filePath": "app/components/women/scraps.ts",
+    "name": "scrapClass",
+    "tags": [
+      "her-way"
+    ],
+    "testFile": "app/components/women/scraps.test.ts"
   },
   {
     "description": "Posts a booking request to the form service. True only when the service confirms it; every failure returns false.",

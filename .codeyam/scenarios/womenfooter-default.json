@@ -1,0 +1,15 @@
+{
+  "name": "WomenFooter - Default",
+  "id": "6e6dd2fe-aae7-49df-8835-bf13245b3931",
+  "url": "/isolated-components/WomenFooter?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-30T23:10:00Z"
+  },
+  "componentName": "WomenFooter",
+  "scenarioType": "component",
+  "description": "Women in sport footer with the mini logo and the link to BNDH Consulting."
+}

@@ -1,0 +1,15 @@
+{
+  "name": "CutoutHeadline - Default",
+  "id": "87c068d7-59a9-4a2e-9404-364ffa1d471c",
+  "url": "/isolated-components/CutoutHeadline?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-30T23:10:00Z"
+  },
+  "componentName": "CutoutHeadline",
+  "scenarioType": "component",
+  "description": "The Her Way title in cut-out letters."
+}

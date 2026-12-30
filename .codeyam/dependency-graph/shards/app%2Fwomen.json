@@ -1,0 +1,53 @@
+{
+  "entities": {
+    "app/women/page.tsx::WomenPage": {
+      "filePath": "app/women/page.tsx",
+      "importedBy": [],
+      "imports": [
+        "app/components/women/WomenHome.tsx::WomenHome"
+      ],
+      "name": "WomenPage"
+    },
+    "app/women/page.tsx::__file_root__": {
+      "filePath": "app/women/page.tsx",
+      "importedBy": [],
+      "imports": [
+        "app/components/women/brand.ts::__file_root__"
+      ],
+      "name": "__file_root__"
+    },
+    "app/women/pages.test.tsx::__file_root__": {
+      "filePath": "app/women/pages.test.tsx",
+      "importedBy": [],
+      "imports": [
+        "app/components/women/PodcastSection.tsx::PodcastSection",
+        "app/components/women/WomenHome.tsx::WomenHome",
+        "app/components/women/guides.ts::__file_root__",
+        "app/components/women/stories.ts::__file_root__",
+        "app/women/guides/[slug]/page.tsx::__file_root__",
+        "app/women/stories/[slug]/page.tsx::__file_root__"
+      ],
+      "name": "__file_root__"
+    }
+  },
+  "files": {
+    "app/women/page.tsx": {
+      "importedBy": [],
+      "imports": [
+        "app/components/women/WomenHome.tsx",
+        "app/components/women/brand.ts"
+      ]
+    },
+    "app/women/pages.test.tsx": {
+      "importedBy": [],
+      "imports": [
+        "app/components/women/PodcastSection.tsx",
+        "app/components/women/WomenHome.tsx",
+        "app/components/women/guides.ts",
+        "app/components/women/stories.ts",
+        "app/women/guides/[slug]/page.tsx",
+        "app/women/stories/[slug]/page.tsx"
+      ]
+    }
+  }
+}

@@ -4,6 +4,8 @@
 
 A sports-consulting site for international athletes, parents, guardians and coaches: it explains college scholarships in the USA and professional tennis academies, and lets visitors book a video-call consultation with a sports-abroad expert.
 
+The same site holds **Her Way** (`/women`), a platform for women in sport: short stories of women who made it, a podcast section, and guides for athletes and parents. Its texts live in `app/components/women/` (`stories.ts`, `guides.ts`, `episodes.ts`).
+
 ## Work on this project in your browser
 
 You don't need to install anything or know how to code. The button above opens the project in a **GitHub Codespace**, a computer GitHub runs for you inside your browser. It comes with the **CodeYam Editor**, where you describe changes in plain words and an AI builds them while you watch the site update.
@@ -109,16 +111,16 @@ codeyam-editor start
 ```
 <!-- codeyam:run-and-edit:end -->
 
-<!-- codeyam:scenario-gallery:start d=38cd43fdcebf -->
+<!-- codeyam:scenario-gallery:start d=d565fa21d79c -->
 ## Scenario gallery
 
 States captured as runnable scenarios with codeyam-editor:
 
-### Home - Booking Gate Nudge
+### Her Way - Athlete Guide
 
-<img src=".codeyam/scenarios/screenshots/home-booking-gate-nudge--desktop.png" alt="Home - Booking Gate Nudge" width="280">
+<img src=".codeyam/scenarios/screenshots/her-way-athlete-guide--desktop.png" alt="Her Way - Athlete Guide" width="280">
 
-On the landing page a visitor fills in contact details and clicks Book without the questionnaire: instead of opening email, Get to Know the Athlete opens with the please-complete alert. The page reads no database data, so the seed is empty.
+A guide for athletes about contracts. The page reads no database data, so the seed is empty.
 
 ### Home - Phone Menu Open
 
@@ -126,11 +128,29 @@ On the landing page a visitor fills in contact details and clicks Book without t
 
 The landing page on a phone after tapping the menu button: the drop-down panel lists the four in-page links over the navy hero. The page reads no database data, so the seed is empty.
 
+### Home - Booking Gate Nudge
+
+<img src=".codeyam/scenarios/screenshots/home-booking-gate-nudge--desktop.png" alt="Home - Booking Gate Nudge" width="280">
+
+On the landing page a visitor fills in contact details and clicks Book without the questionnaire: instead of opening email, Get to Know the Athlete opens with the please-complete alert. The page reads no database data, so the seed is empty.
+
+### Her Way - Main Page
+
+<img src=".codeyam/scenarios/screenshots/her-way-main-page--desktop.png" alt="Her Way - Main Page" width="280">
+
+The Her Way page: title, stories, podcast coming soon, guides and the link to consulting. The page reads no database data, so the seed is empty.
+
 ### Home - Booking Questionnaire
 
 <img src=".codeyam/scenarios/screenshots/home-booking-questionnaire--desktop.png" alt="Home - Booking Questionnaire" width="280">
 
 The landing page with the booking form's Get to Know the Athlete questionnaire opened and partly answered by a tennis player: sport, years playing, level, school year and graduation year filled, College scholarship picked. The page reads no database data, so the seed is empty.
+
+### Her Way - Parent Guide
+
+<img src=".codeyam/scenarios/screenshots/her-way-parent-guide--desktop.png" alt="Her Way - Parent Guide" width="280">
+
+A guide for parents about costs. The page reads no database data, so the seed is empty.
 
 ### Home - Landing Page
 
@@ -138,15 +158,9 @@ The landing page with the booking form's Get to Know the Athlete questionnaire o
 
 The BNDH Consulting landing page at /, in the design 6 split-screen layout with booking up front. The page reads no database data, so the seed is empty.
 
-### Home - Resources Book Link
+### Her Way - Story
 
-<img src=".codeyam/scenarios/screenshots/home-resources-book-link--desktop.png" alt="Home - Resources Book Link" width="280">
+<img src=".codeyam/scenarios/screenshots/her-way-story--desktop.png" alt="Her Way - Story" width="280">
 
-The landing page opened at its #resources-books link: the Books tab with its one real book, Open by Andre Agassi, shown with the pointer over the card, which opens the book's page in a new tab. The page reads no database data, so the seed is empty.
-
-### Home - Resources Videos Deep Link
-
-<img src=".codeyam/scenarios/screenshots/home-resources-videos-deep-link--desktop.png" alt="Home - Resources Videos Deep Link" width="280">
-
-The landing page opened at its #resources-videos link, shown scrolled to Athletic resources with the Educational videos tab selected and its Coming soon message showing (the capture clicks the tab so the screenshot lands on the section). The page reads no database data, so the seed is empty.
+One athlete's story, with the takeaway and a link to the next woman. The page reads no database data, so the seed is empty.
 <!-- codeyam:scenario-gallery:end -->

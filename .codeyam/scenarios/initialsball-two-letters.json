@@ -1,0 +1,15 @@
+{
+  "name": "InitialsBall - Two Letters",
+  "id": "f7417786-ca97-4cf7-9a2f-5bcac85810ee",
+  "url": "/isolated-components/InitialsBall?s=TwoLetters",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-30T23:10:00Z"
+  },
+  "componentName": "InitialsBall",
+  "scenarioType": "component",
+  "description": "Tennis ball with two initials."
+}

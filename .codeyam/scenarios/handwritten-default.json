@@ -1,0 +1,15 @@
+{
+  "name": "Handwritten - Default",
+  "id": "bc58edda-795b-4ade-bbbe-6c3118cde1f4",
+  "url": "/isolated-components/Handwritten?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-30T23:10:00Z"
+  },
+  "componentName": "Handwritten",
+  "scenarioType": "component",
+  "description": "The motto in marker pen, underlined and circled."
+}

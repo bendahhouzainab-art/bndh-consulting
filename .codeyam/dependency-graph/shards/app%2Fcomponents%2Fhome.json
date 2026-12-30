@@ -302,6 +302,7 @@
         "app/components/home/ResourcesSection.tsx::ResourcesSection",
         "app/components/home/SiteFooter.tsx::SiteFooter",
         "app/components/home/SportsSection.tsx::SportsSection",
+        "app/components/home/WomenStrip.tsx::WomenStrip",
         "app/components/home/content.ts::__file_root__"
       ],
       "name": "LandingPage"
@@ -813,6 +814,16 @@
       ],
       "name": "VideoThumb"
     },
+    "app/components/home/WomenStrip.tsx::WomenStrip": {
+      "filePath": "app/components/home/WomenStrip.tsx",
+      "importedBy": [
+        "app/components/home/LandingPage.tsx::LandingPage"
+      ],
+      "imports": [
+        "app/components/women/Wordmark.tsx::Wordmark"
+      ],
+      "name": "WomenStrip"
+    },
     "app/components/home/booking.test.ts::__file_root__": {
       "filePath": "app/components/home/booking.test.ts",
       "importedBy": [],
@@ -881,7 +892,9 @@
         "app/components/home/GoalQuestions.tsx::GoalQuestions",
         "app/components/home/QuestionnaireSection.tsx::__file_root__",
         "app/components/home/booking.test.ts::__file_root__",
-        "app/components/home/useQuestionnaireGate.test.ts::__file_root__"
+        "app/components/home/useQuestionnaireGate.test.ts::__file_root__",
+        "app/components/women/brand.ts::contactHref",
+        "app/components/women/content.test.ts::__file_root__"
       ],
       "imports": [],
       "name": "__file_root__"
@@ -1044,7 +1057,9 @@
         "app/components/home/resourceTabs.test.ts::__file_root__",
         "app/components/home/resourceTabs.ts::__file_root__",
         "app/components/home/useResourceTabs.test.ts::__file_root__",
-        "app/components/home/useResourceTabs.ts::__file_root__"
+        "app/components/home/useResourceTabs.ts::__file_root__",
+        "app/components/women/WomenHeader.tsx::__file_root__",
+        "app/components/women/womenNav.ts::__file_root__"
       ],
       "imports": [
         "app/components/home/icons.tsx::__file_root__"
@@ -1618,6 +1633,7 @@
         "app/components/home/ResourcesSection.tsx",
         "app/components/home/SiteFooter.tsx",
         "app/components/home/SportsSection.tsx",
+        "app/components/home/WomenStrip.tsx",
         "app/components/home/content.ts",
         "app/home.css"
       ]
@@ -1967,6 +1983,14 @@
         "app/components/home/Icon.tsx"
       ]
     },
+    "app/components/home/WomenStrip.tsx": {
+      "importedBy": [
+        "app/components/home/LandingPage.tsx"
+      ],
+      "imports": [
+        "app/components/women/Wordmark.tsx"
+      ]
+    },
     "app/components/home/booking.test.ts": {
       "importedBy": [],
       "imports": [
@@ -1990,7 +2014,9 @@
         "app/components/home/useBookingSubmit.test.ts",
         "app/components/home/useBookingSubmit.ts",
         "app/components/home/useQuestionnaireGate.test.ts",
-        "app/components/home/useQuestionnaireGate.ts"
+        "app/components/home/useQuestionnaireGate.ts",
+        "app/components/women/brand.ts",
+        "app/components/women/content.test.ts"
       ],
       "imports": []
     },
@@ -2031,7 +2057,9 @@
         "app/components/home/resourceTabs.test.ts",
         "app/components/home/resourceTabs.ts",
         "app/components/home/useResourceTabs.test.ts",
-        "app/components/home/useResourceTabs.ts"
+        "app/components/home/useResourceTabs.ts",
+        "app/components/women/WomenHeader.tsx",
+        "app/components/women/womenNav.ts"
       ],
       "imports": [
         "app/components/home/icons.tsx"

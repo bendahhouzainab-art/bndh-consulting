@@ -41,6 +41,14 @@
         "app/components/home/LandingPage.tsx::LandingPage"
       ],
       "name": "Home"
+    },
+    "app/women.css::__file_root__": {
+      "filePath": "app/women.css",
+      "importedBy": [
+        "app/components/women/WomenShell.tsx::__file_root__"
+      ],
+      "imports": [],
+      "name": "__file_root__"
     }
   },
   "files": {
@@ -75,6 +83,12 @@
       "imports": [
         "app/components/home/LandingPage.tsx"
       ]
+    },
+    "app/women.css": {
+      "importedBy": [
+        "app/components/women/WomenShell.tsx"
+      ],
+      "imports": []
     }
   }
 }

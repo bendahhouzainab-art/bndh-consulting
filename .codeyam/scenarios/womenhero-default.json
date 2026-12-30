@@ -1,0 +1,15 @@
+{
+  "name": "WomenHero - Default",
+  "id": "25c78914-8804-4a28-8acc-8e4b1a1baee1",
+  "url": "/isolated-components/WomenHero?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-30T23:10:00Z"
+  },
+  "componentName": "WomenHero",
+  "scenarioType": "component",
+  "description": "Top of the Her Way page: big ball title beside the handwritten motto."
+}

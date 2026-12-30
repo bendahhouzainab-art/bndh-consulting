@@ -1,0 +1,15 @@
+{
+  "name": "StoryText - Default",
+  "id": "e64892b1-aae9-4aa2-8778-d9a1491c88e2",
+  "url": "/isolated-components/StoryText?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-30T23:10:00Z"
+  },
+  "componentName": "StoryText",
+  "scenarioType": "component",
+  "description": "The written story of Ons Jabeur with its takeaway and next link."
+}

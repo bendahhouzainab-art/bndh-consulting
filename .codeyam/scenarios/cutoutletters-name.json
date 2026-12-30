@@ -1,0 +1,15 @@
+{
+  "name": "CutoutLetters - Name",
+  "id": "ac9153f6-078b-461f-a37a-a60c6df717af",
+  "url": "/isolated-components/CutoutLetters?s=Name",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-30T23:10:00Z"
+  },
+  "componentName": "CutoutLetters",
+  "scenarioType": "component",
+  "description": "One line of cut-out paper letters, starting on the first color."
+}

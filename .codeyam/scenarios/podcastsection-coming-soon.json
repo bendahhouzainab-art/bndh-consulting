@@ -1,0 +1,15 @@
+{
+  "name": "PodcastSection - Coming Soon",
+  "id": "2d14887d-20af-4d2a-8ccd-271370ab378c",
+  "url": "/isolated-components/PodcastSection?s=ComingSoon",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-30T23:10:00Z"
+  },
+  "componentName": "PodcastSection",
+  "scenarioType": "component",
+  "description": "Podcast band before the first episode."
+}

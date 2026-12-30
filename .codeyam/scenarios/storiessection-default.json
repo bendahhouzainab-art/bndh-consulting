@@ -1,0 +1,15 @@
+{
+  "name": "StoriesSection - Default",
+  "id": "d3830bad-ba75-4cc7-83a8-2d4be4bfa90b",
+  "url": "/isolated-components/StoriesSection?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-30T23:10:00Z"
+  },
+  "componentName": "StoriesSection",
+  "scenarioType": "component",
+  "description": "All story cards under the Women who made it title."
+}

@@ -1,0 +1,124 @@
+/* Her Way: the women in sport platform. Everything is scoped to .hwi. */
+.hwi {
+  --bg: #f7f8f5; --ink: #17234d; --text: #303b63; --mid: #2c49b8; --ball: #edff00; --coral: #ff5c4d; --pale: #c9d8ff;
+  --disp: var(--anton), Impact, sans-serif;
+  background: var(--bg); color: var(--text); color-scheme: light; min-height: 100vh; overflow-x: clip;
+  font: 17px/1.6 var(--epilogue), system-ui, sans-serif;
+}
+.hwi :focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+.hwi [id] { scroll-margin-top: 24px; }
+.hwi .w { max-width: 1240px; margin: 0 auto; padding-inline: 40px; }
+.hwi h1, .hwi h2, .hwi h3 { font-family: var(--disp); font-weight: 400; text-transform: uppercase; color: var(--ink); line-height: 1.08; text-wrap: balance; }
+.hwi h2 { font-size: 76px; }
+.hwi img { display: block; object-fit: cover; }
+
+.hwi header { display: flex; align-items: center; gap: 32px; padding-block: 22px; }
+.hwi header nav { margin-left: auto; display: flex; gap: 28px; white-space: nowrap; }
+.hwi nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+
+.hwi .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; padding-block: 12px; }
+.hwi .hero p:not([class]) { font-size: 20px; margin: 44px 0 26px; max-width: 28em; }
+
+.hwi .hero .cut b { transition: transform .25s; }
+.hwi .hero .cut b:hover { transform: rotate(6deg) translateY(-12px); }
+
+.hwi .hand { font: 400 58px/1.75 var(--rock), cursive; color: var(--ink); transform: rotate(-4deg); }
+.hwi .hand > span { display: block; width: fit-content; white-space: nowrap; animation: write .8s linear both; }
+.hwi .hand .l2 { margin-left: 34px; color: var(--mid); animation-delay: .9s; }
+.hwi .hand .mark { position: relative; display: inline-block; }
+.hwi .hand svg { position: absolute; left: -2%; bottom: -4px; width: 104%; height: 26px; overflow: visible; pointer-events: none; }
+.hwi .hand .circled svg { left: -14%; top: 2%; width: 126%; height: 100%; }
+.hwi .hand path { fill: none; stroke: var(--coral); stroke-width: 6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+@media (prefers-reduced-motion: no-preference) {
+  .hwi .hand path { stroke-dasharray: 1; animation: draw .5s ease-out 1.8s both; }
+  .hwi .hand .circled path { animation-delay: 2.3s; }
+}
+@keyframes write { from { clip-path: inset(-30% 100% -30% -10%); } to { clip-path: inset(-30% -20% -30% -10%); } }
+@keyframes draw { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } to { stroke-dashoffset: 0; } }
+
+.hwi .btn { display: inline-block; background: var(--mid); color: #fff; font-weight: 700; padding: 15px 24px 13px; border-radius: 10px; }
+.hwi .btn:hover { background: var(--ink); color: #fff; }
+.hwi .btn.ball { background: var(--ball); color: var(--ink); }
+.hwi .btn.ball:hover { background: #fff; }
+.hwi .more { display: inline-block; padding: 12px 0; font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.hwi .btn + .more { margin-left: 22px; }
+.hwi .wave { display: block; width: 100%; height: 80px; margin: 34px 0; color: var(--mid); }
+.hwi .wave.coral { color: var(--coral); }
+
+.hwi .st { text-align: center; }
+.hwi .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 20px; margin-top: 44px; }
+.hwi .cards li:nth-child(3n+2) { margin: 36px 0 -36px; }
+.hwi .cards a { display: flex; flex-direction: column; min-height: 300px; padding: 30px 28px 26px; text-align: left; background: var(--mid); color: #fff; clip-path: polygon(1% 2%, 99% 0, 100% 97%, 2% 100%); transition: transform .2s; }
+.hwi .cards a:hover { transform: rotate(-2deg); }
+.hwi .cards h3 { font-size: 46px; color: var(--ball); }
+.hwi .cards span { font-weight: 700; margin-top: 10px; }
+.hwi .cards p { margin-top: auto; padding-top: 24px; font-size: 18px; line-height: 1.4; }
+.hwi .cards li:nth-child(5n+2) a { background: var(--ball); color: var(--ink); }
+.hwi .cards li:nth-child(5n+3) a { background: var(--coral); color: var(--ink); }
+.hwi .cards li:nth-child(5n+4) a { background: var(--pale); color: var(--ink); }
+.hwi .cards li:nth-child(5n+5) a { background: var(--ink); }
+.hwi .cards li:nth-child(5n+2) h3, .hwi .cards li:nth-child(5n+3) h3, .hwi .cards li:nth-child(5n+4) h3 { color: var(--ink); }
+
+.hwi .band { background: var(--mid); color: #fff; margin-top: 110px; }
+.hwi .band h2 { color: var(--ball); }
+.hwi .pod { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; padding-block: 84px; }
+.hwi .pod p { font-size: 19px; margin-top: 18px; }
+.hwi .episodes li { border-top: 2px solid var(--ball); padding: 14px 0; }
+
+.hwi .guides { padding-top: 92px; }
+.hwi .wave + .guides { padding-top: 20px; }
+.hwi .guides h2 { margin-bottom: 30px; }
+.hwi .res { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.hwi .res li { border-top: 7px solid var(--mid); padding-top: 18px; }
+.hwi .res h3 { font-size: 29px; margin-bottom: 10px; }
+.hwi .res a { display: block; }
+.hwi .res a:hover h3 { color: var(--mid); text-decoration: underline; text-decoration-thickness: 3px; }
+.hwi #parents h2 { text-align: right; }
+.hwi #parents .res li { border-color: var(--coral); }
+
+.hwi .story { display: grid; grid-template-columns: .85fr 1.15fr; gap: 64px; padding-block: 28px 96px; align-items: start; }
+.hwi .story .tball .cut { max-width: none; margin: 0; }
+.hwi .story h1, .hwi .guide h1 { font-size: 88px; }
+.hwi .story p, .hwi .guide p { max-width: 36em; margin-bottom: 18px; }
+.hwi .meta { font-weight: 700; margin-top: 8px; }
+.hwi .lead { font-size: 23px; line-height: 1.4; color: var(--ink); }
+.hwi .story .takeaway { background: var(--ball); color: var(--ink); font-weight: 700; border-radius: 16px; padding: 22px 24px 18px; margin: 30px 0; }
+.hwi .guide { padding-block: 28px 0; }
+.hwi .guide .lead { margin: 16px 0 40px; }
+.hwi .guide section { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px 48px; border-top: 7px solid var(--mid); padding: 22px 0 12px; }
+.hwi .guide h2 { font-size: 32px; }
+
+.hwi .br { background: var(--ball); color: var(--ink); margin-top: 96px; }
+.hwi .br .w { display: flex; gap: 32px; align-items: center; padding-block: 46px; }
+.hwi .br h2 { font-size: 48px; }
+.hwi .br a { margin-left: auto; background: var(--ink); color: #fff; font-weight: 700; padding: 15px 24px 13px; border-radius: 10px; white-space: nowrap; }
+.hwi footer .w { display: flex; justify-content: space-between; align-items: center; padding-block: 26px; font-size: 15px; }
+.hwi footer a { text-decoration: underline; padding: 10px 0; }
+
+@media (max-width: 1100px) {
+  .hwi .hand { font-size: 5vw; }
+  .hwi h2 { font-size: 60px; }
+  .hwi .res { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 820px) {
+  .hwi .w { padding-inline: 20px; }
+  .hwi header { flex-wrap: wrap; gap: 8px 12px; }
+  .hwi header nav { margin: 0; width: 100%; flex-wrap: wrap; gap: 0 20px; font-size: 16px; }
+  .hwi header nav a { padding: 9px 0; }
+  .hwi .hero, .hwi .pod, .hwi .story, .hwi .cards, .hwi .res, .hwi .guide section { grid-template-columns: 1fr; }
+  .hwi .tball { max-width: 460px; margin-inline: auto; }
+  .hwi .hero { gap: 28px; }
+  .hwi .hand { font-size: clamp(30px, 10.4vw, 58px); }
+  .hwi .hand .l2 { margin-left: 12px; }
+  .hwi .cards { gap: 20px; }
+  .hwi .cards a { min-height: 220px; }
+  .hwi .story { gap: 24px; }
+  .hwi .pod { gap: 30px; padding-block: 60px; }
+  .hwi .cards li:nth-child(3n+2) { margin: 0; }
+  .hwi h2 { font-size: 46px; }
+  .hwi .story h1, .hwi .guide h1 { font-size: 54px; }
+  .hwi #parents h2 { text-align: left; }
+  .hwi .br .w { flex-wrap: wrap; }
+  .hwi .br a { margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .hwi * { transition: none !important; animation: none !important; } }

@@ -1,0 +1,15 @@
+{
+  "name": "PodcastSection - With Episodes",
+  "id": "31883bee-2db3-4fcd-921f-7f76212b4595",
+  "url": "/isolated-components/PodcastSection?s=WithEpisodes",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-30T23:10:00Z"
+  },
+  "componentName": "PodcastSection",
+  "scenarioType": "component",
+  "description": "Podcast band listing example episodes."
+}

@@ -1,0 +1,15 @@
+{
+  "name": "HeroIntro - Default",
+  "id": "37e3a861-a234-49bf-b36d-b196fd50ec77",
+  "url": "/isolated-components/HeroIntro?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-30T23:10:00Z"
+  },
+  "componentName": "HeroIntro",
+  "scenarioType": "component",
+  "description": "Handwritten motto, tagline and the two main buttons."
+}

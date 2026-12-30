@@ -1,0 +1,15 @@
+{
+  "name": "StoryCard - Short Name",
+  "id": "42ebfaf6-2d8d-4eeb-a944-49fd763b1a2c",
+  "url": "/isolated-components/StoryCard?s=ShortName",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-30T23:10:00Z"
+  },
+  "componentName": "StoryCard",
+  "scenarioType": "component",
+  "description": "Story card for Ons Jabeur."
+}

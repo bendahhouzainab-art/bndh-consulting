@@ -1,0 +1,15 @@
+{
+  "name": "TennisBall - Plain",
+  "id": "20eb582f-c5b4-4cc6-9c44-296d067bb63c",
+  "url": "/isolated-components/TennisBall?s=Plain",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-30T23:10:00Z"
+  },
+  "componentName": "TennisBall",
+  "scenarioType": "component",
+  "description": "The empty tennis ball behind the title and logo."
+}

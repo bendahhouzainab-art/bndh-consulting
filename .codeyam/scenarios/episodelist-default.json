@@ -1,0 +1,15 @@
+{
+  "name": "EpisodeList - Default",
+  "id": "090bdeb7-0094-434a-91eb-7949a7bc9085",
+  "url": "/isolated-components/EpisodeList?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-30T23:10:00Z"
+  },
+  "componentName": "EpisodeList",
+  "scenarioType": "component",
+  "description": "List of example podcast episodes."
+}

@@ -73,6 +73,24 @@
       "runner": "tests"
     },
     {
+      "description": "Screen readers should hear the words once, not letter by letter.",
+      "file": "app/components/women/CutoutLetters.test.tsx",
+      "format": "vitest",
+      "key": "CutoutHeadline › reads as plain words and hides the loose letters",
+      "line": 22,
+      "registeredAt": "2026-12-30T23:07:56Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Each letter gets its own scrap; a space is a gap, not a colored scrap.",
+      "file": "app/components/women/CutoutLetters.test.tsx",
+      "format": "vitest",
+      "key": "CutoutLetters › makes one scrap per letter and a gap per space",
+      "line": 13,
+      "registeredAt": "2026-12-30T23:07:56Z",
+      "runner": "tests"
+    },
+    {
       "description": "The drop-down panel is hidden until the button is tapped.",
       "file": "app/components/home/MobileMenu.test.tsx",
       "format": "vitest",
@@ -127,6 +145,24 @@
       "runner": "tests"
     },
     {
+      "description": "Adding an episode swaps the message for a list of links.",
+      "file": "app/women/pages.test.tsx",
+      "format": "vitest",
+      "key": "PodcastSection › lists episodes once there are some",
+      "line": 38,
+      "registeredAt": "2026-12-30T23:08:53.582428877+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Before the first episode the page must not pretend there is one.",
+      "file": "app/women/pages.test.tsx",
+      "format": "vitest",
+      "key": "PodcastSection › says coming soon while there are no episodes",
+      "line": 31,
+      "registeredAt": "2026-12-30T23:08:53.582428877+00:00",
+      "runner": "tests"
+    },
+    {
       "description": "The required list is every questionnaire answer except the two optional ones.",
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
@@ -160,6 +196,33 @@
       "key": "ResourcePanel › shows the cards and no message when the tab has cards",
       "line": 17,
       "registeredAt": "2026-12-16T02:49:45Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Every story and guide must be reachable from the main page.",
+      "file": "app/women/pages.test.tsx",
+      "format": "vitest",
+      "key": "WomenHome › links to every story and guide",
+      "line": 17,
+      "registeredAt": "2026-12-30T23:08:53.582428877+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "One website for both: the platform always leads to the booking form.",
+      "file": "app/women/pages.test.tsx",
+      "format": "vitest",
+      "key": "WomenHome › links to the consulting booking form",
+      "line": 24,
+      "registeredAt": "2026-12-30T23:08:53.582428877+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "The logo is announced by the platform name.",
+      "file": "app/components/women/CutoutLetters.test.tsx",
+      "format": "vitest",
+      "key": "Wordmark › is an image named after the platform",
+      "line": 31,
+      "registeredAt": "2026-12-30T23:07:56Z",
       "runner": "tests"
     },
     {
@@ -379,6 +442,24 @@
       "runner": "tests"
     },
     {
+      "description": "The subject shows the platform name, and symbols survive the link.",
+      "file": "app/components/women/content.test.ts",
+      "format": "vitest",
+      "key": "contactHref › puts the platform name and subject in the email",
+      "line": 63,
+      "registeredAt": "2026-12-30T23:07:56Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Podcast messages go to the same inbox as bookings.",
+      "file": "app/components/women/content.test.ts",
+      "format": "vitest",
+      "key": "contactHref › writes to the booking inbox",
+      "line": 58,
+      "registeredAt": "2026-12-30T23:07:56Z",
+      "runner": "tests"
+    },
+    {
       "description": "A tap on the button or a link inside the menu is handled by that element, not dismissed here.",
       "file": "app/components/home/menuState.test.ts",
       "format": "vitest",
@@ -439,6 +520,123 @@
       "key": "emptyBookingRequest › starts every field blank",
       "line": 135,
       "registeredAt": "2026-12-11T16:04:06Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Every guide page loads its guide by address.",
+      "file": "app/components/women/content.test.ts",
+      "format": "vitest",
+      "key": "findGuide › finds a guide by its address",
+      "line": 33,
+      "registeredAt": "2026-12-30T23:07:56Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A wrong or empty address must give nothing, so the page can show not found.",
+      "file": "app/components/women/content.test.ts",
+      "format": "vitest",
+      "key": "findGuide › finds nothing for an unknown address",
+      "line": 25,
+      "registeredAt": "2026-12-30T23:07:56Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Every story page loads its woman by address.",
+      "file": "app/components/women/content.test.ts",
+      "format": "vitest",
+      "key": "findStory › finds a story by its address",
+      "line": 20,
+      "registeredAt": "2026-12-30T23:07:56Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A wrong or empty address must give nothing, so the page can show not found.",
+      "file": "app/components/women/content.test.ts",
+      "format": "vitest",
+      "key": "findStory › finds nothing for an unknown address",
+      "line": 25,
+      "registeredAt": "2026-12-30T23:07:56Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The published site only has pages listed here, so none may be missing.",
+      "file": "app/women/pages.test.tsx",
+      "format": "vitest",
+      "key": "guide route › publishes one page per guide",
+      "line": 68,
+      "registeredAt": "2026-12-30T23:08:53.582428877+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "The page shows every tip, and a wrong address shows not found.",
+      "file": "app/women/pages.test.tsx",
+      "format": "vitest",
+      "key": "guide route › shows every tip or not found",
+      "line": 79,
+      "registeredAt": "2026-12-30T23:08:53.582428877+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "The browser tab names the guide; an unknown address gets no title.",
+      "file": "app/women/pages.test.tsx",
+      "format": "vitest",
+      "key": "guide route › titles the page with the guide name",
+      "line": 73,
+      "registeredAt": "2026-12-30T23:08:53.582428877+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "No guide may be left off both lists.",
+      "file": "app/components/women/content.test.ts",
+      "format": "vitest",
+      "key": "guidesFor › places every guide in one of the two lists",
+      "line": 51,
+      "registeredAt": "2026-12-30T23:07:56Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Each list on the page only shows guides written for that reader.",
+      "file": "app/components/women/content.test.ts",
+      "format": "vitest",
+      "key": "guidesFor › returns only the guides for that reader",
+      "line": 45,
+      "registeredAt": "2026-12-30T23:07:56Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Stray spaces should not add empty letters, and no name gives no letters.",
+      "file": "app/components/women/stories.test.ts",
+      "format": "vitest",
+      "key": "initialsOf › ignores extra spaces and an empty name",
+      "line": 21,
+      "registeredAt": "2026-12-30T23:07:56Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Three-part names keep all three letters.",
+      "file": "app/components/women/stories.test.ts",
+      "format": "vitest",
+      "key": "initialsOf › keeps every part of Nawal El Moutawakel",
+      "line": 16,
+      "registeredAt": "2026-12-30T23:07:56Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Dotted initials must not bring their dots along.",
+      "file": "app/components/women/stories.test.ts",
+      "format": "vitest",
+      "key": "initialsOf › leaves the dots out of P. V. Sindhu",
+      "line": 11,
+      "registeredAt": "2026-12-30T23:07:56Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A plain first and last name gives two letters.",
+      "file": "app/components/women/stories.test.ts",
+      "format": "vitest",
+      "key": "initialsOf › takes the first letter of each name",
+      "line": 6,
+      "registeredAt": "2026-12-30T23:07:56Z",
       "runner": "tests"
     },
     {
@@ -658,6 +856,33 @@
       "runner": "tests"
     },
     {
+      "description": "The last story loops round so the reader never hits a dead end.",
+      "file": "app/components/women/stories.test.ts",
+      "format": "vitest",
+      "key": "nextStory › goes back to the first story after the last",
+      "line": 34,
+      "registeredAt": "2026-12-30T23:07:56Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The button at the end of a story leads to the one after it.",
+      "file": "app/components/women/stories.test.ts",
+      "format": "vitest",
+      "key": "nextStory › returns the story after this one",
+      "line": 29,
+      "registeredAt": "2026-12-30T23:07:56Z",
+      "runner": "tests"
+    },
+    {
+      "description": "An address that does not exist still leads somewhere useful.",
+      "file": "app/components/women/stories.test.ts",
+      "format": "vitest",
+      "key": "nextStory › starts at the first story for an unknown address",
+      "line": 39,
+      "registeredAt": "2026-12-30T23:07:56Z",
+      "runner": "tests"
+    },
+    {
       "description": "Home and End jump to the ends of the row.",
       "file": "app/components/home/resourceTabs.test.ts",
       "format": "vitest",
@@ -757,6 +982,15 @@
       "runner": "tests"
     },
     {
+      "description": "Slugs become page addresses, so a repeat would hide a page.",
+      "file": "app/components/women/content.test.ts",
+      "format": "vitest",
+      "key": "page addresses › gives every story and guide its own address",
+      "line": 9,
+      "registeredAt": "2026-12-30T23:07:56Z",
+      "runner": "tests"
+    },
+    {
       "description": "Each kind gets its own resources-prefixed anchor.",
       "file": "app/components/home/resourceTabs.test.ts",
       "format": "vitest",
@@ -820,6 +1054,42 @@
       "runner": "tests"
     },
     {
+      "description": "Two letters side by side in one color would read as a single scrap.",
+      "file": "app/components/women/scraps.test.ts",
+      "format": "vitest",
+      "key": "scrapClass › never repeats a color on neighboring letters",
+      "line": 11,
+      "registeredAt": "2026-12-30T23:07:56Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The stylesheet has exactly five scrap colors.",
+      "file": "app/components/women/scraps.test.ts",
+      "format": "vitest",
+      "key": "scrapClass › only uses the five colors that exist",
+      "line": 21,
+      "registeredAt": "2026-12-30T23:07:56Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Stacked lines start on different colors.",
+      "file": "app/components/women/scraps.test.ts",
+      "format": "vitest",
+      "key": "scrapClass › shifts the colors on the next line",
+      "line": 16,
+      "registeredAt": "2026-12-30T23:07:56Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The first letter of the first line is always the blue scrap.",
+      "file": "app/components/women/scraps.test.ts",
+      "format": "vitest",
+      "key": "scrapClass › starts on the first color",
+      "line": 6,
+      "registeredAt": "2026-12-30T23:07:56Z",
+      "runner": "tests"
+    },
+    {
       "description": "A confirmed request is reported as sent, and the payload goes to the form service as JSON.",
       "file": "app/components/home/sendBooking.test.ts",
       "format": "vitest",
@@ -880,6 +1150,33 @@
       "key": "site metadata › names the business in the browser tab",
       "line": 7,
       "registeredAt": "2026-10-20T14:29:02.385711252+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "The published site only has pages listed here, so none may be missing.",
+      "file": "app/women/pages.test.tsx",
+      "format": "vitest",
+      "key": "story route › publishes one page per story",
+      "line": 49,
+      "registeredAt": "2026-12-30T23:08:53.582428877+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "The page shows her story, and a wrong address shows not found.",
+      "file": "app/women/pages.test.tsx",
+      "format": "vitest",
+      "key": "story route › shows the story or not found",
+      "line": 60,
+      "registeredAt": "2026-12-30T23:08:53.582428877+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "The browser tab names the woman; an unknown address gets no title.",
+      "file": "app/women/pages.test.tsx",
+      "format": "vitest",
+      "key": "story route › titles the page with her name",
+      "line": 54,
+      "registeredAt": "2026-12-30T23:08:53.582428877+00:00",
       "runner": "tests"
     },
     {

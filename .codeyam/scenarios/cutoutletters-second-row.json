@@ -1,0 +1,15 @@
+{
+  "name": "CutoutLetters - Second Row",
+  "id": "8fc522fb-c5d3-49de-8bc5-f7cf5d0bc3e4",
+  "url": "/isolated-components/CutoutLetters?s=SecondRow",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-30T23:10:00Z"
+  },
+  "componentName": "CutoutLetters",
+  "scenarioType": "component",
+  "description": "The same letters as a second line, with shifted colors."
+}

@@ -1,0 +1,15 @@
+{
+  "name": "GuideList - Athletes",
+  "id": "55a62f68-3741-482c-8fd4-7ade2ceebad6",
+  "url": "/isolated-components/GuideList?s=Athletes",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-30T23:10:00Z"
+  },
+  "componentName": "GuideList",
+  "scenarioType": "component",
+  "description": "The four guides for athletes."
+}

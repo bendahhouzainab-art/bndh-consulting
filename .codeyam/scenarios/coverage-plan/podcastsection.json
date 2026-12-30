@@ -1,0 +1,36 @@
+{
+  "surface": "PodcastSection",
+  "surface_kind": "component",
+  "states": [
+    {
+      "dimension": "episodes",
+      "value": "empty",
+      "rationale": "source-derived state episodes=empty",
+      "status": "covered"
+    },
+    {
+      "dimension": "episodes",
+      "value": "one",
+      "rationale": "source-derived state episodes=one",
+      "status": "planned"
+    },
+    {
+      "dimension": "episodes",
+      "value": "many",
+      "rationale": "source-derived state episodes=many",
+      "status": "planned"
+    },
+    {
+      "dimension": "soon",
+      "value": "true",
+      "rationale": "source-derived state soon=true",
+      "status": "planned"
+    },
+    {
+      "dimension": "soon",
+      "value": "false",
+      "rationale": "source-derived state soon=false",
+      "status": "planned"
+    }
+  ]
+}

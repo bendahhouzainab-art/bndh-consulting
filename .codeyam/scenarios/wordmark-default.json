@@ -1,0 +1,15 @@
+{
+  "name": "Wordmark - Default",
+  "id": "64d10f4f-b0aa-438e-89fb-5da5870236dd",
+  "url": "/isolated-components/Wordmark?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-30T23:10:00Z"
+  },
+  "componentName": "Wordmark",
+  "scenarioType": "component",
+  "description": "The Her Way mini logo."
+}

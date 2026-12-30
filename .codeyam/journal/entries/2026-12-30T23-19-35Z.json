@@ -1,0 +1,857 @@
+{
+  "timestamp": "2026-12-30T23:19:35Z",
+  "title": "Her Way: women in sport pages",
+  "feature": "Her Way women in sport pages",
+  "type": "feature",
+  "userRequest": "## Summary\n\n\"Her Way\" is a women in sport section of the BNDH Consulting site at `/women`, linked from a yellow bar on the consulting home page. The code is already in the working tree, uncommitted. This plan covers extraction, tests and scenarios for it.\n\n## What was prototyped\n\n### In this session\n- **Name:** `BRAND` changed from \"Her Way In\" to \"Her Way\" (`brand.ts`); page titles, email subjects and the logo all read from it.\n- **Hero:** the athlete photo was replaced by a large BNDH-style tennis ball with HER / WAY in cut-out paper letters (the `h1`).\n- **Motto:** \"She made it. So can you.\" is in Rock Salt marker handwriting. It writes itself on load, then \"made it.\" is underlined and \"you.\" is circled. Animation is off under `prefers-reduced-motion`.\n- **Tagline:** \"Meet the women who changed sports, from their countries to the world.\" It is also the meta description.\n- **Mini logo:** `Wordmark` is a small version of the ball and letters, used in the women's header and footer and in the consulting home page bar. Letters are 23% of the ball width (30% on the large ball) so the ball and seams show. In the yellow bar it has a navy rim so the ball stays visible.\n- **No athlete photos:** story cards are colored paper cards with the name in large type; story pages show the ball with the woman's initials.\n\n### Already in the working tree when this session began\n- The `/women` home, `/women/stories/[slug]` and `/women/guides/[slug]` routes, story and guide content, podcast section, consulting band, `content.test.ts`, and the `WomenStrip` bar.\n\n## Files\n\n- Home page: `app/components/home/WomenStrip.tsx`, `app/components/home/LandingPage.tsx`, `app/home.css`\n- Routes: `app/women/page.tsx`, `app/women/stories/[slug]/page.tsx`, `app/women/guides/[slug]/page.tsx`\n- Styles: `app/women.css` (scoped to `.hwi`), `app/components/women/cutout.css` (ball, letters, mini logo; shared by both sites)\n- New components: `TennisBall.tsx`, `Handwritten.tsx`, `CutoutLetters.tsx`, `displayFont.ts` in `app/components/women/`\n- Changed components: `CutoutHeadline.tsx`, `Wordmark.tsx`, `WomenHome.tsx`, `WomenShell.tsx`, `StoryCard.tsx`, `StoryPage.tsx`, `brand.ts` in `app/components/women/`\n- Font: `app/components/women/fonts/rock-salt-400.woff2` (downloaded from Fontsource)\n\n## Decisions\n\n- \"No pictures of athletes\" was applied to all women's pages. The user was asked whether to bring photos back on story cards and did not answer; they stay off.\n- The user chose the shorter tagline, which no longer names African, Arab and Asian women or women of color. This was pointed out to the user.\n- White replaces yellow for letter scraps on the ball, since yellow would disappear.\n\n## Verified\n\n- Viewed in headless Chromium: `/women` at 1280, 900 and 390 wide, `/` at 1280 and 390, and story pages at 1280. No horizontal overflow, page errors or console errors. The 900 width was only checked before the logo changes.\n- The full suite (133 tests) and `tsc --noEmit` passed after the last component and logo changes. Only tagline text changed after that; the women's content tests passed after the first tagline rewrite and were not re-run after the final wording.\n- Not checked: guide pages in a browser, story pages on a phone, reduced motion, screen readers.\n\n## Remaining work\n\n1. Photo leftovers: `photo`, `alt`, `focus` and `credit` in `stories.ts`, the files in `app/components/women/images/`, and the \"credits every photo\" test are no longer used by any page. Confirm with the user before deleting them.\n2. Extract the initials logic in `StoryPage.tsx` into a tested function (cover \"P. V. Sindhu\" and \"Nawal El Moutawakel\").\n3. Add tests for `CutoutLetters` color choice and spaces, and for the accessible name of `Wordmark` and `CutoutHeadline`.\n4. `cutout.css` uses short global class names (`.k0` to `.k4`, `.tball`, `.wordmark`); consider scoping them. A `ring` class already clashed with Tailwind and was renamed `circled`.\n5. Check whether the Rock Salt font license needs a notice in the repo.\n6. Check the items listed as not checked above.\n\n## Scenarios\n\nNone were registered in this session. Suggested: women's home (desktop and phone), a story page, a guide page, the consulting home page with the Her Way bar, and isolated `Wordmark`, `TennisBall`, `Handwritten` and `StoryCard`.",
+  "description": "Added Her Way, a women in sport section of the BNDH Consulting site at /women: a main page with a cut-out-letter tennis ball and handwritten motto, six stories of women athletes, a podcast section, and guides for athletes and parents. A yellow bar on the consulting home page links to it. No athlete photos are used; story cards use colored paper and story pages show the woman's initials on a ball. Scope verdict: this cycle owned no listed project deliverables, so none were delivered or deferred. The main claims in all six stories were checked with web searches, and two headlines (Jabeur, Li Na) were corrected; small personal details were not all confirmed. Still open: the color choice is unconfirmed (pages stay blue); screen readers and reduced motion were not tried. The cut-out collage design was chosen by the agent, not confirmed by the user.",
+  "modifiedFiles": [
+    {
+      "path": ".codeyam/glossary.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/per-test-evidence.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/plans/completed/her-way-women-in-sport-pages.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/speed-history.jsonl",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/state/finalize-debt.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/state/scenario-taxonomy.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-cache.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-registry.json",
+      "status": "modified"
+    },
+    {
+      "path": "README.md",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/home/LandingPage.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "app/home.css",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/design/rounds/.active",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/rounds/round-1/01-offcatalog-mockup.html",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/rounds/round-1/02-offcatalog-mockup.html",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/rounds/round-1/03-offcatalog-mockup.html",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/rounds/round-1/04-offcatalog-mockup.html",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/rounds/round-1/current-state.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/rounds/round-1/design-system.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/rounds/round-1/round.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/design/rounds/round-1/target.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ConsultingBand.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ConsultingBand.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/CutoutHeadline.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/CutoutHeadline.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/CutoutLetters.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/CutoutLetters.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/EpisodeList.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/EpisodeList.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/GuideCard.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/GuideCard.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/GuideList.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/GuideList.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/GuidePage.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/GuidePage.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/GuidePoint.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/GuidePoint.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/Handwritten.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/Handwritten.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/HeroIntro.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/HeroIntro.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/InitialsBall.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/InitialsBall.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/PodcastSection.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/PodcastSection.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/PodcastSoon.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/PodcastSoon.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/StoriesSection.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/StoriesSection.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/StoryCard.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/StoryCard.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/StoryPage.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/StoryPage.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/StoryText.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/StoryText.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/TennisBall.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/TennisBall.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/Wave.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/Wave.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/WomenFooter.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/WomenFooter.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/WomenHeader.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/WomenHeader.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/WomenHero.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/WomenHero.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/WomenHome.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/WomenHome.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/WomenShell.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/WomenShell.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/WomenStrip.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/WomenStrip.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/Wordmark.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/Wordmark.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/consultingband-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/coverage-plan/guidepage.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/coverage-plan/podcastsection.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/coverage-plan/storypage.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/coverage-plan/womenhome.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/cutoutheadline-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/cutoutletters-name.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/cutoutletters-second-row.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/episodelist-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/guidecard-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/guidelist-athletes.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/guidelist-parents.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/guidepage-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/guidepoint-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/handwritten-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/her-way-athlete-guide.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/her-way-main-page.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/her-way-parent-guide.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/her-way-story-with-long-name.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/her-way-story.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/herointro-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/initialsball-three-letters.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/initialsball-two-letters.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/podcastsection-coming-soon.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/podcastsection-with-episodes.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/podcastsoon-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/storiessection-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/storycard-long-name.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/storycard-short-name.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/storypage-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/storytext-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/tennisball-plain.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/wave-blue.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/wave-coral.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/womenfooter-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/womenheader-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/womenhero-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/womenhome-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/womenshell-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/womenstrip-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/wordmark-default.json",
+      "status": "added"
+    },
+    {
+      "path": "AGENTS.md",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/WomenStrip.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/ConsultingBand.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/CutoutHeadline.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/CutoutLetters.test.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/CutoutLetters.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/EpisodeList.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/GuideCard.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/GuideList.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/GuidePage.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/GuidePoint.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/Handwritten.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/HeroIntro.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/InitialsBall.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/PodcastSection.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/PodcastSoon.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/StoriesSection.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/StoryCard.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/StoryPage.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/StoryText.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/TennisBall.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/Wave.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/WomenFooter.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/WomenHeader.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/WomenHero.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/WomenHome.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/WomenShell.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/Wordmark.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/brand.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/content.test.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/cutout.css",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/displayFont.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/episodes.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/fonts/LICENSES.md",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/fonts/anton-400.woff2",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/fonts/epilogue-400.woff2",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/fonts/epilogue-700.woff2",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/fonts/rock-salt-400.woff2",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/guides.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/scraps.test.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/scraps.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/stories.test.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/stories.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/womenFonts.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/womenNav.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/women.css",
+      "status": "added"
+    },
+    {
+      "path": "app/women/guides/[slug]/page.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/women/page.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/women/pages.test.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/women/stories/[slug]/page.tsx",
+      "status": "added"
+    }
+  ],
+  "generated": {
+    "screenshots": 100,
+    "testCache": 5,
+    "dependencyGraph": 7
+  },
+  "scenarioScreenshots": [
+    {
+      "name": "Her Way - Athlete Guide",
+      "screenshotPath": "her-way-athlete-guide--desktop.png"
+    },
+    {
+      "name": "Her Way - Main Page",
+      "screenshotPath": "her-way-main-page--desktop.png"
+    },
+    {
+      "name": "Her Way - Parent Guide",
+      "screenshotPath": "her-way-parent-guide--desktop.png"
+    },
+    {
+      "name": "Her Way - Story",
+      "screenshotPath": "her-way-story--desktop.png"
+    },
+    {
+      "name": "Her Way - Story With Long Name",
+      "screenshotPath": "her-way-story-with-long-name--desktop.png"
+    },
+    {
+      "name": "Home - Booking Gate Nudge",
+      "screenshotPath": "home-booking-gate-nudge--desktop.png"
+    },
+    {
+      "name": "Home - Booking Questionnaire",
+      "screenshotPath": "home-booking-questionnaire--desktop.png"
+    },
+    {
+      "name": "Home - Landing Page",
+      "screenshotPath": "home-landing-page--desktop.png"
+    },
+    {
+      "name": "Home - Phone Menu Open",
+      "screenshotPath": "home-phone-menu-open--mobile.png"
+    },
+    {
+      "name": "Home - Resources Book Link",
+      "screenshotPath": "home-resources-book-link--desktop.png"
+    },
+    {
+      "name": "Home - Resources Videos Deep Link",
+      "screenshotPath": "home-resources-videos-deep-link--desktop.png"
+    },
+    {
+      "name": "ConsultingBand - Default",
+      "screenshotPath": "consultingband-default--desktop.png"
+    },
+    {
+      "name": "CutoutHeadline - Default",
+      "screenshotPath": "cutoutheadline-default--desktop.png"
+    },
+    {
+      "name": "CutoutLetters - Name",
+      "screenshotPath": "cutoutletters-name--desktop.png"
+    },
+    {
+      "name": "CutoutLetters - Second Row",
+      "screenshotPath": "cutoutletters-second-row--desktop.png"
+    },
+    {
+      "name": "EpisodeList - Default",
+      "screenshotPath": "episodelist-default--desktop.png"
+    },
+    {
+      "name": "GuideCard - Default",
+      "screenshotPath": "guidecard-default--desktop.png"
+    },
+    {
+      "name": "GuideList - Athletes",
+      "screenshotPath": "guidelist-athletes--desktop.png"
+    },
+    {
+      "name": "GuideList - Parents",
+      "screenshotPath": "guidelist-parents--desktop.png"
+    },
+    {
+      "name": "GuidePage - Default",
+      "screenshotPath": "guidepage-default--desktop.png"
+    },
+    {
+      "name": "GuidePoint - Default",
+      "screenshotPath": "guidepoint-default--desktop.png"
+    },
+    {
+      "name": "Handwritten - Default",
+      "screenshotPath": "handwritten-default--desktop.png"
+    },
+    {
+      "name": "HeroIntro - Default",
+      "screenshotPath": "herointro-default--desktop.png"
+    },
+    {
+      "name": "InitialsBall - Three Letters",
+      "screenshotPath": "initialsball-three-letters--desktop.png"
+    },
+    {
+      "name": "InitialsBall - Two Letters",
+      "screenshotPath": "initialsball-two-letters--desktop.png"
+    },
+    {
+      "name": "LandingPage - Default",
+      "screenshotPath": "landingpage-default--desktop.png"
+    },
+    {
+      "name": "PodcastSection - Coming Soon",
+      "screenshotPath": "podcastsection-coming-soon--desktop.png"
+    },
+    {
+      "name": "PodcastSection - With Episodes",
+      "screenshotPath": "podcastsection-with-episodes--desktop.png"
+    },
+    {
+      "name": "PodcastSoon - Default",
+      "screenshotPath": "podcastsoon-default--desktop.png"
+    },
+    {
+      "name": "StoriesSection - Default",
+      "screenshotPath": "storiessection-default--desktop.png"
+    },
+    {
+      "name": "StoryCard - Long Name",
+      "screenshotPath": "storycard-long-name--desktop.png"
+    },
+    {
+      "name": "StoryCard - Short Name",
+      "screenshotPath": "storycard-short-name--desktop.png"
+    },
+    {
+      "name": "StoryPage - Default",
+      "screenshotPath": "storypage-default--desktop.png"
+    },
+    {
+      "name": "StoryText - Default",
+      "screenshotPath": "storytext-default--desktop.png"
+    },
+    {
+      "name": "TennisBall - Plain",
+      "screenshotPath": "tennisball-plain--desktop.png"
+    },
+    {
+      "name": "Wave - Blue",
+      "screenshotPath": "wave-blue--desktop.png"
+    },
+    {
+      "name": "Wave - Coral",
+      "screenshotPath": "wave-coral--desktop.png"
+    },
+    {
+      "name": "WomenFooter - Default",
+      "screenshotPath": "womenfooter-default--desktop.png"
+    },
+    {
+      "name": "WomenHeader - Default",
+      "screenshotPath": "womenheader-default--desktop.png"
+    },
+    {
+      "name": "WomenHero - Default",
+      "screenshotPath": "womenhero-default--desktop.png"
+    },
+    {
+      "name": "WomenHome - Default",
+      "screenshotPath": "womenhome-default--desktop.png"
+    },
+    {
+      "name": "WomenShell - Default",
+      "screenshotPath": "womenshell-default--desktop.png"
+    },
+    {
+      "name": "WomenStrip - Default",
+      "screenshotPath": "womenstrip-default--desktop.png"
+    },
+    {
+      "name": "Wordmark - Default",
+      "screenshotPath": "wordmark-default--desktop.png"
+    }
+  ],
+  "testResults": {
+    "total": 33,
+    "passed": 33,
+    "failed": 0,
+    "runners": [
+      {
+        "name": "tests",
+        "total": 33,
+        "passed": 33
+      }
+    ]
+  }
+}

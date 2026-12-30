@@ -1,0 +1,15 @@
+{
+  "name": "WomenShell - Default",
+  "id": "96632b31-2a7d-4c6f-847f-e78a3e36826f",
+  "url": "/isolated-components/WomenShell?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-30T23:10:00Z"
+  },
+  "componentName": "WomenShell",
+  "scenarioType": "component",
+  "description": "Header and footer around an empty page."
+}

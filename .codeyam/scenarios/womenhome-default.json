@@ -1,0 +1,15 @@
+{
+  "name": "WomenHome - Default",
+  "id": "fd4e73d9-2afa-4867-a306-8969bd4b8664",
+  "url": "/isolated-components/WomenHome?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-30T23:10:00Z"
+  },
+  "componentName": "WomenHome",
+  "scenarioType": "component",
+  "description": "The whole Her Way page."
+}
