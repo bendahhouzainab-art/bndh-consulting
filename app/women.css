@@ -59,8 +59,12 @@
 .hwi .cards li:nth-child(5n+5) a { background: var(--ink); }
 .hwi .cards li:nth-child(5n+2) h3, .hwi .cards li:nth-child(5n+3) h3, .hwi .cards li:nth-child(5n+4) h3 { color: var(--ink); }
 
-.hwi .band { background: var(--mid); color: #fff; margin-top: 110px; }
+/* podcast banner: terracotta and yellow only */
+.hwi .band { --clay: #b8431b; background: var(--clay); color: var(--ball); margin-top: 110px; }
 .hwi .band h2 { color: var(--ball); }
+.hwi .band .btn.ball { color: var(--clay); }
+.hwi .band .btn.ball:hover { background: var(--clay); color: var(--ball); box-shadow: inset 0 0 0 3px var(--ball); }
+.hwi .band :focus-visible { outline-color: var(--ball); }
 .hwi .pod { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; padding-block: 84px; }
 .hwi .pod p { font-size: 19px; margin-top: 18px; }
 .hwi .episodes li { border-top: 2px solid var(--ball); padding: 14px 0; }
