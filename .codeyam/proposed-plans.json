@@ -125,6 +125,16 @@
       "at": "2026-12-24T23:36:24.453440236+00:00",
       "feature": "Booking requests sent straight to the inbox",
       "notes": "Booking form sends through Web3Forms when a key is set at publish time, otherwise falls back to the email app. No real delivery tested yet. The user already approved updating Next.js to the latest 16.x as a separate change; do that next, w…"
+    },
+    {
+      "at": "2026-12-30T23:26:25.092365731+00:00",
+      "feature": "Her Way: women in sport pages",
+      "notes": "Her Way published to main on 2026-12-30. Pages stay blue until the user picks a color. Main claims in the six stories were web-checked; small personal details were not all confirmed. Design mockups with photos are kept local through .git/i…"
+    },
+    {
+      "at": "2026-12-30T23:26:32.328886569+00:00",
+      "feature": "Her Way: women in sport pages",
+      "notes": "Her Way published to main on 2026-12-30. Pages stay blue until the user picks a color. Main claims in the six stories were web-checked; small personal details were not all confirmed. Design mockups with photos are kept local through .git/i…"
     }
   ],
   "syntheses": [
