@@ -1,7 +1,7 @@
 {
   "name": "Home - Booking Gate Nudge",
   "id": "be890c57-8245-42f6-9cbc-91e2fdbc1258",
-  "url": "/",
+  "url": "/consulting",
   "dimensions": [
     "Desktop",
     "Mobile"
@@ -12,7 +12,7 @@
   },
   "seed": {},
   "scenarioType": "application",
-  "pageFilePath": "app/page.tsx",
+  "pageFilePath": "app/consulting/page.tsx",
   "description": "On the landing page a visitor fills in contact details and clicks Book without the questionnaire: instead of opening email, Get to Know the Athlete opens with the please-complete alert. The page reads no database data, so the seed is empty.",
   "interactions": [
     {

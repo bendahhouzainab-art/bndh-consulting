@@ -11,7 +11,7 @@ export default function GuidePage({ guide }: { guide: Guide }) {
         <h1>{guide.title}</h1>
         <p className="lead">{guide.summary}</p>
         {guide.points.map((point) => <GuidePoint key={point.title} title={point.title} body={point.body} />)}
-        <Link className="more" href={`/women#${guide.audience}`}>
+        <Link className="more" href={`/#${guide.audience}`}>
           More for {guide.audience}
         </Link>
       </article>

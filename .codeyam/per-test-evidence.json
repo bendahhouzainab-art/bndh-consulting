@@ -71,6 +71,24 @@
       "pass|full|2026-12-24T17:02:29.608Z"
     ]
   },
+  "ConsultingPage › links back to Her Way": {
+    "file": "app/page.test.tsx",
+    "lastRunAt": "2026-12-31T15:51:47.285Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T15:51:47.285Z"
+    ]
+  },
+  "ConsultingPage › shows the booking form": {
+    "file": "app/page.test.tsx",
+    "lastRunAt": "2026-12-31T15:51:47.285Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T15:51:47.285Z"
+    ]
+  },
   "CutoutHeadline › reads as plain words and hides the loose letters": {
     "file": "app/components/women/CutoutLetters.test.tsx",
     "lastRunAt": "2026-12-30T23:08:23.957Z",
@@ -87,6 +105,24 @@
     "lastStatus": "pass",
     "statusRing": [
       "pass|changed|2026-12-30T23:08:23.957Z"
+    ]
+  },
+  "Home › is titled Her Way": {
+    "file": "app/page.test.tsx",
+    "lastRunAt": "2026-12-31T15:51:47.285Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T15:51:47.285Z"
+    ]
+  },
+  "Home › shows Her Way as the first page": {
+    "file": "app/page.test.tsx",
+    "lastRunAt": "2026-12-31T15:51:47.285Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T15:51:47.285Z"
     ]
   },
   "MobileMenu › hides the panel initially": {
@@ -208,10 +244,12 @@
   },
   "WomenHome › links to the consulting booking form": {
     "file": "app/women/pages.test.tsx",
-    "lastRunAt": "2026-12-30T23:08:53.582Z",
-    "lastRunKind": "full",
+    "lastRunAt": "2026-12-31T15:51:16.973Z",
+    "lastRunKind": "targeted",
     "lastStatus": "pass",
     "statusRing": [
+      "pass|targeted|2026-12-31T15:51:16.973Z",
+      "fail|targeted|2026-12-31T15:51:04.219Z",
       "pass|full|2026-12-30T23:08:53.582Z"
     ]
   },
@@ -503,6 +541,15 @@
       "pass|full|2026-12-11T14:57:32.108Z"
     ]
   },
+  "earlier Her Way address › shows the same page and title as the first page": {
+    "file": "app/page.test.tsx",
+    "lastRunAt": "2026-12-31T15:51:47.285Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T15:51:47.285Z"
+    ]
+  },
   "emptyBookingRequest › returns a fresh object each call": {
     "file": "app/components/home/booking.test.ts",
     "lastRunAt": "2026-12-11T16:04:08.207Z",
@@ -780,6 +827,15 @@
     "lastStatus": "pass",
     "statusRing": [
       "pass|changed|2026-11-09T15:39:09.552Z"
+    ]
+  },
+  "links between pages › all lead to a page and section that exist": {
+    "file": "app/page.test.tsx",
+    "lastRunAt": "2026-12-31T15:51:47.285Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T15:51:47.285Z"
     ]
   },
   "menuButtonLabel › reads Close menu when open": {

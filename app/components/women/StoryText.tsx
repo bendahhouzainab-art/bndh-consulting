@@ -10,7 +10,7 @@ export default function StoryText({ story, next }: { story: Story; next: Story }
       {story.paragraphs.map((text) => <p key={text}>{text}</p>)}
       <p className="takeaway">{story.takeaway}</p>
       <Link className="btn" href={`/women/stories/${next.slug}`}>Next: {next.name}</Link>
-      <Link className="more" href="/women#stories">All stories</Link>
+      <Link className="more" href="/#stories">All stories</Link>
     </div>
   );
 }

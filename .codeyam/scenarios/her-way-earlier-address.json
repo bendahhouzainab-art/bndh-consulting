@@ -1,0 +1,17 @@
+{
+  "name": "Her Way - Earlier Address",
+  "id": "870d15cf-c23f-44da-8fb2-66b1470aeb87",
+  "url": "/women",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-31T15:48:40Z"
+  },
+  "seed": {},
+  "scenarioType": "application",
+  "pageFilePath": "app/women/page.tsx",
+  "description": "The earlier Her Way address, /women, still shows the Her Way first page so links already shared keep working. The page reads no database data, so the seed is empty.",
+  "expectedSharedFrame": true
+}

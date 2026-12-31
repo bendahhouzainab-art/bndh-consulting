@@ -2,9 +2,9 @@
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/bendahhouzainab-art/bndh-consulting?quickstart=1)
 
-A sports-consulting site for international athletes, parents, guardians and coaches: it explains college scholarships in the USA and professional tennis academies, and lets visitors book a video-call consultation with a sports-abroad expert.
+The site opens on **Her Way** (`/`), a platform for women in sport: short stories of women who made it, a podcast section, and guides for athletes and parents. Its texts live in `app/components/women/` (`stories.ts`, `guides.ts`, `episodes.ts`). Its earlier address, `/women`, shows the same page.
 
-The same site holds **Her Way** (`/women`), a platform for women in sport: short stories of women who made it, a podcast section, and guides for athletes and parents. Its texts live in `app/components/women/` (`stories.ts`, `guides.ts`, `episodes.ts`).
+The consulting page (`/consulting`) is for international athletes, parents, guardians and coaches: it explains college scholarships in the USA and professional tennis academies, and lets visitors book a video-call consultation with a sports-abroad expert.
 
 ## Work on this project in your browser
 
@@ -111,7 +111,7 @@ codeyam-editor start
 ```
 <!-- codeyam:run-and-edit:end -->
 
-<!-- codeyam:scenario-gallery:start d=d565fa21d79c -->
+<!-- codeyam:scenario-gallery:start d=49c0273f8e3c -->
 ## Scenario gallery
 
 States captured as runnable scenarios with codeyam-editor:
@@ -134,11 +134,11 @@ The landing page on a phone after tapping the menu button: the drop-down panel l
 
 On the landing page a visitor fills in contact details and clicks Book without the questionnaire: instead of opening email, Get to Know the Athlete opens with the please-complete alert. The page reads no database data, so the seed is empty.
 
-### Her Way - Main Page
+### Her Way - Earlier Address
 
-<img src=".codeyam/scenarios/screenshots/her-way-main-page--desktop.png" alt="Her Way - Main Page" width="280">
+<img src=".codeyam/scenarios/screenshots/her-way-earlier-address--desktop.png" alt="Her Way - Earlier Address" width="280">
 
-The Her Way page: title, stories, podcast coming soon, guides and the link to consulting. The page reads no database data, so the seed is empty.
+The earlier Her Way address, /women, still shows the Her Way first page so links already shared keep working. The page reads no database data, so the seed is empty.
 
 ### Home - Booking Questionnaire
 
@@ -146,21 +146,21 @@ The Her Way page: title, stories, podcast coming soon, guides and the link to co
 
 The landing page with the booking form's Get to Know the Athlete questionnaire opened and partly answered by a tennis player: sport, years playing, level, school year and graduation year filled, College scholarship picked. The page reads no database data, so the seed is empty.
 
-### Her Way - Parent Guide
+### Her Way - Main Page
 
-<img src=".codeyam/scenarios/screenshots/her-way-parent-guide--desktop.png" alt="Her Way - Parent Guide" width="280">
+<img src=".codeyam/scenarios/screenshots/her-way-main-page--desktop.png" alt="Her Way - Main Page" width="280">
 
-A guide for parents about costs. The page reads no database data, so the seed is empty.
+The Her Way page: title, stories, podcast coming soon, guides and the link to consulting. The page reads no database data, so the seed is empty.
 
 ### Home - Landing Page
 
 <img src=".codeyam/scenarios/screenshots/home-landing-page--desktop.png" alt="Home - Landing Page" width="280">
 
-The BNDH Consulting landing page at /, in the design 6 split-screen layout with booking up front. The page reads no database data, so the seed is empty.
+The BNDH Consulting landing page at /consulting, in the design 6 split-screen layout with booking up front. The page reads no database data, so the seed is empty.
 
-### Her Way - Story
+### Her Way - Parent Guide
 
-<img src=".codeyam/scenarios/screenshots/her-way-story--desktop.png" alt="Her Way - Story" width="280">
+<img src=".codeyam/scenarios/screenshots/her-way-parent-guide--desktop.png" alt="Her Way - Parent Guide" width="280">
 
-One athlete's story, with the takeaway and a link to the next woman. The page reads no database data, so the seed is empty.
+A guide for parents about costs. The page reads no database data, so the seed is empty.
 <!-- codeyam:scenario-gallery:end -->

@@ -5,7 +5,7 @@ import Wordmark from './Wordmark';
 export default function WomenHeader({ links }: { links: NavLink[] }) {
   return (
     <header className="w">
-      <Link href="/women" className="brand">
+      <Link href="/" className="brand">
         <Wordmark />
       </Link>
       <nav aria-label="Main">

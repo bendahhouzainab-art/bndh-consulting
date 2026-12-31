@@ -143,6 +143,19 @@
     ]
   },
   {
+    "description": "Route /consulting : shows the BNDH Consulting landing page with the booking form.",
+    "filePath": "app/consulting/page.tsx",
+    "name": "ConsultingPage",
+    "scenarios": [
+      "home-landing-page",
+      "home-resources-book-link"
+    ],
+    "tags": [
+      "landing-page"
+    ],
+    "testFile": "app/page.test.tsx"
+  },
+  {
     "description": "Booking form contact block: name, email, phone, country, optional state, Going to and Need mentoring pills.",
     "filePath": "app/components/home/ContactFields.tsx",
     "name": "ContactFields",
@@ -316,13 +329,17 @@
     ]
   },
   {
-    "description": "Root route / : renders the BNDH Consulting landing page.",
+    "description": "Root route / : the first page of the site, which shows Her Way.",
     "filePath": "app/page.tsx",
     "name": "Home",
     "scenarios": [
-      "home-landing-page",
-      "home-resources-book-link"
-    ]
+      "her-way-main-page",
+      "her-way-earlier-address"
+    ],
+    "tags": [
+      "her-way"
+    ],
+    "testFile": "app/page.test.tsx"
   },
   {
     "description": "How it works section rendering numbered step cards.",
@@ -903,18 +920,6 @@
     "name": "WomenHome",
     "scenarios": [
       "womenhome-default"
-    ],
-    "tags": [
-      "her-way"
-    ],
-    "testFile": "app/women/pages.test.tsx"
-  },
-  {
-    "description": "Route /women : the Her Way women in sport page.",
-    "filePath": "app/women/page.tsx",
-    "name": "WomenPage",
-    "scenarios": [
-      "her-way-main-page"
     ],
     "tags": [
       "her-way"

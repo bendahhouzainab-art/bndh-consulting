@@ -8,7 +8,7 @@ export default function ConsultingBand() {
           <h2 id="consulting-title">Want to play abroad?</h2>
           <p>BNDH Consulting offers one-on-one advice on college sports, scholarships and academies.</p>
         </div>
-        <Link href="/#book">Book a consultation</Link>
+        <Link href="/consulting#book">Book a consultation</Link>
       </div>
     </section>
   );

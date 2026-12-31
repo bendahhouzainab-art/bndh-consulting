@@ -1,18 +1,12 @@
 {
   "entities": {
-    "app/women/page.tsx::WomenPage": {
-      "filePath": "app/women/page.tsx",
-      "importedBy": [],
-      "imports": [
-        "app/components/women/WomenHome.tsx::WomenHome"
-      ],
-      "name": "WomenPage"
-    },
     "app/women/page.tsx::__file_root__": {
       "filePath": "app/women/page.tsx",
-      "importedBy": [],
+      "importedBy": [
+        "app/page.test.tsx::__file_root__"
+      ],
       "imports": [
-        "app/components/women/brand.ts::__file_root__"
+        "app/page.tsx::__file_root__"
       ],
       "name": "__file_root__"
     },
@@ -32,10 +26,11 @@
   },
   "files": {
     "app/women/page.tsx": {
-      "importedBy": [],
+      "importedBy": [
+        "app/page.test.tsx"
+      ],
       "imports": [
-        "app/components/women/WomenHome.tsx",
-        "app/components/women/brand.ts"
+        "app/page.tsx"
       ]
     },
     "app/women/pages.test.tsx": {

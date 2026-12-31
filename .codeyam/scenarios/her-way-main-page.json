@@ -1,7 +1,7 @@
 {
   "name": "Her Way - Main Page",
   "id": "ac648164-7ca2-4f05-9bcf-b6ce399d3d34",
-  "url": "/women",
+  "url": "/",
   "dimensions": [
     "Desktop",
     "Mobile"
@@ -12,6 +12,6 @@
   },
   "seed": {},
   "scenarioType": "application",
-  "pageFilePath": "app/women/page.tsx",
+  "pageFilePath": "app/page.tsx",
   "description": "The Her Way page: title, stories, podcast coming soon, guides and the link to consulting. The page reads no database data, so the seed is empty."
 }

@@ -324,7 +324,7 @@
     "app/components/women/WomenHome.tsx::WomenHome": {
       "filePath": "app/components/women/WomenHome.tsx",
       "importedBy": [
-        "app/women/page.tsx::WomenPage",
+        "app/page.tsx::Home",
         "app/women/pages.test.tsx::__file_root__"
       ],
       "imports": [
@@ -389,8 +389,9 @@
         "app/components/women/WomenHome.tsx::WomenHome",
         "app/components/women/Wordmark.tsx::Wordmark",
         "app/components/women/content.test.ts::__file_root__",
+        "app/page.test.tsx::__file_root__",
+        "app/page.tsx::__file_root__",
         "app/women/guides/[slug]/page.tsx::generateMetadata",
-        "app/women/page.tsx::__file_root__",
         "app/women/stories/[slug]/page.tsx::generateMetadata"
       ],
       "imports": [],
@@ -477,6 +478,7 @@
         "app/components/women/GuideList.tsx::__file_root__",
         "app/components/women/GuidePage.tsx::__file_root__",
         "app/components/women/content.test.ts::__file_root__",
+        "app/page.test.tsx::__file_root__",
         "app/women/guides/[slug]/page.tsx::generateStaticParams",
         "app/women/pages.test.tsx::__file_root__"
       ],
@@ -552,6 +554,7 @@
         "app/components/women/WomenHome.tsx::WomenHome",
         "app/components/women/content.test.ts::__file_root__",
         "app/components/women/stories.test.ts::__file_root__",
+        "app/page.test.tsx::__file_root__",
         "app/women/pages.test.tsx::__file_root__",
         "app/women/stories/[slug]/page.tsx::generateStaticParams"
       ],
@@ -842,7 +845,7 @@
     },
     "app/components/women/WomenHome.tsx": {
       "importedBy": [
-        "app/women/page.tsx",
+        "app/page.tsx",
         "app/women/pages.test.tsx"
       ],
       "imports": [
@@ -895,8 +898,9 @@
         "app/components/women/WomenHome.tsx",
         "app/components/women/Wordmark.tsx",
         "app/components/women/content.test.ts",
+        "app/page.test.tsx",
+        "app/page.tsx",
         "app/women/guides/[slug]/page.tsx",
-        "app/women/page.tsx",
         "app/women/stories/[slug]/page.tsx"
       ],
       "imports": [
@@ -941,6 +945,7 @@
         "app/components/women/GuidePage.tsx",
         "app/components/women/WomenHome.tsx",
         "app/components/women/content.test.ts",
+        "app/page.test.tsx",
         "app/women/guides/[slug]/page.tsx",
         "app/women/pages.test.tsx"
       ],
@@ -975,6 +980,7 @@
         "app/components/women/WomenHome.tsx",
         "app/components/women/content.test.ts",
         "app/components/women/stories.test.ts",
+        "app/page.test.tsx",
         "app/women/pages.test.tsx",
         "app/women/stories/[slug]/page.tsx"
       ],

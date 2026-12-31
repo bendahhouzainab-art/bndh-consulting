@@ -1,0 +1,24 @@
+{
+  "entities": {
+    "app/consulting/page.tsx::ConsultingPage": {
+      "filePath": "app/consulting/page.tsx",
+      "importedBy": [
+        "app/page.test.tsx::__file_root__"
+      ],
+      "imports": [
+        "app/components/home/LandingPage.tsx::LandingPage"
+      ],
+      "name": "ConsultingPage"
+    }
+  },
+  "files": {
+    "app/consulting/page.tsx": {
+      "importedBy": [
+        "app/page.test.tsx"
+      ],
+      "imports": [
+        "app/components/home/LandingPage.tsx"
+      ]
+    }
+  }
+}

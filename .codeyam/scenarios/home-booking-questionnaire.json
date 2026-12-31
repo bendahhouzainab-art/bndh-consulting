@@ -1,7 +1,7 @@
 {
   "name": "Home - Booking Questionnaire",
   "id": "6a061c4a-c9e2-4c59-a470-ecef956831b9",
-  "url": "/",
+  "url": "/consulting",
   "dimensions": [
     "Desktop",
     "Mobile"
@@ -12,7 +12,7 @@
   },
   "seed": {},
   "scenarioType": "application",
-  "pageFilePath": "app/page.tsx",
+  "pageFilePath": "app/consulting/page.tsx",
   "description": "The landing page with the booking form's Get to Know the Athlete questionnaire opened and partly answered by a tennis player: sport, years playing, level, school year and graduation year filled, College scholarship picked. The page reads no database data, so the seed is empty.",
   "interactions": [
     {

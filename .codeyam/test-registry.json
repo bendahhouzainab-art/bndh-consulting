@@ -73,6 +73,24 @@
       "runner": "tests"
     },
     {
+      "description": "The bar at the top is the only way back to Her Way from this page.",
+      "file": "app/page.test.tsx",
+      "format": "vitest",
+      "key": "ConsultingPage › links back to Her Way",
+      "line": 61,
+      "registeredAt": "2026-12-31T15:51:45Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The booking form moved here, and every booking link on the site leads to it.",
+      "file": "app/page.test.tsx",
+      "format": "vitest",
+      "key": "ConsultingPage › shows the booking form",
+      "line": 56,
+      "registeredAt": "2026-12-31T15:51:45Z",
+      "runner": "tests"
+    },
+    {
       "description": "Screen readers should hear the words once, not letter by letter.",
       "file": "app/components/women/CutoutLetters.test.tsx",
       "format": "vitest",
@@ -88,6 +106,24 @@
       "key": "CutoutLetters › makes one scrap per letter and a gap per space",
       "line": 13,
       "registeredAt": "2026-12-30T23:07:56Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The browser tab and link previews of the first page name Her Way, not the consulting business.",
+      "file": "app/page.test.tsx",
+      "format": "vitest",
+      "key": "Home › is titled Her Way",
+      "line": 40,
+      "registeredAt": "2026-12-31T15:51:45Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Her Way is what the site is about, so it is what visitors see first.",
+      "file": "app/page.test.tsx",
+      "format": "vitest",
+      "key": "Home › shows Her Way as the first page",
+      "line": 32,
+      "registeredAt": "2026-12-31T15:51:45Z",
       "runner": "tests"
     },
     {
@@ -505,6 +541,15 @@
       "runner": "tests"
     },
     {
+      "description": "Links to /women were already shared, so that address must keep showing the same page.",
+      "file": "app/page.test.tsx",
+      "format": "vitest",
+      "key": "earlier Her Way address › shows the same page and title as the first page",
+      "line": 48,
+      "registeredAt": "2026-12-31T15:51:45Z",
+      "runner": "tests"
+    },
+    {
       "description": "Each call returns a new object so one form cannot change another.",
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
@@ -781,6 +826,15 @@
       "key": "landing page content › uses only defined icons",
       "line": 55,
       "registeredAt": "2026-11-09T15:38:50Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Moving a page must not leave a link pointing at an address or section that is gone.",
+      "file": "app/page.test.tsx",
+      "format": "vitest",
+      "key": "links between pages › all lead to a page and section that exist",
+      "line": 68,
+      "registeredAt": "2026-12-31T15:51:45Z",
       "runner": "tests"
     },
     {

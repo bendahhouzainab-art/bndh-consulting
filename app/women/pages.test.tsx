@@ -22,7 +22,7 @@ describe('WomenHome', () => {
 
   // One website for both: the platform always leads to the booking form.
   it('links to the consulting booking form', () => {
-    expect(renderToStaticMarkup(<WomenHome />)).toContain('/#book');
+    expect(renderToStaticMarkup(<WomenHome />)).toContain('href="/consulting#book"');
   });
 });
 

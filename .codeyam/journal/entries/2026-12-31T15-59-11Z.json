@@ -1,0 +1,229 @@
+{
+  "timestamp": "2026-12-31T15:59:11Z",
+  "title": "Her Way as the first page",
+  "feature": "Her Way as the first page",
+  "type": "feature",
+  "userRequest": "no scholarship chart needed and as for the language we don't need it either since my website is about her way and less about BNDH consulting.",
+  "description": "The site now opens on Her Way. The consulting page, with its booking form, moved to /consulting, and every link between the two was updated; the earlier Her Way address (/women) still shows the same page. New tests check the first page, the consulting page and every internal link. Scope: no listed deliverable belongs to this cycle, and none were deferred. Known effects: old /#book links now open Her Way, and six saved consulting views keep names starting with Home because renaming them would drop screenshots used by past journal entries.",
+  "modifiedFiles": [
+    {
+      "path": ".codeyam/glossary.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/per-test-evidence.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/her-way-main-page.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/home-booking-gate-nudge.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/home-booking-questionnaire.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/home-landing-page.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/home-phone-menu-open.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/home-resources-book-link.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/home-resources-videos-deep-link.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/speed-history.jsonl",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/state/red-proofs/_no-feature-slug.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/state/scenario-taxonomy.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-cache.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-registry.json",
+      "status": "modified"
+    },
+    {
+      "path": "README.md",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/home/WomenStrip.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/women/ConsultingBand.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/women/GuidePage.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/women/StoryText.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/women/WomenFooter.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/women/WomenHeader.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/women/womenNav.ts",
+      "status": "modified"
+    },
+    {
+      "path": "app/page.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "app/women/page.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "app/women/pages.test.tsx",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/her-way-earlier-address.json",
+      "status": "added"
+    },
+    {
+      "path": "app/consulting/page.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/page.test.tsx",
+      "status": "added"
+    }
+  ],
+  "generated": {
+    "screenshots": 24,
+    "testCache": 8,
+    "dependencyGraph": 8
+  },
+  "scenarioScreenshots": [
+    {
+      "name": "Her Way - Athlete Guide",
+      "screenshotPath": "her-way-athlete-guide--desktop.png"
+    },
+    {
+      "name": "Her Way - Earlier Address",
+      "screenshotPath": "her-way-earlier-address--desktop.png"
+    },
+    {
+      "name": "Her Way - Main Page",
+      "screenshotPath": "her-way-main-page--desktop.png"
+    },
+    {
+      "name": "Her Way - Parent Guide",
+      "screenshotPath": "her-way-parent-guide--desktop.png"
+    },
+    {
+      "name": "Her Way - Story",
+      "screenshotPath": "her-way-story--desktop.png"
+    },
+    {
+      "name": "Her Way - Story With Long Name",
+      "screenshotPath": "her-way-story-with-long-name--desktop.png"
+    },
+    {
+      "name": "Home - Booking Gate Nudge",
+      "screenshotPath": "home-booking-gate-nudge--desktop.png"
+    },
+    {
+      "name": "Home - Booking Questionnaire",
+      "screenshotPath": "home-booking-questionnaire--desktop.png"
+    },
+    {
+      "name": "Home - Landing Page",
+      "screenshotPath": "home-landing-page--desktop.png"
+    },
+    {
+      "name": "Home - Phone Menu Open",
+      "screenshotPath": "home-phone-menu-open--mobile.png"
+    },
+    {
+      "name": "Home - Resources Book Link",
+      "screenshotPath": "home-resources-book-link--desktop.png"
+    },
+    {
+      "name": "Home - Resources Videos Deep Link",
+      "screenshotPath": "home-resources-videos-deep-link--desktop.png"
+    },
+    {
+      "name": "ConsultingBand - Default",
+      "screenshotPath": "consultingband-default--desktop.png"
+    },
+    {
+      "name": "GuidePage - Default",
+      "screenshotPath": "guidepage-default--desktop.png"
+    },
+    {
+      "name": "LandingPage - Default",
+      "screenshotPath": "landingpage-default--desktop.png"
+    },
+    {
+      "name": "StoryPage - Default",
+      "screenshotPath": "storypage-default--desktop.png"
+    },
+    {
+      "name": "StoryText - Default",
+      "screenshotPath": "storytext-default--desktop.png"
+    },
+    {
+      "name": "WomenFooter - Default",
+      "screenshotPath": "womenfooter-default--desktop.png"
+    },
+    {
+      "name": "WomenHeader - Default",
+      "screenshotPath": "womenheader-default--desktop.png"
+    },
+    {
+      "name": "WomenHome - Default",
+      "screenshotPath": "womenhome-default--desktop.png"
+    },
+    {
+      "name": "WomenShell - Default",
+      "screenshotPath": "womenshell-default--desktop.png"
+    },
+    {
+      "name": "WomenStrip - Default",
+      "screenshotPath": "womenstrip-default--desktop.png"
+    }
+  ],
+  "testResults": {
+    "total": 10,
+    "passed": 1,
+    "failed": 0,
+    "runners": [
+      {
+        "name": "tests",
+        "total": 10,
+        "passed": 1
+      }
+    ]
+  }
+}

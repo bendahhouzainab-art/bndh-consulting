@@ -1,28 +1,119 @@
 {
-  "provenAt": "2026-12-16T02:49:40Z",
+  "provenAt": "2026-12-31T15:51:34Z",
   "paths": [
-    "app/components/home/content.ts"
+    "app/components/home/content.ts",
+    "app/page.tsx",
+    "app/women/page.tsx",
+    "app/components/home/WomenStrip.tsx",
+    "app/components/women/ConsultingBand.tsx"
   ],
   "runScope": [
     "app/components/home/content.ts",
     "app/components/home/ResourcePanel.tsx",
     "app/components/home/ResourcePanel.test.tsx",
-    "app/components/home/content.test.ts"
+    "app/components/home/content.test.ts",
+    "app/page.tsx",
+    "app/women/page.tsx",
+    "app/components/home/WomenStrip.tsx",
+    "app/components/women/ConsultingBand.tsx",
+    "app/page.test.tsx"
   ],
   "neuters": [
     {
       "file": "app/components/home/ResourcePanel.tsx",
       "find": "<ResourceEmpty />",
       "replace": "null"
+    },
+    {
+      "file": "app/components/women/ConsultingBand.tsx",
+      "find": "/consulting#book",
+      "replace": "/#book"
     }
   ],
   "withFixSource": "re-run",
+  "phases": {
+    "withoutFix": {
+      "wallSecs": 7
+    },
+    "withFix": {
+      "wallSecs": 7
+    }
+  },
   "tests": {
+    "all lead to a page and section that exist": {
+      "withoutFix": "fail",
+      "withFix": "pass",
+      "established": {
+        "kind": "measured"
+      },
+      "provedWith": {
+        "provenAt": "2026-12-31T15:51:34Z",
+        "paths": [],
+        "neuters": [
+          {
+            "file": "app/components/women/ConsultingBand.tsx",
+            "find": "/consulting#book",
+            "replace": "/#book"
+          }
+        ]
+      }
+    },
     "gives every resource a real https link": {
       "withoutFix": "fail",
       "withFix": "pass",
       "established": {
         "kind": "measured"
+      }
+    },
+    "is titled Her Way": {
+      "withoutFix": "fail",
+      "withFix": "pass",
+      "established": {
+        "kind": "measured"
+      },
+      "provedWith": {
+        "provenAt": "2026-12-31T15:51:19Z",
+        "paths": [
+          "app/page.tsx",
+          "app/women/page.tsx",
+          "app/components/home/WomenStrip.tsx",
+          "app/components/women/ConsultingBand.tsx"
+        ],
+        "neuters": []
+      }
+    },
+    "links back to Her Way": {
+      "withoutFix": "fail",
+      "withFix": "pass",
+      "established": {
+        "kind": "measured"
+      },
+      "provedWith": {
+        "provenAt": "2026-12-31T15:51:19Z",
+        "paths": [
+          "app/page.tsx",
+          "app/women/page.tsx",
+          "app/components/home/WomenStrip.tsx",
+          "app/components/women/ConsultingBand.tsx"
+        ],
+        "neuters": []
+      }
+    },
+    "links to the consulting booking form": {
+      "withoutFix": "fail",
+      "withFix": "pass",
+      "established": {
+        "kind": "measured"
+      },
+      "provedWith": {
+        "provenAt": "2026-12-31T15:51:19Z",
+        "paths": [
+          "app/page.tsx",
+          "app/women/page.tsx",
+          "app/components/home/WomenStrip.tsx",
+          "app/components/women/ConsultingBand.tsx"
+        ],
+        "neuters": []
       }
     },
     "shows Coming soon when the tab has no cards": {
@@ -31,13 +122,29 @@
       "established": {
         "kind": "measured"
       }
+    },
+    "shows Her Way as the first page": {
+      "withoutFix": "fail",
+      "withFix": "pass",
+      "established": {
+        "kind": "measured"
+      },
+      "provedWith": {
+        "provenAt": "2026-12-31T15:51:19Z",
+        "paths": [
+          "app/page.tsx",
+          "app/women/page.tsx",
+          "app/components/home/WomenStrip.tsx",
+          "app/components/women/ConsultingBand.tsx"
+        ],
+        "neuters": []
+      }
     }
   },
   "proof": {
     "verdict": "proven",
     "flipped": [
-      "shows Coming soon when the tab has no cards",
-      "gives every resource a real https link"
+      "all lead to a page and section that exist"
     ]
   }
 }

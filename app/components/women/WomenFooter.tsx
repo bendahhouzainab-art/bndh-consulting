@@ -6,7 +6,7 @@ export default function WomenFooter() {
     <footer>
       <div className="w">
         <Wordmark />
-        <Link href="/">BNDH Consulting</Link>
+        <Link href="/consulting">BNDH Consulting</Link>
       </div>
     </footer>
   );

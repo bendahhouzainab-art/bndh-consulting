@@ -30,14 +30,14 @@
         "status": "added"
       }
     },
-    "Home": {
+    "ConsultingPage": {
       "empty": {
         "status": "n-a",
-        "reason": "Static marketing page: content is fixed in code, there is no data source that can be empty."
+        "reason": "Static marketing page: content is fixed in code, there is no data source that can vary."
       },
       "single": {
         "status": "n-a",
-        "reason": "Static marketing page with fixed content lists; no data-driven item count to vary."
+        "reason": "Static marketing page: content is fixed in code, there is no data source that can vary."
       },
       "typical": {
         "status": "covered"
@@ -59,7 +59,40 @@
         "reason": "The published page has no form-service key yet, so it sends nothing itself; BookingPanel Sending Failed shows the failure."
       },
       "key-interaction": {
-        "status": "added"
+        "status": "covered"
+      }
+    },
+    "Home": {
+      "empty": {
+        "status": "n-a",
+        "reason": "Stories and guides are written into the page, so this state cannot occur."
+      },
+      "single": {
+        "status": "n-a",
+        "reason": "Stories and guides are written into the page, so this state cannot occur."
+      },
+      "typical": {
+        "status": "covered"
+      },
+      "many": {
+        "status": "n-a",
+        "reason": "The page has one fixed set of stories and guides, all shown by Her Way Main Page."
+      },
+      "loading": {
+        "status": "n-a",
+        "reason": "Stories and guides are written into the page, so this state cannot occur."
+      },
+      "edge": {
+        "status": "n-a",
+        "reason": "Copy is fixed in code; the mobile capture covers the narrowest layout, and the longest name is shown by Her Way Story With Long Name."
+      },
+      "error": {
+        "status": "n-a",
+        "reason": "Stories and guides are written into the page, so this state cannot occur."
+      },
+      "key-interaction": {
+        "status": "n-a",
+        "reason": "The page only has plain links, nothing changes in place."
       }
     },
     "ResourcePanel": {

@@ -8,6 +8,14 @@
       "imports": [],
       "name": "Props"
     },
+    "app/women/stories/[slug]/page.tsx::StoryRoute": {
+      "filePath": "app/women/stories/[slug]/page.tsx",
+      "importedBy": [
+        "app/page.test.tsx::__file_root__"
+      ],
+      "imports": [],
+      "name": "StoryRoute"
+    },
     "app/women/stories/[slug]/page.tsx::__file_root__": {
       "filePath": "app/women/stories/[slug]/page.tsx",
       "importedBy": [
@@ -40,6 +48,7 @@
   "files": {
     "app/women/stories/[slug]/page.tsx": {
       "importedBy": [
+        "app/page.test.tsx",
         "app/women/pages.test.tsx"
       ],
       "imports": [

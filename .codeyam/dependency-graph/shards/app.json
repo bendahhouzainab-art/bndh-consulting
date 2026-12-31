@@ -34,13 +34,42 @@
       ],
       "name": "__file_root__"
     },
-    "app/page.tsx::Home": {
-      "filePath": "app/page.tsx",
+    "app/page.test.tsx::__file_root__": {
+      "filePath": "app/page.test.tsx",
       "importedBy": [],
       "imports": [
-        "app/components/home/LandingPage.tsx::LandingPage"
+        "app/components/women/brand.ts::__file_root__",
+        "app/components/women/guides.ts::__file_root__",
+        "app/components/women/stories.ts::__file_root__",
+        "app/consulting/page.tsx::ConsultingPage",
+        "app/page.tsx::Home",
+        "app/page.tsx::__file_root__",
+        "app/women/guides/[slug]/page.tsx::GuideRoute",
+        "app/women/page.tsx::__file_root__",
+        "app/women/stories/[slug]/page.tsx::StoryRoute"
+      ],
+      "name": "__file_root__"
+    },
+    "app/page.tsx::Home": {
+      "filePath": "app/page.tsx",
+      "importedBy": [
+        "app/page.test.tsx::__file_root__"
+      ],
+      "imports": [
+        "app/components/women/WomenHome.tsx::WomenHome"
       ],
       "name": "Home"
+    },
+    "app/page.tsx::__file_root__": {
+      "filePath": "app/page.tsx",
+      "importedBy": [
+        "app/page.test.tsx::__file_root__",
+        "app/women/page.tsx::__file_root__"
+      ],
+      "imports": [
+        "app/components/women/brand.ts::__file_root__"
+      ],
+      "name": "__file_root__"
     },
     "app/women.css::__file_root__": {
       "filePath": "app/women.css",
@@ -78,10 +107,27 @@
         "app/globals.css"
       ]
     },
-    "app/page.tsx": {
+    "app/page.test.tsx": {
       "importedBy": [],
       "imports": [
-        "app/components/home/LandingPage.tsx"
+        "app/components/women/brand.ts",
+        "app/components/women/guides.ts",
+        "app/components/women/stories.ts",
+        "app/consulting/page.tsx",
+        "app/page.tsx",
+        "app/women/guides/[slug]/page.tsx",
+        "app/women/page.tsx",
+        "app/women/stories/[slug]/page.tsx"
+      ]
+    },
+    "app/page.tsx": {
+      "importedBy": [
+        "app/page.test.tsx",
+        "app/women/page.tsx"
+      ],
+      "imports": [
+        "app/components/women/WomenHome.tsx",
+        "app/components/women/brand.ts"
       ]
     },
     "app/women.css": {

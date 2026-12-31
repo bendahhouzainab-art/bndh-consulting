@@ -1,7 +1,7 @@
 {
   "name": "Home - Phone Menu Open",
   "id": "22cb46ab-b7d1-4914-ba41-31d36edfc67c",
-  "url": "/",
+  "url": "/consulting",
   "dimensions": [
     "Mobile"
   ],
@@ -11,7 +11,7 @@
   },
   "seed": {},
   "scenarioType": "application",
-  "pageFilePath": "app/page.tsx",
+  "pageFilePath": "app/consulting/page.tsx",
   "description": "The landing page on a phone after tapping the menu button: the drop-down panel lists the four in-page links over the navy hero. The page reads no database data, so the seed is empty.",
   "interactions": [
     {

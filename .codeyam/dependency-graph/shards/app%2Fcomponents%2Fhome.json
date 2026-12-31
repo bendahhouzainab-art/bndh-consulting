@@ -291,7 +291,7 @@
     "app/components/home/LandingPage.tsx::LandingPage": {
       "filePath": "app/components/home/LandingPage.tsx",
       "importedBy": [
-        "app/page.tsx::Home"
+        "app/consulting/page.tsx::ConsultingPage"
       ],
       "imports": [
         "app/components/home/AudienceSection.tsx::AudienceSection",
@@ -1622,7 +1622,7 @@
     },
     "app/components/home/LandingPage.tsx": {
       "importedBy": [
-        "app/page.tsx"
+        "app/consulting/page.tsx"
       ],
       "imports": [
         "app/components/home/AudienceSection.tsx",
