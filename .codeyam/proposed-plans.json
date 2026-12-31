@@ -37,6 +37,54 @@
       "sightingsAtDecision": 5,
       "offeredCount": 1,
       "lastOfferedAt": "2026-12-11T15:07:14.384820786+00:00"
+    },
+    {
+      "id": "give-every-her-way-story-fact-a-source",
+      "title": "Give every Her Way story fact a source",
+      "mode": "backend",
+      "body": "## Root cause\nStory facts are written from memory and nothing records where a claim came from, so a wrong 'first' or 'only' claim looks the same as a checked one.\n\n## Evidence\n- fnd-8b1090ada522: two headlines (Ons Jabeur, Li Na) were wrong and found only at the final step. Their wording has since been corrected.\n- app/components/women/stories.ts:1 defines a story with no source field, and app/components/women/stories.ts:13 lists six stories with none recorded.\n\n## Smallest fix\nAdd a required list of sources to each story in app/components/women/stories.ts, check every existing claim against them, show them in app/components/women/StoryText.tsx, and add a test in app/components/women/stories.test.ts that every story has at least one.\n\n## Cost of leaving it\nA wrong claim about a real athlete can be published under the site's name, and nobody can quickly tell which claims were checked.",
+      "reason": "Two story headlines written from memory were wrong and were caught only at the last step. The wording was corrected, but stories still carry no source, so the same mistake can recur unnoticed.",
+      "outcome": "You stop having to worry that a fact in an athlete's story is wrong, because each story shows where its facts come from",
+      "severity": 5,
+      "source": "debt-synthesis",
+      "status": "pending",
+      "proposedAt": "2026-12-31T16:02:30.535474787+00:00",
+      "kind": "tech-debt",
+      "sightings": 1,
+      "evidenceIds": [
+        "fnd-8b1090ada522"
+      ],
+      "evidenceSessions": 1,
+      "ideaRank": 1,
+      "theme": {
+        "lane": "app",
+        "score": 483,
+        "verifiedAt": "fdf4db60e825e2270c9fc6b954f81cd2d72dff50"
+      }
+    },
+    {
+      "id": "design-mockups-with-embedded-photos-are-staged-into-public-repositories",
+      "title": "Design mockups with embedded photos are staged into public repositories",
+      "mode": "backend",
+      "body": "## Root cause\nstage-feature stages every non-ignored file in the .codeyam folder, and design round mockups are not ignored even when they embed third-party images.\n\n## Evidence\n- fnd-4b4282717222: the folder was excluded by hand to keep photos out of a public repository. The exclusion is only in this copy's local git settings, and .gitignore does not cover it, so a fresh copy is unprotected. The editor's own staging code was not available to check here.\n\n## Smallest fix\nHave the editor add .codeyam/design/rounds/ to its managed block in .gitignore.\n\n## Cost of leaving it\nPhotos with unclear rights can be published from any fresh copy of the project.",
+      "reason": "stage-feature staged design round mockups embedding third-party athlete photos in a public repository; a local git exclude had to be added by hand.",
+      "outcome": "You stop having to check by hand that design drafts containing other people's photos are not published with your work",
+      "severity": 5,
+      "source": "codeyam-improvement",
+      "status": "pending",
+      "proposedAt": "2026-12-31T16:02:30.535474787+00:00",
+      "kind": "tech-debt",
+      "sightings": 1,
+      "evidenceIds": [
+        "fnd-4b4282717222"
+      ],
+      "evidenceSessions": 1,
+      "ideaRank": 1,
+      "theme": {
+        "lane": "codeyam-improvement",
+        "score": 387,
+        "notVerified": true
+      }
     }
   ],
   "rounds": [
@@ -135,6 +183,11 @@
       "at": "2026-12-30T23:26:32.328886569+00:00",
       "feature": "Her Way: women in sport pages",
       "notes": "Her Way published to main on 2026-12-30. Pages stay blue until the user picks a color. Main claims in the six stories were web-checked; small personal details were not all confirmed. Design mockups with photos are kept local through .git/i…"
+    },
+    {
+      "at": "2026-12-31T16:02:30.535474787+00:00",
+      "feature": "Her Way is now the first page",
+      "notes": "Her Way moved to / and consulting to /consulting; /women shows the same page. Final audit clean, 167 tests passed. User explicitly approved publishing. Pushing main triggers the GitHub Pages deploy, which took about 19 minutes last time."
     }
   ],
   "syntheses": [
@@ -173,6 +226,36 @@
       ],
       "notes": "Editor source is not in this repo, so no theme could name a verified fix here. The push-confirmation mechanism has now been seen in two sessions.",
       "cycle": "Real resources with working links"
+    },
+    {
+      "at": "2026-12-31T16:02:30.535474787+00:00",
+      "lane": "app",
+      "consumedIds": [
+        "fnd-93a9c3f98148",
+        "fnd-eb5357f07779",
+        "fnd-8b1090ada522",
+        "fnd-8be9cde3430a",
+        "fnd-9c810a6355ca"
+      ],
+      "keptIds": [
+        "give-every-her-way-story-fact-a-source"
+      ],
+      "notes": "Footer links and the one-off build stop do not meet the bar for a theme yet. The untested screen reader and reduced motion check is a manual test, not a theme.",
+      "cycle": "Her Way is now the first page"
+    },
+    {
+      "at": "2026-12-31T16:02:30.535474787+00:00",
+      "lane": "codeyam-improvement",
+      "consumedIds": [
+        "fnd-4b4282717222",
+        "fnd-d2619e0e4c4e",
+        "fnd-489cd9e562ef"
+      ],
+      "keptIds": [
+        "design-mockups-with-embedded-photos-are-staged-into-public-repositories"
+      ],
+      "notes": "The journal --entry wording finding was time-lost in one session only, so it is not a theme yet.",
+      "cycle": "Her Way is now the first page"
     }
   ]
 }
