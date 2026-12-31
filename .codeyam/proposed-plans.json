@@ -84,10 +84,34 @@
         "fnd-4b4282717222"
       ],
       "evidenceSessions": 1,
+      "ideaRank": 2,
+      "theme": {
+        "lane": "codeyam-improvement",
+        "score": 385,
+        "notVerified": true
+      }
+    },
+    {
+      "id": "a-narrowed-test-run-can-stand-in-for-the-full-suite-at-the-final-check",
+      "title": "A narrowed test run can stand in for the full suite at the final check",
+      "mode": "backend",
+      "body": "## Root cause\nA narrowed test run writes a green result for the whole partition, and the final check reuses that result without comparing how many tests it covered with how many exist.\n\n## Evidence\n- fnd-1248c941ed38: the final check passed on a cache from a two-test run while the audit listed 182 of 184 tests as unproven. The editor's own source was not available to check here.\n\n## Smallest fix\nRecord in .codeyam/test-cache.json which tests a run covered, and have the final check reuse a partition only when that covers every test in it.\n\n## Cost of leaving it\nUntested work can be saved and published as fully tested.",
+      "reason": "session-finalize reported phase1=passed by reusing a green cache written by a two-test run, while the audit listed 182 of 184 tests as unproven. A forced refresh was needed to really run the suite.",
+      "outcome": "You stop being told that everything was tested when only a few tests had run",
+      "severity": 5,
+      "source": "codeyam-improvement",
+      "status": "pending",
+      "proposedAt": "2026-12-31T17:53:36.319330695+00:00",
+      "kind": "tech-debt",
+      "sightings": 1,
+      "evidenceIds": [
+        "fnd-1248c941ed38"
+      ],
+      "evidenceSessions": 1,
       "ideaRank": 1,
       "theme": {
         "lane": "codeyam-improvement",
-        "score": 387,
+        "score": 499,
         "notVerified": true
       }
     }
@@ -203,6 +227,11 @@
       "at": "2026-12-31T17:06:25.776371569+00:00",
       "feature": "Safer publishing for your site",
       "notes": "The publishing workflow change was pushed with the user's approval. GitHub run 53005033377 succeeded for both jobs, and the home, consulting and privacy pages returned 200 afterwards. All 184 tests passed in a forced full run. Two security…"
+    },
+    {
+      "at": "2026-12-31T17:53:36.319330695+00:00",
+      "feature": "Up-to-date tools behind your site",
+      "notes": "Vitest 5 and @types/node 24 are live; Prisma stays on 7 because 8 lacks generate/db push and stable client and SQLite adapter releases. A push to main republishes the public site, so ask first. The preview not being interactive is the edit…"
     }
   ],
   "syntheses": [
@@ -271,6 +300,25 @@
       ],
       "notes": "The journal --entry wording finding was time-lost in one session only, so it is not a theme yet.",
       "cycle": "Her Way is now the first page"
+    },
+    {
+      "at": "2026-12-31T17:53:36.319330695+00:00",
+      "lane": "codeyam-improvement",
+      "consumedIds": [
+        "fnd-9dda42dfb6ca",
+        "fnd-d72e274ff8f7",
+        "fnd-3c6891552eef",
+        "fnd-1248c941ed38",
+        "fnd-577e750b42ba",
+        "fnd-14e0d9952621",
+        "fnd-fa08717e3520"
+      ],
+      "keptIds": [
+        "a-narrowed-test-run-can-stand-in-for-the-full-suite-at-the-final-check",
+        "design-mockups-with-embedded-photos-are-staged-into-public-repositories"
+      ],
+      "notes": "The other four findings are single sightings that cost time or nothing, so none is a theme yet. Design drafts are still protected only by this copy's local git settings.",
+      "cycle": "Up-to-date tools behind your site"
     }
   ]
 }
