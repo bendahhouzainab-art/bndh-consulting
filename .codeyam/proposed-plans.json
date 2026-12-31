@@ -198,6 +198,11 @@
       "at": "2026-12-31T16:37:52.738369033+00:00",
       "feature": "Working Privacy and Contact links on the consulting page",
       "notes": "Full finalize passed with 182 tests, 0 stale pictures. It also covers the earlier rush commit a5d635e. The user approved publishing for this feature only; pushing main deploys the public GitHub Pages site, so ask each time. Checked live af…"
+    },
+    {
+      "at": "2026-12-31T17:06:25.776371569+00:00",
+      "feature": "Safer publishing for your site",
+      "notes": "The publishing workflow change was pushed with the user's approval. GitHub run 53005033377 succeeded for both jobs, and the home, consulting and privacy pages returned 200 afterwards. All 184 tests passed in a forced full run. Two security…"
     }
   ],
   "syntheses": [
