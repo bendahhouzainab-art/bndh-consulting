@@ -84,10 +84,10 @@
         "fnd-4b4282717222"
       ],
       "evidenceSessions": 1,
-      "ideaRank": 2,
+      "ideaRank": 3,
       "theme": {
         "lane": "codeyam-improvement",
-        "score": 385,
+        "score": 384,
         "notVerified": true
       }
     },
@@ -108,10 +108,34 @@
         "fnd-1248c941ed38"
       ],
       "evidenceSessions": 1,
+      "ideaRank": 2,
+      "theme": {
+        "lane": "codeyam-improvement",
+        "score": 498,
+        "notVerified": true
+      }
+    },
+    {
+      "id": "component-previews-can-keep-an-old-picture-after-shared-data-changes",
+      "title": "Component previews can keep an old picture after shared data changes",
+      "mode": "backend",
+      "body": "## Root cause\nA component preview takes its data from its isolation props file. Files imported by that props file are not counted as inputs of the picture, so changing them does not mark the picture out of date.\n\n## Evidence\n- fnd-8be01796a2f9: womenheader-default was reported fresh although its props import WOMEN_LINKS, which had changed. The editor's own source was not available to check here.\n\n## Smallest fix\nCount the imports of files such as .codeyam/isolation-props/WomenHeader.ts as inputs when deciding whether a picture is out of date.\n\n## Cost of leaving it\nSaved pictures can show content that is no longer on the site while the check reports them as current.",
+      "reason": "recapture-stale reported nothing stale for womenheader-default after WOMEN_LINKS changed; the picture still showed a removed link until a forced recapture.",
+      "outcome": "You stop seeing old pictures of a part of your site after its contents have changed",
+      "severity": 5,
+      "source": "codeyam-improvement",
+      "status": "pending",
+      "proposedAt": "2026-12-31T18:59:09.816825967+00:00",
+      "kind": "tech-debt",
+      "sightings": 1,
+      "evidenceIds": [
+        "fnd-8be01796a2f9"
+      ],
+      "evidenceSessions": 1,
       "ideaRank": 1,
       "theme": {
         "lane": "codeyam-improvement",
-        "score": 499,
+        "score": 500,
         "notVerified": true
       }
     }
@@ -242,6 +266,11 @@
       "at": "2026-12-31T18:34:26.989767501+00:00",
       "feature": "Her Way keeps only the Book a consultation button",
       "notes": "Small removal of two links. The plan wrongly said story pages had the booking button; the user was told and has not said whether they want it there."
+    },
+    {
+      "at": "2026-12-31T18:59:09.816825967+00:00",
+      "feature": "Athletic resources on Her Way",
+      "notes": "Guides removed and replaced by three empty resource spaces. The user asked for the words coming soon to go from the whole Her Way page. The consulting page keeps its own Coming soon tabs."
     }
   ],
   "syntheses": [
@@ -329,6 +358,22 @@
       ],
       "notes": "The other four findings are single sightings that cost time or nothing, so none is a theme yet. Design drafts are still protected only by this copy's local git settings.",
       "cycle": "Up-to-date tools behind your site"
+    },
+    {
+      "at": "2026-12-31T18:59:09.816825967+00:00",
+      "lane": "codeyam-improvement",
+      "consumedIds": [
+        "fnd-5a0ea57645cd",
+        "fnd-8be01796a2f9",
+        "fnd-3f0080dbad26"
+      ],
+      "keptIds": [
+        "component-previews-can-keep-an-old-picture-after-shared-data-changes",
+        "a-narrowed-test-run-can-stand-in-for-the-full-suite-at-the-final-check",
+        "design-mockups-with-embedded-photos-are-staged-into-public-repositories"
+      ],
+      "notes": "The unreachable preview pane was seen once and only cost time, so it is not a theme yet.",
+      "cycle": "Athletic resources on Her Way"
     }
   ]
 }
