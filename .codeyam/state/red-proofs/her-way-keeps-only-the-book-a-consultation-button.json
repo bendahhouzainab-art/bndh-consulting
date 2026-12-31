@@ -1,0 +1,76 @@
+{
+  "provenAt": "2026-12-31T18:28:03Z",
+  "slug": "her-way-keeps-only-the-book-a-consultation-button",
+  "paths": [
+    "app/components/women/womenNav.ts",
+    "app/components/women/WomenFooter.tsx"
+  ],
+  "runScope": [
+    "app/components/women/womenNav.ts",
+    "app/components/women/WomenFooter.tsx"
+  ],
+  "withFixSource": "re-run",
+  "phases": {
+    "withoutFix": {
+      "wallSecs": 7
+    },
+    "withFix": {
+      "wallSecs": 5
+    }
+  },
+  "tests": {
+    "are only the booking button on every guide": {
+      "withoutFix": "fail",
+      "withFix": "pass",
+      "established": {
+        "kind": "measured"
+      },
+      "provedWith": {
+        "provenAt": "2026-12-31T18:28:03Z",
+        "paths": [
+          "app/components/women/womenNav.ts",
+          "app/components/women/WomenFooter.tsx"
+        ],
+        "neuters": []
+      }
+    },
+    "are only the booking button on the main page": {
+      "withoutFix": "fail",
+      "withFix": "pass",
+      "established": {
+        "kind": "measured"
+      },
+      "provedWith": {
+        "provenAt": "2026-12-31T18:28:03Z",
+        "paths": [
+          "app/components/women/womenNav.ts",
+          "app/components/women/WomenFooter.tsx"
+        ],
+        "neuters": []
+      }
+    },
+    "do not appear on any story": {
+      "withoutFix": "fail",
+      "withFix": "pass",
+      "established": {
+        "kind": "measured"
+      },
+      "provedWith": {
+        "provenAt": "2026-12-31T18:28:03Z",
+        "paths": [
+          "app/components/women/womenNav.ts",
+          "app/components/women/WomenFooter.tsx"
+        ],
+        "neuters": []
+      }
+    }
+  },
+  "proof": {
+    "verdict": "proven",
+    "flipped": [
+      "are only the booking button on the main page",
+      "are only the booking button on every guide",
+      "do not appear on any story"
+    ]
+  }
+}

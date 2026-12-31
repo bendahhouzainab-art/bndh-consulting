@@ -1,0 +1,153 @@
+{
+  "timestamp": "2026-12-31T18:32:38Z",
+  "title": "Her Way keeps only the Book a consultation button",
+  "feature": "Her Way keeps only the Book a consultation button",
+  "type": "feature",
+  "userRequest": "## Summary\n\nThe user asked: \"I want to remove the BNDH Consulting page from the Her Way page, but keep the Book a consultation button on the Her Way page that can lead to booking a one-on-one consultation with BNDH Consulting.\"\n\nHer Way should no longer advertise or link to the consulting site, except through the \"Book a consultation\" button.\n\n## Key Decisions\n\n- Remove the \"Consulting\" link from the top menu and the \"BNDH Consulting\" link from the footer. Both are shared, so they go from the story and guide pages too.\n- Keep the \"Book a consultation\" button. It still opens the booking form at `/consulting#book`.\n- Keep the consulting page itself online, because the booking form is on it. Confirm this reading with the user at plan approval.\n- Keep the short sentence beside the button that says who the consultation is with.\n\n## Implementation\n\n1. `app/components/women/womenNav.ts`: remove the `/consulting` entry from `WOMEN_LINKS`.\n2. `app/components/women/WomenFooter.tsx`: remove the BNDH Consulting link. Check the footer still looks balanced with only the wordmark.\n3. `app/components/women/ConsultingBand.tsx`: keep the button and its link unchanged.\n4. Tests in `app/women/pages.test.tsx`: the only link to the consulting site on Her Way, story and guide pages is the booking button. Keep the existing booking link test.\n5. Update the saved views that show the menu or footer.\n\n## Reused existing code\n\n- `app/components/women/ConsultingBand.tsx`, `app/components/women/WomenShell.tsx`.\n\n## Scenarios to Demonstrate\n\n- The Her Way main page, a story, an athlete guide and a parent guide, on desktop and phone: no Consulting link in the menu or footer, and the button still there where it is today.",
+  "description": "The Consulting link is gone from the Her Way menu and the BNDH Consulting link is gone from its footer. The Book a consultation button on the main page and the guides is now the only way from Her Way to the consulting site. Three new tests check this on the main page, every guide and every story. Story pages never had that button, although the plan said they did, so they now have no link to consulting. Scope: this cycle owns no deliverables, and none were deferred.",
+  "modifiedFiles": [
+    {
+      "path": ".codeyam/design/active_tab.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/glossary.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/inherited-client-errors.jsonl",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/per-test-evidence.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/plans/her-way-keeps-only-the-book-a-consultation-button.md\t.codeyam/plans/completed/her-way-keeps-only-the-book-a-consultation-button.md",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/her-way-main-page.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/womenfooter-default.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/speed-history.jsonl",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/state/finalize-debt.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-cache.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-registry.json",
+      "status": "modified"
+    },
+    {
+      "path": "README.md",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/women/WomenFooter.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/women/womenNav.ts",
+      "status": "modified"
+    },
+    {
+      "path": "app/women.css",
+      "status": "modified"
+    },
+    {
+      "path": "app/women/pages.test.tsx",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/coverage-plan/womenfooter.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/coverage-plan/womenheader.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/state/red-proofs/her-way-keeps-only-the-book-a-consultation-button.json",
+      "status": "added"
+    }
+  ],
+  "generated": {
+    "screenshots": 29,
+    "testCache": 5,
+    "dependencyGraph": 1
+  },
+  "scenarioScreenshots": [
+    {
+      "name": "Her Way - Athlete Guide",
+      "screenshotPath": "her-way-athlete-guide--desktop.png"
+    },
+    {
+      "name": "Her Way - Earlier Address",
+      "screenshotPath": "her-way-earlier-address--desktop.png"
+    },
+    {
+      "name": "Her Way - Main Page",
+      "screenshotPath": "her-way-main-page--desktop.png"
+    },
+    {
+      "name": "Her Way - Parent Guide",
+      "screenshotPath": "her-way-parent-guide--desktop.png"
+    },
+    {
+      "name": "Her Way - Story",
+      "screenshotPath": "her-way-story--desktop.png"
+    },
+    {
+      "name": "Her Way - Story With Long Name",
+      "screenshotPath": "her-way-story-with-long-name--desktop.png"
+    },
+    {
+      "name": "GuidePage - Default",
+      "screenshotPath": "guidepage-default--desktop.png"
+    },
+    {
+      "name": "StoryPage - Default",
+      "screenshotPath": "storypage-default--desktop.png"
+    },
+    {
+      "name": "WomenFooter - Default",
+      "screenshotPath": "womenfooter-default--desktop.png"
+    },
+    {
+      "name": "WomenHeader - Default",
+      "screenshotPath": "womenheader-default--desktop.png"
+    },
+    {
+      "name": "WomenHome - Default",
+      "screenshotPath": "womenhome-default--desktop.png"
+    },
+    {
+      "name": "WomenShell - Default",
+      "screenshotPath": "womenshell-default--desktop.png"
+    }
+  ],
+  "testResults": {
+    "total": 204,
+    "passed": 204,
+    "failed": 0,
+    "runners": [
+      {
+        "name": "tests",
+        "total": 204,
+        "passed": 204
+      }
+    ]
+  }
+}

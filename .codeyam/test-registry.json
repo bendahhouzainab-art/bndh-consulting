@@ -185,7 +185,7 @@
       "file": "app/women/pages.test.tsx",
       "format": "vitest",
       "key": "PodcastSection › lists episodes once there are some",
-      "line": 38,
+      "line": 58,
       "registeredAt": "2026-12-30T23:08:53.582428877+00:00",
       "runner": "tests"
     },
@@ -194,7 +194,7 @@
       "file": "app/women/pages.test.tsx",
       "format": "vitest",
       "key": "PodcastSection › says coming soon while there are no episodes",
-      "line": 31,
+      "line": 51,
       "registeredAt": "2026-12-30T23:08:53.582428877+00:00",
       "runner": "tests"
     },
@@ -815,7 +815,7 @@
       "file": "app/women/pages.test.tsx",
       "format": "vitest",
       "key": "guide route › publishes one page per guide",
-      "line": 68,
+      "line": 88,
       "registeredAt": "2026-12-30T23:08:53.582428877+00:00",
       "runner": "tests"
     },
@@ -824,7 +824,7 @@
       "file": "app/women/pages.test.tsx",
       "format": "vitest",
       "key": "guide route › shows every tip or not found",
-      "line": 79,
+      "line": 99,
       "registeredAt": "2026-12-30T23:08:53.582428877+00:00",
       "runner": "tests"
     },
@@ -833,7 +833,7 @@
       "file": "app/women/pages.test.tsx",
       "format": "vitest",
       "key": "guide route › titles the page with the guide name",
-      "line": 73,
+      "line": 93,
       "registeredAt": "2026-12-30T23:08:53.582428877+00:00",
       "runner": "tests"
     },
@@ -1087,6 +1087,33 @@
       "key": "links between pages › all lead to a page and section that exist",
       "line": 87,
       "registeredAt": "2026-12-31T15:51:45Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The menu and footer are shared, so every guide must be free of the old links too.",
+      "file": "app/women/pages.test.tsx",
+      "format": "vitest",
+      "key": "links to the consulting site › are only the booking button on every guide",
+      "line": 39,
+      "registeredAt": "2026-12-31T18:28:18Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Her Way does not advertise the consulting site: the booking button is the only way there.",
+      "file": "app/women/pages.test.tsx",
+      "format": "vitest",
+      "key": "links to the consulting site › are only the booking button on the main page",
+      "line": 34,
+      "registeredAt": "2026-12-31T18:28:18Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Story pages have no booking button, so they must not link to consulting at all.",
+      "file": "app/women/pages.test.tsx",
+      "format": "vitest",
+      "key": "links to the consulting site › do not appear on any story",
+      "line": 44,
+      "registeredAt": "2026-12-31T18:28:18Z",
       "runner": "tests"
     },
     {
@@ -1517,7 +1544,7 @@
       "file": "app/women/pages.test.tsx",
       "format": "vitest",
       "key": "story route › publishes one page per story",
-      "line": 49,
+      "line": 69,
       "registeredAt": "2026-12-30T23:08:53.582428877+00:00",
       "runner": "tests"
     },
@@ -1526,7 +1553,7 @@
       "file": "app/women/pages.test.tsx",
       "format": "vitest",
       "key": "story route › shows the story or not found",
-      "line": 60,
+      "line": 80,
       "registeredAt": "2026-12-30T23:08:53.582428877+00:00",
       "runner": "tests"
     },
@@ -1535,7 +1562,7 @@
       "file": "app/women/pages.test.tsx",
       "format": "vitest",
       "key": "story route › titles the page with her name",
-      "line": 54,
+      "line": 74,
       "registeredAt": "2026-12-30T23:08:53.582428877+00:00",
       "runner": "tests"
     },

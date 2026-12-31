@@ -1090,6 +1090,33 @@
       "pass|full|2026-12-31T15:51:47.285Z"
     ]
   },
+  "links to the consulting site › are only the booking button on every guide": {
+    "file": "app/women/pages.test.tsx",
+    "lastRunAt": "2026-12-31T18:28:19.613Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T18:28:19.613Z"
+    ]
+  },
+  "links to the consulting site › are only the booking button on the main page": {
+    "file": "app/women/pages.test.tsx",
+    "lastRunAt": "2026-12-31T18:28:19.613Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T18:28:19.613Z"
+    ]
+  },
+  "links to the consulting site › do not appear on any story": {
+    "file": "app/women/pages.test.tsx",
+    "lastRunAt": "2026-12-31T18:28:19.613Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T18:28:19.613Z"
+    ]
+  },
   "menuButtonLabel › reads Close menu when open": {
     "file": "app/components/home/menuState.test.ts",
     "lastRunAt": "2026-12-11T14:56:41.844Z",

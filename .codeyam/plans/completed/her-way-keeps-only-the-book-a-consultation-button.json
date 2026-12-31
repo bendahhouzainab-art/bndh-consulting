@@ -1,0 +1,29 @@
+{
+  "claimStartedAt": "2026-12-31T18:20:56Z",
+  "completedAt": "2026-12-31T18:32:38Z",
+  "completedBy": {
+    "agentProvider": "claude",
+    "codeyamEditorVersion": "0.1.30",
+    "currentStep": "ui-step22",
+    "machine": "codespaces-73643f",
+    "originId": "85e2560f-1bc2-4f2f-8d07-4b5eb36da96d",
+    "pid": 12856,
+    "priority": 0,
+    "selectedPlan": "her-way-keeps-only-the-book-a-consultation-button",
+    "sessionId": "0f0cf064-e36c-436b-b727-9de85205a3b5",
+    "startedAt": "2026-12-31T18:20:56Z"
+  },
+  "createdAt": "2026-12-31T17:59:32Z",
+  "deliverables": [
+    "README.md",
+    "app/components/women/WomenFooter.tsx",
+    "app/components/women/womenNav.ts",
+    "app/women.css",
+    "app/women/pages.test.tsx"
+  ],
+  "journalTimestamp": "2026-12-31T18:32:38Z",
+  "mode": "ui",
+  "planFile": "completed/her-way-keeps-only-the-book-a-consultation-button.md",
+  "slug": "her-way-keeps-only-the-book-a-consultation-button",
+  "title": "Her Way keeps only the Book a consultation button"
+}

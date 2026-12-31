@@ -6,5 +6,4 @@ export const WOMEN_LINKS: NavLink[] = [
   { href: '/#podcast', label: 'Podcast' },
   { href: '/#athletes', label: 'For athletes' },
   { href: '/#parents', label: 'For parents' },
-  { href: '/consulting', label: 'Consulting' },
 ];

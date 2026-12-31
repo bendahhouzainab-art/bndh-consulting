@@ -111,7 +111,7 @@ codeyam-editor start
 ```
 <!-- codeyam:run-and-edit:end -->
 
-<!-- codeyam:scenario-gallery:start d=a956c1ea777b -->
+<!-- codeyam:scenario-gallery:start d=c9fac8f02250 -->
 ## Scenario gallery
 
 States captured as runnable scenarios with codeyam-editor:
@@ -162,5 +162,5 @@ The landing page with the booking form's Get to Know the Athlete questionnaire o
 
 <img src=".codeyam/scenarios/screenshots/her-way-main-page--desktop.png" alt="Her Way - Main Page" width="280">
 
-The Her Way page: title, stories, podcast coming soon, guides and the link to consulting. The page reads no database data, so the seed is empty.
+The Her Way page: title, stories, podcast coming soon, guides and the Book a consultation button, the only link to consulting. The page reads no database data, so the seed is empty.
 <!-- codeyam:scenario-gallery:end -->

@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import Wordmark from './Wordmark';
 
 export default function WomenFooter() {
@@ -6,7 +5,6 @@ export default function WomenFooter() {
     <footer>
       <div className="w">
         <Wordmark />
-        <Link href="/consulting">BNDH Consulting</Link>
       </div>
     </footer>
   );

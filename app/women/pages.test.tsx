@@ -26,6 +26,26 @@ describe('WomenHome', () => {
   });
 });
 
+describe('links to the consulting site', () => {
+  const consultingLinks = (page: React.ReactElement) =>
+    [...renderToStaticMarkup(page).matchAll(/href="(\/consulting[^"]*)"/g)].map(([, href]) => href);
+
+  // Her Way does not advertise the consulting site: the booking button is the only way there.
+  it('are only the booking button on the main page', () => {
+    expect(consultingLinks(<WomenHome />)).toEqual(['/consulting#book']);
+  });
+
+  // The menu and footer are shared, so every guide must be free of the old links too.
+  it('are only the booking button on every guide', async () => {
+    for (const { slug } of GUIDES) expect(consultingLinks(await guideRoute.default(at(slug)))).toEqual(['/consulting#book']);
+  });
+
+  // Story pages have no booking button, so they must not link to consulting at all.
+  it('do not appear on any story', async () => {
+    for (const { slug } of STORIES) expect(consultingLinks(await storyRoute.default(at(slug)))).toEqual([]);
+  });
+});
+
 describe('PodcastSection', () => {
   // Before the first episode the page must not pretend there is one.
   it('says coming soon while there are no episodes', () => {
