@@ -95,6 +95,39 @@
         "reason": "The page only has plain links, nothing changes in place."
       }
     },
+    "PrivacyPage": {
+      "empty": {
+        "status": "n-a",
+        "reason": "The text is written into the page; it loads no data, so this state cannot occur."
+      },
+      "single": {
+        "status": "n-a",
+        "reason": "The text is written into the page; it loads no data, so this state cannot occur."
+      },
+      "typical": {
+        "status": "covered"
+      },
+      "many": {
+        "status": "n-a",
+        "reason": "The page has a fixed set of topics, all shown."
+      },
+      "loading": {
+        "status": "n-a",
+        "reason": "The text is written into the page; it loads no data, so this state cannot occur."
+      },
+      "edge": {
+        "status": "n-a",
+        "reason": "Text is fixed in code; the phone capture covers the narrowest layout, where the longest lines wrap."
+      },
+      "error": {
+        "status": "n-a",
+        "reason": "The text is written into the page; it loads no data, so this state cannot occur."
+      },
+      "key-interaction": {
+        "status": "n-a",
+        "reason": "The page only has plain links, nothing changes in place."
+      }
+    },
     "ResourcePanel": {
       "empty": {
         "status": "covered"

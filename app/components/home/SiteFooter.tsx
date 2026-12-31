@@ -1,4 +1,6 @@
+import Link from 'next/link';
 import LogoMark from './LogoMark';
+import { emailHref } from './booking';
 
 export default function SiteFooter() {
   return (
@@ -7,8 +9,8 @@ export default function SiteFooter() {
         <LogoMark size={26} />
         BNDH Consulting
         <span className="end">
-          <a href="#">Privacy</a>
-          <a href="#">Contact</a>
+          <Link href="/privacy">Privacy</Link>
+          <a href={emailHref('Question for BNDH Consulting')}>Contact</a>
         </span>
       </div>
     </footer>

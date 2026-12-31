@@ -1,5 +1,10 @@
 export const BOOKING_EMAIL = 'bendahhou.zainab@gmail.com';
 
+/** Opens the visitor's email app, addressed to the booking inbox with this subject. */
+export function emailHref(subject: string): string {
+  return `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent(subject)}`;
+}
+
 export interface BookingRequest {
   fullName: string;
   email: string;
@@ -146,7 +151,5 @@ export function bookingSubject(req: BookingRequest): string {
 }
 
 export function buildBookingMailto(req: BookingRequest): string {
-  return `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent(bookingSubject(req))}&body=${encodeURIComponent(
-    buildBookingBody(req),
-  )}`;
+  return `${emailHref(bookingSubject(req))}&body=${encodeURIComponent(buildBookingBody(req))}`;
 }

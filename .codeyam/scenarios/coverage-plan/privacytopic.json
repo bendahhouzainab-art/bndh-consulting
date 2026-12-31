@@ -1,0 +1,18 @@
+{
+  "surface": "PrivacyTopic",
+  "surface_kind": "component",
+  "states": [
+    {
+      "dimension": "link",
+      "value": "true",
+      "rationale": "source-derived state link=true",
+      "status": "planned"
+    },
+    {
+      "dimension": "link",
+      "value": "false",
+      "rationale": "source-derived state link=false",
+      "status": "planned"
+    }
+  ]
+}

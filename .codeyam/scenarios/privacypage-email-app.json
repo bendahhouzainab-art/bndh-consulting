@@ -1,0 +1,16 @@
+{
+  "name": "PrivacyPage - Email App",
+  "id": "69a0e0ba-a87d-445d-a43a-3ea178211fc5",
+  "url": "/isolated-components/PrivacyPage?s=EmailApp",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-31T16:22:44Z"
+  },
+  "componentName": "PrivacyPage",
+  "scenarioType": "component",
+  "description": "The privacy page as the live site shows it: bookings go through the visitor's own email app."
+}

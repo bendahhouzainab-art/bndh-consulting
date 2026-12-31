@@ -456,6 +456,76 @@
       ],
       "name": "__file_root__"
     },
+    "app/components/home/PrivacyPage.tsx::PrivacyPage": {
+      "filePath": "app/components/home/PrivacyPage.tsx",
+      "importedBy": [
+        "app/page.test.tsx::__file_root__",
+        "app/privacy/page.tsx::PrivacyRoute"
+      ],
+      "imports": [
+        "app/components/home/PrivacyRequest.tsx::PrivacyRequest",
+        "app/components/home/PrivacyTopic.tsx::PrivacyTopic",
+        "app/components/home/SiteFooter.tsx::SiteFooter",
+        "app/components/home/WomenStrip.tsx::WomenStrip",
+        "app/components/home/privacy.ts::privacySections"
+      ],
+      "name": "PrivacyPage"
+    },
+    "app/components/home/PrivacyPage.tsx::__file_root__": {
+      "filePath": "app/components/home/PrivacyPage.tsx",
+      "importedBy": [],
+      "imports": [
+        "app/home.css::__file_root__"
+      ],
+      "name": "__file_root__"
+    },
+    "app/components/home/PrivacyRequest.test.tsx::__file_root__": {
+      "filePath": "app/components/home/PrivacyRequest.test.tsx",
+      "importedBy": [],
+      "imports": [
+        "app/components/home/PrivacyRequest.tsx::PrivacyRequest",
+        "app/components/home/booking.ts::__file_root__",
+        "app/components/home/booking.ts::emailHref"
+      ],
+      "name": "__file_root__"
+    },
+    "app/components/home/PrivacyRequest.tsx::PrivacyRequest": {
+      "filePath": "app/components/home/PrivacyRequest.tsx",
+      "importedBy": [
+        "app/components/home/PrivacyPage.tsx::PrivacyPage",
+        "app/components/home/PrivacyRequest.test.tsx::__file_root__"
+      ],
+      "imports": [
+        "app/components/home/booking.ts::__file_root__",
+        "app/components/home/booking.ts::emailHref"
+      ],
+      "name": "PrivacyRequest"
+    },
+    "app/components/home/PrivacyTopic.test.tsx::__file_root__": {
+      "filePath": "app/components/home/PrivacyTopic.test.tsx",
+      "importedBy": [],
+      "imports": [
+        "app/components/home/PrivacyTopic.tsx::PrivacyTopic"
+      ],
+      "name": "__file_root__"
+    },
+    "app/components/home/PrivacyTopic.tsx::PrivacyTopic": {
+      "filePath": "app/components/home/PrivacyTopic.tsx",
+      "importedBy": [
+        "app/components/home/PrivacyPage.tsx::PrivacyPage",
+        "app/components/home/PrivacyTopic.test.tsx::__file_root__"
+      ],
+      "imports": [],
+      "name": "PrivacyTopic"
+    },
+    "app/components/home/PrivacyTopic.tsx::__file_root__": {
+      "filePath": "app/components/home/PrivacyTopic.tsx",
+      "importedBy": [],
+      "imports": [
+        "app/components/home/privacy.ts::__file_root__"
+      ],
+      "name": "__file_root__"
+    },
     "app/components/home/QuestionnaireNudge.tsx::QuestionnaireNudge": {
       "filePath": "app/components/home/QuestionnaireNudge.tsx",
       "importedBy": [
@@ -669,13 +739,25 @@
       "imports": [],
       "name": "SectionHeading"
     },
+    "app/components/home/SiteFooter.test.tsx::__file_root__": {
+      "filePath": "app/components/home/SiteFooter.test.tsx",
+      "importedBy": [],
+      "imports": [
+        "app/components/home/SiteFooter.tsx::SiteFooter",
+        "app/components/home/booking.ts::__file_root__"
+      ],
+      "name": "__file_root__"
+    },
     "app/components/home/SiteFooter.tsx::SiteFooter": {
       "filePath": "app/components/home/SiteFooter.tsx",
       "importedBy": [
-        "app/components/home/LandingPage.tsx::LandingPage"
+        "app/components/home/LandingPage.tsx::LandingPage",
+        "app/components/home/PrivacyPage.tsx::PrivacyPage",
+        "app/components/home/SiteFooter.test.tsx::__file_root__"
       ],
       "imports": [
-        "app/components/home/LogoMark.tsx::LogoMark"
+        "app/components/home/LogoMark.tsx::LogoMark",
+        "app/components/home/booking.ts::emailHref"
       ],
       "name": "SiteFooter"
     },
@@ -817,7 +899,8 @@
     "app/components/home/WomenStrip.tsx::WomenStrip": {
       "filePath": "app/components/home/WomenStrip.tsx",
       "importedBy": [
-        "app/components/home/LandingPage.tsx::LandingPage"
+        "app/components/home/LandingPage.tsx::LandingPage",
+        "app/components/home/PrivacyPage.tsx::PrivacyPage"
       ],
       "imports": [
         "app/components/women/Wordmark.tsx::Wordmark"
@@ -834,6 +917,7 @@
         "app/components/home/booking.ts::bookingSubject",
         "app/components/home/booking.ts::buildBookingBody",
         "app/components/home/booking.ts::buildBookingMailto",
+        "app/components/home/booking.ts::emailHref",
         "app/components/home/booking.ts::emptyBookingRequest",
         "app/components/home/booking.ts::isQuestionnaireComplete",
         "app/components/home/booking.ts::orNotProvided"
@@ -890,11 +974,14 @@
         "app/components/home/BookingHelp.tsx::BookingHelp",
         "app/components/home/ContactFields.tsx::ContactFields",
         "app/components/home/GoalQuestions.tsx::GoalQuestions",
+        "app/components/home/PrivacyRequest.test.tsx::__file_root__",
+        "app/components/home/PrivacyRequest.tsx::PrivacyRequest",
         "app/components/home/QuestionnaireSection.tsx::__file_root__",
+        "app/components/home/SiteFooter.test.tsx::__file_root__",
         "app/components/home/booking.test.ts::__file_root__",
         "app/components/home/useQuestionnaireGate.test.ts::__file_root__",
-        "app/components/women/brand.ts::contactHref",
-        "app/components/women/content.test.ts::__file_root__"
+        "app/components/women/content.test.ts::__file_root__",
+        "app/page.test.tsx::__file_root__"
       ],
       "imports": [],
       "name": "__file_root__"
@@ -950,9 +1037,23 @@
       "imports": [
         "app/components/home/booking.ts::BookingRequest",
         "app/components/home/booking.ts::bookingSubject",
-        "app/components/home/booking.ts::buildBookingBody"
+        "app/components/home/booking.ts::buildBookingBody",
+        "app/components/home/booking.ts::emailHref"
       ],
       "name": "buildBookingMailto"
+    },
+    "app/components/home/booking.ts::emailHref": {
+      "filePath": "app/components/home/booking.ts",
+      "importedBy": [
+        "app/components/home/PrivacyRequest.test.tsx::__file_root__",
+        "app/components/home/PrivacyRequest.tsx::PrivacyRequest",
+        "app/components/home/SiteFooter.tsx::SiteFooter",
+        "app/components/home/booking.test.ts::__file_root__",
+        "app/components/home/booking.ts::buildBookingMailto",
+        "app/components/women/brand.ts::contactHref"
+      ],
+      "imports": [],
+      "name": "emailHref"
     },
     "app/components/home/booking.ts::emptyBookingRequest": {
       "filePath": "app/components/home/booking.ts",
@@ -1161,6 +1262,41 @@
       ],
       "name": "nextMenuOpen"
     },
+    "app/components/home/privacy.test.ts::__file_root__": {
+      "filePath": "app/components/home/privacy.test.ts",
+      "importedBy": [],
+      "imports": [
+        "app/components/home/privacy.ts::privacySections"
+      ],
+      "name": "__file_root__"
+    },
+    "app/components/home/privacy.ts::PrivacySection": {
+      "filePath": "app/components/home/privacy.ts",
+      "importedBy": [
+        "app/components/home/privacy.ts::privacySections"
+      ],
+      "imports": [],
+      "name": "PrivacySection"
+    },
+    "app/components/home/privacy.ts::__file_root__": {
+      "filePath": "app/components/home/privacy.ts",
+      "importedBy": [
+        "app/components/home/PrivacyTopic.tsx::__file_root__"
+      ],
+      "imports": [],
+      "name": "__file_root__"
+    },
+    "app/components/home/privacy.ts::privacySections": {
+      "filePath": "app/components/home/privacy.ts",
+      "importedBy": [
+        "app/components/home/PrivacyPage.tsx::PrivacyPage",
+        "app/components/home/privacy.test.ts::__file_root__"
+      ],
+      "imports": [
+        "app/components/home/privacy.ts::PrivacySection"
+      ],
+      "name": "privacySections"
+    },
     "app/components/home/resourceTabs.test.ts::__file_root__": {
       "filePath": "app/components/home/resourceTabs.test.ts",
       "importedBy": [],
@@ -1225,7 +1361,8 @@
       "filePath": "app/components/home/sendBooking.ts",
       "importedBy": [
         "app/components/home/BookingPanel.tsx::BookingPanel",
-        "app/components/home/sendBooking.test.ts::__file_root__"
+        "app/components/home/sendBooking.test.ts::__file_root__",
+        "app/privacy/page.tsx::PrivacyRoute"
       ],
       "imports": [],
       "name": "__file_root__"
@@ -1737,6 +1874,54 @@
         "app/components/home/content.ts"
       ]
     },
+    "app/components/home/PrivacyPage.tsx": {
+      "importedBy": [
+        "app/page.test.tsx",
+        "app/privacy/page.tsx"
+      ],
+      "imports": [
+        "app/components/home/PrivacyRequest.tsx",
+        "app/components/home/PrivacyTopic.tsx",
+        "app/components/home/SiteFooter.tsx",
+        "app/components/home/WomenStrip.tsx",
+        "app/components/home/privacy.ts",
+        "app/home.css"
+      ]
+    },
+    "app/components/home/PrivacyRequest.test.tsx": {
+      "importedBy": [],
+      "imports": [
+        "app/components/home/PrivacyRequest.tsx",
+        "app/components/home/booking.ts"
+      ]
+    },
+    "app/components/home/PrivacyRequest.tsx": {
+      "importedBy": [
+        "app/components/home/PrivacyPage.tsx",
+        "app/components/home/PrivacyRequest.test.tsx"
+      ],
+      "imports": [
+        "app/components/home/booking.ts"
+      ]
+    },
+    "app/components/home/PrivacyTopic.test.tsx": {
+      "importedBy": [],
+      "imports": [
+        "app/components/home/PrivacyTopic.tsx"
+      ]
+    },
+    "app/components/home/PrivacyTopic.tsx": {
+      "importedBy": [
+        "app/components/home/PrivacyPage.tsx",
+        "app/components/home/PrivacyTopic.test.tsx"
+      ],
+      "imports": [
+        "app/components/home/privacy.ts"
+      ],
+      "typeOnlyImports": [
+        "app/components/home/privacy.ts"
+      ]
+    },
     "app/components/home/QuestionnaireNudge.tsx": {
       "importedBy": [
         "app/components/home/QuestionnaireSection.tsx"
@@ -1893,12 +2078,22 @@
       ],
       "imports": []
     },
+    "app/components/home/SiteFooter.test.tsx": {
+      "importedBy": [],
+      "imports": [
+        "app/components/home/SiteFooter.tsx",
+        "app/components/home/booking.ts"
+      ]
+    },
     "app/components/home/SiteFooter.tsx": {
       "importedBy": [
-        "app/components/home/LandingPage.tsx"
+        "app/components/home/LandingPage.tsx",
+        "app/components/home/PrivacyPage.tsx",
+        "app/components/home/SiteFooter.test.tsx"
       ],
       "imports": [
-        "app/components/home/LogoMark.tsx"
+        "app/components/home/LogoMark.tsx",
+        "app/components/home/booking.ts"
       ]
     },
     "app/components/home/SiteHeader.tsx": {
@@ -1985,7 +2180,8 @@
     },
     "app/components/home/WomenStrip.tsx": {
       "importedBy": [
-        "app/components/home/LandingPage.tsx"
+        "app/components/home/LandingPage.tsx",
+        "app/components/home/PrivacyPage.tsx"
       ],
       "imports": [
         "app/components/women/Wordmark.tsx"
@@ -2005,8 +2201,12 @@
         "app/components/home/BookingPanel.tsx",
         "app/components/home/ContactFields.tsx",
         "app/components/home/GoalQuestions.tsx",
+        "app/components/home/PrivacyRequest.test.tsx",
+        "app/components/home/PrivacyRequest.tsx",
         "app/components/home/QuestionnaireSection.tsx",
         "app/components/home/SchoolQuestions.tsx",
+        "app/components/home/SiteFooter.test.tsx",
+        "app/components/home/SiteFooter.tsx",
         "app/components/home/SportLevelQuestions.tsx",
         "app/components/home/booking.test.ts",
         "app/components/home/sendBooking.test.ts",
@@ -2016,7 +2216,8 @@
         "app/components/home/useQuestionnaireGate.test.ts",
         "app/components/home/useQuestionnaireGate.ts",
         "app/components/women/brand.ts",
-        "app/components/women/content.test.ts"
+        "app/components/women/content.test.ts",
+        "app/page.test.tsx"
       ],
       "imports": []
     },
@@ -2091,6 +2292,20 @@
       ],
       "imports": []
     },
+    "app/components/home/privacy.test.ts": {
+      "importedBy": [],
+      "imports": [
+        "app/components/home/privacy.ts"
+      ]
+    },
+    "app/components/home/privacy.ts": {
+      "importedBy": [
+        "app/components/home/PrivacyPage.tsx",
+        "app/components/home/PrivacyTopic.tsx",
+        "app/components/home/privacy.test.ts"
+      ],
+      "imports": []
+    },
     "app/components/home/resourceTabs.test.ts": {
       "importedBy": [],
       "imports": [
@@ -2121,7 +2336,8 @@
       "importedBy": [
         "app/components/home/BookingPanel.tsx",
         "app/components/home/sendBooking.test.ts",
-        "app/components/home/useBookingSubmit.ts"
+        "app/components/home/useBookingSubmit.ts",
+        "app/privacy/page.tsx"
       ],
       "imports": [
         "app/components/home/booking.ts"

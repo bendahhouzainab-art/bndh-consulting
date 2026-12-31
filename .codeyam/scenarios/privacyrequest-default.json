@@ -1,0 +1,15 @@
+{
+  "name": "PrivacyRequest - Default",
+  "id": "e8e0f5e5-2b5e-4340-aa51-475ba100b754",
+  "url": "/isolated-components/PrivacyRequest?s=Default",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-31T16:23:00Z"
+  },
+  "componentName": "PrivacyRequest",
+  "scenarioType": "component",
+  "description": "How to ask to see, correct or delete personal details, with the contact email link."
+}

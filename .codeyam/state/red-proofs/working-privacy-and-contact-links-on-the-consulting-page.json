@@ -1,0 +1,71 @@
+{
+  "provenAt": "2026-12-31T16:21:14Z",
+  "slug": "working-privacy-and-contact-links-on-the-consulting-page",
+  "paths": [
+    "app/components/home/SiteFooter.tsx"
+  ],
+  "runScope": [
+    "app/components/home/SiteFooter.tsx"
+  ],
+  "withFixSource": "re-run",
+  "phases": {
+    "withoutFix": {
+      "wallSecs": 7
+    },
+    "withFix": {
+      "wallSecs": 7
+    }
+  },
+  "tests": {
+    "has no link without a destination": {
+      "withoutFix": "fail",
+      "withFix": "pass",
+      "established": {
+        "kind": "measured"
+      },
+      "provedWith": {
+        "provenAt": "2026-12-31T16:21:14Z",
+        "paths": [
+          "app/components/home/SiteFooter.tsx"
+        ],
+        "neuters": []
+      }
+    },
+    "leads to the privacy page from Privacy": {
+      "withoutFix": "fail",
+      "withFix": "pass",
+      "established": {
+        "kind": "measured"
+      },
+      "provedWith": {
+        "provenAt": "2026-12-31T16:21:14Z",
+        "paths": [
+          "app/components/home/SiteFooter.tsx"
+        ],
+        "neuters": []
+      }
+    },
+    "opens an email to the booking inbox from Contact": {
+      "withoutFix": "fail",
+      "withFix": "pass",
+      "established": {
+        "kind": "measured"
+      },
+      "provedWith": {
+        "provenAt": "2026-12-31T16:21:14Z",
+        "paths": [
+          "app/components/home/SiteFooter.tsx"
+        ],
+        "neuters": []
+      }
+    }
+  },
+  "proof": {
+    "verdict": "proven",
+    "flipped": [
+      "opens an email to the booking inbox from Contact",
+      "leads to the privacy page from Privacy",
+      "has no link without a destination"
+    ]
+  }
+}

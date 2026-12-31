@@ -77,7 +77,7 @@
       "file": "app/page.test.tsx",
       "format": "vitest",
       "key": "ConsultingPage › links back to Her Way",
-      "line": 61,
+      "line": 65,
       "registeredAt": "2026-12-31T15:51:45Z",
       "runner": "tests"
     },
@@ -86,7 +86,7 @@
       "file": "app/page.test.tsx",
       "format": "vitest",
       "key": "ConsultingPage › shows the booking form",
-      "line": 56,
+      "line": 60,
       "registeredAt": "2026-12-31T15:51:45Z",
       "runner": "tests"
     },
@@ -113,7 +113,7 @@
       "file": "app/page.test.tsx",
       "format": "vitest",
       "key": "Home › is titled Her Way",
-      "line": 40,
+      "line": 44,
       "registeredAt": "2026-12-31T15:51:45Z",
       "runner": "tests"
     },
@@ -122,7 +122,7 @@
       "file": "app/page.test.tsx",
       "format": "vitest",
       "key": "Home › shows Her Way as the first page",
-      "line": 32,
+      "line": 36,
       "registeredAt": "2026-12-31T15:51:45Z",
       "runner": "tests"
     },
@@ -199,11 +199,56 @@
       "runner": "tests"
     },
     {
+      "description": "When a form service receives the answers, the page names it and links to its own rules.",
+      "file": "app/page.test.tsx",
+      "format": "vitest",
+      "key": "PrivacyPage › names the form service when bookings go through it",
+      "line": 78,
+      "registeredAt": "2026-12-31T16:21:20Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Visitors need an address to write to if they want their details corrected or deleted.",
+      "file": "app/page.test.tsx",
+      "format": "vitest",
+      "key": "PrivacyPage › offers the contact email",
+      "line": 72,
+      "registeredAt": "2026-12-31T16:21:20Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The address is readable on the page, so it also works for visitors without an email app set up.",
+      "file": "app/components/home/PrivacyRequest.test.tsx",
+      "format": "vitest",
+      "key": "PrivacyRequest › shows the contact address as an email link",
+      "line": 8,
+      "registeredAt": "2026-12-31T16:21:48.629206398+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "A topic with more to read elsewhere ends with a link to it.",
+      "file": "app/components/home/PrivacyTopic.test.tsx",
+      "format": "vitest",
+      "key": "PrivacyTopic › ends with the link when there is one",
+      "line": 13,
+      "registeredAt": "2026-12-31T16:21:48.629206398+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Each paragraph is kept apart and in order, under the topic's heading.",
+      "file": "app/components/home/PrivacyTopic.test.tsx",
+      "format": "vitest",
+      "key": "PrivacyTopic › shows the heading and every paragraph in order",
+      "line": 7,
+      "registeredAt": "2026-12-31T16:21:48.629206398+00:00",
+      "runner": "tests"
+    },
+    {
       "description": "The required list is every questionnaire answer except the two optional ones.",
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "REQUIRED_QUESTIONNAIRE_FIELDS › lists the required athlete answers",
-      "line": 228,
+      "line": 248,
       "registeredAt": "2026-12-14T00:34:16Z",
       "runner": "tests"
     },
@@ -232,6 +277,33 @@
       "key": "ResourcePanel › shows the cards and no message when the tab has cards",
       "line": 17,
       "registeredAt": "2026-12-16T02:49:45Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Both links used to go nowhere.",
+      "file": "app/components/home/SiteFooter.test.tsx",
+      "format": "vitest",
+      "key": "SiteFooter › has no link without a destination",
+      "line": 24,
+      "registeredAt": "2026-12-31T16:21:20Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Privacy leads to the page that explains what happens to visitors' details.",
+      "file": "app/components/home/SiteFooter.test.tsx",
+      "format": "vitest",
+      "key": "SiteFooter › leads to the privacy page from Privacy",
+      "line": 19,
+      "registeredAt": "2026-12-31T16:21:20Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Contact writes to the same inbox as bookings.",
+      "file": "app/components/home/SiteFooter.test.tsx",
+      "format": "vitest",
+      "key": "SiteFooter › opens an email to the booking inbox from Contact",
+      "line": 14,
+      "registeredAt": "2026-12-31T16:21:20Z",
       "runner": "tests"
     },
     {
@@ -311,7 +383,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "bindBookingField › binds an empty field to an empty string",
-      "line": 262,
+      "line": 282,
       "registeredAt": "2026-12-14T00:34:16Z",
       "runner": "tests"
     },
@@ -320,7 +392,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "bindBookingField › reads the name and current value",
-      "line": 247,
+      "line": 267,
       "registeredAt": "2026-12-14T00:34:16Z",
       "runner": "tests"
     },
@@ -329,7 +401,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "bindBookingField › routes changes to the bound field",
-      "line": 254,
+      "line": 274,
       "registeredAt": "2026-12-14T00:34:16Z",
       "runner": "tests"
     },
@@ -338,7 +410,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "booking choice options › has no duplicate choices in any group",
-      "line": 160,
+      "line": 161,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -347,7 +419,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "booking choice options › offers the agreed choices",
-      "line": 151,
+      "line": 152,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -356,7 +428,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "bookingSubject › keeps accents and symbols as typed",
-      "line": 174,
+      "line": 175,
       "registeredAt": "2026-12-24T17:02:28Z",
       "runner": "tests"
     },
@@ -365,7 +437,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "bookingSubject › names the visitor",
-      "line": 169,
+      "line": 170,
       "registeredAt": "2026-12-24T17:02:28Z",
       "runner": "tests"
     },
@@ -374,7 +446,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingBody › lists every booking field",
-      "line": 45,
+      "line": 46,
       "registeredAt": "2026-11-09T18:02:22.504306431+00:00",
       "runner": "tests"
     },
@@ -383,7 +455,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingBody › lists the questionnaire answers under the athlete block",
-      "line": 75,
+      "line": 76,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -392,7 +464,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingBody › marks a blank state as not provided and lists a filled one",
-      "line": 69,
+      "line": 70,
       "registeredAt": "2026-11-09T18:19:34.139483966+00:00",
       "runner": "tests"
     },
@@ -401,7 +473,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingBody › marks blank optional athlete answers as not provided",
-      "line": 100,
+      "line": 101,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -410,7 +482,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingBody › orders the athlete topics after the contact details",
-      "line": 91,
+      "line": 92,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -419,7 +491,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingBody › states a video call whatever the visitor answered",
-      "line": 64,
+      "line": 65,
       "registeredAt": "2026-12-13T23:57:11Z",
       "runner": "tests"
     },
@@ -428,7 +500,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingBody › states the meeting is a video call after the contact details",
-      "line": 56,
+      "line": 57,
       "registeredAt": "2026-12-13T23:57:11Z",
       "runner": "tests"
     },
@@ -437,7 +509,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingBody › trims the free-text question under its heading",
-      "line": 110,
+      "line": 111,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -446,7 +518,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "buildBookingMailto › addresses the booking inbox with an encoded subject and body",
-      "line": 183,
+      "line": 203,
       "registeredAt": "2026-11-09T18:02:22.504306431+00:00",
       "runner": "tests"
     },
@@ -545,8 +617,35 @@
       "file": "app/page.test.tsx",
       "format": "vitest",
       "key": "earlier Her Way address › shows the same page and title as the first page",
-      "line": 48,
+      "line": 52,
       "registeredAt": "2026-12-31T15:51:45Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Every email link on the site writes to the one inbox the owner reads.",
+      "file": "app/components/home/booking.test.ts",
+      "format": "vitest",
+      "key": "emailHref › addresses the booking inbox with the subject",
+      "line": 184,
+      "registeredAt": "2026-12-31T16:21:20Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Symbols that mean something in a link must not cut the subject short or add other fields.",
+      "file": "app/components/home/booking.test.ts",
+      "format": "vitest",
+      "key": "emailHref › keeps symbols inside the subject",
+      "line": 189,
+      "registeredAt": "2026-12-31T16:21:20Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Email apps show a plus sign as typed, so spaces have to be written as %20.",
+      "file": "app/components/home/booking.test.ts",
+      "format": "vitest",
+      "key": "emailHref › writes spaces in a form email apps understand",
+      "line": 196,
+      "registeredAt": "2026-12-31T16:21:20Z",
       "runner": "tests"
     },
     {
@@ -554,7 +653,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "emptyBookingRequest › returns a fresh object each call",
-      "line": 142,
+      "line": 143,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -563,7 +662,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "emptyBookingRequest › starts every field blank",
-      "line": 135,
+      "line": 136,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -707,7 +806,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "isQuestionnaireComplete › does not require the optional answers",
-      "line": 204,
+      "line": 224,
       "registeredAt": "2026-12-14T00:34:16Z",
       "runner": "tests"
     },
@@ -716,7 +815,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "isQuestionnaireComplete › ignores the contact fields",
-      "line": 209,
+      "line": 229,
       "registeredAt": "2026-12-14T00:34:16Z",
       "runner": "tests"
     },
@@ -725,7 +824,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "isQuestionnaireComplete › is false for an empty form",
-      "line": 194,
+      "line": 214,
       "registeredAt": "2026-12-14T00:34:16Z",
       "runner": "tests"
     },
@@ -734,7 +833,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "isQuestionnaireComplete › is false when any one required answer is blank",
-      "line": 219,
+      "line": 239,
       "registeredAt": "2026-12-14T00:34:16Z",
       "runner": "tests"
     },
@@ -743,7 +842,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "isQuestionnaireComplete › is true when every required answer is filled",
-      "line": 199,
+      "line": 219,
       "registeredAt": "2026-12-14T00:34:16Z",
       "runner": "tests"
     },
@@ -752,7 +851,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "isQuestionnaireComplete › treats whitespace-only answers as missing",
-      "line": 214,
+      "line": 234,
       "registeredAt": "2026-12-14T00:34:16Z",
       "runner": "tests"
     },
@@ -833,7 +932,7 @@
       "file": "app/page.test.tsx",
       "format": "vitest",
       "key": "links between pages › all lead to a page and section that exist",
-      "line": 68,
+      "line": 87,
       "registeredAt": "2026-12-31T15:51:45Z",
       "runner": "tests"
     },
@@ -1013,7 +1112,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "orNotProvided › returns not provided for an empty string",
-      "line": 118,
+      "line": 119,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -1022,7 +1121,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "orNotProvided › returns not provided for whitespace only",
-      "line": 123,
+      "line": 124,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -1031,7 +1130,7 @@
       "file": "app/components/home/booking.test.ts",
       "format": "vitest",
       "key": "orNotProvided › trims and keeps a real answer",
-      "line": 128,
+      "line": 129,
       "registeredAt": "2026-12-11T16:04:06Z",
       "runner": "tests"
     },
@@ -1042,6 +1141,42 @@
       "key": "page addresses › gives every story and guide its own address",
       "line": 9,
       "registeredAt": "2026-12-30T23:07:56Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Many athletes are minors, and the host records visits, so both are always mentioned.",
+      "file": "app/components/home/privacy.test.ts",
+      "format": "vitest",
+      "key": "privacySections › always covers athletes under 18 and the website host",
+      "line": 30,
+      "registeredAt": "2026-12-31T16:21:20Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Only the way a booking travels differs; everything else reads the same both ways.",
+      "file": "app/components/home/privacy.test.ts",
+      "format": "vitest",
+      "key": "privacySections › changes only how a booking reaches us",
+      "line": 21,
+      "registeredAt": "2026-12-31T16:21:20Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Without it, bookings go through the visitor's email app, so naming the service would be untrue.",
+      "file": "app/components/home/privacy.test.ts",
+      "format": "vitest",
+      "key": "privacySections › describes the email app when bookings go through it",
+      "line": 15,
+      "registeredAt": "2026-12-31T16:21:20Z",
+      "runner": "tests"
+    },
+    {
+      "description": "With the form service on, visitors are told who handles their answers and where to read its rules.",
+      "file": "app/components/home/privacy.test.ts",
+      "format": "vitest",
+      "key": "privacySections › names the form service when bookings go through it",
+      "line": 8,
+      "registeredAt": "2026-12-31T16:21:20Z",
       "runner": "tests"
     },
     {

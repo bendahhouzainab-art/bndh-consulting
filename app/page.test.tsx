@@ -1,11 +1,14 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { BOOKING_EMAIL } from './components/home/booking';
+import PrivacyPage from './components/home/PrivacyPage';
 import { BRAND, TAGLINE } from './components/women/brand';
 import { GUIDES } from './components/women/guides';
 import { STORIES } from './components/women/stories';
 import ConsultingPage from './consulting/page';
 import Home, { metadata } from './page';
+import PrivacyRoute from './privacy/page';
 import GuideRoute from './women/guides/[slug]/page';
 import WomenPage, { metadata as womenMetadata } from './women/page';
 import StoryRoute from './women/stories/[slug]/page';
@@ -21,6 +24,7 @@ async function renderSite(): Promise<Map<string, string>> {
     ['/', <Home key="home" />],
     ['/women', <WomenPage key="women" />],
     ['/consulting', <ConsultingPage key="consulting" />],
+    ['/privacy', <PrivacyRoute key="privacy" />],
   ];
   for (const { slug } of STORIES) pages.push([`/women/stories/${slug}`, await StoryRoute(at(slug))]);
   for (const { slug } of GUIDES) pages.push([`/women/guides/${slug}`, await GuideRoute(at(slug))]);
@@ -60,6 +64,21 @@ describe('ConsultingPage', () => {
   // The bar at the top is the only way back to Her Way from this page.
   it('links back to Her Way', () => {
     expect(renderToStaticMarkup(<ConsultingPage />)).toMatch(/<a[^>]*class="women-strip"[^>]*href="\/"/);
+  });
+});
+
+describe('PrivacyPage', () => {
+  // Visitors need an address to write to if they want their details corrected or deleted.
+  it('offers the contact email', () => {
+    const html = renderToStaticMarkup(<PrivacyPage direct={false} />);
+    expect(html).toMatch(new RegExp(`<a href="mailto:${BOOKING_EMAIL}\\?[^"]*">${BOOKING_EMAIL}</a>`));
+  });
+
+  // When a form service receives the answers, the page names it and links to its own rules.
+  it('names the form service when bookings go through it', () => {
+    const html = renderToStaticMarkup(<PrivacyPage direct />);
+    expect(html).toContain('Web3Forms');
+    expect(html).toContain('href="https://web3forms.com/privacy"');
   });
 });
 

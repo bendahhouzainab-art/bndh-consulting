@@ -1,0 +1,15 @@
+{
+  "name": "PrivacyTopic - With Link",
+  "id": "9322aa7e-7906-4135-9856-354335ef8558",
+  "url": "/isolated-components/PrivacyTopic?s=WithLink",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-31T16:22:56Z"
+  },
+  "componentName": "PrivacyTopic",
+  "scenarioType": "component",
+  "description": "One privacy topic with two paragraphs and a link to read more."
+}

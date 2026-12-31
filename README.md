@@ -4,7 +4,7 @@
 
 The site opens on **Her Way** (`/`), a platform for women in sport: short stories of women who made it, a podcast section, and guides for athletes and parents. Its texts live in `app/components/women/` (`stories.ts`, `guides.ts`, `episodes.ts`). Its earlier address, `/women`, shows the same page.
 
-The consulting page (`/consulting`) is for international athletes, parents, guardians and coaches: it explains college scholarships in the USA and professional tennis academies, and lets visitors book a video-call consultation with a sports-abroad expert.
+The consulting page (`/consulting`) is for international athletes, parents, guardians and coaches: it explains college scholarships in the USA and professional tennis academies, and lets visitors book a video-call consultation with a sports-abroad expert. Its footer links to the privacy page (`/privacy`), whose text lives in `app/components/home/privacy.ts`. Update that text whenever the booking form asks for something new or sends it another way.
 
 ## Work on this project in your browser
 
@@ -111,16 +111,16 @@ codeyam-editor start
 ```
 <!-- codeyam:run-and-edit:end -->
 
-<!-- codeyam:scenario-gallery:start d=49c0273f8e3c -->
+<!-- codeyam:scenario-gallery:start d=a956c1ea777b -->
 ## Scenario gallery
 
 States captured as runnable scenarios with codeyam-editor:
 
-### Her Way - Athlete Guide
+### Consulting - Footer Links
 
-<img src=".codeyam/scenarios/screenshots/her-way-athlete-guide--desktop.png" alt="Her Way - Athlete Guide" width="280">
+<img src=".codeyam/scenarios/screenshots/consulting-footer-links--desktop.png" alt="Consulting - Footer Links" width="280">
 
-A guide for athletes about contracts. The page reads no database data, so the seed is empty.
+The bottom of the consulting page, where Privacy opens the privacy page and Contact opens an email. The page reads no database data, so the seed is empty.
 
 ### Home - Phone Menu Open
 
@@ -128,11 +128,23 @@ A guide for athletes about contracts. The page reads no database data, so the se
 
 The landing page on a phone after tapping the menu button: the drop-down panel lists the four in-page links over the navy hero. The page reads no database data, so the seed is empty.
 
+### Her Way - Athlete Guide
+
+<img src=".codeyam/scenarios/screenshots/her-way-athlete-guide--desktop.png" alt="Her Way - Athlete Guide" width="280">
+
+A guide for athletes about contracts. The page reads no database data, so the seed is empty.
+
 ### Home - Booking Gate Nudge
 
 <img src=".codeyam/scenarios/screenshots/home-booking-gate-nudge--desktop.png" alt="Home - Booking Gate Nudge" width="280">
 
 On the landing page a visitor fills in contact details and clicks Book without the questionnaire: instead of opening email, Get to Know the Athlete opens with the please-complete alert. The page reads no database data, so the seed is empty.
+
+### Privacy - Page
+
+<img src=".codeyam/scenarios/screenshots/privacy-page--desktop.png" alt="Privacy - Page" width="280">
+
+The privacy page at /privacy, reached from the consulting page footer. The page reads no database data, so the seed is empty.
 
 ### Her Way - Earlier Address
 
@@ -151,16 +163,4 @@ The landing page with the booking form's Get to Know the Athlete questionnaire o
 <img src=".codeyam/scenarios/screenshots/her-way-main-page--desktop.png" alt="Her Way - Main Page" width="280">
 
 The Her Way page: title, stories, podcast coming soon, guides and the link to consulting. The page reads no database data, so the seed is empty.
-
-### Home - Landing Page
-
-<img src=".codeyam/scenarios/screenshots/home-landing-page--desktop.png" alt="Home - Landing Page" width="280">
-
-The BNDH Consulting landing page at /consulting, in the design 6 split-screen layout with booking up front. The page reads no database data, so the seed is empty.
-
-### Her Way - Parent Guide
-
-<img src=".codeyam/scenarios/screenshots/her-way-parent-guide--desktop.png" alt="Her Way - Parent Guide" width="280">
-
-A guide for parents about costs. The page reads no database data, so the seed is empty.
 <!-- codeyam:scenario-gallery:end -->

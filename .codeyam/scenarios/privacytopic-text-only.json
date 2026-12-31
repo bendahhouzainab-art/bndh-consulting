@@ -1,0 +1,15 @@
+{
+  "name": "PrivacyTopic - Text Only",
+  "id": "2e1f116e-6c2e-4bab-a75d-465d56ac2903",
+  "url": "/isolated-components/PrivacyTopic?s=TextOnly",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-31T16:22:53Z"
+  },
+  "componentName": "PrivacyTopic",
+  "scenarioType": "component",
+  "description": "One privacy topic with a heading and text."
+}

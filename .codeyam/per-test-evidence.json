@@ -197,6 +197,51 @@
       "pass|full|2026-12-30T23:08:53.582Z"
     ]
   },
+  "PrivacyPage › names the form service when bookings go through it": {
+    "file": "app/page.test.tsx",
+    "lastRunAt": "2026-12-31T16:21:22.125Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T16:21:22.125Z"
+    ]
+  },
+  "PrivacyPage › offers the contact email": {
+    "file": "app/page.test.tsx",
+    "lastRunAt": "2026-12-31T16:21:22.125Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T16:21:22.125Z"
+    ]
+  },
+  "PrivacyRequest › shows the contact address as an email link": {
+    "file": "app/components/home/PrivacyRequest.test.tsx",
+    "lastRunAt": "2026-12-31T16:21:48.629Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T16:21:48.629Z"
+    ]
+  },
+  "PrivacyTopic › ends with the link when there is one": {
+    "file": "app/components/home/PrivacyTopic.test.tsx",
+    "lastRunAt": "2026-12-31T16:21:48.629Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T16:21:48.629Z"
+    ]
+  },
+  "PrivacyTopic › shows the heading and every paragraph in order": {
+    "file": "app/components/home/PrivacyTopic.test.tsx",
+    "lastRunAt": "2026-12-31T16:21:48.629Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T16:21:48.629Z"
+    ]
+  },
   "REQUIRED_QUESTIONNAIRE_FIELDS › lists the required athlete answers": {
     "file": "app/components/home/booking.test.ts",
     "lastRunAt": "2026-12-14T00:34:18.334Z",
@@ -231,6 +276,33 @@
     "lastStatus": "pass",
     "statusRing": [
       "pass|changed|2026-12-16T02:50:00.268Z"
+    ]
+  },
+  "SiteFooter › has no link without a destination": {
+    "file": "app/components/home/SiteFooter.test.tsx",
+    "lastRunAt": "2026-12-31T16:21:22.125Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T16:21:22.125Z"
+    ]
+  },
+  "SiteFooter › leads to the privacy page from Privacy": {
+    "file": "app/components/home/SiteFooter.test.tsx",
+    "lastRunAt": "2026-12-31T16:21:22.125Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T16:21:22.125Z"
+    ]
+  },
+  "SiteFooter › opens an email to the booking inbox from Contact": {
+    "file": "app/components/home/SiteFooter.test.tsx",
+    "lastRunAt": "2026-12-31T16:21:22.125Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T16:21:22.125Z"
     ]
   },
   "WomenHome › links to every story and guide": {
@@ -548,6 +620,33 @@
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-12-31T15:51:47.285Z"
+    ]
+  },
+  "emailHref › addresses the booking inbox with the subject": {
+    "file": "app/components/home/booking.test.ts",
+    "lastRunAt": "2026-12-31T16:21:22.125Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T16:21:22.125Z"
+    ]
+  },
+  "emailHref › keeps symbols inside the subject": {
+    "file": "app/components/home/booking.test.ts",
+    "lastRunAt": "2026-12-31T16:21:22.125Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T16:21:22.125Z"
+    ]
+  },
+  "emailHref › writes spaces in a form email apps understand": {
+    "file": "app/components/home/booking.test.ts",
+    "lastRunAt": "2026-12-31T16:21:22.125Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T16:21:22.125Z"
     ]
   },
   "emptyBookingRequest › returns a fresh object each call": {
@@ -1043,6 +1142,42 @@
     "lastStatus": "pass",
     "statusRing": [
       "pass|changed|2026-12-30T23:08:23.957Z"
+    ]
+  },
+  "privacySections › always covers athletes under 18 and the website host": {
+    "file": "app/components/home/privacy.test.ts",
+    "lastRunAt": "2026-12-31T16:21:22.125Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T16:21:22.125Z"
+    ]
+  },
+  "privacySections › changes only how a booking reaches us": {
+    "file": "app/components/home/privacy.test.ts",
+    "lastRunAt": "2026-12-31T16:21:22.125Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T16:21:22.125Z"
+    ]
+  },
+  "privacySections › describes the email app when bookings go through it": {
+    "file": "app/components/home/privacy.test.ts",
+    "lastRunAt": "2026-12-31T16:21:22.125Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T16:21:22.125Z"
+    ]
+  },
+  "privacySections › names the form service when bookings go through it": {
+    "file": "app/components/home/privacy.test.ts",
+    "lastRunAt": "2026-12-31T16:21:22.125Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T16:21:22.125Z"
     ]
   },
   "resourceHash › builds the deep-link hash for a kind": {

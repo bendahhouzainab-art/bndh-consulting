@@ -1,0 +1,40 @@
+{
+  "claimStartedAt": "2026-12-31T16:11:40Z",
+  "completedAt": "2026-12-31T16:34:36Z",
+  "completedBy": {
+    "agentProvider": "claude",
+    "codeyamEditorVersion": "0.1.30",
+    "currentStep": "ui-step22",
+    "machine": "codespaces-73643f",
+    "originId": "85e2560f-1bc2-4f2f-8d07-4b5eb36da96d",
+    "pid": 72563,
+    "priority": 0,
+    "selectedPlan": "working-privacy-and-contact-links-on-the-consulting-page",
+    "sessionId": "02436baa-cd1c-4368-b2d4-0ada297c6c47",
+    "startedAt": "2026-12-31T16:11:40Z"
+  },
+  "createdAt": "2026-12-31T16:11:39Z",
+  "deliverables": [
+    "README.md",
+    "app/components/home/PrivacyPage.tsx",
+    "app/components/home/PrivacyRequest.test.tsx",
+    "app/components/home/PrivacyRequest.tsx",
+    "app/components/home/PrivacyTopic.test.tsx",
+    "app/components/home/PrivacyTopic.tsx",
+    "app/components/home/SiteFooter.test.tsx",
+    "app/components/home/SiteFooter.tsx",
+    "app/components/home/booking.test.ts",
+    "app/components/home/booking.ts",
+    "app/components/home/privacy.test.ts",
+    "app/components/home/privacy.ts",
+    "app/components/women/brand.ts",
+    "app/home.css",
+    "app/page.test.tsx",
+    "app/privacy/page.tsx"
+  ],
+  "journalTimestamp": "2026-12-31T16:34:36Z",
+  "mode": "ui",
+  "planFile": "completed/working-privacy-and-contact-links-on-the-consulting-page.md",
+  "slug": "working-privacy-and-contact-links-on-the-consulting-page",
+  "title": "Working Privacy and Contact links on the consulting page"
+}

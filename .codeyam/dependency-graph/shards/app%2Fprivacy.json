@@ -1,0 +1,26 @@
+{
+  "entities": {
+    "app/privacy/page.tsx::PrivacyRoute": {
+      "filePath": "app/privacy/page.tsx",
+      "importedBy": [
+        "app/page.test.tsx::__file_root__"
+      ],
+      "imports": [
+        "app/components/home/PrivacyPage.tsx::PrivacyPage",
+        "app/components/home/sendBooking.ts::__file_root__"
+      ],
+      "name": "PrivacyRoute"
+    }
+  },
+  "files": {
+    "app/privacy/page.tsx": {
+      "importedBy": [
+        "app/page.test.tsx"
+      ],
+      "imports": [
+        "app/components/home/PrivacyPage.tsx",
+        "app/components/home/sendBooking.ts"
+      ]
+    }
+  }
+}

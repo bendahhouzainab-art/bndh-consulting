@@ -1,0 +1,23 @@
+{
+  "name": "Consulting - Footer Links",
+  "id": "979a0a4e-fcee-4b19-86d5-600b79029668",
+  "url": "/consulting",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-31T16:32:48Z"
+  },
+  "seed": {},
+  "scenarioType": "application",
+  "pageFilePath": "app/consulting/page.tsx",
+  "description": "The bottom of the consulting page, where Privacy opens the privacy page and Contact opens an email. The page reads no database data, so the seed is empty.",
+  "interactions": [
+    {
+      "action": "hover",
+      "selector": "footer a[href^='mailto:']"
+    }
+  ]
+}

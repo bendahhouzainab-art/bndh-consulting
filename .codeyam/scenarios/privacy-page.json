@@ -1,0 +1,17 @@
+{
+  "name": "Privacy - Page",
+  "id": "d38284af-f867-4726-8da4-3623256e3a0e",
+  "url": "/privacy",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-31T16:24:02Z"
+  },
+  "seed": {},
+  "scenarioType": "application",
+  "pageFilePath": "app/privacy/page.tsx",
+  "description": "The privacy page at /privacy, reached from the consulting page footer. The page reads no database data, so the seed is empty."
+}

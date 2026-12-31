@@ -1,0 +1,453 @@
+{
+  "timestamp": "2026-12-31T16:34:36Z",
+  "title": "Working Privacy and Contact links on the consulting page",
+  "feature": "Working Privacy and Contact links on the consulting page",
+  "type": "feature",
+  "userRequest": "## Summary\n\nThe Privacy and Contact links at the bottom of the consulting page have no destination (`app/components/home/SiteFooter.tsx` uses `href=\"#\"`). The booking form on the same page collects personal details, so visitors need a way to reach the owner and to read how their details are used.\n\nThe user chose this work on 2026-12-31, and was told they will see everything before it goes live. Publishing needs a separate yes.\n\n## What to build\n\n1. **Contact** opens the visitor's email app, addressed to the booking inbox (`BOOKING_EMAIL` in `app/components/home/booking.ts`) with a ready-made subject.\n2. **Privacy** opens a new page at `/privacy`, in the look of the consulting page, with a link back to it.\n3. The page is short and in plain language. It says only what the code really does:\n   - what the booking form asks for: contact details, country, and the athlete questionnaire (sport, level, school, grades, goals, budget, questions);\n   - why: to prepare and arrange the consultation;\n   - how it travels: `app/components/home/sendBooking.ts` sends it through Web3Forms, which emails it to the owner; without a key, the visitor's own email app is used;\n   - the site itself has no database of bookings, no analytics and sets no cookies of its own (re-check while building);\n   - GitHub hosts the site and logs visitors' IP addresses for security (docs.github.com, \"What is GitHub Pages\");\n   - how to ask to see or delete details: email the owner;\n   - many athletes are under 18, so a parent or guardian should fill in the form or agree first.\n\n## Care needed\n\n- Do not claim that Web3Forms stores nothing. Its FAQ says so, but its data processing agreement mentions retention. Say it handles the message under its own privacy policy, and link to that.\n- Do not invent promises for the owner, such as a deletion deadline or never sharing details. Ask the user to confirm any statement about what they do with the emails.\n- Tell the user this is not legal advice.\n\n## Tests\n\n- The footer's Contact link is an email link to the booking inbox, and its Privacy link leads to `/privacy`. No footer link is `#`.\n- Add `/privacy` to the pages checked by the link test in `app/page.test.tsx`.\n- The privacy page names the form service and offers the contact email.\n\n## Scenarios\n\n- The privacy page on desktop and phone.\n- The consulting page footer with working links.\n\n## Out of scope\n\n- No scholarship chart, no language switcher, and no change to the Her Way pages.",
+  "description": "The Contact link at the bottom of the consulting page now opens an email to the booking inbox, and the Privacy link opens a new plain-language page at /privacy. That page explains what the booking form asks for, why, how it reaches us, that athletes under 18 need a parent or guardian involved, and how to ask to see or delete details. The page names the form service only when bookings go through it; the live site uses the visitor's own email app, so it says that instead. The privacy page is a plain description, not legal advice, and the user confirmed its wording matches how they work. Scope verdict: this cycle owned no project deliverables; both links and the privacy page were delivered in full, and none deferred. Not published: that needs a separate yes from the user.",
+  "modifiedFiles": [
+    {
+      "path": ".codeyam/editor.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/glossary.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/per-test-evidence.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/plans/completed/working-privacy-and-contact-links-on-the-consulting-page.md",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/speed-history.jsonl",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/state/finalize-debt.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/state/scenario-taxonomy.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-cache.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-registry.json",
+      "status": "modified"
+    },
+    {
+      "path": "README.md",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/home/SiteFooter.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/home/booking.test.ts",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/home/booking.ts",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/women/brand.ts",
+      "status": "modified"
+    },
+    {
+      "path": "app/home.css",
+      "status": "modified"
+    },
+    {
+      "path": "app/page.test.tsx",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/isolation-props/PrivacyPage.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/PrivacyPage.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/PrivacyRequest.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/PrivacyRequest.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/PrivacyTopic.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/PrivacyTopic.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/consulting-footer-links.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/coverage-plan/privacypage.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/coverage-plan/privacyrequest.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/coverage-plan/privacytopic.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/coverage-plan/sitefooter.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/privacy-page.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/privacypage-email-app.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/privacypage-form-service.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/privacyrequest-default.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/privacytopic-text-only.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/privacytopic-with-link.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/state/red-proofs/working-privacy-and-contact-links-on-the-consulting-page.json",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/PrivacyPage.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/PrivacyRequest.test.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/PrivacyRequest.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/PrivacyTopic.test.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/PrivacyTopic.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/SiteFooter.test.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/privacy.test.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/components/home/privacy.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/privacy/page.tsx",
+      "status": "added"
+    }
+  ],
+  "generated": {
+    "screenshots": 108,
+    "testCache": 9,
+    "dependencyGraph": 5
+  },
+  "scenarioScreenshots": [
+    {
+      "name": "Consulting - Footer Links",
+      "screenshotPath": "consulting-footer-links--desktop.png"
+    },
+    {
+      "name": "Her Way - Athlete Guide",
+      "screenshotPath": "her-way-athlete-guide--desktop.png"
+    },
+    {
+      "name": "Her Way - Earlier Address",
+      "screenshotPath": "her-way-earlier-address--desktop.png"
+    },
+    {
+      "name": "Her Way - Main Page",
+      "screenshotPath": "her-way-main-page--desktop.png"
+    },
+    {
+      "name": "Her Way - Parent Guide",
+      "screenshotPath": "her-way-parent-guide--desktop.png"
+    },
+    {
+      "name": "Her Way - Story",
+      "screenshotPath": "her-way-story--desktop.png"
+    },
+    {
+      "name": "Her Way - Story With Long Name",
+      "screenshotPath": "her-way-story-with-long-name--desktop.png"
+    },
+    {
+      "name": "Home - Booking Gate Nudge",
+      "screenshotPath": "home-booking-gate-nudge--desktop.png"
+    },
+    {
+      "name": "Home - Booking Questionnaire",
+      "screenshotPath": "home-booking-questionnaire--desktop.png"
+    },
+    {
+      "name": "Home - Landing Page",
+      "screenshotPath": "home-landing-page--desktop.png"
+    },
+    {
+      "name": "Home - Phone Menu Open",
+      "screenshotPath": "home-phone-menu-open--mobile.png"
+    },
+    {
+      "name": "Home - Resources Book Link",
+      "screenshotPath": "home-resources-book-link--desktop.png"
+    },
+    {
+      "name": "Home - Resources Videos Deep Link",
+      "screenshotPath": "home-resources-videos-deep-link--desktop.png"
+    },
+    {
+      "name": "Privacy - Page",
+      "screenshotPath": "privacy-page--desktop.png"
+    },
+    {
+      "name": "BookingForm - Failed",
+      "screenshotPath": "bookingform-failed--desktop.png"
+    },
+    {
+      "name": "BookingForm - Last Answer Unlocks",
+      "screenshotPath": "bookingform-last-answer-unlocks--desktop.png"
+    },
+    {
+      "name": "BookingForm - Sending",
+      "screenshotPath": "bookingform-sending--desktop.png"
+    },
+    {
+      "name": "BookingHelp - After Sending",
+      "screenshotPath": "bookinghelp-after-sending--desktop.png"
+    },
+    {
+      "name": "BookingHelp - Before Sending",
+      "screenshotPath": "bookinghelp-before-sending--desktop.png"
+    },
+    {
+      "name": "BookingHelp - Direct Sending",
+      "screenshotPath": "bookinghelp-direct-sending--desktop.png"
+    },
+    {
+      "name": "BookingPanel - Book Before Questionnaire",
+      "screenshotPath": "bookingpanel-book-before-questionnaire--desktop.png"
+    },
+    {
+      "name": "BookingPanel - Default",
+      "screenshotPath": "bookingpanel-default--desktop.png"
+    },
+    {
+      "name": "BookingPanel - Filled Form",
+      "screenshotPath": "bookingpanel-filled-form--desktop.png"
+    },
+    {
+      "name": "BookingPanel - Request Sent",
+      "screenshotPath": "bookingpanel-request-sent--desktop.png"
+    },
+    {
+      "name": "BookingPanel - Sending Failed",
+      "screenshotPath": "bookingpanel-sending-failed--desktop.png"
+    },
+    {
+      "name": "ContactFields - Empty",
+      "screenshotPath": "contactfields-empty--desktop.png"
+    },
+    {
+      "name": "ContactFields - Filled",
+      "screenshotPath": "contactfields-filled--desktop.png"
+    },
+    {
+      "name": "GoalQuestions - Empty",
+      "screenshotPath": "goalquestions-empty--desktop.png"
+    },
+    {
+      "name": "GoalQuestions - Filled",
+      "screenshotPath": "goalquestions-filled--desktop.png"
+    },
+    {
+      "name": "GuidePage - Default",
+      "screenshotPath": "guidepage-default--desktop.png"
+    },
+    {
+      "name": "HeroSplit - Default",
+      "screenshotPath": "herosplit-default--desktop.png"
+    },
+    {
+      "name": "InitialsBall - Three Letters",
+      "screenshotPath": "initialsball-three-letters--desktop.png"
+    },
+    {
+      "name": "InitialsBall - Two Letters",
+      "screenshotPath": "initialsball-two-letters--desktop.png"
+    },
+    {
+      "name": "LandingPage - Default",
+      "screenshotPath": "landingpage-default--desktop.png"
+    },
+    {
+      "name": "PodcastSection - Coming Soon",
+      "screenshotPath": "podcastsection-coming-soon--desktop.png"
+    },
+    {
+      "name": "PodcastSection - With Episodes",
+      "screenshotPath": "podcastsection-with-episodes--desktop.png"
+    },
+    {
+      "name": "PodcastSoon - Default",
+      "screenshotPath": "podcastsoon-default--desktop.png"
+    },
+    {
+      "name": "PrivacyPage - Email App",
+      "screenshotPath": "privacypage-email-app--desktop.png"
+    },
+    {
+      "name": "PrivacyPage - Form Service",
+      "screenshotPath": "privacypage-form-service--desktop.png"
+    },
+    {
+      "name": "PrivacyRequest - Default",
+      "screenshotPath": "privacyrequest-default--desktop.png"
+    },
+    {
+      "name": "PrivacyTopic - Text Only",
+      "screenshotPath": "privacytopic-text-only--desktop.png"
+    },
+    {
+      "name": "PrivacyTopic - With Link",
+      "screenshotPath": "privacytopic-with-link--desktop.png"
+    },
+    {
+      "name": "QuestionnaireSection - Collapsed",
+      "screenshotPath": "questionnairesection-collapsed--desktop.png"
+    },
+    {
+      "name": "QuestionnaireSection - Empty",
+      "screenshotPath": "questionnairesection-empty--desktop.png"
+    },
+    {
+      "name": "QuestionnaireSection - Filled",
+      "screenshotPath": "questionnairesection-filled--desktop.png"
+    },
+    {
+      "name": "QuestionnaireSection - Nudge",
+      "screenshotPath": "questionnairesection-nudge--desktop.png"
+    },
+    {
+      "name": "SchoolQuestions - Empty",
+      "screenshotPath": "schoolquestions-empty--desktop.png"
+    },
+    {
+      "name": "SchoolQuestions - Filled",
+      "screenshotPath": "schoolquestions-filled--desktop.png"
+    },
+    {
+      "name": "SiteFooter - Default",
+      "screenshotPath": "sitefooter-default--desktop.png"
+    },
+    {
+      "name": "SportLevelQuestions - Empty",
+      "screenshotPath": "sportlevelquestions-empty--desktop.png"
+    },
+    {
+      "name": "SportLevelQuestions - Filled",
+      "screenshotPath": "sportlevelquestions-filled--desktop.png"
+    },
+    {
+      "name": "StoriesSection - Default",
+      "screenshotPath": "storiessection-default--desktop.png"
+    },
+    {
+      "name": "StoryCard - Long Name",
+      "screenshotPath": "storycard-long-name--desktop.png"
+    },
+    {
+      "name": "StoryCard - Short Name",
+      "screenshotPath": "storycard-short-name--desktop.png"
+    },
+    {
+      "name": "StoryPage - Default",
+      "screenshotPath": "storypage-default--desktop.png"
+    },
+    {
+      "name": "StoryText - Default",
+      "screenshotPath": "storytext-default--desktop.png"
+    },
+    {
+      "name": "WomenFooter - Default",
+      "screenshotPath": "womenfooter-default--desktop.png"
+    },
+    {
+      "name": "WomenHeader - Default",
+      "screenshotPath": "womenheader-default--desktop.png"
+    },
+    {
+      "name": "WomenHero - Default",
+      "screenshotPath": "womenhero-default--desktop.png"
+    },
+    {
+      "name": "WomenHome - Default",
+      "screenshotPath": "womenhome-default--desktop.png"
+    },
+    {
+      "name": "WomenShell - Default",
+      "screenshotPath": "womenshell-default--desktop.png"
+    },
+    {
+      "name": "WomenStrip - Default",
+      "screenshotPath": "womenstrip-default--desktop.png"
+    },
+    {
+      "name": "Wordmark - Default",
+      "screenshotPath": "wordmark-default--desktop.png"
+    }
+  ],
+  "testResults": {
+    "total": 96,
+    "passed": 96,
+    "failed": 0,
+    "runners": [
+      {
+        "name": "tests",
+        "total": 96,
+        "passed": 96
+      }
+    ]
+  }
+}

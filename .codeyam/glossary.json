@@ -495,6 +495,60 @@
     ]
   },
   {
+    "description": "The privacy page: says in plain words what the consulting site does with visitors' details, with a link back to consulting.",
+    "filePath": "app/components/home/PrivacyPage.tsx",
+    "name": "PrivacyPage",
+    "scenarios": [
+      "privacypage-email-app",
+      "privacypage-form-service"
+    ],
+    "tags": [
+      "landing-page",
+      "privacy"
+    ],
+    "testFile": "app/page.test.tsx"
+  },
+  {
+    "description": "Tells visitors how to ask to see, correct or delete their details, with the contact email link.",
+    "filePath": "app/components/home/PrivacyRequest.tsx",
+    "name": "PrivacyRequest",
+    "scenarios": [
+      "privacyrequest-default"
+    ],
+    "tags": [
+      "landing-page",
+      "privacy"
+    ],
+    "testFile": "app/components/home/PrivacyRequest.test.tsx"
+  },
+  {
+    "description": "Route /privacy : shows the privacy page, worded for the way the booking form currently sends.",
+    "filePath": "app/privacy/page.tsx",
+    "name": "PrivacyRoute",
+    "scenarios": [
+      "privacy-page"
+    ],
+    "tags": [
+      "landing-page",
+      "privacy"
+    ],
+    "testFile": "app/page.test.tsx"
+  },
+  {
+    "description": "One topic on the privacy page: a heading, its text, and a link to read more if there is one.",
+    "filePath": "app/components/home/PrivacyTopic.tsx",
+    "name": "PrivacyTopic",
+    "scenarios": [
+      "privacytopic-text-only",
+      "privacytopic-with-link"
+    ],
+    "tags": [
+      "landing-page",
+      "privacy"
+    ],
+    "testFile": "app/components/home/PrivacyTopic.test.tsx"
+  },
+  {
     "description": "Alert asking the visitor to complete Get to Know the Athlete before booking, shown after an early Book click.",
     "filePath": "app/components/home/QuestionnaireNudge.tsx",
     "name": "QuestionnaireNudge",
@@ -1029,6 +1083,16 @@
     "testFile": "app/components/home/menuState.test.ts"
   },
   {
+    "description": "A link that opens the visitor's email app, addressed to the booking inbox with the given subject.",
+    "filePath": "app/components/home/booking.ts",
+    "name": "emailHref",
+    "tags": [
+      "landing-page",
+      "booking"
+    ],
+    "testFile": "app/components/home/booking.test.ts"
+  },
+  {
     "description": "Returns a fresh booking form object with every contact and questionnaire field blank.",
     "filePath": "app/components/home/booking.ts",
     "name": "emptyBookingRequest",
@@ -1181,6 +1245,16 @@
       "landing-page"
     ],
     "testFile": "app/components/home/booking.test.ts"
+  },
+  {
+    "description": "The topics on the privacy page, in order. Says bookings go through the form service or the visitor's own email app, depending on which one the site uses.",
+    "filePath": "app/components/home/privacy.ts",
+    "name": "privacySections",
+    "tags": [
+      "landing-page",
+      "privacy"
+    ],
+    "testFile": "app/components/home/privacy.test.ts"
   },
   {
     "description": "Builds the deep-link hash that opens one Athletic resources tab, e.g. #resources-videos.",

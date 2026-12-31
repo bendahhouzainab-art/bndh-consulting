@@ -1,0 +1,15 @@
+{
+  "name": "PrivacyPage - Form Service",
+  "id": "a53786c6-a486-4851-a5e4-8baffabb1d18",
+  "url": "/isolated-components/PrivacyPage?s=FormService",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-31T16:22:50Z"
+  },
+  "componentName": "PrivacyPage",
+  "scenarioType": "component",
+  "description": "The privacy page if a form service is switched on: it names Web3Forms and links to its privacy policy."
+}

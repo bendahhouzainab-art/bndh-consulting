@@ -404,7 +404,7 @@
         "app/components/women/content.test.ts::__file_root__"
       ],
       "imports": [
-        "app/components/home/booking.ts::__file_root__"
+        "app/components/home/booking.ts::emailHref"
       ],
       "name": "contactHref"
     },

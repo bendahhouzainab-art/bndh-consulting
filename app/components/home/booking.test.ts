@@ -11,6 +11,7 @@ import {
   bookingSubject,
   buildBookingBody,
   buildBookingMailto,
+  emailHref,
   emptyBookingRequest,
   isQuestionnaireComplete,
   orNotProvided,
@@ -175,6 +176,25 @@ describe('bookingSubject', () => {
     expect(bookingSubject({ ...REQ, fullName: 'Zoë O’Neil / 100%' })).toBe(
       'Consultation request — Zoë O’Neil / 100%',
     );
+  });
+});
+
+describe('emailHref', () => {
+  // Every email link on the site writes to the one inbox the owner reads.
+  it('addresses the booking inbox with the subject', () => {
+    expect(emailHref('Hello')).toBe(`mailto:${BOOKING_EMAIL}?subject=Hello`);
+  });
+
+  // Symbols that mean something in a link must not cut the subject short or add other fields.
+  it('keeps symbols inside the subject', () => {
+    const href = emailHref('Q&A: 100% sure? #1');
+    expect(href.split('?')[1]).not.toMatch(/[&#]/);
+    expect(new URLSearchParams(href.split('?')[1]).get('subject')).toBe('Q&A: 100% sure? #1');
+  });
+
+  // Email apps show a plus sign as typed, so spaces have to be written as %20.
+  it('writes spaces in a form email apps understand', () => {
+    expect(emailHref('My personal details')).toContain('subject=My%20personal%20details');
   });
 });
 

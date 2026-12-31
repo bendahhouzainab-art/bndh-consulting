@@ -191,6 +191,17 @@
 .bndh .cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 40px 48px; border-radius: var(--r-panel); background: var(--tint); }
 .bndh .cta h2 { font-size: 30px; }
 
+/* privacy page: one readable column */
+.bndh .privacy { padding-top: 40px; }
+.bndh .privacy > * { max-width: 680px; }
+.bndh .privacy h1 { margin-top: 24px; font-size: clamp(36px, 1.6rem + 2.4vw, 52px); line-height: 1.05; }
+.bndh .privacy section { margin-top: 36px; }
+.bndh .privacy h2 { font-size: 22px; }
+.bndh .privacy p { margin: 8px 0 0; }
+.bndh .privacy a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.bndh .privacy .back { display: inline-block; padding: 10px 0; }
+.bndh .privacy :focus-visible { outline-color: var(--ink); }
+
 .bndh footer .wrap { display: flex; align-items: center; gap: 12px; margin-top: 96px; padding-top: 24px; padding-bottom: 40px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; }
 .bndh footer .end { margin-left: auto; display: flex; gap: 24px; }
 

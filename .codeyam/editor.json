@@ -234,6 +234,7 @@
       "sourceFilePatterns": [
         "**/*.{ts,tsx,js,jsx}",
         "app/women.css",
+        "app/home.css",
         ".env",
         "package.json",
         "package-lock.json",
