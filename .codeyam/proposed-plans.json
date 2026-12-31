@@ -47,15 +47,20 @@
       "outcome": "You stop having to worry that a fact in an athlete's story is wrong, because each story shows where its facts come from",
       "severity": 5,
       "source": "debt-synthesis",
-      "status": "pending",
+      "status": "written",
+      "planSlug": "give-every-her-way-story-fact-a-source",
       "proposedAt": "2026-12-31T16:02:30.535474787+00:00",
       "kind": "tech-debt",
       "sightings": 1,
+      "decidedAt": "2026-12-31T16:03:05Z",
+      "sightingsAtDecision": 1,
       "evidenceIds": [
         "fnd-8b1090ada522"
       ],
       "evidenceSessions": 1,
       "ideaRank": 1,
+      "offeredCount": 1,
+      "lastOfferedAt": "2026-12-31T16:02:39.866122237+00:00",
       "theme": {
         "lane": "app",
         "score": 483,
