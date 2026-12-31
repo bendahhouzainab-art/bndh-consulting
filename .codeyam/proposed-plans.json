@@ -193,6 +193,11 @@
       "at": "2026-12-31T16:02:30.535474787+00:00",
       "feature": "Her Way is now the first page",
       "notes": "Her Way moved to / and consulting to /consulting; /women shows the same page. Final audit clean, 167 tests passed. User explicitly approved publishing. Pushing main triggers the GitHub Pages deploy, which took about 19 minutes last time."
+    },
+    {
+      "at": "2026-12-31T16:37:52.738369033+00:00",
+      "feature": "Working Privacy and Contact links on the consulting page",
+      "notes": "Full finalize passed with 182 tests, 0 stale pictures. It also covers the earlier rush commit a5d635e. The user approved publishing for this feature only; pushing main deploys the public GitHub Pages site, so ask each time. Checked live af…"
     }
   ],
   "syntheses": [
