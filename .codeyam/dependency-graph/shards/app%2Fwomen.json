@@ -15,10 +15,11 @@
       "importedBy": [],
       "imports": [
         "app/components/women/PodcastSection.tsx::PodcastSection",
+        "app/components/women/ResourceLinks.tsx::ResourceLinks",
+        "app/components/women/ResourcesSoon.tsx::ResourcesSoon",
         "app/components/women/WomenHome.tsx::WomenHome",
-        "app/components/women/guides.ts::__file_root__",
+        "app/components/women/resources.ts::__file_root__",
         "app/components/women/stories.ts::__file_root__",
-        "app/women/guides/[slug]/page.tsx::__file_root__",
         "app/women/stories/[slug]/page.tsx::__file_root__"
       ],
       "name": "__file_root__"
@@ -37,10 +38,11 @@
       "importedBy": [],
       "imports": [
         "app/components/women/PodcastSection.tsx",
+        "app/components/women/ResourceLinks.tsx",
+        "app/components/women/ResourcesSoon.tsx",
         "app/components/women/WomenHome.tsx",
-        "app/components/women/guides.ts",
+        "app/components/women/resources.ts",
         "app/components/women/stories.ts",
-        "app/women/guides/[slug]/page.tsx",
         "app/women/stories/[slug]/page.tsx"
       ]
     }

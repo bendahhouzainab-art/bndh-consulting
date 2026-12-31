@@ -1,0 +1,16 @@
+{
+  "name": "ResourcesSoon - Empty",
+  "id": "c5062048-9ba6-4d4d-b5f4-9dd1d1cb9354",
+  "url": "/isolated-components/ResourcesSoon?s=Empty",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-31T18:49:29Z"
+  },
+  "componentName": "ResourcesSoon",
+  "scenarioType": "component",
+  "description": "Athletic resources with nothing added yet: the titles and short sentences for Articles, News and Scholarships."
+}

@@ -42,13 +42,11 @@
         "app/components/home/PrivacyPage.tsx::PrivacyPage",
         "app/components/home/booking.ts::__file_root__",
         "app/components/women/brand.ts::__file_root__",
-        "app/components/women/guides.ts::__file_root__",
         "app/components/women/stories.ts::__file_root__",
         "app/consulting/page.tsx::ConsultingPage",
         "app/page.tsx::Home",
         "app/page.tsx::__file_root__",
         "app/privacy/page.tsx::PrivacyRoute",
-        "app/women/guides/[slug]/page.tsx::GuideRoute",
         "app/women/page.tsx::__file_root__",
         "app/women/stories/[slug]/page.tsx::StoryRoute"
       ],
@@ -118,12 +116,10 @@
         "app/components/home/PrivacyPage.tsx",
         "app/components/home/booking.ts",
         "app/components/women/brand.ts",
-        "app/components/women/guides.ts",
         "app/components/women/stories.ts",
         "app/consulting/page.tsx",
         "app/page.tsx",
         "app/privacy/page.tsx",
-        "app/women/guides/[slug]/page.tsx",
         "app/women/page.tsx",
         "app/women/stories/[slug]/page.tsx"
       ]

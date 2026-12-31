@@ -2,13 +2,12 @@
 import "../../app/women.css";
 import Component from "../../app/components/women/Wave";
 import { WOMEN_FONTS } from "../../app/components/women/womenFonts";
-import type { ComponentProps } from "react";
 
 // Wave is styled through its real ancestors, so the frame reproduces them.
-export default function Render(props: ComponentProps<typeof Component>) {
+export default function Render() {
   return (
     <div style={{ width: "100vw", minHeight: 0 }} className={`hwi ${WOMEN_FONTS}`}>
-      <Component {...props} />
+      <Component />
     </div>
   );
 }

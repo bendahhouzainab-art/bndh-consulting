@@ -1,0 +1,16 @@
+{
+  "name": "ResourcesSoon - Full",
+  "id": "6f8d2afd-6b8b-48e9-8388-42f8a34311eb",
+  "url": "/isolated-components/ResourcesSoon?s=Full",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-31T18:43:43Z"
+  },
+  "componentName": "ResourcesSoon",
+  "scenarioType": "component",
+  "description": "Example links in every space, including one title long enough to wrap."
+}

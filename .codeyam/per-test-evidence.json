@@ -188,13 +188,13 @@
       "pass|full|2026-12-30T23:08:53.582Z"
     ]
   },
-  "PodcastSection › says coming soon while there are no episodes": {
+  "PodcastSection › offers ways to get in touch while there are no episodes": {
     "file": "app/women/pages.test.tsx",
-    "lastRunAt": "2026-12-30T23:08:53.582Z",
+    "lastRunAt": "2026-12-31T18:51:46.476Z",
     "lastRunKind": "full",
     "lastStatus": "pass",
     "statusRing": [
-      "pass|full|2026-12-30T23:08:53.582Z"
+      "pass|full|2026-12-31T18:51:46.476Z"
     ]
   },
   "PrivacyPage › names the form service when bookings go through it": {
@@ -251,6 +251,15 @@
       "pass|full|2026-12-14T00:34:18.334Z"
     ]
   },
+  "ResourceLinks › links every item in order": {
+    "file": "app/women/pages.test.tsx",
+    "lastRunAt": "2026-12-31T18:52:06.412Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T18:52:06.412Z"
+    ]
+  },
   "ResourcePanel › opens a linked card in a new tab": {
     "file": "app/components/home/ResourcePanel.test.tsx",
     "lastRunAt": "2026-12-16T02:50:00.268Z",
@@ -276,6 +285,33 @@
     "lastStatus": "pass",
     "statusRing": [
       "pass|changed|2026-12-16T02:50:00.268Z"
+    ]
+  },
+  "ResourcesSoon › links an added item in its own space": {
+    "file": "app/women/pages.test.tsx",
+    "lastRunAt": "2026-12-31T18:51:46.476Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T18:51:46.476Z"
+    ]
+  },
+  "ResourcesSoon › shows articles, news and scholarships in order": {
+    "file": "app/women/pages.test.tsx",
+    "lastRunAt": "2026-12-31T18:51:46.476Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T18:51:46.476Z"
+    ]
+  },
+  "ResourcesSoon › shows no links in empty spaces": {
+    "file": "app/women/pages.test.tsx",
+    "lastRunAt": "2026-12-31T18:51:46.476Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T18:51:46.476Z"
     ]
   },
   "SiteFooter › has no link without a destination": {
@@ -305,13 +341,13 @@
       "pass|full|2026-12-31T16:21:22.125Z"
     ]
   },
-  "WomenHome › links to every story and guide": {
+  "WomenHome › links to every story": {
     "file": "app/women/pages.test.tsx",
-    "lastRunAt": "2026-12-30T23:08:53.582Z",
+    "lastRunAt": "2026-12-31T18:51:46.476Z",
     "lastRunKind": "full",
     "lastStatus": "pass",
     "statusRing": [
-      "pass|full|2026-12-30T23:08:53.582Z"
+      "pass|full|2026-12-31T18:51:46.476Z"
     ]
   },
   "WomenHome › links to the consulting booking form": {
@@ -323,6 +359,15 @@
       "pass|targeted|2026-12-31T15:51:16.973Z",
       "fail|targeted|2026-12-31T15:51:04.219Z",
       "pass|full|2026-12-30T23:08:53.582Z"
+    ]
+  },
+  "WomenHome › never says coming soon": {
+    "file": "app/women/pages.test.tsx",
+    "lastRunAt": "2026-12-31T18:51:46.476Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T18:51:46.476Z"
     ]
   },
   "Wordmark › is an image named after the platform": {
@@ -775,24 +820,6 @@
       "pass|full|2026-12-11T16:04:08.207Z"
     ]
   },
-  "findGuide › finds a guide by its address": {
-    "file": "app/components/women/content.test.ts",
-    "lastRunAt": "2026-12-30T23:08:23.957Z",
-    "lastRunKind": "changed",
-    "lastStatus": "pass",
-    "statusRing": [
-      "pass|changed|2026-12-30T23:08:23.957Z"
-    ]
-  },
-  "findGuide › finds nothing for an unknown address": {
-    "file": "app/components/women/content.test.ts",
-    "lastRunAt": "2026-12-30T23:08:23.957Z",
-    "lastRunKind": "changed",
-    "lastStatus": "pass",
-    "statusRing": [
-      "pass|changed|2026-12-30T23:08:23.957Z"
-    ]
-  },
   "findStory › finds a story by its address": {
     "file": "app/components/women/content.test.ts",
     "lastRunAt": "2026-12-30T23:08:23.957Z",
@@ -803,51 +830,6 @@
     ]
   },
   "findStory › finds nothing for an unknown address": {
-    "file": "app/components/women/content.test.ts",
-    "lastRunAt": "2026-12-30T23:08:23.957Z",
-    "lastRunKind": "changed",
-    "lastStatus": "pass",
-    "statusRing": [
-      "pass|changed|2026-12-30T23:08:23.957Z"
-    ]
-  },
-  "guide route › publishes one page per guide": {
-    "file": "app/women/pages.test.tsx",
-    "lastRunAt": "2026-12-30T23:08:53.582Z",
-    "lastRunKind": "full",
-    "lastStatus": "pass",
-    "statusRing": [
-      "pass|full|2026-12-30T23:08:53.582Z"
-    ]
-  },
-  "guide route › shows every tip or not found": {
-    "file": "app/women/pages.test.tsx",
-    "lastRunAt": "2026-12-30T23:08:53.582Z",
-    "lastRunKind": "full",
-    "lastStatus": "pass",
-    "statusRing": [
-      "pass|full|2026-12-30T23:08:53.582Z"
-    ]
-  },
-  "guide route › titles the page with the guide name": {
-    "file": "app/women/pages.test.tsx",
-    "lastRunAt": "2026-12-30T23:08:53.582Z",
-    "lastRunKind": "full",
-    "lastStatus": "pass",
-    "statusRing": [
-      "pass|full|2026-12-30T23:08:53.582Z"
-    ]
-  },
-  "guidesFor › places every guide in one of the two lists": {
-    "file": "app/components/women/content.test.ts",
-    "lastRunAt": "2026-12-30T23:08:23.957Z",
-    "lastRunKind": "changed",
-    "lastStatus": "pass",
-    "statusRing": [
-      "pass|changed|2026-12-30T23:08:23.957Z"
-    ]
-  },
-  "guidesFor › returns only the guides for that reader": {
     "file": "app/components/women/content.test.ts",
     "lastRunAt": "2026-12-30T23:08:23.957Z",
     "lastRunKind": "changed",
@@ -1090,15 +1072,6 @@
       "pass|full|2026-12-31T15:51:47.285Z"
     ]
   },
-  "links to the consulting site › are only the booking button on every guide": {
-    "file": "app/women/pages.test.tsx",
-    "lastRunAt": "2026-12-31T18:28:19.613Z",
-    "lastRunKind": "full",
-    "lastStatus": "pass",
-    "statusRing": [
-      "pass|full|2026-12-31T18:28:19.613Z"
-    ]
-  },
   "links to the consulting site › are only the booking button on the main page": {
     "file": "app/women/pages.test.tsx",
     "lastRunAt": "2026-12-31T18:28:19.613Z",
@@ -1315,13 +1288,13 @@
       "pass|full|2026-12-11T16:04:08.207Z"
     ]
   },
-  "page addresses › gives every story and guide its own address": {
+  "page addresses › gives every story its own address": {
     "file": "app/components/women/content.test.ts",
-    "lastRunAt": "2026-12-30T23:08:23.957Z",
-    "lastRunKind": "changed",
+    "lastRunAt": "2026-12-31T18:51:46.476Z",
+    "lastRunKind": "full",
     "lastStatus": "pass",
     "statusRing": [
-      "pass|changed|2026-12-30T23:08:23.957Z"
+      "pass|full|2026-12-31T18:51:46.476Z"
     ]
   },
   "privacySections › always covers athletes under 18 and the website host": {

@@ -5,5 +5,5 @@ export interface Episode {
   href: string;
 }
 
-/** Add an episode here when it is out; until then the page says "coming soon". */
+/** Add an episode here when it is out; until then the page offers contact links instead. */
 export const EPISODES: Episode[] = [];

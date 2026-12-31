@@ -1,9 +1,9 @@
 import { TAGLINE } from './brand';
 import ConsultingBand from './ConsultingBand';
 import { EPISODES } from './episodes';
-import GuideList from './GuideList';
-import { guidesFor } from './guides';
 import PodcastSection from './PodcastSection';
+import { RESOURCE_SPACES } from './resources';
+import ResourcesSoon from './ResourcesSoon';
 import { STORIES } from './stories';
 import StoriesSection from './StoriesSection';
 import Wave from './Wave';
@@ -17,9 +17,7 @@ export default function WomenHome() {
       <Wave />
       <StoriesSection stories={STORIES} />
       <PodcastSection episodes={EPISODES} />
-      <GuideList id="athletes" title="For athletes" guides={guidesFor('athletes')} />
-      <Wave tone="coral" />
-      <GuideList id="parents" title="For parents" guides={guidesFor('parents')} />
+      <ResourcesSoon spaces={RESOURCE_SPACES} />
       <ConsultingBand />
     </WomenShell>
   );

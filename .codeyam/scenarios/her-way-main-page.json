@@ -13,5 +13,5 @@
   "seed": {},
   "scenarioType": "application",
   "pageFilePath": "app/page.tsx",
-  "description": "The Her Way page: title, stories, podcast coming soon, guides and the Book a consultation button, the only link to consulting. The page reads no database data, so the seed is empty."
+  "description": "The Her Way page: title, stories, podcast, athletic resources and the Book a consultation button, the only link to consulting. The page reads no database data, so the seed is empty."
 }

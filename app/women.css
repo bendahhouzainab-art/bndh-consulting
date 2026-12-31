@@ -43,7 +43,6 @@
 .hwi .more { display: inline-block; padding: 12px 0; font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
 .hwi .btn + .more { margin-left: 22px; }
 .hwi .wave { display: block; width: 100%; height: 80px; margin: 34px 0; color: var(--mid); }
-.hwi .wave.coral { color: var(--coral); }
 
 .hwi .st { text-align: center; }
 .hwi .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 20px; margin-top: 44px; }
@@ -69,28 +68,23 @@
 .hwi .pod p { font-size: 19px; margin-top: 18px; }
 .hwi .episodes li { border-top: 2px solid var(--ball); padding: 14px 0; }
 
-.hwi .guides { padding-top: 92px; }
-.hwi .wave + .guides { padding-top: 20px; }
-.hwi .guides h2 { margin-bottom: 30px; }
-.hwi .res { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
-.hwi .res li { border-top: 7px solid var(--mid); padding-top: 18px; }
-.hwi .res h3 { font-size: 29px; margin-bottom: 10px; }
-.hwi .res a { display: block; }
-.hwi .res a:hover h3 { color: var(--mid); text-decoration: underline; text-decoration-thickness: 3px; }
-.hwi #parents h2 { text-align: right; }
-.hwi #parents .res li { border-color: var(--coral); }
+.hwi .resources { padding-top: 92px; }
+.hwi .resources h2 { margin-bottom: 30px; }
+.hwi .res { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.hwi .res > li { border-top: 7px solid var(--mid); padding-top: 18px; min-width: 0; }
+.hwi .res > li:nth-child(even) { border-color: var(--coral); }
+.hwi .res h3 { font-size: 40px; margin-bottom: 10px; }
+.hwi .res-links { margin-top: 10px; }
+.hwi .res-links a { display: block; padding: 8px 0; font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; overflow-wrap: anywhere; }
+.hwi .res-links a:hover { color: var(--mid); text-decoration-thickness: 3px; }
 
 .hwi .story { display: grid; grid-template-columns: .85fr 1.15fr; gap: 64px; padding-block: 28px 96px; align-items: start; }
 .hwi .story .tball .cut { max-width: none; margin: 0; }
-.hwi .story h1, .hwi .guide h1 { font-size: 88px; }
-.hwi .story p, .hwi .guide p { max-width: 36em; margin-bottom: 18px; }
+.hwi .story h1 { font-size: 88px; }
+.hwi .story p { max-width: 36em; margin-bottom: 18px; }
 .hwi .meta { font-weight: 700; margin-top: 8px; }
 .hwi .lead { font-size: 23px; line-height: 1.4; color: var(--ink); }
 .hwi .story .lead { margin: 16px 0 30px; }
-.hwi .guide { padding-block: 28px 0; }
-.hwi .guide .lead { margin: 16px 0 40px; }
-.hwi .guide section { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px 48px; border-top: 7px solid var(--mid); padding: 22px 0 12px; }
-.hwi .guide h2 { font-size: 32px; }
 
 .hwi .br { background: var(--ball); color: var(--ink); margin-top: 96px; }
 .hwi .br .w { display: flex; gap: 32px; align-items: center; padding-block: 46px; }
@@ -101,14 +95,13 @@
 @media (max-width: 1100px) {
   .hwi .hand { font-size: 5vw; }
   .hwi h2 { font-size: 60px; }
-  .hwi .res { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 820px) {
   .hwi .w { padding-inline: 20px; }
   .hwi header { flex-wrap: wrap; gap: 8px 12px; }
   .hwi header nav { margin: 0; width: 100%; flex-wrap: wrap; gap: 0 20px; font-size: 16px; }
   .hwi header nav a { padding: 9px 0; }
-  .hwi .hero, .hwi .pod, .hwi .story, .hwi .cards, .hwi .res, .hwi .guide section { grid-template-columns: 1fr; }
+  .hwi .hero, .hwi .pod, .hwi .story, .hwi .cards, .hwi .res { grid-template-columns: 1fr; }
   .hwi .tball { max-width: 460px; margin-inline: auto; }
   .hwi .hero { gap: 28px; }
   .hwi .hand { font-size: clamp(30px, 10.4vw, 58px); }
@@ -119,8 +112,7 @@
   .hwi .pod { gap: 30px; padding-block: 60px; }
   .hwi .cards li:nth-child(3n+2) { margin: 0; }
   .hwi h2 { font-size: 46px; }
-  .hwi .story h1, .hwi .guide h1 { font-size: 54px; }
-  .hwi #parents h2 { text-align: left; }
+  .hwi .story h1 { font-size: 54px; }
   .hwi .br .w { flex-wrap: wrap; }
   .hwi .br a { margin: 0; }
 }

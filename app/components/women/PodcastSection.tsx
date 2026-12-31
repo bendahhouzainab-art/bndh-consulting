@@ -8,7 +8,7 @@ export default function PodcastSection({ episodes }: { episodes: Episode[] }) {
     <section id="podcast" className="band" aria-labelledby="podcast-title">
       <div className="w pod">
         <div>
-          <h2 id="podcast-title">{soon ? 'Podcast coming soon' : 'The podcast'}</h2>
+          <h2 id="podcast-title">Podcast</h2>
           <p>Conversations with women who made it in sport, in their own words.</p>
         </div>
         {soon ? <PodcastSoon /> : <EpisodeList episodes={episodes} />}

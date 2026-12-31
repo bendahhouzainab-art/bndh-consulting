@@ -202,6 +202,104 @@
       "fromPlan": {
         "slug": "athletic-resources-tab-in-design-6"
       }
+    },
+    {
+      "id": "plan-1-0bd2-the-three-spaces",
+      "text": "1. The three spaces",
+      "status": "open",
+      "resolvedAt": null,
+      "resolvedInFeature": null,
+      "planSlug": null,
+      "note": null,
+      "decidedBy": null,
+      "track": "build",
+      "fromPlan": {
+        "slug": "athletic-resources-coming-soon-replaces-the-athlete-and-parent-guides"
+      }
+    },
+    {
+      "id": "plan-2-0bd2-put-it-on-the-page",
+      "text": "2. Put it on the page",
+      "status": "open",
+      "resolvedAt": null,
+      "resolvedInFeature": null,
+      "planSlug": null,
+      "note": null,
+      "decidedBy": null,
+      "track": "build",
+      "fromPlan": {
+        "slug": "athletic-resources-coming-soon-replaces-the-athlete-and-parent-guides"
+      }
+    },
+    {
+      "id": "plan-3-0bd2-remove-the-guides",
+      "text": "3. Remove the guides",
+      "status": "open",
+      "resolvedAt": null,
+      "resolvedInFeature": null,
+      "planSlug": null,
+      "note": null,
+      "decidedBy": null,
+      "track": "build",
+      "fromPlan": {
+        "slug": "athletic-resources-coming-soon-replaces-the-athlete-and-parent-guides"
+      }
+    },
+    {
+      "id": "plan-4-0bd2-styles",
+      "text": "4. Styles",
+      "status": "open",
+      "resolvedAt": null,
+      "resolvedInFeature": null,
+      "planSlug": null,
+      "note": null,
+      "decidedBy": null,
+      "track": "build",
+      "fromPlan": {
+        "slug": "athletic-resources-coming-soon-replaces-the-athlete-and-parent-guides"
+      }
+    },
+    {
+      "id": "plan-5-0bd2-tests-and-readme",
+      "text": "5. Tests and README",
+      "status": "open",
+      "resolvedAt": null,
+      "resolvedInFeature": null,
+      "planSlug": null,
+      "note": null,
+      "decidedBy": null,
+      "track": "build",
+      "fromPlan": {
+        "slug": "athletic-resources-coming-soon-replaces-the-athlete-and-parent-guides"
+      }
+    },
+    {
+      "id": "plan-file-0bd2-app-components-women-resources-ts",
+      "text": "New file `app/components/women/resources.ts` exists",
+      "status": "open",
+      "resolvedAt": null,
+      "resolvedInFeature": null,
+      "planSlug": null,
+      "note": null,
+      "decidedBy": null,
+      "track": "build",
+      "fromPlan": {
+        "slug": "athletic-resources-coming-soon-replaces-the-athlete-and-parent-guides"
+      }
+    },
+    {
+      "id": "plan-file-0bd2-app-components-women",
+      "text": "New file `app/components/women/ResourcesSoon.tsx` exists",
+      "status": "open",
+      "resolvedAt": null,
+      "resolvedInFeature": null,
+      "planSlug": null,
+      "note": null,
+      "decidedBy": null,
+      "track": "build",
+      "fromPlan": {
+        "slug": "athletic-resources-coming-soon-replaces-the-athlete-and-parent-guides"
+      }
     }
   ]
 }

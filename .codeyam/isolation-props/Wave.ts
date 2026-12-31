@@ -5,8 +5,7 @@ type Props = ComponentProps<typeof Component>;
 
 // Scenario data for this component's isolation route.
 export const scenarios: Record<string, Props> = {
-  "Blue": { tone: "blue" },
-  "Coral": { tone: "coral" },
+  "Blue": {},
 };
 
 // Width is set by the render sidecar's frame, which mirrors the real container.

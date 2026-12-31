@@ -77,7 +77,7 @@
       "file": "app/page.test.tsx",
       "format": "vitest",
       "key": "ConsultingPage › links back to Her Way",
-      "line": 65,
+      "line": 62,
       "registeredAt": "2026-12-31T15:51:45Z",
       "runner": "tests"
     },
@@ -86,7 +86,7 @@
       "file": "app/page.test.tsx",
       "format": "vitest",
       "key": "ConsultingPage › shows the booking form",
-      "line": 60,
+      "line": 57,
       "registeredAt": "2026-12-31T15:51:45Z",
       "runner": "tests"
     },
@@ -113,7 +113,7 @@
       "file": "app/page.test.tsx",
       "format": "vitest",
       "key": "Home › is titled Her Way",
-      "line": 44,
+      "line": 41,
       "registeredAt": "2026-12-31T15:51:45Z",
       "runner": "tests"
     },
@@ -122,7 +122,7 @@
       "file": "app/page.test.tsx",
       "format": "vitest",
       "key": "Home › shows Her Way as the first page",
-      "line": 36,
+      "line": 33,
       "registeredAt": "2026-12-31T15:51:45Z",
       "runner": "tests"
     },
@@ -185,7 +185,7 @@
       "file": "app/women/pages.test.tsx",
       "format": "vitest",
       "key": "PodcastSection › lists episodes once there are some",
-      "line": 58,
+      "line": 105,
       "registeredAt": "2026-12-30T23:08:53.582428877+00:00",
       "runner": "tests"
     },
@@ -193,9 +193,9 @@
       "description": "Before the first episode the page must not pretend there is one.",
       "file": "app/women/pages.test.tsx",
       "format": "vitest",
-      "key": "PodcastSection › says coming soon while there are no episodes",
-      "line": 51,
-      "registeredAt": "2026-12-30T23:08:53.582428877+00:00",
+      "key": "PodcastSection › offers ways to get in touch while there are no episodes",
+      "line": 98,
+      "registeredAt": "2026-12-31T18:51:44Z",
       "runner": "tests"
     },
     {
@@ -203,7 +203,7 @@
       "file": "app/page.test.tsx",
       "format": "vitest",
       "key": "PrivacyPage › names the form service when bookings go through it",
-      "line": 78,
+      "line": 75,
       "registeredAt": "2026-12-31T16:21:20Z",
       "runner": "tests"
     },
@@ -212,7 +212,7 @@
       "file": "app/page.test.tsx",
       "format": "vitest",
       "key": "PrivacyPage › offers the contact email",
-      "line": 72,
+      "line": 69,
       "registeredAt": "2026-12-31T16:21:20Z",
       "runner": "tests"
     },
@@ -253,6 +253,15 @@
       "runner": "tests"
     },
     {
+      "description": "Links appear in the order they were added, each with its own title and address.",
+      "file": "app/women/pages.test.tsx",
+      "format": "vitest",
+      "key": "ResourceLinks › links every item in order",
+      "line": 81,
+      "registeredAt": "2026-12-31T18:52:06.412066984+00:00",
+      "runner": "tests"
+    },
+    {
       "description": "A card with a link leaves the site open behind it and does not hand the new page a window reference.",
       "file": "app/components/home/ResourcePanel.test.tsx",
       "format": "vitest",
@@ -277,6 +286,33 @@
       "key": "ResourcePanel › shows the cards and no message when the tab has cards",
       "line": 17,
       "registeredAt": "2026-12-16T02:49:45Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Adding one article is one line of data, and only its own space gains a list.",
+      "file": "app/women/pages.test.tsx",
+      "format": "vitest",
+      "key": "ResourcesSoon › links an added item in its own space",
+      "line": 53,
+      "registeredAt": "2026-12-31T18:51:44Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Visitors find the same three spaces, always in this order.",
+      "file": "app/women/pages.test.tsx",
+      "format": "vitest",
+      "key": "ResourcesSoon › shows articles, news and scholarships in order",
+      "line": 38,
+      "registeredAt": "2026-12-31T18:51:44Z",
+      "runner": "tests"
+    },
+    {
+      "description": "An empty space shows only its title and sentence, not an empty list.",
+      "file": "app/women/pages.test.tsx",
+      "format": "vitest",
+      "key": "ResourcesSoon › shows no links in empty spaces",
+      "line": 44,
+      "registeredAt": "2026-12-31T18:51:44Z",
       "runner": "tests"
     },
     {
@@ -307,12 +343,12 @@
       "runner": "tests"
     },
     {
-      "description": "Every story and guide must be reachable from the main page.",
+      "description": "Every story must be reachable from the main page.",
       "file": "app/women/pages.test.tsx",
       "format": "vitest",
-      "key": "WomenHome › links to every story and guide",
-      "line": 17,
-      "registeredAt": "2026-12-30T23:08:53.582428877+00:00",
+      "key": "WomenHome › links to every story",
+      "line": 18,
+      "registeredAt": "2026-12-31T18:51:44Z",
       "runner": "tests"
     },
     {
@@ -322,6 +358,15 @@
       "key": "WomenHome › links to the consulting booking form",
       "line": 24,
       "registeredAt": "2026-12-30T23:08:53.582428877+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "The page shows what is there and never announces what is missing.",
+      "file": "app/women/pages.test.tsx",
+      "format": "vitest",
+      "key": "WomenHome › never says coming soon",
+      "line": 29,
+      "registeredAt": "2026-12-31T18:51:44Z",
       "runner": "tests"
     },
     {
@@ -626,7 +671,7 @@
       "file": "app/components/women/content.test.ts",
       "format": "vitest",
       "key": "contactHref › puts the platform name and subject in the email",
-      "line": 63,
+      "line": 35,
       "registeredAt": "2026-12-30T23:07:56Z",
       "runner": "tests"
     },
@@ -635,7 +680,7 @@
       "file": "app/components/women/content.test.ts",
       "format": "vitest",
       "key": "contactHref › writes to the booking inbox",
-      "line": 58,
+      "line": 30,
       "registeredAt": "2026-12-30T23:07:56Z",
       "runner": "tests"
     },
@@ -725,7 +770,7 @@
       "file": "app/page.test.tsx",
       "format": "vitest",
       "key": "earlier Her Way address › shows the same page and title as the first page",
-      "line": 52,
+      "line": 49,
       "registeredAt": "2026-12-31T15:51:45Z",
       "runner": "tests"
     },
@@ -775,29 +820,11 @@
       "runner": "tests"
     },
     {
-      "description": "Every guide page loads its guide by address.",
-      "file": "app/components/women/content.test.ts",
-      "format": "vitest",
-      "key": "findGuide › finds a guide by its address",
-      "line": 33,
-      "registeredAt": "2026-12-30T23:07:56Z",
-      "runner": "tests"
-    },
-    {
-      "description": "A wrong or empty address must give nothing, so the page can show not found.",
-      "file": "app/components/women/content.test.ts",
-      "format": "vitest",
-      "key": "findGuide › finds nothing for an unknown address",
-      "line": 25,
-      "registeredAt": "2026-12-30T23:07:56Z",
-      "runner": "tests"
-    },
-    {
       "description": "Every story page loads its woman by address.",
       "file": "app/components/women/content.test.ts",
       "format": "vitest",
       "key": "findStory › finds a story by its address",
-      "line": 20,
+      "line": 17,
       "registeredAt": "2026-12-30T23:07:56Z",
       "runner": "tests"
     },
@@ -806,52 +833,7 @@
       "file": "app/components/women/content.test.ts",
       "format": "vitest",
       "key": "findStory › finds nothing for an unknown address",
-      "line": 25,
-      "registeredAt": "2026-12-30T23:07:56Z",
-      "runner": "tests"
-    },
-    {
-      "description": "The published site only has pages listed here, so none may be missing.",
-      "file": "app/women/pages.test.tsx",
-      "format": "vitest",
-      "key": "guide route › publishes one page per guide",
-      "line": 88,
-      "registeredAt": "2026-12-30T23:08:53.582428877+00:00",
-      "runner": "tests"
-    },
-    {
-      "description": "The page shows every tip, and a wrong address shows not found.",
-      "file": "app/women/pages.test.tsx",
-      "format": "vitest",
-      "key": "guide route › shows every tip or not found",
-      "line": 99,
-      "registeredAt": "2026-12-30T23:08:53.582428877+00:00",
-      "runner": "tests"
-    },
-    {
-      "description": "The browser tab names the guide; an unknown address gets no title.",
-      "file": "app/women/pages.test.tsx",
-      "format": "vitest",
-      "key": "guide route › titles the page with the guide name",
-      "line": 93,
-      "registeredAt": "2026-12-30T23:08:53.582428877+00:00",
-      "runner": "tests"
-    },
-    {
-      "description": "No guide may be left off both lists.",
-      "file": "app/components/women/content.test.ts",
-      "format": "vitest",
-      "key": "guidesFor › places every guide in one of the two lists",
-      "line": 51,
-      "registeredAt": "2026-12-30T23:07:56Z",
-      "runner": "tests"
-    },
-    {
-      "description": "Each list on the page only shows guides written for that reader.",
-      "file": "app/components/women/content.test.ts",
-      "format": "vitest",
-      "key": "guidesFor › returns only the guides for that reader",
-      "line": 45,
+      "line": 22,
       "registeredAt": "2026-12-30T23:07:56Z",
       "runner": "tests"
     },
@@ -1085,17 +1067,8 @@
       "file": "app/page.test.tsx",
       "format": "vitest",
       "key": "links between pages › all lead to a page and section that exist",
-      "line": 87,
+      "line": 84,
       "registeredAt": "2026-12-31T15:51:45Z",
-      "runner": "tests"
-    },
-    {
-      "description": "The menu and footer are shared, so every guide must be free of the old links too.",
-      "file": "app/women/pages.test.tsx",
-      "format": "vitest",
-      "key": "links to the consulting site › are only the booking button on every guide",
-      "line": 39,
-      "registeredAt": "2026-12-31T18:28:18Z",
       "runner": "tests"
     },
     {
@@ -1103,7 +1076,7 @@
       "file": "app/women/pages.test.tsx",
       "format": "vitest",
       "key": "links to the consulting site › are only the booking button on the main page",
-      "line": 34,
+      "line": 69,
       "registeredAt": "2026-12-31T18:28:18Z",
       "runner": "tests"
     },
@@ -1112,7 +1085,7 @@
       "file": "app/women/pages.test.tsx",
       "format": "vitest",
       "key": "links to the consulting site › do not appear on any story",
-      "line": 44,
+      "line": 74,
       "registeredAt": "2026-12-31T18:28:18Z",
       "runner": "tests"
     },
@@ -1318,9 +1291,9 @@
       "description": "Slugs become page addresses, so a repeat would hide a page.",
       "file": "app/components/women/content.test.ts",
       "format": "vitest",
-      "key": "page addresses › gives every story and guide its own address",
-      "line": 9,
-      "registeredAt": "2026-12-30T23:07:56Z",
+      "key": "page addresses › gives every story its own address",
+      "line": 8,
+      "registeredAt": "2026-12-31T18:51:44Z",
       "runner": "tests"
     },
     {
@@ -1544,7 +1517,7 @@
       "file": "app/women/pages.test.tsx",
       "format": "vitest",
       "key": "story route › publishes one page per story",
-      "line": 69,
+      "line": 116,
       "registeredAt": "2026-12-30T23:08:53.582428877+00:00",
       "runner": "tests"
     },
@@ -1553,7 +1526,7 @@
       "file": "app/women/pages.test.tsx",
       "format": "vitest",
       "key": "story route › shows the story or not found",
-      "line": 80,
+      "line": 127,
       "registeredAt": "2026-12-30T23:08:53.582428877+00:00",
       "runner": "tests"
     },
@@ -1562,7 +1535,7 @@
       "file": "app/women/pages.test.tsx",
       "format": "vitest",
       "key": "story route › titles the page with her name",
-      "line": 74,
+      "line": 121,
       "registeredAt": "2026-12-30T23:08:53.582428877+00:00",
       "runner": "tests"
     },

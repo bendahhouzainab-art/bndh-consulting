@@ -1,0 +1,15 @@
+{
+  "name": "ResourceLinks - Two Links",
+  "id": "1d61c286-f36c-4f02-ad3f-dc8bba4803d6",
+  "url": "/isolated-components/ResourceLinks?s=TwoLinks",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-31T18:52:34Z"
+  },
+  "componentName": "ResourceLinks",
+  "scenarioType": "component",
+  "description": "Two example links, the second long enough to wrap."
+}

@@ -1,0 +1,39 @@
+{
+  "claimStartedAt": "2026-12-31T18:35:11Z",
+  "completedAt": "2026-12-31T18:56:38Z",
+  "completedBy": {
+    "agentProvider": "claude",
+    "codeyamEditorVersion": "0.1.30",
+    "currentStep": "ui-step22",
+    "machine": "codespaces-73643f",
+    "originId": "85e2560f-1bc2-4f2f-8d07-4b5eb36da96d",
+    "pid": 51743,
+    "priority": 0,
+    "selectedPlan": "athletic-resources-coming-soon-replaces-the-athlete-and-parent-guides",
+    "sessionId": "0f0cf064-e36c-436b-b727-9de85205a3b5",
+    "startedAt": "2026-12-31T18:35:11Z"
+  },
+  "createdAt": "2026-12-31T18:22:18Z",
+  "deliverables": [
+    "README.md",
+    "app/components/women/HeroIntro.tsx",
+    "app/components/women/PodcastSection.tsx",
+    "app/components/women/ResourceLinks.tsx",
+    "app/components/women/ResourceSpaceCard.tsx",
+    "app/components/women/ResourcesSoon.tsx",
+    "app/components/women/Wave.tsx",
+    "app/components/women/WomenHome.tsx",
+    "app/components/women/content.test.ts",
+    "app/components/women/episodes.ts",
+    "app/components/women/resources.ts",
+    "app/components/women/womenNav.ts",
+    "app/page.test.tsx",
+    "app/women.css",
+    "app/women/pages.test.tsx"
+  ],
+  "journalTimestamp": "2026-12-31T18:56:38Z",
+  "mode": "ui",
+  "planFile": "completed/athletic-resources-coming-soon-replaces-the-athlete-and-parent-guides.md",
+  "slug": "athletic-resources-coming-soon-replaces-the-athlete-and-parent-guides",
+  "title": "Athletic resources coming soon replaces the athlete and parent guides"
+}

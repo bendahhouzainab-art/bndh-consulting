@@ -1,0 +1,373 @@
+{
+  "timestamp": "2026-12-31T18:56:38Z",
+  "title": "Athletic resources replaces the guides",
+  "feature": "Athletic resources coming soon replaces the athlete and parent guides",
+  "type": "feature",
+  "userRequest": "## Summary\n\nThe user asked to remove the whole \"For parents\" and \"For athletes\" banners from Her Way and put an \"Athletic resources coming soon\" section in their place, with a space for Articles, News and Scholarships, in the same colors. Visitors will see one section with three labelled spaces, each marked \"Coming soon\" until something is added to it.\n\n## Key Decisions\n\n- One section replaces both lists. It sits where they are now, between the podcast banner and the \"Want to play abroad?\" band.\n- \"Same colors\" means the blue and coral lines, navy headings and light background those two lists use today. No new colors.\n- The eight guides and their pages under `/women/guides/` go too. The user asked to remove the whole of both lists, and without the lists nothing would link to those pages. The texts stay in git history if they are wanted later.\n- Each space holds a list that starts empty, the way the podcast section works with `EPISODES`. Adding one article then needs one line of data, and \"Coming soon\" disappears from that space by itself.\n- No placeholder articles, news or scholarships are invented.\n- The top menu swaps \"For athletes\" and \"For parents\" for one \"Resources\" link. The hero's \"Find resources\" link leads to the new section.\n- No scholarship money chart. The user has turned that down before.\n\n## Implementation\n\nAnother session is building \"Her Way keeps only the Book a consultation button\". It edits the menu, the footer and `app/women/pages.test.tsx`. Start this plan after that work is committed, and work from the files as they are then.\n\n### 1. The three spaces\n\n**New file**: `app/components/women/resources.ts`\n\nThe spaces in order: Articles, News, Scholarships. Each has a title, one short plain sentence saying what will be there, and an empty list of items with a title and a link.\n\n**New file**: `app/components/women/ResourcesSoon.tsx`\n\nThe section, with `id=\"resources\"`. While every space is empty the heading reads \"Athletic resources coming soon\". Once any space has an item it reads \"Athletic resources\". A space with items lists them as links, and an empty one shows \"Coming soon\". Split out a small card component for one space, in keeping with the other Her Way components.\n\n### 2. Put it on the page\n\n**File**: `app/components/women/WomenHome.tsx`\n\nRemove both `GuideList` uses and the coral `Wave` between them. Show the new section before `ConsultingBand`.\n\n**File**: `app/components/women/womenNav.ts`\n\nReplace the two guide links with `/#resources`, labelled \"Resources\".\n\n**File**: `app/components/women/HeroIntro.tsx`\n\nPoint \"Find resources\" at `#resources`.\n\n### 3. Remove the guides\n\nDelete these, with their glossary entries, saved views and tests:\n\n- `app/women/guides/[slug]/page.tsx`\n- `app/components/women/GuideList.tsx`\n- `app/components/women/GuideCard.tsx`\n- `app/components/women/GuidePage.tsx`\n- `app/components/women/GuidePoint.tsx`\n- `app/components/women/guides.ts`\n\n### 4. Styles\n\n**File**: `app/women.css`\n\nChange the `.res` grid from four columns to three, keeping one column on phones. Keep the blue line, and use the coral line for the middle space. Remove the `#parents` and `.guide` rules, taking care with rules shared with `.story`.\n\n### 5. Tests and README\n\n**File**: `app/women/pages.test.tsx`\n\nRemove the guide route tests and the guide half of the \"links to every story and guide\" test. Add tests that the three spaces appear in order, each says \"Coming soon\" while empty, and adding an item swaps the message for a link.\n\n**File**: `app/components/women/content.test.ts`\n\nRemove the `findGuide` and `guidesFor` tests, and keep the story and contact tests.\n\n**File**: `app/page.test.tsx`\n\nRemove the guide pages from `renderSite`. The \"all lead to a page and section that exist\" test must stay and pass, because it catches any link still pointing at a removed section.\n\n**File**: `README.md`\n\nDescribe the resources section and `resources.ts` in place of the guides.\n\n## Reused existing code\n\n- `PodcastSection` from `app/components/women/PodcastSection.tsx` (glossary entry: `PodcastSection`), the pattern for switching from \"coming soon\" to a list\n- `EpisodeList` from `app/components/women/EpisodeList.tsx` (glossary entry: `EpisodeList`)\n- `WomenHome` from `app/components/women/WomenHome.tsx` (glossary entry: `WomenHome`)\n- `ResourcesSection` and its cards on the consulting page were considered and not reused. They have different categories and the consulting page's styling, and a separate plan removes them.\n\n## Scenarios to Demonstrate\n\n- Her Way main page on desktop and phone: the new section where the two lists were, with all three spaces saying \"Coming soon\"\n- Resources section with one article added and the other two spaces still empty\n- Resources section with several items in every space, including a long title\n- Top menu on desktop and phone, with \"Resources\" in place of the two old links",
+  "description": "The Her Way main page now has an Athletic resources section with three spaces (articles, news and scholarships) in place of the athlete and parent guides. Items added to the resources list appear as links in their own space. The guide pages, their data and styles are removed, so the old guide addresses no longer exist. Scope: all five planned parts were delivered (the three spaces, placing them on the page, removing the guides, styles, tests and README) and none deferred. One change from the plan, at the user's request: the words Coming soon were removed from the whole Her Way page, so empty spaces show only a title and a sentence. The consulting page keeps its own Coming soon tabs.",
+  "modifiedFiles": [
+    {
+      "path": ".codeyam/glossary.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/isolation-props/GuideCard.render.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": ".codeyam/isolation-props/GuideCard.ts",
+      "status": "deleted"
+    },
+    {
+      "path": ".codeyam/isolation-props/GuideList.render.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": ".codeyam/isolation-props/GuideList.ts",
+      "status": "deleted"
+    },
+    {
+      "path": ".codeyam/isolation-props/GuidePage.render.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": ".codeyam/isolation-props/GuidePage.ts",
+      "status": "deleted"
+    },
+    {
+      "path": ".codeyam/isolation-props/GuidePoint.render.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": ".codeyam/isolation-props/GuidePoint.ts",
+      "status": "deleted"
+    },
+    {
+      "path": ".codeyam/isolation-props/Wave.render.tsx",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/isolation-props/Wave.ts",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/per-test-evidence.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/plans/athletic-resources-coming-soon-replaces-the-athlete-and-parent-guides.md\t.codeyam/plans/completed/athletic-resources-coming-soon-replaces-the-athlete-and-parent-guides.md",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/project-deliverables.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/coverage-plan/guidepage.json",
+      "status": "deleted"
+    },
+    {
+      "path": ".codeyam/scenarios/guidecard-default.json",
+      "status": "deleted"
+    },
+    {
+      "path": ".codeyam/scenarios/guidelist-athletes.json",
+      "status": "deleted"
+    },
+    {
+      "path": ".codeyam/scenarios/guidelist-parents.json",
+      "status": "deleted"
+    },
+    {
+      "path": ".codeyam/scenarios/guidepage-default.json",
+      "status": "deleted"
+    },
+    {
+      "path": ".codeyam/scenarios/guidepoint-default.json",
+      "status": "deleted"
+    },
+    {
+      "path": ".codeyam/scenarios/her-way-athlete-guide.json",
+      "status": "deleted"
+    },
+    {
+      "path": ".codeyam/scenarios/her-way-main-page.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/scenarios/her-way-parent-guide.json",
+      "status": "deleted"
+    },
+    {
+      "path": ".codeyam/scenarios/wave-coral.json",
+      "status": "deleted"
+    },
+    {
+      "path": ".codeyam/speed-history.jsonl",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/state/finalize-debt.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/state/scenario-taxonomy.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-cache.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-registry.json",
+      "status": "modified"
+    },
+    {
+      "path": "README.md",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/women/GuideCard.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "app/components/women/GuideList.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "app/components/women/GuidePage.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "app/components/women/GuidePoint.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "app/components/women/HeroIntro.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/women/PodcastSection.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/women/Wave.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/women/WomenHome.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/women/content.test.ts",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/women/episodes.ts",
+      "status": "modified"
+    },
+    {
+      "path": "app/components/women/guides.ts",
+      "status": "deleted"
+    },
+    {
+      "path": "app/components/women/womenNav.ts",
+      "status": "modified"
+    },
+    {
+      "path": "app/page.test.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "app/women.css",
+      "status": "modified"
+    },
+    {
+      "path": "app/women/guides/[slug]/page.tsx",
+      "status": "deleted"
+    },
+    {
+      "path": "app/women/pages.test.tsx",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/inherited-static-checks.jsonl",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ResourceLinks.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ResourceLinks.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ResourceSpaceCard.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ResourceSpaceCard.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ResourcesSoon.render.tsx",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/isolation-props/ResourcesSoon.ts",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/coverage-plan/resourcelinks.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/coverage-plan/resourcespacecard.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/coverage-plan/resourcessoon.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/her-way-resources.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/resourcelinks-two-links.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/resourcespacecard-empty.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/resourcespacecard-with-links.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/resourcessoon-empty.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/resourcessoon-full.json",
+      "status": "added"
+    },
+    {
+      "path": ".codeyam/scenarios/resourcessoon-one-article.json",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/ResourceLinks.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/ResourceSpaceCard.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/ResourcesSoon.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/components/women/resources.ts",
+      "status": "added"
+    }
+  ],
+  "generated": {
+    "screenshots": 60,
+    "testCache": 7,
+    "dependencyGraph": 5
+  },
+  "scenarioScreenshots": [
+    {
+      "name": "Her Way - Earlier Address",
+      "screenshotPath": "her-way-earlier-address--desktop.png"
+    },
+    {
+      "name": "Her Way - Main Page",
+      "screenshotPath": "her-way-main-page--desktop.png"
+    },
+    {
+      "name": "Her Way - Resources",
+      "screenshotPath": "her-way-resources--desktop.png"
+    },
+    {
+      "name": "Her Way - Story",
+      "screenshotPath": "her-way-story--desktop.png"
+    },
+    {
+      "name": "Her Way - Story With Long Name",
+      "screenshotPath": "her-way-story-with-long-name--desktop.png"
+    },
+    {
+      "name": "HeroIntro - Default",
+      "screenshotPath": "herointro-default--desktop.png"
+    },
+    {
+      "name": "PodcastSection - Coming Soon",
+      "screenshotPath": "podcastsection-coming-soon--desktop.png"
+    },
+    {
+      "name": "PodcastSection - With Episodes",
+      "screenshotPath": "podcastsection-with-episodes--desktop.png"
+    },
+    {
+      "name": "ResourceLinks - Two Links",
+      "screenshotPath": "resourcelinks-two-links--desktop.png"
+    },
+    {
+      "name": "ResourceSpaceCard - Empty",
+      "screenshotPath": "resourcespacecard-empty--desktop.png"
+    },
+    {
+      "name": "ResourceSpaceCard - With Links",
+      "screenshotPath": "resourcespacecard-with-links--desktop.png"
+    },
+    {
+      "name": "ResourcesSoon - Empty",
+      "screenshotPath": "resourcessoon-empty--desktop.png"
+    },
+    {
+      "name": "ResourcesSoon - Full",
+      "screenshotPath": "resourcessoon-full--desktop.png"
+    },
+    {
+      "name": "ResourcesSoon - One Article",
+      "screenshotPath": "resourcessoon-one-article--desktop.png"
+    },
+    {
+      "name": "StoryPage - Default",
+      "screenshotPath": "storypage-default--desktop.png"
+    },
+    {
+      "name": "Wave - Blue",
+      "screenshotPath": "wave-blue--desktop.png"
+    },
+    {
+      "name": "WomenHero - Default",
+      "screenshotPath": "womenhero-default--desktop.png"
+    },
+    {
+      "name": "WomenHome - Default",
+      "screenshotPath": "womenhome-default--desktop.png"
+    },
+    {
+      "name": "WomenShell - Default",
+      "screenshotPath": "womenshell-default--desktop.png"
+    }
+  ],
+  "testResults": {
+    "total": 27,
+    "passed": 27,
+    "failed": 0,
+    "runners": [
+      {
+        "name": "tests",
+        "total": 27,
+        "passed": 27
+      }
+    ]
+  }
+}

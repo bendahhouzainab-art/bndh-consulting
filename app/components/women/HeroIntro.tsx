@@ -6,7 +6,7 @@ export default function HeroIntro({ tagline }: { tagline: string }) {
       <Handwritten />
       <p>{tagline}</p>
       <a className="btn" href="#stories">Read the stories</a>
-      <a className="more" href="#athletes">Find resources</a>
+      <a className="more" href="#resources">Find resources</a>
     </div>
   );
 }

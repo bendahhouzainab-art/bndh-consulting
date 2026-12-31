@@ -1,0 +1,15 @@
+{
+  "name": "ResourceSpaceCard - Empty",
+  "id": "c6f2589b-5663-4e6a-960b-ed9e79311e4c",
+  "url": "/isolated-components/ResourceSpaceCard?s=Empty",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-31T18:49:29Z"
+  },
+  "componentName": "ResourceSpaceCard",
+  "scenarioType": "component",
+  "description": "One space with no links yet: only its title and short sentence."
+}

@@ -227,64 +227,6 @@
     ]
   },
   {
-    "description": "Card leading to the Get seen by coaches guide.",
-    "filePath": "app/components/women/GuideCard.tsx",
-    "name": "GuideCard",
-    "scenarios": [
-      "guidecard-default"
-    ],
-    "tags": [
-      "her-way"
-    ]
-  },
-  {
-    "description": "The four guides for athletes.",
-    "filePath": "app/components/women/GuideList.tsx",
-    "name": "GuideList",
-    "scenarios": [
-      "guidelist-athletes",
-      "guidelist-parents"
-    ],
-    "tags": [
-      "her-way"
-    ]
-  },
-  {
-    "description": "Full guide page for What it really costs.",
-    "filePath": "app/components/women/GuidePage.tsx",
-    "name": "GuidePage",
-    "scenarios": [
-      "guidepage-default"
-    ],
-    "tags": [
-      "her-way"
-    ]
-  },
-  {
-    "description": "One tip inside a guide.",
-    "filePath": "app/components/women/GuidePoint.tsx",
-    "name": "GuidePoint",
-    "scenarios": [
-      "guidepoint-default"
-    ],
-    "tags": [
-      "her-way"
-    ]
-  },
-  {
-    "description": "Route for one guide, or not found.",
-    "filePath": "app/women/guides/[slug]/page.tsx",
-    "name": "GuideRoute",
-    "scenarios": [
-      "her-way-parent-guide",
-      "her-way-athlete-guide"
-    ],
-    "tags": [
-      "her-way"
-    ],
-    "testFile": "app/women/pages.test.tsx"
-  },
-  {
     "description": "The motto in marker pen, underlined and circled.",
     "filePath": "app/components/women/Handwritten.tsx",
     "name": "Handwritten",
@@ -639,6 +581,18 @@
     ]
   },
   {
+    "description": "The list of links inside one Athletic resources space.",
+    "filePath": "app/components/women/ResourceLinks.tsx",
+    "name": "ResourceLinks",
+    "scenarios": [
+      "resourcelinks-two-links"
+    ],
+    "tags": [
+      "her-way"
+    ],
+    "testFile": "app/women/pages.test.tsx"
+  },
+  {
     "description": "Tabpanel grid of resource cards for one tab, or the ResourceEmpty message when the tab has no cards; hidden unless that tab is selected.",
     "filePath": "app/components/home/ResourcePanel.tsx",
     "name": "ResourcePanel",
@@ -652,6 +606,18 @@
       "athletic-resources"
     ],
     "testFile": "app/components/home/ResourcePanel.test.tsx"
+  },
+  {
+    "description": "One space in Her Way's Athletic resources: title, short sentence, and its links once it has any.",
+    "filePath": "app/components/women/ResourceSpaceCard.tsx",
+    "name": "ResourceSpaceCard",
+    "scenarios": [
+      "resourcespacecard-empty",
+      "resourcespacecard-with-links"
+    ],
+    "tags": [
+      "her-way"
+    ]
   },
   {
     "description": "One resource tab pill with icon and label; selected tab is yellow and the only one in the Tab order.",
@@ -706,6 +672,20 @@
       "landing-page",
       "athletic-resources"
     ]
+  },
+  {
+    "description": "Her Way's Athletic resources section, one column per space: articles, news and scholarships.",
+    "filePath": "app/components/women/ResourcesSoon.tsx",
+    "name": "ResourcesSoon",
+    "scenarios": [
+      "resourcessoon-empty",
+      "resourcessoon-one-article",
+      "resourcessoon-full"
+    ],
+    "tags": [
+      "her-way"
+    ],
+    "testFile": "app/women/pages.test.tsx"
   },
   {
     "description": "Root HTML shell for every page: sets the language, global styles and the site title and description.",
@@ -1129,15 +1109,6 @@
     "testFile": "app/components/home/booking.test.ts"
   },
   {
-    "description": "Finds a guide by its page address.",
-    "filePath": "app/components/women/guides.ts",
-    "name": "findGuide",
-    "tags": [
-      "her-way"
-    ],
-    "testFile": "app/components/women/content.test.ts"
-  },
-  {
     "description": "Finds a story by its page address.",
     "filePath": "app/components/women/stories.ts",
     "name": "findStory",
@@ -1147,27 +1118,9 @@
     "testFile": "app/components/women/content.test.ts"
   },
   {
-    "description": "Browser tab title and description for one of the guides.",
-    "filePath": "app/women/guides/[slug]/page.tsx",
-    "name": "generateMetadata",
-    "tags": [
-      "her-way"
-    ],
-    "testFile": "app/women/pages.test.tsx"
-  },
-  {
     "description": "Browser tab title and description for one of the stories.",
     "filePath": "app/women/stories/[slug]/page.tsx",
     "name": "generateMetadata",
-    "tags": [
-      "her-way"
-    ],
-    "testFile": "app/women/pages.test.tsx"
-  },
-  {
-    "description": "Addresses of all the guides the site publishes.",
-    "filePath": "app/women/guides/[slug]/page.tsx",
-    "name": "generateStaticParams",
     "tags": [
       "her-way"
     ],
@@ -1181,15 +1134,6 @@
       "her-way"
     ],
     "testFile": "app/women/pages.test.tsx"
-  },
-  {
-    "description": "Guides written for athletes or for parents.",
-    "filePath": "app/components/women/guides.ts",
-    "name": "guidesFor",
-    "tags": [
-      "her-way"
-    ],
-    "testFile": "app/components/women/content.test.ts"
   },
   {
     "description": "Turns a name into its initials for the ball on a story page.",

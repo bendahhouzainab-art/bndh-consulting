@@ -65,22 +65,22 @@
     "Home": {
       "empty": {
         "status": "n-a",
-        "reason": "Stories and guides are written into the page, so this state cannot occur."
+        "reason": "Stories and resources are written into the page, so this state cannot occur."
       },
       "single": {
         "status": "n-a",
-        "reason": "Stories and guides are written into the page, so this state cannot occur."
+        "reason": "Stories and resources are written into the page, so this state cannot occur."
       },
       "typical": {
         "status": "covered"
       },
       "many": {
         "status": "n-a",
-        "reason": "The page has one fixed set of stories and guides, all shown by Her Way Main Page."
+        "reason": "The page has one fixed set of stories and resource spaces, all shown by Her Way Main Page."
       },
       "loading": {
         "status": "n-a",
-        "reason": "Stories and guides are written into the page, so this state cannot occur."
+        "reason": "Stories and resources are written into the page, so this state cannot occur."
       },
       "edge": {
         "status": "n-a",
@@ -88,7 +88,7 @@
       },
       "error": {
         "status": "n-a",
-        "reason": "Stories and guides are written into the page, so this state cannot occur."
+        "reason": "Stories and resources are written into the page, so this state cannot occur."
       },
       "key-interaction": {
         "status": "n-a",
@@ -187,14 +187,12 @@
         "status": "added"
       }
     },
-    "WomenHome": {
+    "ResourcesSoon": {
       "empty": {
-        "status": "n-a",
-        "reason": "Stories and guides are written into the page, so this state cannot occur"
+        "status": "covered"
       },
       "single": {
-        "status": "n-a",
-        "reason": "Stories and guides are written into the page, so this state cannot occur"
+        "status": "covered"
       },
       "typical": {
         "status": "covered"
@@ -204,14 +202,45 @@
       },
       "loading": {
         "status": "n-a",
-        "reason": "Stories and guides are written into the page, so this state cannot occur"
+        "reason": "The spaces are written into the page, nothing is fetched, so this state cannot occur."
       },
       "edge": {
         "status": "covered"
       },
       "error": {
         "status": "n-a",
-        "reason": "Stories and guides are written into the page, so this state cannot occur"
+        "reason": "The spaces are written into the page, nothing is fetched, so this state cannot occur."
+      },
+      "key-interaction": {
+        "status": "n-a",
+        "reason": "The section only has plain links, nothing changes in place; reaching it from the menu is shown by Her Way Resources."
+      }
+    },
+    "WomenHome": {
+      "empty": {
+        "status": "n-a",
+        "reason": "Stories and resources are written into the page, so this state cannot occur."
+      },
+      "single": {
+        "status": "n-a",
+        "reason": "Stories and resources are written into the page, so this state cannot occur."
+      },
+      "typical": {
+        "status": "covered"
+      },
+      "many": {
+        "status": "covered"
+      },
+      "loading": {
+        "status": "n-a",
+        "reason": "Stories and resources are written into the page, so this state cannot occur."
+      },
+      "edge": {
+        "status": "covered"
+      },
+      "error": {
+        "status": "n-a",
+        "reason": "Stories and resources are written into the page, so this state cannot occur."
       },
       "key-interaction": {
         "status": "n-a",

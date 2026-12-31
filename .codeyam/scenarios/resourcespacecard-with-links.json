@@ -1,0 +1,15 @@
+{
+  "name": "ResourceSpaceCard - With Links",
+  "id": "5c6b3fdb-bc0b-4561-a37b-269e1bcefc6d",
+  "url": "/isolated-components/ResourceSpaceCard?s=WithLinks",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-31T18:43:43Z"
+  },
+  "componentName": "ResourceSpaceCard",
+  "scenarioType": "component",
+  "description": "One space with two example links, the second long enough to wrap."
+}

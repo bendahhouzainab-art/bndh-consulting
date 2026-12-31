@@ -4,12 +4,10 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { BOOKING_EMAIL } from './components/home/booking';
 import PrivacyPage from './components/home/PrivacyPage';
 import { BRAND, TAGLINE } from './components/women/brand';
-import { GUIDES } from './components/women/guides';
 import { STORIES } from './components/women/stories';
 import ConsultingPage from './consulting/page';
 import Home, { metadata } from './page';
 import PrivacyRoute from './privacy/page';
-import GuideRoute from './women/guides/[slug]/page';
 import WomenPage, { metadata as womenMetadata } from './women/page';
 import StoryRoute from './women/stories/[slug]/page';
 
@@ -27,7 +25,6 @@ async function renderSite(): Promise<Map<string, string>> {
     ['/privacy', <PrivacyRoute key="privacy" />],
   ];
   for (const { slug } of STORIES) pages.push([`/women/stories/${slug}`, await StoryRoute(at(slug))]);
-  for (const { slug } of GUIDES) pages.push([`/women/guides/${slug}`, await GuideRoute(at(slug))]);
   return new Map(pages.map(([address, page]) => [address, renderToStaticMarkup(page)]));
 }
 

@@ -1,0 +1,27 @@
+{
+  "name": "Her Way - Resources",
+  "id": "fe8dc2de-b07a-4ce2-af0f-dfc96b683783",
+  "url": "/",
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-31T18:49:29Z"
+  },
+  "seed": {},
+  "scenarioType": "application",
+  "pageFilePath": "app/page.tsx",
+  "description": "The Her Way page after clicking Resources in the menu: Articles, News and Scholarships, each with a short sentence. The page reads no database data, so the seed is empty.",
+  "interactions": [
+    {
+      "action": "click",
+      "selector": "nav a[href='/#resources']"
+    },
+    {
+      "action": "hover",
+      "selector": "#resources .res > li:last-child h3"
+    }
+  ]
+}

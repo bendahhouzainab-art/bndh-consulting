@@ -1,0 +1,15 @@
+{
+  "name": "ResourcesSoon - One Article",
+  "id": "33e71103-5747-496a-b656-1b84ca7cfecb",
+  "url": "/isolated-components/ResourcesSoon?s=OneArticle",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-31T18:43:52Z"
+  },
+  "componentName": "ResourcesSoon",
+  "scenarioType": "component",
+  "description": "One example article added; the other two spaces have no links yet."
+}

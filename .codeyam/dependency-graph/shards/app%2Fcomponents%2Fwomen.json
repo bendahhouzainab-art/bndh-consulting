@@ -3,7 +3,6 @@
     "app/components/women/ConsultingBand.tsx::ConsultingBand": {
       "filePath": "app/components/women/ConsultingBand.tsx",
       "importedBy": [
-        "app/components/women/GuidePage.tsx::GuidePage",
         "app/components/women/WomenHome.tsx::WomenHome"
       ],
       "imports": [],
@@ -68,68 +67,6 @@
       ],
       "name": "__file_root__"
     },
-    "app/components/women/GuideCard.tsx::GuideCard": {
-      "filePath": "app/components/women/GuideCard.tsx",
-      "importedBy": [
-        "app/components/women/GuideList.tsx::GuideList"
-      ],
-      "imports": [],
-      "name": "GuideCard"
-    },
-    "app/components/women/GuideCard.tsx::__file_root__": {
-      "filePath": "app/components/women/GuideCard.tsx",
-      "importedBy": [],
-      "imports": [
-        "app/components/women/guides.ts::__file_root__"
-      ],
-      "name": "__file_root__"
-    },
-    "app/components/women/GuideList.tsx::GuideList": {
-      "filePath": "app/components/women/GuideList.tsx",
-      "importedBy": [
-        "app/components/women/WomenHome.tsx::WomenHome"
-      ],
-      "imports": [
-        "app/components/women/GuideCard.tsx::GuideCard"
-      ],
-      "name": "GuideList"
-    },
-    "app/components/women/GuideList.tsx::__file_root__": {
-      "filePath": "app/components/women/GuideList.tsx",
-      "importedBy": [],
-      "imports": [
-        "app/components/women/guides.ts::__file_root__"
-      ],
-      "name": "__file_root__"
-    },
-    "app/components/women/GuidePage.tsx::GuidePage": {
-      "filePath": "app/components/women/GuidePage.tsx",
-      "importedBy": [
-        "app/women/guides/[slug]/page.tsx::__file_root__"
-      ],
-      "imports": [
-        "app/components/women/ConsultingBand.tsx::ConsultingBand",
-        "app/components/women/GuidePoint.tsx::GuidePoint",
-        "app/components/women/WomenShell.tsx::WomenShell"
-      ],
-      "name": "GuidePage"
-    },
-    "app/components/women/GuidePage.tsx::__file_root__": {
-      "filePath": "app/components/women/GuidePage.tsx",
-      "importedBy": [],
-      "imports": [
-        "app/components/women/guides.ts::__file_root__"
-      ],
-      "name": "__file_root__"
-    },
-    "app/components/women/GuidePoint.tsx::GuidePoint": {
-      "filePath": "app/components/women/GuidePoint.tsx",
-      "importedBy": [
-        "app/components/women/GuidePage.tsx::GuidePage"
-      ],
-      "imports": [],
-      "name": "GuidePoint"
-    },
     "app/components/women/Handwritten.tsx::Handwritten": {
       "filePath": "app/components/women/Handwritten.tsx",
       "importedBy": [
@@ -189,6 +126,60 @@
         "app/components/women/brand.ts::contactHref"
       ],
       "name": "PodcastSoon"
+    },
+    "app/components/women/ResourceLinks.tsx::ResourceLinks": {
+      "filePath": "app/components/women/ResourceLinks.tsx",
+      "importedBy": [
+        "app/components/women/ResourceSpaceCard.tsx::ResourceSpaceCard",
+        "app/women/pages.test.tsx::__file_root__"
+      ],
+      "imports": [],
+      "name": "ResourceLinks"
+    },
+    "app/components/women/ResourceLinks.tsx::__file_root__": {
+      "filePath": "app/components/women/ResourceLinks.tsx",
+      "importedBy": [],
+      "imports": [
+        "app/components/women/resources.ts::__file_root__"
+      ],
+      "name": "__file_root__"
+    },
+    "app/components/women/ResourceSpaceCard.tsx::ResourceSpaceCard": {
+      "filePath": "app/components/women/ResourceSpaceCard.tsx",
+      "importedBy": [
+        "app/components/women/ResourcesSoon.tsx::ResourcesSoon"
+      ],
+      "imports": [
+        "app/components/women/ResourceLinks.tsx::ResourceLinks"
+      ],
+      "name": "ResourceSpaceCard"
+    },
+    "app/components/women/ResourceSpaceCard.tsx::__file_root__": {
+      "filePath": "app/components/women/ResourceSpaceCard.tsx",
+      "importedBy": [],
+      "imports": [
+        "app/components/women/resources.ts::__file_root__"
+      ],
+      "name": "__file_root__"
+    },
+    "app/components/women/ResourcesSoon.tsx::ResourcesSoon": {
+      "filePath": "app/components/women/ResourcesSoon.tsx",
+      "importedBy": [
+        "app/components/women/WomenHome.tsx::WomenHome",
+        "app/women/pages.test.tsx::__file_root__"
+      ],
+      "imports": [
+        "app/components/women/ResourceSpaceCard.tsx::ResourceSpaceCard"
+      ],
+      "name": "ResourcesSoon"
+    },
+    "app/components/women/ResourcesSoon.tsx::__file_root__": {
+      "filePath": "app/components/women/ResourcesSoon.tsx",
+      "importedBy": [],
+      "imports": [
+        "app/components/women/resources.ts::__file_root__"
+      ],
+      "name": "__file_root__"
     },
     "app/components/women/StoriesSection.tsx::StoriesSection": {
       "filePath": "app/components/women/StoriesSection.tsx",
@@ -329,15 +320,15 @@
       ],
       "imports": [
         "app/components/women/ConsultingBand.tsx::ConsultingBand",
-        "app/components/women/GuideList.tsx::GuideList",
         "app/components/women/PodcastSection.tsx::PodcastSection",
+        "app/components/women/ResourcesSoon.tsx::ResourcesSoon",
         "app/components/women/StoriesSection.tsx::StoriesSection",
         "app/components/women/Wave.tsx::Wave",
         "app/components/women/WomenHero.tsx::WomenHero",
         "app/components/women/WomenShell.tsx::WomenShell",
         "app/components/women/brand.ts::__file_root__",
         "app/components/women/episodes.ts::__file_root__",
-        "app/components/women/guides.ts::guidesFor",
+        "app/components/women/resources.ts::__file_root__",
         "app/components/women/stories.ts::__file_root__"
       ],
       "name": "WomenHome"
@@ -345,7 +336,6 @@
     "app/components/women/WomenShell.tsx::WomenShell": {
       "filePath": "app/components/women/WomenShell.tsx",
       "importedBy": [
-        "app/components/women/GuidePage.tsx::GuidePage",
         "app/components/women/StoryPage.tsx::StoryPage",
         "app/components/women/WomenHome.tsx::WomenHome"
       ],
@@ -391,7 +381,6 @@
         "app/components/women/content.test.ts::__file_root__",
         "app/page.test.tsx::__file_root__",
         "app/page.tsx::__file_root__",
-        "app/women/guides/[slug]/page.tsx::generateMetadata",
         "app/women/stories/[slug]/page.tsx::generateMetadata"
       ],
       "imports": [],
@@ -415,9 +404,6 @@
         "app/components/home/booking.ts::__file_root__",
         "app/components/women/brand.ts::__file_root__",
         "app/components/women/brand.ts::contactHref",
-        "app/components/women/guides.ts::__file_root__",
-        "app/components/women/guides.ts::findGuide",
-        "app/components/women/guides.ts::guidesFor",
         "app/components/women/stories.ts::__file_root__",
         "app/components/women/stories.ts::findStory"
       ],
@@ -451,62 +437,33 @@
       "imports": [],
       "name": "__file_root__"
     },
-    "app/components/women/guides.ts::Guide": {
-      "filePath": "app/components/women/guides.ts",
+    "app/components/women/resources.ts::ResourceLink": {
+      "filePath": "app/components/women/resources.ts",
       "importedBy": [
-        "app/components/women/guides.ts::findGuide",
-        "app/components/women/guides.ts::guidesFor"
-      ],
-      "imports": [
-        "app/components/women/guides.ts::GuideAudience"
-      ],
-      "name": "Guide"
-    },
-    "app/components/women/guides.ts::GuideAudience": {
-      "filePath": "app/components/women/guides.ts",
-      "importedBy": [
-        "app/components/women/guides.ts::Guide",
-        "app/components/women/guides.ts::guidesFor"
+        "app/components/women/resources.ts::ResourceSpace"
       ],
       "imports": [],
-      "name": "GuideAudience"
+      "name": "ResourceLink"
     },
-    "app/components/women/guides.ts::__file_root__": {
-      "filePath": "app/components/women/guides.ts",
+    "app/components/women/resources.ts::ResourceSpace": {
+      "filePath": "app/components/women/resources.ts",
+      "importedBy": [],
+      "imports": [
+        "app/components/women/resources.ts::ResourceLink"
+      ],
+      "name": "ResourceSpace"
+    },
+    "app/components/women/resources.ts::__file_root__": {
+      "filePath": "app/components/women/resources.ts",
       "importedBy": [
-        "app/components/women/GuideCard.tsx::__file_root__",
-        "app/components/women/GuideList.tsx::__file_root__",
-        "app/components/women/GuidePage.tsx::__file_root__",
-        "app/components/women/content.test.ts::__file_root__",
-        "app/page.test.tsx::__file_root__",
-        "app/women/guides/[slug]/page.tsx::generateStaticParams",
+        "app/components/women/ResourceLinks.tsx::__file_root__",
+        "app/components/women/ResourceSpaceCard.tsx::__file_root__",
+        "app/components/women/ResourcesSoon.tsx::__file_root__",
+        "app/components/women/WomenHome.tsx::WomenHome",
         "app/women/pages.test.tsx::__file_root__"
       ],
       "imports": [],
       "name": "__file_root__"
-    },
-    "app/components/women/guides.ts::findGuide": {
-      "filePath": "app/components/women/guides.ts",
-      "importedBy": [
-        "app/components/women/content.test.ts::__file_root__",
-        "app/women/guides/[slug]/page.tsx::generateMetadata"
-      ],
-      "imports": [
-        "app/components/women/guides.ts::Guide"
-      ],
-      "name": "findGuide"
-    },
-    "app/components/women/guides.ts::guidesFor": {
-      "filePath": "app/components/women/guides.ts",
-      "importedBy": [
-        "app/components/women/WomenHome.tsx::WomenHome",
-        "app/components/women/content.test.ts::__file_root__"
-      ],
-      "imports": [
-        "app/components/women/guides.ts::Guide",
-        "app/components/women/guides.ts::GuideAudience"
-      ],
-      "name": "guidesFor"
     },
     "app/components/women/scraps.test.ts::__file_root__": {
       "filePath": "app/components/women/scraps.test.ts",
@@ -616,7 +573,6 @@
   "files": {
     "app/components/women/ConsultingBand.tsx": {
       "importedBy": [
-        "app/components/women/GuidePage.tsx",
         "app/components/women/WomenHome.tsx"
       ],
       "imports": []
@@ -662,49 +618,6 @@
         "app/components/women/episodes.ts"
       ]
     },
-    "app/components/women/GuideCard.tsx": {
-      "importedBy": [
-        "app/components/women/GuideList.tsx"
-      ],
-      "imports": [
-        "app/components/women/guides.ts"
-      ],
-      "typeOnlyImports": [
-        "app/components/women/guides.ts"
-      ]
-    },
-    "app/components/women/GuideList.tsx": {
-      "importedBy": [
-        "app/components/women/WomenHome.tsx"
-      ],
-      "imports": [
-        "app/components/women/GuideCard.tsx",
-        "app/components/women/guides.ts"
-      ],
-      "typeOnlyImports": [
-        "app/components/women/guides.ts"
-      ]
-    },
-    "app/components/women/GuidePage.tsx": {
-      "importedBy": [
-        "app/women/guides/[slug]/page.tsx"
-      ],
-      "imports": [
-        "app/components/women/ConsultingBand.tsx",
-        "app/components/women/GuidePoint.tsx",
-        "app/components/women/WomenShell.tsx",
-        "app/components/women/guides.ts"
-      ],
-      "typeOnlyImports": [
-        "app/components/women/guides.ts"
-      ]
-    },
-    "app/components/women/GuidePoint.tsx": {
-      "importedBy": [
-        "app/components/women/GuidePage.tsx"
-      ],
-      "imports": []
-    },
     "app/components/women/Handwritten.tsx": {
       "importedBy": [
         "app/components/women/HeroIntro.tsx"
@@ -749,6 +662,43 @@
       ],
       "imports": [
         "app/components/women/brand.ts"
+      ]
+    },
+    "app/components/women/ResourceLinks.tsx": {
+      "importedBy": [
+        "app/components/women/ResourceSpaceCard.tsx",
+        "app/women/pages.test.tsx"
+      ],
+      "imports": [
+        "app/components/women/resources.ts"
+      ],
+      "typeOnlyImports": [
+        "app/components/women/resources.ts"
+      ]
+    },
+    "app/components/women/ResourceSpaceCard.tsx": {
+      "importedBy": [
+        "app/components/women/ResourcesSoon.tsx"
+      ],
+      "imports": [
+        "app/components/women/ResourceLinks.tsx",
+        "app/components/women/resources.ts"
+      ],
+      "typeOnlyImports": [
+        "app/components/women/resources.ts"
+      ]
+    },
+    "app/components/women/ResourcesSoon.tsx": {
+      "importedBy": [
+        "app/components/women/WomenHome.tsx",
+        "app/women/pages.test.tsx"
+      ],
+      "imports": [
+        "app/components/women/ResourceSpaceCard.tsx",
+        "app/components/women/resources.ts"
+      ],
+      "typeOnlyImports": [
+        "app/components/women/resources.ts"
       ]
     },
     "app/components/women/StoriesSection.tsx": {
@@ -850,21 +800,20 @@
       ],
       "imports": [
         "app/components/women/ConsultingBand.tsx",
-        "app/components/women/GuideList.tsx",
         "app/components/women/PodcastSection.tsx",
+        "app/components/women/ResourcesSoon.tsx",
         "app/components/women/StoriesSection.tsx",
         "app/components/women/Wave.tsx",
         "app/components/women/WomenHero.tsx",
         "app/components/women/WomenShell.tsx",
         "app/components/women/brand.ts",
         "app/components/women/episodes.ts",
-        "app/components/women/guides.ts",
+        "app/components/women/resources.ts",
         "app/components/women/stories.ts"
       ]
     },
     "app/components/women/WomenShell.tsx": {
       "importedBy": [
-        "app/components/women/GuidePage.tsx",
         "app/components/women/StoryPage.tsx",
         "app/components/women/WomenHome.tsx"
       ],
@@ -900,7 +849,6 @@
         "app/components/women/content.test.ts",
         "app/page.test.tsx",
         "app/page.tsx",
-        "app/women/guides/[slug]/page.tsx",
         "app/women/stories/[slug]/page.tsx"
       ],
       "imports": [
@@ -912,7 +860,6 @@
       "imports": [
         "app/components/home/booking.ts",
         "app/components/women/brand.ts",
-        "app/components/women/guides.ts",
         "app/components/women/stories.ts"
       ]
     },
@@ -938,15 +885,12 @@
       ],
       "imports": []
     },
-    "app/components/women/guides.ts": {
+    "app/components/women/resources.ts": {
       "importedBy": [
-        "app/components/women/GuideCard.tsx",
-        "app/components/women/GuideList.tsx",
-        "app/components/women/GuidePage.tsx",
+        "app/components/women/ResourceLinks.tsx",
+        "app/components/women/ResourceSpaceCard.tsx",
+        "app/components/women/ResourcesSoon.tsx",
         "app/components/women/WomenHome.tsx",
-        "app/components/women/content.test.ts",
-        "app/page.test.tsx",
-        "app/women/guides/[slug]/page.tsx",
         "app/women/pages.test.tsx"
       ],
       "imports": []
