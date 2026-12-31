@@ -1,0 +1,54 @@
+{
+  "timestamp": "2026-12-31T17:37:21Z",
+  "title": "Keep the site's build tools up to date",
+  "feature": "security -- Keep the site's build tools up to date",
+  "type": "feature",
+  "userRequest": "## Summary\n\nSeverity: Low. `npm audit` lists 14 packages with published advisories. None is on a path a visitor can reach: the public site is static files, and these are build, test and database tools. Updating keeps the build machine safe and the list short enough to notice a real problem.\n\n## Key Decisions\n\n- Compatible updates first, major upgrades after, each as its own commit so one can be undone alone.\n- Never use `npm audit fix --force`.\n- Keep the database packages: the project's setup and the site build still use them, although the site has no database tables.\n\n## Implementation\n\n1. Run `npm audit fix` (compatible updates only). Check `package-lock.json` still passes the lockfile check.\n2. Upgrade Vitest from 3 to 5, following its migration guide. Check `vitest.config.ts` and that the JSON reporter output still reads correctly.\n3. Upgrade Prisma, `@prisma/client` and `@prisma/adapter-better-sqlite3` from 7 to 8 together, following the upgrade guide. Check `prisma.config.ts`, `app/lib/prisma.ts` and `prisma/seed.ts`. Run `npm audit` again: some 8.x versions are listed too, so pick one that is clear.\n4. After each step run the full test suite, the type check and the static site build (`GITHUB_PAGES=true npm run build`, on a throwaway copy with the preview-only routes removed, as the publishing workflow does).\n5. If a major upgrade does not work cleanly, leave it out and note why.\n\n## Reused existing code\n\n- The existing test suite, `scripts/build-app.mjs`, and the steps in `.github/workflows/deploy-pages.yml`.\n\n## Scenarios to Demonstrate\n\n- No visible change. The existing saved views should look the same.",
+  "description": "The tools that build and test the site are up to date where that is safe. Security warnings went from 14 to 4.\n\nSeven flagged packages moved to fixed versions without breaking changes. The test tool, Vitest, moved from version 3 to 5, and all 184 tests pass on it. The text of all 18 pages matched the live site.\n\nScope: this cycle owns no deliverables, and none were deferred.\n\nDifferences from the plan:\n- The big database tool update was left out. Prisma 8 no longer has the generate and db push commands that the project setup and the publishing workflow use, and @prisma/client 8 and the SQLite adapter 8 have no stable release. Version 7 gets security updates until 22 June 2028.\n- 4 security warnings remain (prisma, @prisma/config, effect, mysql2). All come from the Prisma 7 command-line tool, which the public site does not include.\n- The updates are saved together, not one by one as the plan said, so undoing one means undoing them all.\n- @types/node moved from 20 to 24, which the plan does not name. Vitest 5 requires it, and 24 matches the Node version used here and when publishing.\n- .gitignore now lists .vitest/, a report folder that Vitest 5 creates.",
+  "modifiedFiles": [
+    {
+      "path": ".codeyam/plans/security--keep-the-site-s-build-tools-up-to-date.md\t.codeyam/plans/completed/security--keep-the-site-s-build-tools-up-to-date.md",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/speed-history.jsonl",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-cache.json",
+      "status": "modified"
+    },
+    {
+      "path": ".gitignore",
+      "status": "modified"
+    },
+    {
+      "path": "package-lock.json",
+      "status": "modified"
+    },
+    {
+      "path": "package.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/inherited-client-errors.jsonl",
+      "status": "added"
+    }
+  ],
+  "generated": {
+    "testCache": 6,
+    "dependencyGraph": 1
+  },
+  "testResults": {
+    "total": 184,
+    "passed": 184,
+    "failed": 0,
+    "runners": [
+      {
+        "name": "tests",
+        "total": 184,
+        "passed": 184
+      }
+    ]
+  }
+}
