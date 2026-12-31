@@ -1015,6 +1015,24 @@
     "testFile": "app/components/women/CutoutLetters.test.tsx"
   },
   {
+    "description": "Returns a built page with the content policy meta tag placed right after its charset tag. Throws when the page has no charset tag.",
+    "filePath": "scripts/contentPolicy.ts",
+    "name": "addContentPolicy",
+    "tags": [
+      "security"
+    ],
+    "testFile": "scripts/contentPolicy.test.ts"
+  },
+  {
+    "description": "Adds the content policy to every HTML page in a built site folder and returns the page count. Throws when there are no pages.",
+    "filePath": "scripts/add-content-policy.ts",
+    "name": "addPolicyToPages",
+    "tags": [
+      "security"
+    ],
+    "testFile": "scripts/add-content-policy.test.ts"
+  },
+  {
     "description": "Returns the section id an in-page '#id' href scrolls to, or null for a bare hash, path or external link. Used to check that landing page navigation only targets real sections.",
     "filePath": "app/components/home/content.ts",
     "name": "anchorTarget",
@@ -1072,6 +1090,15 @@
       "her-way"
     ],
     "testFile": "app/components/women/content.test.ts"
+  },
+  {
+    "description": "Builds the rule listing where a published page may load things from: the site itself, the given inline scripts and the booking service.",
+    "filePath": "scripts/contentPolicy.ts",
+    "name": "contentPolicy",
+    "tags": [
+      "security"
+    ],
+    "testFile": "scripts/contentPolicy.test.ts"
   },
   {
     "description": "Decides whether a document event dismisses the open phone menu: Escape keydown gives escape, a pointerdown outside the menu gives outside, anything else null.",
@@ -1172,6 +1199,15 @@
       "her-way"
     ],
     "testFile": "app/components/women/stories.test.ts"
+  },
+  {
+    "description": "Lists the content policy hash of every inline script in a built page, without repeats. Scripts loaded from a file are skipped.",
+    "filePath": "scripts/contentPolicy.ts",
+    "name": "inlineScriptHashes",
+    "tags": [
+      "security"
+    ],
+    "testFile": "scripts/contentPolicy.test.ts"
   },
   {
     "description": "Type guard: true when a string names an icon defined in the landing page ICONS artwork map, rejecting unknown and inherited object keys.",

@@ -334,6 +334,51 @@
       "pass|changed|2026-12-30T23:08:23.957Z"
     ]
   },
+  "addContentPolicy › puts the policy right after the charset tag": {
+    "file": "scripts/contentPolicy.test.ts",
+    "lastRunAt": "2026-12-31T18:01:25.811Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T18:01:25.811Z"
+    ]
+  },
+  "addContentPolicy › refuses a page without a charset tag": {
+    "file": "scripts/contentPolicy.test.ts",
+    "lastRunAt": "2026-12-31T18:01:25.811Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T18:01:25.811Z"
+    ]
+  },
+  "addPolicyToPages › adds the policy to every page, including subfolders": {
+    "file": "scripts/add-content-policy.test.ts",
+    "lastRunAt": "2026-12-31T18:01:25.811Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T18:01:25.811Z"
+    ]
+  },
+  "addPolicyToPages › fails when there are no pages": {
+    "file": "scripts/add-content-policy.test.ts",
+    "lastRunAt": "2026-12-31T18:01:25.811Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T18:01:25.811Z"
+    ]
+  },
+  "addPolicyToPages › leaves other files alone": {
+    "file": "scripts/add-content-policy.test.ts",
+    "lastRunAt": "2026-12-31T18:01:25.811Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T18:01:25.811Z"
+    ]
+  },
   "anchorTarget › ignores surrounding whitespace": {
     "file": "app/components/home/content.test.ts",
     "lastRunAt": "2026-11-09T18:47:50.404Z",
@@ -440,6 +485,33 @@
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-12-24T17:02:29.608Z"
+    ]
+  },
+  "build step › adds the policy to the published build": {
+    "file": "scripts/add-content-policy.test.ts",
+    "lastRunAt": "2026-12-31T18:01:25.811Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T18:01:25.811Z"
+    ]
+  },
+  "build step › leaves other builds unchanged": {
+    "file": "scripts/add-content-policy.test.ts",
+    "lastRunAt": "2026-12-31T18:01:25.811Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T18:01:25.811Z"
+    ]
+  },
+  "build step › runs after the build that publishing uses": {
+    "file": "scripts/add-content-policy.test.ts",
+    "lastRunAt": "2026-12-31T18:01:25.811Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T18:01:25.811Z"
     ]
   },
   "buildBookingBody › lists every booking field": {
@@ -566,6 +638,42 @@
     "lastStatus": "pass",
     "statusRing": [
       "pass|changed|2026-12-30T23:08:23.957Z"
+    ]
+  },
+  "contentPolicy › allows only the site and the listed scripts to run": {
+    "file": "scripts/contentPolicy.test.ts",
+    "lastRunAt": "2026-12-31T18:01:25.811Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T18:01:25.811Z"
+    ]
+  },
+  "contentPolicy › allows the booking service": {
+    "file": "scripts/contentPolicy.test.ts",
+    "lastRunAt": "2026-12-31T18:01:25.811Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T18:01:25.811Z"
+    ]
+  },
+  "contentPolicy › leaves out frame-ancestors": {
+    "file": "scripts/contentPolicy.test.ts",
+    "lastRunAt": "2026-12-31T18:01:25.811Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T18:01:25.811Z"
+    ]
+  },
+  "contentPolicy › limits everything else to the site itself": {
+    "file": "scripts/contentPolicy.test.ts",
+    "lastRunAt": "2026-12-31T18:01:25.811Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T18:01:25.811Z"
     ]
   },
   "dismissReason › ignores a pointer press inside the menu": {
@@ -782,6 +890,51 @@
     "lastStatus": "pass",
     "statusRing": [
       "pass|changed|2026-12-30T23:08:23.957Z"
+    ]
+  },
+  "inlineScriptHashes › hashes every inline script, with or without attributes": {
+    "file": "scripts/contentPolicy.test.ts",
+    "lastRunAt": "2026-12-31T18:01:25.811Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T18:01:25.811Z"
+    ]
+  },
+  "inlineScriptHashes › lists a repeated script once": {
+    "file": "scripts/contentPolicy.test.ts",
+    "lastRunAt": "2026-12-31T18:01:25.811Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T18:01:25.811Z"
+    ]
+  },
+  "inlineScriptHashes › matches the hash a browser computes": {
+    "file": "scripts/contentPolicy.test.ts",
+    "lastRunAt": "2026-12-31T18:01:25.811Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T18:01:25.811Z"
+    ]
+  },
+  "inlineScriptHashes › returns nothing for a page without scripts": {
+    "file": "scripts/contentPolicy.test.ts",
+    "lastRunAt": "2026-12-31T18:01:25.811Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T18:01:25.811Z"
+    ]
+  },
+  "inlineScriptHashes › skips scripts loaded from a file": {
+    "file": "scripts/contentPolicy.test.ts",
+    "lastRunAt": "2026-12-31T18:01:25.811Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T18:01:25.811Z"
     ]
   },
   "isIconName › accepts a defined icon": {

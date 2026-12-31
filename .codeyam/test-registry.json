@@ -334,6 +334,51 @@
       "runner": "tests"
     },
     {
+      "description": "The policy covers only what follows it, so it must come before any script.",
+      "file": "scripts/contentPolicy.test.ts",
+      "format": "vitest",
+      "key": "addContentPolicy › puts the policy right after the charset tag",
+      "line": 71,
+      "registeredAt": "2026-12-31T18:01:22Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Publishing a page without the policy should stop the build, not pass unnoticed.",
+      "file": "scripts/contentPolicy.test.ts",
+      "format": "vitest",
+      "key": "addContentPolicy › refuses a page without a charset tag",
+      "line": 78,
+      "registeredAt": "2026-12-31T18:01:22Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Pages in subfolders are most of the site and must not be missed.",
+      "file": "scripts/add-content-policy.test.ts",
+      "format": "vitest",
+      "key": "addPolicyToPages › adds the policy to every page, including subfolders",
+      "line": 34,
+      "registeredAt": "2026-12-31T18:01:22Z",
+      "runner": "tests"
+    },
+    {
+      "description": "An empty folder means the build went wrong, so publishing should stop.",
+      "file": "scripts/add-content-policy.test.ts",
+      "format": "vitest",
+      "key": "addPolicyToPages › fails when there are no pages",
+      "line": 48,
+      "registeredAt": "2026-12-31T18:01:22Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Next.js also writes text files holding page content; changing them would break navigation.",
+      "file": "scripts/add-content-policy.test.ts",
+      "format": "vitest",
+      "key": "addPolicyToPages › leaves other files alone",
+      "line": 41,
+      "registeredAt": "2026-12-31T18:01:22Z",
+      "runner": "tests"
+    },
+    {
       "description": "Surrounding whitespace in authored data should not break the lookup.",
       "file": "app/components/home/content.test.ts",
       "format": "vitest",
@@ -439,6 +484,33 @@
       "key": "bookingSubject › names the visitor",
       "line": 170,
       "registeredAt": "2026-12-24T17:02:28Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Proves the published site gets the policy through the real script.",
+      "file": "scripts/add-content-policy.test.ts",
+      "format": "vitest",
+      "key": "build step › adds the policy to the published build",
+      "line": 56,
+      "registeredAt": "2026-12-31T18:01:22Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The local preview needs looser rules, so other builds must stay unchanged.",
+      "file": "scripts/add-content-policy.test.ts",
+      "format": "vitest",
+      "key": "build step › leaves other builds unchanged",
+      "line": 62,
+      "registeredAt": "2026-12-31T18:01:22Z",
+      "runner": "tests"
+    },
+    {
+      "description": "npm runs postbuild only after its own build script, so both halves must stay connected.",
+      "file": "scripts/add-content-policy.test.ts",
+      "format": "vitest",
+      "key": "build step › runs after the build that publishing uses",
+      "line": 68,
+      "registeredAt": "2026-12-31T18:01:22Z",
       "runner": "tests"
     },
     {
@@ -565,6 +637,42 @@
       "key": "contactHref › writes to the booking inbox",
       "line": 58,
       "registeredAt": "2026-12-30T23:07:56Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Allowing any inline script would cancel the protection.",
+      "file": "scripts/contentPolicy.test.ts",
+      "format": "vitest",
+      "key": "contentPolicy › allows only the site and the listed scripts to run",
+      "line": 51,
+      "registeredAt": "2026-12-31T18:01:22Z",
+      "runner": "tests"
+    },
+    {
+      "description": "If the booking address were missing, the live form would silently stop sending.",
+      "file": "scripts/contentPolicy.test.ts",
+      "format": "vitest",
+      "key": "contentPolicy › allows the booking service",
+      "line": 46,
+      "registeredAt": "2026-12-31T18:01:22Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Browsers ignore it in a meta tag and print a console error on every page.",
+      "file": "scripts/contentPolicy.test.ts",
+      "format": "vitest",
+      "key": "contentPolicy › leaves out frame-ancestors",
+      "line": 64,
+      "registeredAt": "2026-12-31T18:01:22Z",
+      "runner": "tests"
+    },
+    {
+      "description": "These close the remaining ways to load outside content or redirect relative links.",
+      "file": "scripts/contentPolicy.test.ts",
+      "format": "vitest",
+      "key": "contentPolicy › limits everything else to the site itself",
+      "line": 56,
+      "registeredAt": "2026-12-31T18:01:22Z",
       "runner": "tests"
     },
     {
@@ -781,6 +889,51 @@
       "key": "initialsOf › takes the first letter of each name",
       "line": 6,
       "registeredAt": "2026-12-30T23:07:56Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Every inline script needs its own hash or the browser refuses to run it.",
+      "file": "scripts/contentPolicy.test.ts",
+      "format": "vitest",
+      "key": "inlineScriptHashes › hashes every inline script, with or without attributes",
+      "line": 23,
+      "registeredAt": "2026-12-31T18:01:22Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Repeats would only make every page longer.",
+      "file": "scripts/contentPolicy.test.ts",
+      "format": "vitest",
+      "key": "inlineScriptHashes › lists a repeated script once",
+      "line": 34,
+      "registeredAt": "2026-12-31T18:01:22Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A fixed value from the CSP specification, so a mistake in the hashing cannot hide in the test helper.",
+      "file": "scripts/contentPolicy.test.ts",
+      "format": "vitest",
+      "key": "inlineScriptHashes › matches the hash a browser computes",
+      "line": 16,
+      "registeredAt": "2026-12-31T18:01:22Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A page without scripts is valid and must not fail the build.",
+      "file": "scripts/contentPolicy.test.ts",
+      "format": "vitest",
+      "key": "inlineScriptHashes › returns nothing for a page without scripts",
+      "line": 39,
+      "registeredAt": "2026-12-31T18:01:22Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Files loaded by address are covered by 'self', so a hash for them would be noise.",
+      "file": "scripts/contentPolicy.test.ts",
+      "format": "vitest",
+      "key": "inlineScriptHashes › skips scripts loaded from a file",
+      "line": 29,
+      "registeredAt": "2026-12-31T18:01:22Z",
       "runner": "tests"
     },
     {

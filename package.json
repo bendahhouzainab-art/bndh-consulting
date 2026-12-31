@@ -7,6 +7,7 @@
     "setup": "npm install && npm run db:push && npm run db:seed",
     "dev": "next dev --turbopack -H 127.0.0.1",
     "build": "node scripts/build-app.mjs",
+    "postbuild": "tsx scripts/add-content-policy.ts",
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",

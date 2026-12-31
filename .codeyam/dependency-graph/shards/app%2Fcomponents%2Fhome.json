@@ -1362,7 +1362,9 @@
       "importedBy": [
         "app/components/home/BookingPanel.tsx::BookingPanel",
         "app/components/home/sendBooking.test.ts::__file_root__",
-        "app/privacy/page.tsx::PrivacyRoute"
+        "app/privacy/page.tsx::PrivacyRoute",
+        "scripts/contentPolicy.test.ts::__file_root__",
+        "scripts/contentPolicy.ts::contentPolicy"
       ],
       "imports": [],
       "name": "__file_root__"
@@ -2337,7 +2339,9 @@
         "app/components/home/BookingPanel.tsx",
         "app/components/home/sendBooking.test.ts",
         "app/components/home/useBookingSubmit.ts",
-        "app/privacy/page.tsx"
+        "app/privacy/page.tsx",
+        "scripts/contentPolicy.test.ts",
+        "scripts/contentPolicy.ts"
       ],
       "imports": [
         "app/components/home/booking.ts"

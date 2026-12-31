@@ -1,0 +1,74 @@
+{
+  "timestamp": "2026-12-31T18:04:50Z",
+  "title": "Let pages load only approved content",
+  "feature": "security -- Let pages load only approved content",
+  "type": "feature",
+  "userRequest": "## Summary\n\nSeverity: Low. The pages have no Content-Security-Policy, a browser rule listing where a page may load things from. No page renders visitor input as HTML, so this is an extra safety layer with a small gain.\n\n## Key Decisions\n\n- GitHub Pages cannot send custom headers, so the policy goes in a `<meta>` tag.\n- Published site only. The local preview needs looser rules to work.\n- Drop this plan if it breaks page behaviour or can only work by allowing everything.\n\n## Implementation\n\n1. Read the Content Security Policy guide in `node_modules/next/dist/docs/` first.\n2. Add the policy for production builds in `app/layout.tsx`: allow the site itself, `connect-src` for `https://api.web3forms.com`, `object-src 'none'` and `base-uri 'self'`. Take the address from `BOOKING_ENDPOINT` in `app/components/home/sendBooking.ts` so the two cannot drift apart.\n3. Next.js writes inline scripts into static pages. Try hashes first; fall back to `'unsafe-inline'` for scripts only if needed, and say so.\n4. Do not add `frame-ancestors`: browsers ignore it in a meta tag.\n5. Test: the policy is present in production, absent in development, and allows the booking endpoint.\n6. Open every page of a static build and check the browser console has no policy errors. Check the phone menu, resource tabs, questionnaire, the booking button in both modes, and the email links.\n\n## Reused existing code\n\n- `app/layout.tsx`, `BOOKING_ENDPOINT`.\n\n## Scenarios to Demonstrate\n\n- No visible change. The Her Way page, the consulting page and the privacy page should look the same.",
+  "description": "Every published page now carries a rule (a Content-Security-Policy meta tag) telling the browser to load only the site's own files, the page's own scripts and the booking service. Nothing looks different.\n\nA small step after the build adds the rule to every page. The local preview is unchanged. If a page cannot take the rule, or there are no pages, the build stops instead of publishing without it.\n\nChecked in a real browser on two test copies of the site, with and without the booking service key: 95 of 95 checks passed across all 21 pages at phone and computer size, including the phone menu, tabs, email links, both booking modes with a stand-in for the booking service, and blocking of unapproved scripts and connections. 17 new tests; all 201 pass.\n\nScope: this cycle owns no deliverables, and none were deferred.\n\nDifferences from the plan:\n- The rule is added after the site is built, not in app/layout.tsx, because the page scripts it lists only exist then. Hashes cover all of them, so 'unsafe-inline' was not needed for scripts.\n- Styles written inside a page are still allowed, because Next.js's built-in page-not-found page needs them.\n- Images written inside a page as data: addresses are also allowed.",
+  "modifiedFiles": [
+    {
+      "path": ".codeyam/glossary.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/per-test-evidence.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/plans/security--let-pages-load-only-approved-content.md\t.codeyam/plans/completed/security--let-pages-load-only-approved-content.md",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/speed-history.jsonl",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-cache.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-registry.json",
+      "status": "modified"
+    },
+    {
+      "path": "package.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/plans/her-way-keeps-only-the-book-a-consultation-button.md",
+      "status": "added"
+    },
+    {
+      "path": "scripts/add-content-policy.test.ts",
+      "status": "added"
+    },
+    {
+      "path": "scripts/add-content-policy.ts",
+      "status": "added"
+    },
+    {
+      "path": "scripts/contentPolicy.test.ts",
+      "status": "added"
+    },
+    {
+      "path": "scripts/contentPolicy.ts",
+      "status": "added"
+    }
+  ],
+  "generated": {
+    "testCache": 8,
+    "dependencyGraph": 3
+  },
+  "testResults": {
+    "total": 201,
+    "passed": 201,
+    "failed": 0,
+    "runners": [
+      {
+        "name": "tests",
+        "total": 201,
+        "passed": 201
+      }
+    ]
+  }
+}

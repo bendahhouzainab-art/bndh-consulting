@@ -1,5 +1,24 @@
 {
   "entities": {
+    "scripts/add-content-policy.test.ts::__file_root__": {
+      "filePath": "scripts/add-content-policy.test.ts",
+      "importedBy": [],
+      "imports": [
+        "scripts/add-content-policy.ts::addPolicyToPages",
+        "scripts/contentPolicy.ts::addContentPolicy"
+      ],
+      "name": "__file_root__"
+    },
+    "scripts/add-content-policy.ts::addPolicyToPages": {
+      "filePath": "scripts/add-content-policy.ts",
+      "importedBy": [
+        "scripts/add-content-policy.test.ts::__file_root__"
+      ],
+      "imports": [
+        "scripts/contentPolicy.ts::addContentPolicy"
+      ],
+      "name": "addPolicyToPages"
+    },
     "scripts/build-app.mjs::dirs": {
       "filePath": "scripts/build-app.mjs",
       "importedBy": [],
@@ -34,12 +53,88 @@
         "scripts/build-app.mjs::projectRoot"
       ],
       "name": "runBuild"
+    },
+    "scripts/contentPolicy.test.ts::__file_root__": {
+      "filePath": "scripts/contentPolicy.test.ts",
+      "importedBy": [],
+      "imports": [
+        "app/components/home/sendBooking.ts::__file_root__",
+        "scripts/contentPolicy.ts::addContentPolicy",
+        "scripts/contentPolicy.ts::contentPolicy",
+        "scripts/contentPolicy.ts::inlineScriptHashes"
+      ],
+      "name": "__file_root__"
+    },
+    "scripts/contentPolicy.ts::addContentPolicy": {
+      "filePath": "scripts/contentPolicy.ts",
+      "importedBy": [
+        "scripts/add-content-policy.test.ts::__file_root__",
+        "scripts/add-content-policy.ts::addPolicyToPages",
+        "scripts/contentPolicy.test.ts::__file_root__"
+      ],
+      "imports": [
+        "scripts/contentPolicy.ts::contentPolicy",
+        "scripts/contentPolicy.ts::inlineScriptHashes"
+      ],
+      "name": "addContentPolicy"
+    },
+    "scripts/contentPolicy.ts::contentPolicy": {
+      "filePath": "scripts/contentPolicy.ts",
+      "importedBy": [
+        "scripts/contentPolicy.test.ts::__file_root__",
+        "scripts/contentPolicy.ts::addContentPolicy"
+      ],
+      "imports": [
+        "app/components/home/sendBooking.ts::__file_root__"
+      ],
+      "name": "contentPolicy"
+    },
+    "scripts/contentPolicy.ts::inlineScriptHashes": {
+      "filePath": "scripts/contentPolicy.ts",
+      "importedBy": [
+        "scripts/contentPolicy.test.ts::__file_root__",
+        "scripts/contentPolicy.ts::addContentPolicy"
+      ],
+      "imports": [],
+      "name": "inlineScriptHashes"
     }
   },
   "files": {
+    "scripts/add-content-policy.test.ts": {
+      "importedBy": [],
+      "imports": [
+        "scripts/add-content-policy.ts",
+        "scripts/contentPolicy.ts"
+      ]
+    },
+    "scripts/add-content-policy.ts": {
+      "importedBy": [
+        "scripts/add-content-policy.test.ts"
+      ],
+      "imports": [
+        "scripts/contentPolicy.ts"
+      ]
+    },
     "scripts/build-app.mjs": {
       "importedBy": [],
       "imports": []
+    },
+    "scripts/contentPolicy.test.ts": {
+      "importedBy": [],
+      "imports": [
+        "app/components/home/sendBooking.ts",
+        "scripts/contentPolicy.ts"
+      ]
+    },
+    "scripts/contentPolicy.ts": {
+      "importedBy": [
+        "scripts/add-content-policy.test.ts",
+        "scripts/add-content-policy.ts",
+        "scripts/contentPolicy.test.ts"
+      ],
+      "imports": [
+        "app/components/home/sendBooking.ts"
+      ]
     },
     "scripts/deploy-workflow.test.ts": {
       "importedBy": [],
