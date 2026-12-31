@@ -1,0 +1,58 @@
+{
+  "timestamp": "2026-12-31T17:03:12Z",
+  "title": "Publish the site with fewer permissions and fixed tool versions",
+  "feature": "security -- Publish the site with fewer permissions and fixed tool versions",
+  "type": "feature",
+  "userRequest": "## Summary\n\nSeverity: Low. The publishing workflow uses movable version tags for its four actions, and gives its build job publishing rights that only the deploy job needs. Both are hardening: they matter only if an outside tool were compromised first.\n\n## Key Decisions\n\n- One plan, because both changes are in `.github/workflows/deploy-pages.yml`.\n- Pin to full commit SHAs, with the version in a comment so it stays readable.\n\n## Implementation\n\n1. Pin `actions/checkout`, `actions/setup-node`, `actions/upload-pages-artifact` and `actions/deploy-pages` to the full commit SHA of the release in use. Look each SHA up on the action's own repository when building.\n2. Keep only `contents: read` in the top-level `permissions`. Give the `deploy` job its own `permissions` with `pages: write` and `id-token: write`.\n3. Consider a Dependabot entry for `github-actions`, so the pinned versions still get updates.\n4. This can only be proven by a real publish: ask the user before pushing, then check that the workflow succeeds and the live pages load. To undo, revert the commit.\n\n## Reused existing code\n\n- The existing workflow; no new steps.\n\n## Scenarios to Demonstrate\n\n- No visible change.",
+  "description": "The publishing workflow now fixes its four GitHub tools to exact commits, the same ones their version tags pointed to on 2026-12-31. Only the deploy job may publish the site; the build job can only read the code. Two new tests keep both protections in place. The site itself does not change. Scope: this cycle owned no project deliverables, so none were delivered and none deferred. Known limits: the workflow cannot be run on this machine, so the next publish is its first real test; upload-pages-artifact uses another GitHub tool inside it by a movable version, which this project cannot fix; no automatic update reminder was added.",
+  "modifiedFiles": [
+    {
+      "path": ".codeyam/editor.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/per-test-evidence.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/plans/security--publish-the-site-with-fewer-permissions-and-fixed-tool-versions.md\t.codeyam/plans/completed/security--publish-the-site-with-fewer-permissions-and-fixed-tool-versions.md",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/speed-history.jsonl",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-cache.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/test-registry.json",
+      "status": "modified"
+    },
+    {
+      "path": ".github/workflows/deploy-pages.yml",
+      "status": "modified"
+    },
+    {
+      "path": "scripts/deploy-workflow.test.ts",
+      "status": "added"
+    }
+  ],
+  "generated": {
+    "testCache": 5,
+    "dependencyGraph": 2
+  },
+  "testResults": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "runners": [
+      {
+        "name": "tests",
+        "total": 2,
+        "passed": 2
+      }
+    ]
+  }
+}

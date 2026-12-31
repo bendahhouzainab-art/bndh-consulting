@@ -1180,6 +1180,24 @@
       "runner": "tests"
     },
     {
+      "description": "Only the deploy job may change the live site; the build job can only read the code.",
+      "file": "scripts/deploy-workflow.test.ts",
+      "format": "vitest",
+      "key": "publishing workflow › gives publishing rights to the deploy job only",
+      "line": 18,
+      "registeredAt": "2026-12-31T17:02:44.400050641+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Every tool the publishing workflow uses is fixed to a full commit, never a version tag that can be moved.",
+      "file": "scripts/deploy-workflow.test.ts",
+      "format": "vitest",
+      "key": "publishing workflow › pins every action to an exact commit",
+      "line": 11,
+      "registeredAt": "2026-12-31T17:02:43.091837072+00:00",
+      "runner": "tests"
+    },
+    {
       "description": "Each kind gets its own resources-prefixed anchor.",
       "file": "app/components/home/resourceTabs.test.ts",
       "format": "vitest",

@@ -235,6 +235,7 @@
         "**/*.{ts,tsx,js,jsx}",
         "app/women.css",
         "app/home.css",
+        ".github/workflows/deploy-pages.yml",
         ".env",
         "package.json",
         "package-lock.json",

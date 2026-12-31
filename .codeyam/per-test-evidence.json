@@ -1180,6 +1180,24 @@
       "pass|full|2026-12-31T16:21:22.125Z"
     ]
   },
+  "publishing workflow › gives publishing rights to the deploy job only": {
+    "file": "scripts/deploy-workflow.test.ts",
+    "lastRunAt": "2026-12-31T17:02:45.644Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T17:02:45.644Z"
+    ]
+  },
+  "publishing workflow › pins every action to an exact commit": {
+    "file": "scripts/deploy-workflow.test.ts",
+    "lastRunAt": "2026-12-31T17:02:44.371Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-12-31T17:02:44.371Z"
+    ]
+  },
   "resourceHash › builds the deep-link hash for a kind": {
     "file": "app/components/home/resourceTabs.test.ts",
     "lastRunAt": "2026-12-14T01:46:57.070Z",
