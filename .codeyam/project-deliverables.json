@@ -206,100 +206,154 @@
     {
       "id": "plan-1-0bd2-the-three-spaces",
       "text": "1. The three spaces",
-      "status": "open",
-      "resolvedAt": null,
-      "resolvedInFeature": null,
+      "status": "delivered",
+      "resolvedAt": "2026-12-31T18:59:04.677909819+00:00",
+      "resolvedInFeature": "Athletic resources coming soon replaces the athlete and parent guides",
       "planSlug": null,
       "note": null,
-      "decidedBy": null,
+      "decidedBy": "agent",
       "track": "build",
       "fromPlan": {
         "slug": "athletic-resources-coming-soon-replaces-the-athlete-and-parent-guides"
-      }
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "value": "app/components/women/resources.ts"
+        },
+        {
+          "kind": "scenario",
+          "value": "resourcessoon-empty"
+        }
+      ]
     },
     {
       "id": "plan-2-0bd2-put-it-on-the-page",
       "text": "2. Put it on the page",
-      "status": "open",
-      "resolvedAt": null,
-      "resolvedInFeature": null,
+      "status": "delivered",
+      "resolvedAt": "2026-12-31T18:59:04.717248689+00:00",
+      "resolvedInFeature": "Athletic resources coming soon replaces the athlete and parent guides",
       "planSlug": null,
       "note": null,
-      "decidedBy": null,
+      "decidedBy": "agent",
       "track": "build",
       "fromPlan": {
         "slug": "athletic-resources-coming-soon-replaces-the-athlete-and-parent-guides"
-      }
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "value": "app/components/women/WomenHome.tsx"
+        },
+        {
+          "kind": "scenario",
+          "value": "her-way-resources"
+        }
+      ]
     },
     {
       "id": "plan-3-0bd2-remove-the-guides",
       "text": "3. Remove the guides",
-      "status": "open",
-      "resolvedAt": null,
-      "resolvedInFeature": null,
+      "status": "delivered",
+      "resolvedAt": "2026-12-31T18:59:04.745401888+00:00",
+      "resolvedInFeature": "Athletic resources coming soon replaces the athlete and parent guides",
       "planSlug": null,
       "note": null,
-      "decidedBy": null,
+      "decidedBy": "agent",
       "track": "build",
       "fromPlan": {
         "slug": "athletic-resources-coming-soon-replaces-the-athlete-and-parent-guides"
-      }
+      },
+      "evidence": [
+        {
+          "kind": "scenario",
+          "value": "her-way-main-page"
+        }
+      ]
     },
     {
       "id": "plan-4-0bd2-styles",
       "text": "4. Styles",
-      "status": "open",
-      "resolvedAt": null,
-      "resolvedInFeature": null,
+      "status": "delivered",
+      "resolvedAt": "2026-12-31T18:59:04.784844743+00:00",
+      "resolvedInFeature": "Athletic resources coming soon replaces the athlete and parent guides",
       "planSlug": null,
       "note": null,
-      "decidedBy": null,
+      "decidedBy": "agent",
       "track": "build",
       "fromPlan": {
         "slug": "athletic-resources-coming-soon-replaces-the-athlete-and-parent-guides"
-      }
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "value": "app/women.css"
+        }
+      ]
     },
     {
       "id": "plan-5-0bd2-tests-and-readme",
       "text": "5. Tests and README",
-      "status": "open",
-      "resolvedAt": null,
-      "resolvedInFeature": null,
+      "status": "delivered",
+      "resolvedAt": "2026-12-31T18:59:04.833676977+00:00",
+      "resolvedInFeature": "Athletic resources coming soon replaces the athlete and parent guides",
       "planSlug": null,
       "note": null,
-      "decidedBy": null,
+      "decidedBy": "agent",
       "track": "build",
       "fromPlan": {
         "slug": "athletic-resources-coming-soon-replaces-the-athlete-and-parent-guides"
-      }
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "value": "app/women/pages.test.tsx"
+        },
+        {
+          "kind": "file",
+          "value": "README.md"
+        }
+      ]
     },
     {
       "id": "plan-file-0bd2-app-components-women-resources-ts",
       "text": "New file `app/components/women/resources.ts` exists",
-      "status": "open",
-      "resolvedAt": null,
-      "resolvedInFeature": null,
+      "status": "delivered",
+      "resolvedAt": "2026-12-31T18:59:04.873419986+00:00",
+      "resolvedInFeature": "Athletic resources coming soon replaces the athlete and parent guides",
       "planSlug": null,
       "note": null,
-      "decidedBy": null,
+      "decidedBy": "agent",
       "track": "build",
       "fromPlan": {
         "slug": "athletic-resources-coming-soon-replaces-the-athlete-and-parent-guides"
-      }
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "value": "app/components/women/resources.ts"
+        }
+      ]
     },
     {
       "id": "plan-file-0bd2-app-components-women",
       "text": "New file `app/components/women/ResourcesSoon.tsx` exists",
-      "status": "open",
-      "resolvedAt": null,
-      "resolvedInFeature": null,
+      "status": "delivered",
+      "resolvedAt": "2026-12-31T18:59:04.914817430+00:00",
+      "resolvedInFeature": "Athletic resources coming soon replaces the athlete and parent guides",
       "planSlug": null,
       "note": null,
-      "decidedBy": null,
+      "decidedBy": "agent",
       "track": "build",
       "fromPlan": {
         "slug": "athletic-resources-coming-soon-replaces-the-athlete-and-parent-guides"
-      }
+      },
+      "evidence": [
+        {
+          "kind": "file",
+          "value": "app/components/women/ResourcesSoon.tsx"
+        }
+      ]
     }
   ]
 }
