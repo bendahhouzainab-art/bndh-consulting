@@ -237,6 +237,11 @@
       "at": "2026-12-31T18:18:34.652693148+00:00",
       "feature": "Pages load only approved content",
       "notes": "Pushed 93f1abc after explicit user approval. Pages deploy succeeded; /, /consulting/ and /privacy/ return 200 with the policy tag live. User wants to move on to her-way-keeps-only-the-book-a-consultation-button, and must confirm its readin…"
+    },
+    {
+      "at": "2026-12-31T18:34:26.989767501+00:00",
+      "feature": "Her Way keeps only the Book a consultation button",
+      "notes": "Small removal of two links. The plan wrongly said story pages had the booking button; the user was told and has not said whether they want it there."
     }
   ],
   "syntheses": [
