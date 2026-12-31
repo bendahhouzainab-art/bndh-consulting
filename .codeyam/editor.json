@@ -233,6 +233,7 @@
       "outputFormat": "vitest-json",
       "sourceFilePatterns": [
         "**/*.{ts,tsx,js,jsx}",
+        "app/women.css",
         ".env",
         "package.json",
         "package-lock.json",

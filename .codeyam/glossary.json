@@ -811,7 +811,7 @@
     "testFile": "app/women/pages.test.tsx"
   },
   {
-    "description": "The written story of Ons Jabeur with its takeaway and next link.",
+    "description": "One athlete's name, sport, country and one-sentence biggest achievement, with a link to the next athlete.",
     "filePath": "app/components/women/StoryText.tsx",
     "name": "StoryText",
     "scenarios": [

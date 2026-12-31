@@ -56,9 +56,9 @@ describe('story route', () => {
     expect(await storyRoute.generateMetadata(at('nobody'))).toEqual({});
   });
 
-  // The page shows her story, and a wrong address shows not found.
+  // The page shows her one-sentence achievement, and a wrong address shows not found.
   it('shows the story or not found', async () => {
-    expect(renderToStaticMarkup(await storyRoute.default(at('li-na')))).toContain(STORIES.find((s) => s.slug === 'li-na')!.takeaway);
+    expect(renderToStaticMarkup(await storyRoute.default(at('li-na')))).toContain(STORIES.find((s) => s.slug === 'li-na')!.headline);
     await expect(storyRoute.default(at('nobody'))).rejects.toThrow();
   });
 });

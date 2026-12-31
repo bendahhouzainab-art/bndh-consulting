@@ -13,5 +13,5 @@
   "seed": {},
   "scenarioType": "application",
   "pageFilePath": "app/women/stories/[slug]/page.tsx",
-  "description": "One athlete's story, with the takeaway and a link to the next woman. The page reads no database data, so the seed is empty."
+  "description": "One athlete's biggest achievement in one sentence, with a link to the next woman. The page reads no database data, so the seed is empty."
 }
