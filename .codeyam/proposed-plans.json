@@ -232,6 +232,11 @@
       "at": "2026-12-31T17:53:36.319330695+00:00",
       "feature": "Up-to-date tools behind your site",
       "notes": "Vitest 5 and @types/node 24 are live; Prisma stays on 7 because 8 lacks generate/db push and stable client and SQLite adapter releases. A push to main republishes the public site, so ask first. The preview not being interactive is the edit…"
+    },
+    {
+      "at": "2026-12-31T18:18:34.652693148+00:00",
+      "feature": "Pages load only approved content",
+      "notes": "Pushed 93f1abc after explicit user approval. Pages deploy succeeded; /, /consulting/ and /privacy/ return 200 with the policy tag live. User wants to move on to her-way-keeps-only-the-book-a-consultation-button, and must confirm its readin…"
     }
   ],
   "syntheses": [
